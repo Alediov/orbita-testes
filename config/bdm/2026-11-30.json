@@ -1,0 +1,122 @@
+{
+ "versao": 1,
+ "data": "2026-11-30",
+ "video": {
+  "id": "tut_qdZ7nlc",
+  "publicado": "2026-11-29T12:00:04+00:00"
+ },
+ "palpites": [
+  {
+   "id": "tut_qdZ7nlc-1",
+   "mandante": "Lecce",
+   "visitante": "Atalanta",
+   "competicao": "Série A (Itália)",
+   "inicio": "2026-11-30",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "visitante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "tut_qdZ7nlc-2",
+   "mandante": "Besiktas",
+   "visitante": "Galatasaray",
+   "competicao": "Süper Lig",
+   "inicio": "2026-11-30",
+   "mercado": "ou",
+   "linha": 2.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "tut_qdZ7nlc-3",
+   "mandante": "Cagliari",
+   "visitante": "Milan",
+   "competicao": "Série A (Itália)",
+   "inicio": "2026-11-30",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "visitante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "tut_qdZ7nlc-4",
+   "mandante": "Cagliari",
+   "visitante": "Milan",
+   "competicao": "Série A (Itália)",
+   "inicio": "2026-11-30",
+   "mercado": "btts",
+   "linha": null,
+   "selecao": "sim",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "tut_qdZ7nlc-5",
+   "mandante": "Casa Pia",
+   "visitante": "Braga",
+   "competicao": "Liga Portugal",
+   "inicio": "2026-11-30",
+   "mercado": "ou",
+   "linha": 3.5,
+   "selecao": "menos",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "tut_qdZ7nlc-6",
+   "mandante": "Benfica",
+   "visitante": "Famalicão",
+   "competicao": "Liga Portugal",
+   "inicio": "2026-11-30",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "alta"
+  },
+  {
+   "id": "tut_qdZ7nlc-7",
+   "mandante": "Benfica",
+   "visitante": "Famalicão",
+   "competicao": "Liga Portugal",
+   "inicio": "2026-11-30",
+   "mercado": "ah",
+   "linha": -1.25,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "baixa"
+  },
+  {
+   "id": "tut_qdZ7nlc-8",
+   "mandante": "Goztepe",
+   "visitante": "Trabzonspor",
+   "competicao": "Süper Lig",
+   "inicio": "2026-11-30",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "visitante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "baixa"
+  }
+ ]
+}
