@@ -1,0 +1,66 @@
+{
+ "versao": 1,
+ "data": "2026-12-03",
+ "video": {
+  "id": "F4CnBEkeqf0",
+  "publicado": "2026-12-02T23:00:33+00:00"
+ },
+ "palpites": [
+  {
+   "id": "F4CnBEkeqf0-1",
+   "mandante": "Juventus",
+   "visitante": "Sassuolo",
+   "competicao": "Copa Itália",
+   "inicio": "2026-12-03",
+   "mercado": "ou",
+   "linha": 2.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  },
+  {
+   "id": "F4CnBEkeqf0-2",
+   "mandante": "Tottenham Hotspur",
+   "visitante": "Fulham",
+   "competicao": "Premier League",
+   "inicio": "2026-12-03",
+   "mercado": "btts",
+   "linha": null,
+   "selecao": "sim",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "baixa"
+  },
+  {
+   "id": "F4CnBEkeqf0-3",
+   "mandante": "Tottenham Hotspur",
+   "visitante": "Fulham",
+   "competicao": "Premier League",
+   "inicio": "2026-12-03",
+   "mercado": "ou",
+   "linha": 2.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  },
+  {
+   "id": "F4CnBEkeqf0-4",
+   "mandante": "Ajax",
+   "visitante": "FC Den Bosch",
+   "competicao": "Copa da Holanda",
+   "inicio": "2026-12-03",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  }
+ ]
+}
