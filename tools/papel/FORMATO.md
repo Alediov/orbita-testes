@@ -1194,3 +1194,27 @@ recebe a sua cópia, só com as horas antes de onde parou).
   `af.series_por_casa`). `melhor_das_casas` junta as séries e guarda de quem é cada ponto; a aposta leva no `c` a casa
   que pagava (`casa_em`). As outras versões continuam com uma casa só.
 
+
+## O resumo para o app (`app.json`, ramo `app`, 03/12/2026)
+
+O Órbita 2.0 não baixa mais os arquivos inteiros a cada abertura (o 1.0 baixava ~3,6 MB). `tools/papel/app.py` lê os
+ramos `papel` e `mercado` e faz aqui as contas que o app 1.0 fazia na tela (formas.js, pronto.js, placar.js, semana.js,
+mistura.js: o selo "Pronto para o real?", o semáforo, o risco, o placar de cada forma, o cemitério e as campeãs da
+Evolução). O workflow `app.yml` roda depois de cada rodada (`workflow_run`, e a cada 3 h se o GitHub pular) e só grava
+quando o arquivo mudou. O app baixa o `app.json` só quando ele muda (ETag) e o arquivo de uma forma só quando ela abre.
+
+- `v`, `agora`, `agoraCopia`, `cdi`
+- `formas`: { id: { nome, arquivo, ramo, agora, ok, frase, padrao } } (o `arquivo` e o `ramo` dizem onde está o inteiro)
+- `versoes`: uma por versão (o copy trading por combinação): `forma`, `id`, `nome`, `grupo`, `situacao`
+  (pronto | quase | teste | cemiterio), `selo`, `passam`/`total`, `condicoes` [{id, ok, txt}], `dias`, `cedo`,
+  `periodo`, `mes`, `faixaMes`, `ano`, `retorno`, `queda`, `nLiq`, `semaforo`, `risco`, `frente`, `aproximado`,
+  `placar` (entra no placar), `semana` (variação de 7 dias), `ordem`, `sharpe`, `serie` (os últimos 120 dias) e, quando
+  há, `cemiterio` {tipo, motivo}
+- `placar`: [{forma, id}] a melhor de cada forma, na ordem do app 1.0; `contagem`: quantas em cada situação
+- `evolucao`: uma linha por espécie, campeãs primeiro: `forma`, `especie`, `nome`, `icone`, `campea`, `seguidas` (de
+  `k` semanas), `versao`, `retorno` e `serie` dela, `controle` {nome, retorno no mesmo período} e `serieControle`
+  (recomeçada em 1.000 no dia em que a versão entrou), `arquivo`/`ramo` (a liga e o laboratório inteiros)
+
+Uma diferença de propósito do app 1.0: as janelas de 30 dias contam `vence` (contra a régua da forma) quando não há
+`venceCdi` (o looping); o 1.0 não as contava. Teste: `python3 tools/papel/teste_app.py` (contra o que o 1.0 calculou
+com a entrada de `teste_app/entrada/`).

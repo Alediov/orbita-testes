@@ -1,0 +1,57 @@
+# O resumo pronto para o Órbita 2.0 (03/12/2026): depois de cada rodada das formas, do copy trading, das memecoins ou da
+# Evolução, `tools/papel/app.py` lê os ramos `papel` e `mercado` e grava um `app.json` pequeno (as contas do selo, do
+# semáforo, do placar, do cemitério e das campeãs já feitas) no ramo órfão `app`, num commit único. O app baixa só esse
+# arquivo, e só quando ele muda (ETag); o arquivo inteiro de uma forma só quando ela é aberta.
+name: Testes de mercado (resumo para o app)
+on:
+  workflow_run:
+    workflows:
+      - "Testes de mercado (outras formas, no papel)"
+      - "Testes de mercado (Hyperliquid, no papel)"
+      - "Testes de mercado (memecoins, observatório no papel)"
+      - "Testes de mercado (Evolução, no papel)"
+    types: [completed]
+  # se o GitHub pular o workflow_run, a cada 3 h basta
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: app
+  cancel-in-progress: true
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: tools
+      - name: Ramos papel e mercado
+        run: |
+          mkdir -p papel mercado
+          git fetch -q --depth=1 origin papel && git archive FETCH_HEAD | tar -x -C papel || { echo "sem o ramo papel"; exit 1; }
+          rm -f papel/estado.json
+          if git fetch -q --depth=1 origin mercado; then git archive FETCH_HEAD resumo.json | tar -x -C mercado || true; fi
+          ls -la papel mercado
+      - name: Resumo
+        run: |
+          mkdir -p saida
+          python3 -I tools/papel/app.py --papel papel --mercado mercado --saida saida/app.json
+      - name: Guardar no ramo app (só se mudou)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          antes=$(git fetch -q --depth=1 origin app 2>/dev/null && git show FETCH_HEAD:app.json | sha1sum | cut -c1-40 || echo nada)
+          agora=$(sha1sum saida/app.json | cut -c1-40)
+          [ "$antes" = "$agora" ] && { echo "igual ao de antes"; exit 0; }
+          cd saida
+          git init -q
+          git checkout -q -b app
+          git config user.name "Órbita (testes no papel)"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Resumo para o app: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" app
