@@ -300,9 +300,13 @@ acabavam; aqui os executores padrão não têm limite.
   GRAVAR o arquivo do app (marca `semPassado`). A 0.4.3 guarda os Testes fora do localStorage e ele instalou nos
   dois aparelhos: `semPassado` = false e `ultimas` = 0. O interruptor fica (para emagrecer de novo: true e 6).
   Forma nova ou bloco novo grande no que o app baixa: medir mesmo assim. Teste: `python3 tools/papel/teste_publicar.py`.
+- **Resumo para o app** (03/12/2026, Órbita 2.0): `tools/papel/app.py` + `app.yml` gravam no ramo órfão `app` um
+  `app.json` pequeno com as contas da tela já feitas (selo, semáforo, placar, cemitério, campeãs da Evolução), depois de
+  cada rodada. FORMATO.md, "O resumo para o app". Teste: `python3 tools/papel/teste_app.py`. Mudou uma conta da tela
+  dos Testes? Mudar aqui também.
 - Os exemplos que o app usa sem rede ficam no repositório do app (`tools/mercado/exemplos/`); refazer aqui
   (`python3 tools/papel/falso.py`) e copiar para lá (`tools/mercado/exemplos/papel/`) quando o formato mudar.
-- Os workflows (`mercado.yml`, `papel.yml`, `memes.yml`, `ideias.yml`, `dados.yml`, `even3.yml`) religam os agendamentos pela API a cada rodada (num
+- Os workflows (`mercado.yml`, `papel.yml`, `memes.yml`, `ideias.yml`, `dados.yml`, `even3.yml`; o `papel.yml` também religa o `app.yml`) religam os agendamentos pela API a cada rodada (num
   repositório público o GitHub os desliga depois de 60 dias sem atividade).
 
 ## Commits

@@ -1,0 +1,2738 @@
+{
+"versoes": {
+"cofres:top5": {
+"selo": "quase",
+"passam": 2,
+"total": 5,
+"mes": -0.008745,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": 0.01876821149507668,
+"retorno": -0.007293,
+"queda": 0.059512,
+"ordem": -0.008745,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+true
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+null
+],
+[
+"sorte",
+false
+]
+]
+},
+"cofres:top10": {
+"selo": "quase",
+"passam": 2,
+"total": 5,
+"mes": -0.000392,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": 0.012713914534680182,
+"retorno": -0.000327,
+"queda": 0.038026,
+"ordem": -0.000392,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+true
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+null
+],
+[
+"sorte",
+false
+]
+]
+},
+"cofres:top5s": {
+"selo": "quase",
+"passam": 2,
+"total": 5,
+"mes": -0.008439,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": 0.016864817657940456,
+"retorno": -0.007037,
+"queda": 0.04545,
+"ordem": -0.008439,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+true
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+null
+],
+[
+"sorte",
+false
+]
+]
+},
+"cofres:sinais": {
+"selo": "quase",
+"passam": 2,
+"total": 5,
+"mes": -0.011418,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": 0.015614485049602278,
+"retorno": -0.009524,
+"queda": 0.046636,
+"ordem": -0.011418,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+true
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+null
+],
+[
+"sorte",
+false
+]
+]
+},
+"cofres:constancia": {
+"selo": "quase",
+"passam": 2,
+"total": 5,
+"mes": -0.004551,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": 0.010361468315690292,
+"retorno": -0.003794,
+"queda": 0.054924,
+"ordem": -0.004551,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+true
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+null
+],
+[
+"sorte",
+false
+]
+]
+},
+"cofres:grandes": {
+"selo": "quase",
+"passam": 2,
+"total": 5,
+"mes": -0.01285,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": 0.018577866315554026,
+"retorno": -0.01072,
+"queda": 0.059953,
+"ordem": -0.01285,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+true
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+null
+],
+[
+"sorte",
+false
+]
+]
+},
+"cofres:semana": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": -0.305203,
+"dias": 26,
+"cedo": false,
+"risco": "alto",
+"frente": false,
+"aproximado": false,
+"semana": 0.02203792564880591,
+"retorno": -0.261731,
+"queda": 0.300999,
+"ordem": -0.305203,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+true
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+null
+],
+[
+"sorte",
+false
+]
+]
+},
+"cofres:hlp": {
+"selo": "quase",
+"passam": 2,
+"total": 5,
+"mes": 0.021269,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": 0.009841879387760155,
+"retorno": 0.017693,
+"queda": 0.017923,
+"ordem": 0.021269,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+true
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+null
+],
+[
+"sorte",
+false
+]
+]
+},
+"cofres:mix50": {
+"selo": "quase",
+"passam": 2,
+"total": 5,
+"mes": 0.002162,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": 0.012149410715389886,
+"retorno": 0.001802,
+"queda": 0.035601,
+"ordem": 0.002162,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+true
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+null
+],
+[
+"sorte",
+false
+]
+]
+},
+"cofres:mix25": {
+"selo": "quase",
+"passam": 2,
+"total": 5,
+"mes": -0.007995,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": 0.012751499807611255,
+"retorno": -0.006667,
+"queda": 0.04813,
+"ordem": -0.007995,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+true
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+null
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:gbtc10": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": -0.018655,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": -0.002552208878067619,
+"retorno": -0.01557,
+"queda": 0.116622,
+"ordem": -0.018655,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:geth10": {
+"selo": "quase",
+"passam": 3,
+"total": 5,
+"mes": 0.042594,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": 0,
+"retorno": 0.035371,
+"queda": 0.009633,
+"ordem": 0.042594,
+"sem": "ganhando",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+true
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:gbtc20r": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -0.20636,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": -0.08332930460074595,
+"retorno": -0.175192,
+"queda": 0.250567,
+"ordem": -0.20636,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:gneutra1": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": 0.048843,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": 0.015798793525731547,
+"retorno": 0.04054,
+"queda": 0.232687,
+"ordem": 0.048843,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:gneutra3": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": 0.147665,
+"dias": 26,
+"cedo": false,
+"risco": "alto",
+"frente": true,
+"aproximado": false,
+"semana": 0.04524476080360462,
+"retorno": 0.121621,
+"queda": 0.680092,
+"ordem": 0.147665,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:dca": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": -0.025594,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": -0.009807862701861625,
+"retorno": -0.021374,
+"queda": 0.05778,
+"ordem": -0.025594,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:dcaqueda": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": -0.018882,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": -0.0021725834166088642,
+"retorno": -0.01576,
+"queda": 0.043814,
+"ordem": -0.018882,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:dcam1": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -0.171249,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": 0.04273855197106746,
+"retorno": -0.144894,
+"queda": 0.241023,
+"ordem": -0.171249,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:dcam3": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -0.549643,
+"dias": 26,
+"cedo": false,
+"risco": "alto",
+"frente": false,
+"aproximado": false,
+"semana": 0.21692254008433842,
+"retorno": -0.485604,
+"queda": 0.724501,
+"ordem": -0.549643,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:gsaida1": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -0.275808,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": -0.0403417612920014,
+"retorno": -0.235792,
+"queda": 0.236661,
+"ordem": -0.275808,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:gsaida3": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -0.609065,
+"dias": 26,
+"cedo": false,
+"risco": "alto",
+"frente": false,
+"aproximado": false,
+"semana": -0.11349229895154045,
+"retorno": -0.54282,
+"queda": 0.544376,
+"ordem": -0.609065,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:gvol2": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -0.293021,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": -0.0042751381045079695,
+"retorno": -0.25096,
+"queda": 0.283909,
+"ordem": -0.293021,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:gvol4": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -0.253895,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": -0.002609615167697532,
+"retorno": -0.21657,
+"queda": 0.253395,
+"ordem": -0.253895,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:gsol1": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -1,
+"dias": 25,
+"cedo": false,
+"risco": "alto",
+"frente": false,
+"aproximado": false,
+"semana": -1,
+"retorno": -1,
+"queda": 1,
+"ordem": -1,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:ghype1": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -0.554077,
+"dias": 26,
+"cedo": false,
+"risco": "alto",
+"frente": false,
+"aproximado": false,
+"semana": -0.39298669732913816,
+"retorno": -0.489828,
+"queda": 0.542847,
+"ordem": -0.554077,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:dcaC": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": -0.024706,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": -0.009222793084129322,
+"retorno": -0.020631,
+"queda": 0.057462,
+"ordem": -0.024706,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:tcruz": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": 0.194304,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": 0.027613600671014815,
+"retorno": 0.159478,
+"queda": 0.161379,
+"ordem": 0.194304,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:tcruzls": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": 0.497529,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": 0.0784601212339322,
+"retorno": 0.400058,
+"queda": 0.163236,
+"ordem": 0.497529,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:tcruzeth": {
+"selo": "quase",
+"passam": 3,
+"total": 5,
+"mes": 3.211473,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": 0.9137507465866057,
+"retorno": 2.31407,
+"queda": 0.129803,
+"ordem": 3.211473,
+"sem": "ganhando",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+true
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:trompe": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": 0.04935,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": -0.022903448902492185,
+"retorno": 0.040959,
+"queda": 0.151949,
+"ordem": 0.04935,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:tmovel": {
+"selo": "quase",
+"passam": 2,
+"total": 5,
+"mes": 0.194577,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": 0.05988491589589473,
+"retorno": 0.159698,
+"queda": 0.085289,
+"ordem": 0.194577,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:rfaixa": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -0.247396,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": -0.07150122040873563,
+"retorno": -0.210888,
+"queda": 0.21088819999999997,
+"ordem": -0.247396,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:rfaixavol": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -0.247618,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": -0.07172878216104117,
+"retorno": -0.211082,
+"queda": 0.211082,
+"ordem": -0.247618,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:rbandas": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -0.17278,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": -0.013305851646272071,
+"retorno": -0.14621,
+"queda": 0.159016,
+"ordem": -0.17278,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:rbandastend": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": -0.074947,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": 0,
+"retorno": -0.062857,
+"queda": 0.065273,
+"ordem": -0.074947,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:rrsi": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -0.36164,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": -0.1088500609992582,
+"retorno": -0.312053,
+"queda": 0.312475,
+"ordem": -0.36164,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:rbandasls": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -0.368692,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": -0.11695230025891312,
+"retorno": -0.318393,
+"queda": 0.336929,
+"ordem": -0.368692,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:irbandas": {
+"selo": "quase",
+"passam": 3,
+"total": 5,
+"mes": 1.075653,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": 0.1844006162942906,
+"retorno": 0.837789,
+"queda": 0.083263,
+"ordem": 1.075653,
+"sem": "ganhando",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+true
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:irsi": {
+"selo": "quase",
+"passam": 3,
+"total": 5,
+"mes": 1.640989,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": 0.4049751984992569,
+"retorno": 1.246323,
+"queda": 0.092466,
+"ordem": 1.640989,
+"sem": "ganhando",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+true
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:icruzls": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -0.380292,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": -0.07506396232200618,
+"retorno": -0.328846,
+"queda": 0.405158,
+"ordem": -0.380292,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:indichi": {
+"selo": "quase",
+"passam": 3,
+"total": 5,
+"mes": 0.647469,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": 0.20007089898343566,
+"retorno": 0.515936,
+"queda": 0.069004,
+"ordem": 0.647469,
+"sem": "ganhando",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+true
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:inddmi": {
+"selo": "quase",
+"passam": 3,
+"total": 5,
+"mes": 0.739496,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": 0.21036838830887472,
+"retorno": 0.586182,
+"queda": 0.048648,
+"ordem": 0.739496,
+"sem": "ganhando",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+true
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:indvwap": {
+"selo": "quase",
+"passam": 3,
+"total": 5,
+"mes": 0.818261,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": 0.2472382936007833,
+"retorno": 0.645812,
+"queda": 0.05519,
+"ordem": 0.818261,
+"sem": "ganhando",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+true
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:indkst": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": 0.202894,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": 0.15185217004888196,
+"retorno": 0.166423,
+"queda": 0.157497,
+"ordem": 0.202894,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:indck": {
+"selo": "quase",
+"passam": 3,
+"total": 5,
+"mes": 0.800778,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": 0.23226724656062836,
+"retorno": 0.632614,
+"queda": 0.060194,
+"ordem": 0.800778,
+"sem": "ganhando",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+true
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:indpivo": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -0.276177,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": -0.0751075260810451,
+"retorno": -0.236117,
+"queda": 0.236117,
+"ordem": -0.276177,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:indmm": {
+"selo": "quase",
+"passam": 3,
+"total": 5,
+"mes": 0.112075,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": 0.017590740866304966,
+"retorno": 0.092559,
+"queda": 0.015119,
+"ordem": 0.112075,
+"sem": "ganhando",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+true
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:segbtc": {
+"selo": "ainda",
+"passam": 0,
+"total": 5,
+"mes": -0.077598,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": -0.017277828781826376,
+"retorno": -0.065096,
+"queda": 0.297861,
+"ordem": -0.077598,
+"sem": "cedo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"robos:segeth": {
+"selo": "ainda",
+"passam": 2,
+"total": 5,
+"mes": 2.906631,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": true,
+"aproximado": false,
+"semana": 0.9151836864019001,
+"retorno": 2.112925,
+"queda": 0.326458,
+"ordem": 2.906631,
+"sem": "ganhando",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+true
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"looping:wst3": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": -0.001269,
+"dias": 26,
+"cedo": false,
+"risco": "baixo",
+"frente": false,
+"aproximado": false,
+"semana": 0.0007611832984082412,
+"retorno": -0.001057,
+"queda": 0.00345,
+"ordem": -0.001269,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"looping:wst6": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": -0.005127,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": 0.0010952749452788346,
+"retorno": -0.004274,
+"queda": 0.00735,
+"ordem": -0.005127,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"looping:wstAuto3": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": 0.001305,
+"dias": 26,
+"cedo": false,
+"risco": "baixo",
+"frente": false,
+"aproximado": false,
+"semana": 0.0005397046736026478,
+"retorno": 0.001087,
+"queda": 0.00085,
+"ordem": 0.001305,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"looping:wstAuto6": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": 0.001305,
+"dias": 26,
+"cedo": false,
+"risco": "médio",
+"frente": false,
+"aproximado": false,
+"semana": 0.0005397046736026478,
+"retorno": 0.001087,
+"queda": 0.00085,
+"ordem": 0.001305,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"looping:eth15": {
+"selo": "ainda",
+"passam": 2,
+"total": 5,
+"mes": 4.456092,
+"dias": 26,
+"cedo": false,
+"risco": "alto",
+"frente": true,
+"aproximado": false,
+"semana": 1.1697816099413934,
+"retorno": 3.112142,
+"queda": 0.407876,
+"ordem": 4.456092,
+"sem": "ganhando",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+true
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"looping:eth2": {
+"selo": "ainda",
+"passam": 2,
+"total": 5,
+"mes": 6.143847,
+"dias": 26,
+"cedo": false,
+"risco": "alto",
+"frente": true,
+"aproximado": false,
+"semana": 1.347997127301198,
+"retorno": 4.147663,
+"queda": 0.47368,
+"ordem": 6.143847,
+"sem": "ganhando",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+true
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"looping:eth2def": {
+"selo": "ainda",
+"passam": 2,
+"total": 5,
+"mes": 6.143847,
+"dias": 26,
+"cedo": false,
+"risco": "alto",
+"frente": true,
+"aproximado": false,
+"semana": 1.347997127301198,
+"retorno": 4.147663,
+"queda": 0.47368,
+"ordem": 6.143847,
+"sem": "ganhando",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+true
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"looping:eth2tend": {
+"selo": "ainda",
+"passam": 2,
+"total": 5,
+"mes": 6.143847,
+"dias": 26,
+"cedo": false,
+"risco": "alto",
+"frente": true,
+"aproximado": false,
+"semana": 1.347997127301198,
+"retorno": 4.147663,
+"queda": 0.47368,
+"ordem": 6.143847,
+"sem": "ganhando",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+true
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"looping:wst1": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": 0.001305,
+"dias": 26,
+"cedo": false,
+"risco": "baixo",
+"frente": false,
+"aproximado": false,
+"semana": 0.0005397046736026478,
+"retorno": 0.001087,
+"queda": 0.00085,
+"ordem": 0.001305,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"looping:eth1": {
+"selo": "ainda",
+"passam": 2,
+"total": 5,
+"mes": 2.852022,
+"dias": 26,
+"cedo": false,
+"risco": "alto",
+"frente": true,
+"aproximado": false,
+"semana": 0.9252817221612923,
+"retorno": 2.076621,
+"queda": 0.319132,
+"ordem": 2.852022,
+"sem": "ganhando",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+true
+],
+[
+"fora",
+null
+],
+[
+"queda",
+false
+],
+[
+"janelas",
+true
+],
+[
+"sorte",
+false
+]
+]
+},
+"looping:usdc": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": 0.003398,
+"dias": 26,
+"cedo": false,
+"risco": "baixo",
+"frente": false,
+"aproximado": false,
+"semana": 0.0008485196764846936,
+"retorno": 0.00283,
+"queda": 5e-05,
+"ordem": 0.003398,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"looping:morpho": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": 0.003577,
+"dias": 26,
+"cedo": false,
+"risco": "baixo",
+"frente": false,
+"aproximado": false,
+"semana": 0.0010930396203157056,
+"retorno": 0.00298,
+"queda": 5e-05,
+"ordem": 0.003577,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+},
+"looping:moonwell": {
+"selo": "ainda",
+"passam": 1,
+"total": 5,
+"mes": 0.003797,
+"dias": 26,
+"cedo": false,
+"risco": "baixo",
+"frente": false,
+"aproximado": false,
+"semana": 0.000826569959145429,
+"retorno": 0.003164,
+"queda": 5e-05,
+"ordem": 0.003797,
+"sem": "perdendo",
+"itens": [
+[
+"dias",
+false
+],
+[
+"cdi",
+false
+],
+[
+"fora",
+null
+],
+[
+"queda",
+true
+],
+[
+"janelas",
+false
+],
+[
+"sorte",
+false
+]
+]
+}
+},
+"placar": [
+[
+"looping",
+"eth2"
+],
+[
+"robos",
+"tcruzeth"
+],
+[
+"copia",
+"5x1a3"
+],
+[
+"cofres",
+"hlp"
+]
+],
+"cemiterio": [
+[
+"robos",
+"gsol1",
+"liquidada"
+],
+[
+"robos",
+"gsaida3",
+"quebrou"
+],
+[
+"robos",
+"icruzls",
+"atras"
+],
+[
+"robos",
+"rbandasls",
+"atras"
+],
+[
+"robos",
+"rrsi",
+"atras"
+],
+[
+"cofres",
+"semana",
+"atras"
+],
+[
+"robos",
+"gvol2",
+"atras"
+],
+[
+"robos",
+"indpivo",
+"atras"
+],
+[
+"robos",
+"gsaida1",
+"atras"
+],
+[
+"robos",
+"gvol4",
+"atras"
+],
+[
+"robos",
+"rfaixavol",
+"atras"
+],
+[
+"robos",
+"rfaixa",
+"atras"
+],
+[
+"robos",
+"rbandas",
+"atras"
+],
+[
+"robos",
+"rbandastend",
+"atras"
+],
+[
+"cofres",
+"grandes",
+"atras"
+],
+[
+"cofres",
+"sinais",
+"atras"
+],
+[
+"cofres",
+"top5",
+"atras"
+],
+[
+"cofres",
+"top5s",
+"atras"
+],
+[
+"cofres",
+"mix25",
+"atras"
+],
+[
+"cofres",
+"constancia",
+"atras"
+],
+[
+"cofres",
+"top10",
+"atras"
+],
+[
+"cofres",
+"mix50",
+"atras"
+]
+]
+}
