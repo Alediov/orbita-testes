@@ -637,7 +637,7 @@ def montar(p: dict, d: dict | None) -> dict:
     # copy trading: cada jeito de copiar é uma versão ("todas as carteiras, no mesmo jeito")
     if d and d.get("carteiras"):
         cdi_c = cdi_taxas(d)
-        formas["copia"] = {"nome": "Copy trading", "arquivo": None, "ramo": "mercado", "agora": d.get("agora")}
+        formas["copia"] = {"nome": "Copy trading", "arquivo": "resumo.json", "ramo": "mercado", "agora": d.get("agora")}
         for k in combos(d):
             r = resumo_copia(d, k)
             if not r:
@@ -688,8 +688,8 @@ def campeas(p, d) -> list:
     controle no mesmo período e as semanas seguidas vencendo o controle (evolucao.js `parteCampea` do app 1.0). A
     liga inteira e o laboratório ficam no arquivo da forma, baixado só quando a espécie é aberta (`arquivo`)."""
     fs = p.get("formas") or {}
-    fontes = [("evolucao", fs.get("evolucao"), "papel"), ("copia", (d or {}).get("evolucao"), "mercado")]
-    fontes += [(k, (fs.get(k) or {}).get("evolucao"), "papel")
+    fontes = [("evolucao.json", fs.get("evolucao"), "papel"), ("resumo.json", (d or {}).get("evolucao"), "mercado")]
+    fontes += [(f"{k}.json", (fs.get(k) or {}).get("evolucao"), "papel")
                for k in ("cofres", "funding", "opcoes", "previsao", "apostas", "looping", "pools", "memes")]
     out = []
     for arq, ev, ramo in fontes:

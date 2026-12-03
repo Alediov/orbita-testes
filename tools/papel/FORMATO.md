@@ -1213,7 +1213,9 @@ quando o arquivo mudou. O app baixa o `app.json` só quando ele muda (ETag) e o 
 - `placar`: [{forma, id}] a melhor de cada forma, na ordem do app 1.0; `contagem`: quantas em cada situação
 - `evolucao`: uma linha por espécie, campeãs primeiro: `forma`, `especie`, `nome`, `icone`, `campea`, `seguidas` (de
   `k` semanas), `versao`, `retorno` e `serie` dela, `controle` {nome, retorno no mesmo período} e `serieControle`
-  (recomeçada em 1.000 no dia em que a versão entrou), `arquivo`/`ramo` (a liga e o laboratório inteiros)
+  (recomeçada em 1.000 no dia em que a versão entrou), `arquivo`/`ramo` (o arquivo com a liga e o laboratório
+  inteiros: `evolucao.json`, `<forma>.json` ou, no copy trading, `resumo.json` do ramo `mercado`; desde 03/12/2026 com o
+  `.json`, e o copy trading também em `formas.copia.arquivo`)
 
 Uma diferença de propósito do app 1.0: as janelas de 30 dias contam `vence` (contra a régua da forma) quando não há
 `venceCdi` (o looping); o 1.0 não as contava. Teste: `python3 tools/papel/teste_app.py` (contra o que o 1.0 calculou
