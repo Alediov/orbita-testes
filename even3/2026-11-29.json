@@ -1,0 +1,205 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-11-29",
+ "geradoEm": "2026-11-28T16:12:29+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 30,
+ "analisados": 30,
+ "eventos": [],
+ "descartados": {
+  "formato presencial": 169,
+  "inscrições fechadas": 27,
+  "sem certificado para o participante": 3
+ },
+ "foraLista": [
+  {
+   "nome": "NURA CONECTA - 1° EDIÇÃO",
+   "url": "https://www.even3.com.br/nura-conecta-1-edicao-803881/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Webinar",
+   "url": "https://www.even3.com.br/webinar-804231/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Certificado | Acompanhamento Terapêutico e Psicose",
+   "url": "https://www.even3.com.br/certificado-acompanhamento-terapeutico-e-psicose-804269/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Reunião do Grupo de Pesquisa Reconhecimento e Garantia dos Direitos da Personalidade",
+   "url": "https://www.even3.com.br/reuniao-do-grupo-de-pesquisa-reconhecimento-e-garantia-dos-direitos-da-personalidade-804067/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "EducaPro Virtual",
+   "url": "https://www.even3.com.br/educapro-virtual-803886/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "semana da saude",
+   "url": "https://www.even3.com.br/semana-da-saude-804061/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "I Congresso de Nutrição",
+   "url": "https://www.even3.com.br/i-congresso-de-nutricao-803858/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Volver a mi",
+   "url": "https://www.even3.com.br/volver-a-mi-803876/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Heitor manoel",
+   "url": "https://www.even3.com.br/heitor-manoel-803955/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Vskal",
+   "url": "https://www.even3.com.br/vskal-804257/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "SETARI Science, Engineering, Technology, Applied Research & Innovation",
+   "url": "https://www.even3.com.br/setari-science-engineering-technology-applied-research-innovation-804232/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "vertibular",
+   "url": "https://www.even3.com.br/vertibular-804273/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Podologia atualizada",
+   "url": "https://www.even3.com.br/podologia-atualizada-804248/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "RODA DE CONVERSA: INFÂNCIAS, DOCÊNCIA E INTERCULTURALIDADE",
+   "url": "https://www.even3.com.br/roda-de-conversa-infancias-docencia-e-interculturalidade-803839/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Certificado Assinantes | Acompanhamento Terapêutico e Psicose",
+   "url": "https://www.even3.com.br/certificado-acompanhamento-terapeutico-e-psicose-804270/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "1º Congresso Internacional do Câncer",
+   "url": "https://www.even3.com.br/1-congresso-internacional-do-cancer-804287/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Curso de espanhol",
+   "url": "https://www.even3.com.br/curso-de-espanhol-803907/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Ana Silva",
+   "url": "https://www.even3.com.br/abac-804171/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Congreso Iberoamericano",
+   "url": "https://www.even3.com.br/congreso-iberoamericano-803851/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Votação Halloween Apex 2026",
+   "url": "https://www.even3.com.br/votacao-halloween-apex-2026-804220/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Taller de Escuela para Padres y Familias",
+   "url": "https://www.even3.com.br/taller-de-escuela-para-padres-y-familias-804286/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Pequenos Leitores",
+   "url": "https://www.even3.com.br/pequenos-leitores-804155/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "JMC CHU BM",
+   "url": "https://www.even3.com.br/jmc-chu-bm-804089/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Dementia awarness",
+   "url": "https://www.even3.com.br/dementia-awarness-803890/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Ana Silva",
+   "url": "https://www.even3.com.br/ana-silva-804165/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "SPONSOR A CHILD - Make Christmas Magical!",
+   "url": "https://www.even3.com.br/sponsor-a-child-make-christmas-magical-804268/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Live Terapia Ocupacional na Saúde Mental",
+   "url": "https://www.even3.com.br/live-terapia-ocupacional-na-saude-mental-804017/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Faça uma criança Feliz",
+   "url": "https://www.even3.com.br/faca-uma-crianca-feliz-804240/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "REVISÃO ME 2 MEDEXPLIQUE",
+   "url": "https://www.even3.com.br/revisao-me-2-medexplique-813740/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "SEMINÁRIO INTERNACIONAL INTEGRADO: Educação, Desenvolvimento Humano e Religiosidade",
+   "url": "https://www.even3.com.br/seminario-internacional-integrado-educacao-desenvolvimento-humano-e-religiosidade-806594/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  }
+ ],
+ "totalDia": 199,
+ "modos": {
+  "off": 169,
+  "on": 30
+ },
+ "odontologia": 0,
+ "duracaoS": 94
+}

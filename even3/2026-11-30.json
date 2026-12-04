@@ -1,0 +1,474 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-11-30",
+ "geradoEm": "2026-11-29T16:18:01+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 57,
+ "analisados": 57,
+ "eventos": [
+  {
+   "id": "e3-811575",
+   "nome": "PEP: Reforma Tributária: o que saber para pagar menos imposto em 2027",
+   "resumo": "As mudanças trazidas pela Reforma Tributária exigem atenção e planejamento dos profissionais da Odontologia.",
+   "url": "https://www.even3.com.br/reforma-tributaria-811575/",
+   "urlFinal": null,
+   "data": "2026-11-30",
+   "dataFim": null,
+   "inicio": "20:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Inscrição Gratuita",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Certificado de participação para os previamente inscritos na plataforma que assinarem a lista de presença",
+    "horas": null
+   },
+   "odonto": {
+    "sim": true,
+    "nivel": "forte",
+    "motivos": [
+     "texto: “odontologia” (odontologia)",
+     "texto: “cirurgia-dentista” (dentista)",
+     "texto: “cro-mg” (CRO)"
+    ],
+    "porque": "o texto fala de CRO, dentista, odontologia"
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-804324",
+   "nome": "Inteligência Artificial Aplicada à Química",
+   "resumo": "Aprenda a utilizar Python e aprendizado de máquina para organizar, analisar e interpretar dados químicos, mesmo sem experiência prévia em programação ou machine learning.",
+   "url": "https://www.even3.com.br/inteligencia-artificial-aplicada-a-quimica-804324/",
+   "urlFinal": null,
+   "data": "2026-11-30",
+   "dataFim": "2026-12-03",
+   "inicio": "19:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Inscrição Gratuita",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Inscrição VIP",
+     "valor": "R$ 35,91",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Inscrição Premium",
+     "valor": "R$ 89,01",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Inscrição Expert",
+     "valor": "R$ 161,01",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Certificado de participação de 6 horas.",
+    "horas": 6
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-813731",
+   "nome": "Terapia Ocupacional nos Cuidados Paliativos Domiciliares- TO Alberico Silva",
+   "resumo": "Como a Terapia Ocupacional pode apoiar uma pessoa em cuidados paliativos a continuar participando das atividades que são importantes para ela, dentro da própria casa?",
+   "url": "https://www.even3.com.br/terapia-ocupacional-nos-cuidados-paliativos-domiciliares-to-alberico-silva-813731/",
+   "urlFinal": null,
+   "data": "2026-11-30",
+   "dataFim": null,
+   "inicio": "19:30",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "R$ 7,50",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "CERTIFICADO OPCIONAL",
+     "valor": "R$ 7,50",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "YouTube",
+   "certificado": {
+    "trecho": "📜 Certificado de participação opcional pela Even3",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 231,
+  "inscrições fechadas": 31,
+  "sem certificado para o participante": 23
+ },
+ "foraLista": [
+  {
+   "nome": "Fisiopatología Neoplásica, Malignidade e Disseminação Metastásica",
+   "url": "https://www.even3.com.br/fisiopatologia-neoplasica-malignidade-e-disseminacao-metastasica-804525/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Talk Mulher - Fibromialgia: a dor é invisível, mas o impacto é real!",
+   "url": "https://www.even3.com.br/talk-mulher-fibromialgia-a-dor-e-invisivel-mas-o-impacto-e-real-811043/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Minicurso Novo Lattes na Prática: Sua Trajetória Acadêmica em Destaque",
+   "url": "https://www.even3.com.br/minicurso-novo-lattes-na-pratica-sua-trajetoria-academica-em-destaque-814217/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "TESTE — Sindicatto: demonstração de eventos",
+   "url": "https://www.even3.com.br/teste-sindicatto-demonstracao-de-eventos-802059/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Curso para iniciante bory piercing",
+   "url": "https://www.even3.com.br/curso-para-iniciante-bory-piercing-812230/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "IGUALDAD SALARIAL Y EQUIDAD EN EL TRABAJO",
+   "url": "https://www.even3.com.br/igualdad-salarial-y-equidad-en-el-trabajo-804406/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Curso Gratuito | Fundamentos da Psicanálise",
+   "url": "https://www.even3.com.br/curso-gratuito-fundamentos-da-psicanalise-804481/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Jornada Cosmovisões Femininas - Literatura e Análise do Discurso na América Latina e no Caribe",
+   "url": "https://www.even3.com.br/jornada-cosmovisoes-femininas-literatura-e-analise-do-discurso-na-america-latina-e-no-caribe-no-caribe-786133/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Treinamento anyLogistix - 30 de Novembro",
+   "url": "https://www.even3.com.br/treinamento-anylogistix-30-de-novembro-776625/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Novembro Azul: Saúde do Homem, Prevenção e Cuidado Integral",
+   "url": "https://www.even3.com.br/novembro-azul-saude-do-homem-e-prevencao-812593/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Congresso Nacional de Inovacao 2026",
+   "url": "https://www.even3.com.br/congresso-nacional-de-inovacao-2026-804437/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Cultura",
+   "url": "https://www.even3.com.br/cultura-804588/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "hello",
+   "url": "https://www.even3.com.br/hello-804652/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "salom",
+   "url": "https://www.even3.com.br/salom-804654/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "CURSO PREPARATÓRIO PARA O CONCURSO DA PREFEITURA DE CRISTAIS PAULISTA",
+   "url": "https://www.even3.com.br/curso-preparatorio-para-o-concurso-da-prefeitura-de-cristais-paulista-813210/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Webinário sobre Depoimento Especial e Alienação Parental",
+   "url": "https://www.even3.com.br/webinario-sobre-depoimento-especial-e-alienacao-parental-810051/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Workshop - Inteligência emocional",
+   "url": "https://www.even3.com.br/workshop-inteligencia-emocional-810144/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "I SEMINÁRIO INSTITUCIONAL DOS NÚCLEOS DE ACESSIBILIDADE E INCLUSÃO DA UNEB - NAIs",
+   "url": "https://www.even3.com.br/i-seminario-institucional-dos-nucleos-de-acessibilidade-e-inclusao-da-uneb-nais-811833/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "EVALIX",
+   "url": "https://www.even3.com.br/evalix-4871e1a3-9d64-4d42-9771-d5596d4370ef-804445/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Especial de natal",
+   "url": "https://www.even3.com.br/especial-de-natal-804594/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "QualiWeek 2024 | 2025",
+   "url": "https://www.even3.com.br/qualiweek-2024-2025-804393/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Curso de Excel",
+   "url": "https://www.even3.com.br/curso-de-excel-804694/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Curso em Propriedade Intelectual",
+   "url": "https://www.even3.com.br/curso-em-propriedade-intelectual-804547/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Chá de fraldas",
+   "url": "https://www.even3.com.br/cha-de-fraldas-804333/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "A jornada da costura: Cada ponto, Uma história",
+   "url": "https://www.even3.com.br/a-jornada-da-costura-cada-ponto-uma-historia-804340/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Desfile",
+   "url": "https://www.even3.com.br/desfile-804365/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "VI Congresso Angolano de Medicina Veterinária",
+   "url": "https://www.even3.com.br/vi-congresso-angolano-de-medicina-veterinaria-804440/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Imersão Método C. A. M. I. N. H. O",
+   "url": "https://www.even3.com.br/imersao-metodo-c-a-m-i-n-h-o-804622/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Amores dissidentes no Brasil",
+   "url": "https://www.even3.com.br/amores-dissidentes-no-brasil-811778/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Diálogo entre servidores: Saúde Mental e Bem-Estar Discente no IFPA",
+   "url": "https://www.even3.com.br/dialogo-entre-servidores-saude-mental-e-bem-estar-discente-no-ifpa-810799/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "WEBINAR - TRABALHO ESCRAVO, QUESTÕES DE FRONTEIRAS E MIGRAÇÕES",
+   "url": "https://www.even3.com.br/webinar-trabalho-escravo-questoes-de-fronteiras-e-migracoes-805358/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Além do GPS: os desafios da resiliência em Posicionamento, Navegação e Tempo no Brasil",
+   "url": "https://www.even3.com.br/alem-do-gps-os-desafios-da-resiliencia-em-posicionamento-navegacao-e-tempo-no-brasil-811499/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Cartasquenuncaenviei",
+   "url": "https://www.even3.com.br/cartasquenuncaenviei-804314/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Aniversário",
+   "url": "https://www.even3.com.br/aniversario-804475/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "O novo plano estadual de educação de São Paulo (2027-2037): inflexões, desafios e panorama atual da educação paulista",
+   "url": "https://www.even3.com.br/o-novo-plano-estadual-de-educacao-de-sao-paulo-2027-2037-inflexoes-desafios-e-panorama-atual-da-educacao-paulista-813742/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "aula magna",
+   "url": "https://www.even3.com.br/aula-magna-804414/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Minicurso de alfabetização",
+   "url": "https://www.even3.com.br/minicurso-de-alfabetizacao-804684/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Descomplica Nail",
+   "url": "https://www.even3.com.br/descomplica-nail-804494/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Outras Escritas: Os Condenados da Terra, de Frantz Fanon",
+   "url": "https://www.even3.com.br/outras-escritas-os-condenados-da-terra-de-frantz-fanon-807629/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "MASTERCLASS - Psicologia do Esporte",
+   "url": "https://www.even3.com.br/masterclass-psicologia-do-esporte-804772/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "império junino",
+   "url": "https://www.even3.com.br/imperio-junino-804687/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "26º ENCONTRO NACIONAL DE PÓS-GRADUAÇÃO E PESQUISA DAS IES PARTICULARES",
+   "url": "https://www.even3.com.br/26-encontro-rede-pgp-810143/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "CONINTO 2027",
+   "url": "https://www.even3.com.br/coninto-2027-804721/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Residência ARQ 01 | Revit com Mentoria (Turma Fundadora)",
+   "url": "https://www.even3.com.br/residencia-arq-01-revit-com-mentoria-turma-fundadora-812224/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Diferença Entre Residência e Especialização",
+   "url": "https://www.even3.com.br/diferenca-entre-residencia-e-especializacao-777811/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Microsoft - Hackeando uma aplicação",
+   "url": "https://www.even3.com.br/microsoft-hackeando-uma-aplicacao-812186/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "INTERRUCION VOLUNTARIA DEL EMBARAZO",
+   "url": "https://www.even3.com.br/interrucion-voluntaria-del-embarazo-804625/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Ciclo de Palestras em Pediatria: Obesidade pediátrica: estamos diante de uma nova era? Novas diretrizes, avanços terapêu",
+   "url": "https://www.even3.com.br/pediatria-obesidade-806729/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "O novo Plano Estadual de Educação de São Paulo (2027-2037): inflexões, desafios e panorama atual da educação paulista",
+   "url": "https://www.even3.com.br/neame-em-debate-813958/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "XIV SEMINÁRIO DE PROGRAMAS ESPECIAIS EM EDUCAÇÃO. InterPET - Encontro dos Grupos do Programa de Educação Tutorial e I Se",
+   "url": "https://www.even3.com.br/xiv-seminario-de-programas-especiais-em-educacao-xi-interpet-encontro-dos-grupos-do-programa-de-educacao-tutorial-seminario-do-programa-institucional-de-inovacao-pedagogica-piip-804133/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Teste",
+   "url": "https://www.even3.com.br/testecromg-806307/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Imersão: Do Potro ao Campeão",
+   "url": "https://www.even3.com.br/potro/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Questing Through Worlds 2026",
+   "url": "https://www.even3.com.br/questing/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Descomplica, enfermagem!",
+   "url": "https://www.even3.com.br/descomplica-enfermagem-814443/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  }
+ ],
+ "totalDia": 288,
+ "modos": {
+  "off": 231,
+  "on": 57
+ },
+ "odontologia": 1,
+ "duracaoS": 76
+}
