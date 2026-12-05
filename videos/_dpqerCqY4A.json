@@ -1,0 +1,16 @@
+{
+ "canal": "criptobr",
+ "id": "_dpqerCqY4A",
+ "titulo": "Cripto com privacidade? Testei o Yodl (Análise Prática)",
+ "publicado": "2026-12-04T21:14:16+00:00",
+ "url": "https://www.youtube.com/watch?v=_dpqerCqY4A",
+ "duracao": null,
+ "descricao": "Neste vídeo, realizo uma análise prática do Yodl, uma aplicação Web3 voltada para pagamentos digitais utilizando stablecoins (USDT e USDC) com foco em privacidade e simplicidade operacional.\n\nDurante o review, mostro o envio do saldo de teste pela MetaMask, a realização de uma compra real na prática, a mecânica por trás da liquidação feita por parceiros locais, a diferença de cotação (spread) no momento do pagamento, os limites do modo Quick Pay e os cuidados essenciais de segurança e autocustódia.\n\n🔗 Mais análises, guias e materiais educativos no portal CriptoBR:\nhttps://canalcriptobr.com.br/yodl\n\n📌 O que você vai ver neste vídeo:\n00:00 - Introdução: Cripto com privacidade na prática?\n00:08 - O que é o Yodl e alerta de segurança com Hard Wallet\n00:33 - Enviando saldo de teste pela MetaMask e indo para a rua\n00:40 - Teste prático real: pagando no drive-thru com stablecoins\n01:26 - Análise na hora: cotação, spread e confirmação do pedido\n01:50 - Para que serve e como funciona a mecânica (parceiro local)\n02:27 - Modo Quick Pay (privacidade, limites e taxas) vs. modo Pro\n03:24 - Aviso legal e países onde a ferramenta opera\n04:08 - Evento promocional do app e pontos positivos e negativos\n\n⚠️ AVISO LEGAL E ISENÇÃO DE RESPONSABILIDADE (DISCLAIMER):\nEste vídeo tem caráter estritamente educacional, informativo e de análise tecnológica de software. Nenhuma informação apresentada aqui constitui recomendação de investimento, consultoria financeira, jurídica ou tributária. O uso de aplicações Web3, carteiras digitais e criptoativos envolve riscos técnicos, operacionais e de custódia. Realize sempre sua própria pesquisa (DYOR) e utilize apenas valores compatíveis com seus testes.\n\n#CriptoBR #Yodl #Cripto #PrivacidadeDigital #Web3 #USDT #USDC #CarteiraDigital",
+ "transcricao": null,
+ "idioma": null,
+ "fonte": null,
+ "motivoSemTranscricao": "yt-dlp: erro: ERROR: [youtube] _dpqerCqY4A: This content isn’t available.; youtube-transcript-api: bloqueio do YouTube a este IP",
+ "tentativas": 2,
+ "visto": "2026-12-05T00:43:08Z",
+ "atualizado": "2026-12-05T02:54:36Z"
+}
