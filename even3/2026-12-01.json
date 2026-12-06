@@ -1,0 +1,492 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-01",
+ "geradoEm": "2026-11-30T20:16:35+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 33,
+ "analisados": 33,
+ "eventos": [
+  {
+   "id": "e3-804259",
+   "nome": "Workshop— Suporte Básico de Vida para Odontologia",
+   "resumo": "Uma emergência pode acontecer a qualquer momento dentro de uma clínica odontológica.",
+   "url": "https://www.even3.com.br/workshop-suporte-basico-de-vida-para-odontologia-804259/",
+   "urlFinal": null,
+   "data": "2026-12-01",
+   "dataFim": null,
+   "inicio": "19:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "R$ 87,30",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Workshop— Suporte Básico de Vida para Odontologia",
+     "valor": "R$ 87,30",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "Google Meet",
+   "certificado": {
+    "trecho": "Certificação: certificado de participação.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": true,
+    "nivel": "forte",
+    "motivos": [
+     "título: “odontologia” (odontologia)",
+     "texto: “odontologia” (odontologia)",
+     "texto: “bucal” (bucal)",
+     "texto: “saude bucal” (saúde bucal)"
+    ],
+    "porque": "odontologia no título"
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-807110",
+   "nome": "VI Jornada de Extensão - Estácio Brasília",
+   "resumo": "Ela se destina à apresentação de projetos de extensão que se destacaram nos componentes extensionistas, núcleos de extensão, ligas acadêmicas e ações sociais.",
+   "url": "https://www.even3.com.br/vi-jornada-de-extensao-estacio-brasilia-807110/",
+   "urlFinal": null,
+   "data": "2026-12-01",
+   "dataFim": "2026-12-03",
+   "inicio": "09:00",
+   "fim": "21:30",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Estudantes",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Docentes",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "Microsoft Teams",
+   "certificado": {
+    "trecho": "🔗 Inscrição de participantes (para emissão de certificado de ouvinte):",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-797409",
+   "nome": "Curso Elaboração dos Documentos da Qualidade para Químicos",
+   "resumo": "*Curso gratuito para profissionais da Química registrados em CRQs e estudantes de cursos da área da Química em todo o território nacional.",
+   "url": "https://www.even3.com.br/crqsp-elaboracaodocumentosqualidade-dez2026-797409/",
+   "urlFinal": null,
+   "data": "2026-12-01",
+   "dataFim": "2026-12-04",
+   "inicio": "18:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Profissional Registrado CRQ-SP",
+     "valor": "Gratuito",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Palestrante",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Estudante da área da Química em SP",
+     "valor": "Gratuito",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional Registrado CRQ - demais regiões (fora de SP)",
+     "valor": "Gratuito",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante da área da Química fora de SP",
+     "valor": "Gratuito",
+     "situacao": "encerrado"
+    }
+   ],
+   "plataforma": "Microsoft Teams",
+   "certificado": {
+    "trecho": "O certificado será emitido ao final do curso para os participantes que assistirem ao vivo ou acessarem todas as gravações.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-811910",
+   "nome": "Dia Internacional Sobre a Captura Incidental 2026",
+   "resumo": "O Dia Internacional sobre a Captura Incidental é um evento online idealizado pelo VIVA Instituto Verde Azul, em parceria com diversas instituições dedicadas à conservação marinha.",
+   "url": "https://www.even3.com.br/sobre-captura-incidental-2026-811910/",
+   "urlFinal": null,
+   "data": "2026-12-01",
+   "dataFim": null,
+   "inicio": "19:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Participantes",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Evento gratuito, com emissão de certificado.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-806842",
+   "nome": "V JORNADAS MULTILAB – UFPI 2026",
+   "resumo": "O Projeto de Extensão MULTILab – UFPI convida você para participar das V Jornadas MULTILab – UFPI 2026, um espaço de diálogo, formação, compartilhamento de experiências e construção coletiva de conhecimentos sobre Educação Inclusiva, acessibilidade, políticas públicas e intersetorialidade.",
+   "url": "https://www.even3.com.br/v-jornadas-multilab-ufpi-2026-806842/",
+   "urlFinal": null,
+   "data": "2026-12-01",
+   "dataFim": "2026-12-04",
+   "inicio": "19:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Estudante",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Professores",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Profissional de Apoio Escolar",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Gestores e Coordenadores",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Profissionais da Saúde",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Comunidade em Geral - interessados pela temática",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "YouTube",
+   "certificado": {
+    "trecho": "Os participantes que desejarem receber a certificação de 40 horas poderão adquiri-la pelo valor de uma taxa única - simbólica de apenas R$ 27,00. (ao final do evento)",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-791806",
+   "nome": "Ciclo de Palestras em Dermatologia: Dezembro Laranja - Câncer de Pele",
+   "resumo": "O Conselho Regional de Medicina do Paraná (CRM-PR), por meio do Projeto de Educação Médica Continuada e em parceria com a Câmara Técnica de Dermatologia do CRM-PR e a Sociedade Brasileira de Dermatologia do Paraná, promove o Ciclo de Palestras em Dermatologia, com o tema “Dezembro Laranja: Câncer d…",
+   "url": "https://www.even3.com.br/dermatologia-cancer-de-pele-791806/",
+   "urlFinal": null,
+   "data": "2026-12-01",
+   "dataFim": null,
+   "inicio": "19:30",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Estudantes de Medicina",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Médicos",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Autoridade de Mesa e Palestrantes",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Haverá emissão de certificado, desde que cumpridos os pré-requisitos.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-811801",
+   "nome": "IV CICLE",
+   "resumo": "Estão abertas as inscrições para o IV CICLE – Ciclo de Conversas sobre Literatura e Ensino!",
+   "url": "https://www.even3.com.br/iv-cicle-811801/",
+   "urlFinal": null,
+   "data": "2026-12-01",
+   "dataFim": "2026-12-03",
+   "inicio": "19:30",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Estudantes e Profissionais da Educação",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "YouTube",
+   "certificado": {
+    "trecho": "🎓 Haverá emissão de certificados!",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 165,
+  "sem certificado para o participante": 12,
+  "inscrições fechadas": 14
+ },
+ "foraLista": [
+  {
+   "nome": "Oficina Hands of Justice",
+   "url": "https://www.even3.com.br/oficina-hands-of-justice-813857/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Conformidades que salvam vidas: do erro ao aprendizado",
+   "url": "https://www.even3.com.br/do-erro-ao-aprendizado-conformidades-que-salvam-vidas-809102/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "12º Nas Nuvens. . . Congresso de Música",
+   "url": "https://www.even3.com.br/nasnuvens-695910/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Live Tess - Dezembro",
+   "url": "https://www.even3.com.br/live-tess-dezembro-804072/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Cozinha Escolar sem Erro",
+   "url": "https://www.even3.com.br/cozinha-escolar-sem-erro-802193/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Programa de Difusão Científica- UniLogos",
+   "url": "https://www.even3.com.br/programa-de-difusao-cientifica-unilogos-813133/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Luto: Como acolher a dor e encontrar caminhos para seguir em frente?",
+   "url": "https://www.even3.com.br/workshop-aliviar-a-dor-do-luto-em-grupo-806318/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Even3",
+   "url": "https://www.even3.com.br/even3-804803/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Quer ser um político",
+   "url": "https://www.even3.com.br/quer-ser-um-politico-804761/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Terras Raras: O Futuro da Mineração e a Transição Energética",
+   "url": "https://www.even3.com.br/terras-raras-o-futuro-da-mineracao-e-a-transicao-energetica-802322/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "II CONGRESSO INTERNACIONAL DO OIDDER Democracia, Desigualdades e Territórios no Sul Global: crises, resistências e futur",
+   "url": "https://www.even3.com.br/ii-congresso-internacional-do-oidder-democracia-desigualdades-e-territorios-no-sul-global-crises-resistencias-e-futuros-possiveis-782524/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "VII Seminário Cearense de História da Matemática",
+   "url": "https://www.even3.com.br/viischm-782141/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "II JORNADA DE CAPACITAÇÃO DO LABORATÓRIO DE MICROBIOLGIA E IMUNOLOGIA ANIMAL UNIVASF",
+   "url": "https://www.even3.com.br/ii-jornada-de-capacitacao-do-laboratorio-de-microbiolgia-e-imunologia-animal-univasf-797104/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Form(ação) e inclusão: reflexões a partir do projeto de extensão educação física escolar na perspectiva inclusiva",
+   "url": "https://www.even3.com.br/formacao-e-inclusao-reflexoes-a-partir-do-projeto-de-extensao-educacao-fisica-escolar-na-perspectiva-inclusiva-813866/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Manejo na Piscicultura",
+   "url": "https://www.even3.com.br/manejo-na-piscicultura-804467/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Solidaris Science",
+   "url": "https://www.even3.com.br/solidaris-science-804376/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Encontro NowGirls | Novembro/26",
+   "url": "https://www.even3.com.br/encontro-nowgirls-novembro26-802015/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Campeonato ALG X1",
+   "url": "https://www.even3.com.br/campeonato-alg-x1-804823/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "TESTE",
+   "url": "https://www.even3.com.br/teste-804766/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "I Congresso Nacional de Integração Médica",
+   "url": "https://www.even3.com.br/i-congresso-nacional-de-integracao-medica-804255/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "1° Simpósio da Linha de Pesquisa: Educação Matemática para Deficiência Visual",
+   "url": "https://www.even3.com.br/1-simposio-da-linha-de-pesquisa-educacao-matematica-para-deficiencia-visual-804321/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "BSC x OKR - Interfaces do planejamento estratégico sob a Metodologia FIGE, do Instituto SAGRES",
+   "url": "https://www.even3.com.br/planejamentoestrategicosagres-803105/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "InterSaúde 2026: Congresso Nacional de Práticas Avançadas e Inovação em Saúde",
+   "url": "https://www.even3.com.br/intersaude-2026-congresso-nacional-de-praticas-avancadas-e-inovacao-em-saude-751963/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Inscrições para novos integrantes. BAMAG.",
+   "url": "https://www.even3.com.br/inscricoes-para-novos-integrantes-bamag-804816/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Encontro com os Estagiários de Psicologia Esportiva",
+   "url": "https://www.even3.com.br/encontro-com-os-estagiarios-de-psicologia-esportiva-814048/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Desconstruindo a religião romana: circulação de deuses, intercâmbios culturais e construção de tradições",
+   "url": "https://www.even3.com.br/religiao-romana/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  }
+ ],
+ "totalDia": 198,
+ "modos": {
+  "off": 165,
+  "on": 33
+ },
+ "odontologia": 1,
+ "duracaoS": 61
+}

@@ -1,0 +1,312 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-05",
+ "geradoEm": "2026-12-04T15:58:47+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 37,
+ "analisados": 37,
+ "eventos": [
+  {
+   "id": "e3-764690",
+   "nome": "I CONAFROEDU – Congresso Nacional de Africanidades na Educação 2026",
+   "resumo": "Para garantir o correto funcionamento da plataforma, utilize o mesmo endereço de e-mail durante todo o processo de inscrição e submissão de trabalhos.",
+   "url": "https://www.even3.com.br/ICONAFROEDU-764690/",
+   "urlFinal": "https://www.even3.com.br/iconafroedu-764690/",
+   "data": "2026-12-05",
+   "dataFim": "2026-12-06",
+   "inicio": "08:00",
+   "fim": null,
+   "formato": "online",
+   "preco": "R$ 54,00 a R$ 67,50",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "ESTUDANTE GRADUAÇÃO + 1 SUBMISSÃO",
+     "valor": "R$ 40,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "ESTUDANTE GRADUAÇÃO + 1 SUBMISSÃO",
+     "valor": "R$ 45,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "ESTUDANTE GRADUAÇÃO + 1 SUBMISSÃO",
+     "valor": "R$ 49,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "ESTUDANTE GRADUAÇÃO + 1 SUBMISSÃO",
+     "valor": "R$ 54,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "PÓS GRADUANDOS + 1 SUBMISSÃO",
+     "valor": "R$ 45,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "PÓS GRADUANDOS + 1 SUBMISSÃO",
+     "valor": "R$ 49,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "PÓS GRADUANDOS + 1 SUBMISSÃO",
+     "valor": "R$ 54,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "PÓS GRADUANDOS + 1 SUBMISSÃO",
+     "valor": "R$ 58,50",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Certificados para participantes, autores, apresentadores, palestrantes e comissão científica;",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 236,
+  "sem certificado para o participante": 12,
+  "inscrições fechadas": 24
+ },
+ "foraLista": [
+  {
+   "nome": "IV Jornada On-line - Prática baseada em pesquisa em OPC: Rigor científico com relevância social",
+   "url": "https://www.even3.com.br/iv-jornada-on-line-pratica-baseada-em-pesquisa-em-opc-rigor-cientifico-com-relevancia-social-793030/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "SIMTO - Simpósio Nacional de Terapia Ocupacional",
+   "url": "https://www.even3.com.br/simto-804990/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Reunião do Grupo de Pesquisa Reconhecimento e Garantia dos Direitos da Personalidade",
+   "url": "https://www.even3.com.br/reuniao-do-grupo-de-pesquisa-reconhecimento-e-garantia-dos-direitos-da-personalidade-806302/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Reconhecer o caminho",
+   "url": "https://www.even3.com.br/reconhecer-o-caminho-806027/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Conferência de Residências de Medicina de Família e Comunidade do Estado do Rio de Janeiro",
+   "url": "https://www.even3.com.br/conferencia-de-residencias-de-medicina-de-familia-e-comunidade-do-estado-do-rio-de-janeiro-805462/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "I Fórum Científico Internacional FEBRAFISIO",
+   "url": "https://www.even3.com.br/i-forum-cientifico-internacional-febrafisio-781898/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "AGENDA MÊS DE NOVEMBRO",
+   "url": "https://www.even3.com.br/agenda-mes-de-novembro-806134/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Assembleia Geral Híbrida – SinproSP",
+   "url": "https://www.even3.com.br/sinprosp-815008/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "formação de facilitadores de Jogo de pintar _ turma 35",
+   "url": "https://www.even3.com.br/formacao-de-facilitadores-de-jogo-de-pintar-turma-35-814022/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Clube Flores no Asfalto: Eu que Nunca Conheci os Homens - Novembro/2026",
+   "url": "https://www.even3.com.br/clube-flores-no-asfalto-eu-que-nunca-conheci-os-homens-novembro2026-802597/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "HJDJYDFFYU",
+   "url": "https://www.even3.com.br/hjdjydffyu-806005/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "A3-Solução de Problemas Aplicado ao Gerenciamento de Riscos Ocupacionais",
+   "url": "https://www.even3.com.br/a3-solucao-de-problemas-aplicado-a-gestao-de-riscos-ambientais-803901/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Desafio Impulso 2026",
+   "url": "https://www.even3.com.br/desafio-2026-787355/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Sexologia em Diálogo Perspectivas desde la obra Atención Sexológica den Latinoamérica.",
+   "url": "https://www.even3.com.br/sexologia-em-dialogo-perspectivas-desde-la-obra-atencion-sexologica-den-latinoamerica-810638/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "CURSO DE TREINAMENTO - Como acessar e analisar os Microdados do Censo Demográfico 2022",
+   "url": "https://www.even3.com.br/curso-de-treinamento-como-acessar-e-analisar-os-microdados-do-censo-demografico-2022-811116/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "SUMMIT-2026",
+   "url": "https://www.even3.com.br/summit-2026-806052/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Gabriel correa simchen",
+   "url": "https://www.even3.com.br/gabriel-correa-simchen-806386/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "PRETTY G! RL TOUR",
+   "url": "https://www.even3.com.br/pretty-g-rl-tour-793443/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Farmacologia Básica Aplicada a Fisioterapia",
+   "url": "https://www.even3.com.br/farmacologia-basica-aplicada-a-fisioterapia-777440/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "MAPFRE SEMANA1 Novembro",
+   "url": "https://www.even3.com.br/mapfre-semana1-novembro-806279/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "WEBINÁRIO PARA RESPONSÁVEIS TÉCNICOS DE FRIGORÍFICOS REGISTRADOS NO SIE-MA",
+   "url": "https://www.even3.com.br/webinario-para-responsaveis-tecnicos-de-frigorificos-registrados-no-sie-ma-806220/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Desfibrilador Philips",
+   "url": "https://www.even3.com.br/desfibrilador-philips-806242/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Clintech",
+   "url": "https://www.even3.com.br/clintech-806008/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "9ª Turma do Curso de Extensão do GEPSS",
+   "url": "https://www.even3.com.br/9-turma-do-curso-de-extensao-do-gepss-806359/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Boi de Paneiro 2027",
+   "url": "https://www.even3.com.br/boi-de-paneiro-2027-806331/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Mentoria para educadores pais e professores",
+   "url": "https://www.even3.com.br/mentoria-para-educadores-pais-e-professores-806380/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Webinário - Comportamento Alimentar e Análogos de GLP-1: Abordagem Nutricional Comportamental nos Transtornos Alimentare",
+   "url": "https://www.even3.com.br/webinario-comportamento-alimentar-e-analogos-de-glp1-793869/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Curso Livre | Introdução à Psicologia Latino Americana",
+   "url": "https://www.even3.com.br/curso-livre-introducao-a-psicologia-latino-americana-815011/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Minicurso - Desvendando o Teste Pfister",
+   "url": "https://www.even3.com.br/minicurso-desvendando-o-teste-pfister-804323/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "VI TURMA: Curso de Metodologia Cientifica para Escrita e Submissão em Eventos",
+   "url": "https://www.even3.com.br/vi-turma-cmes-809445/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Formação Mensal de POED - Outubro",
+   "url": "https://www.even3.com.br/formacao-mensal-de-poed-outubro-806037/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "1º Encontro Acadêmico em Psicologia e Políticas Públicas da Saúde: cuidado e proteção em saúde mental em contextos de cr",
+   "url": "https://www.even3.com.br/1-encontro-academico-em-psicologia-e-politicas-publicas-da-saude-cuidado-e-protecao-em-saude-mental-em-contextos-de-crises-813241/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Batidores da Podução Cultural: do planejamento ao palco!",
+   "url": "https://www.even3.com.br/batidores-da-poducao-cultural-do-planejamento-ao-palco-815047/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Avaliação Multidimensional da Pessoa Idosa utilizando o IVCF-20",
+   "url": "https://www.even3.com.br/avaliacao-multidimensional-da-pessoa-idosa-utilizando-o-ivcf-20-806097/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "7º Encontro Temático Suleando Winnicott: \"Winnicott, branquitude e racismo\"",
+   "url": "https://www.even3.com.br/7-encontro-tematico-suleando-winnicott-winnicott-branquitude-e-racismo-813246/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Aulão Preparatório para Prova de Especialista do Coffito",
+   "url": "https://www.even3.com.br/aulao-preparatorio-para-prova-de-especialista-do-coffito-815745/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  }
+ ],
+ "totalDia": 273,
+ "modos": {
+  "off": 236,
+  "on": 37
+ },
+ "odontologia": 0,
+ "duracaoS": 52
+}

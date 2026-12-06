@@ -1,0 +1,345 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-03",
+ "geradoEm": "2026-12-02T04:30:50+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 30,
+ "analisados": 30,
+ "eventos": [
+  {
+   "id": "e3-810788",
+   "nome": "CRFTO ENSINA + Atuação do Farmacêutico Hospitalar na Área de Gases Medicinais: Da Gestão à Farmácia Clínica - Aula Teóri",
+   "resumo": "CRFTO ENSINA + Atuação do Farmacêutico Hospitalar na Área de Gases Medicinais: Da Gestão à Farmácia Clínica - Aula Teórica",
+   "url": "https://www.even3.com.br/crfto-ensina-atuacao-do-farmaceutico-hospitalar-na-area-de-gases-medicinais-da-gestao-a-farmacia-clinica-aula-teorica-810788/",
+   "urlFinal": null,
+   "data": "2026-12-03",
+   "dataFim": null,
+   "inicio": "14:00",
+   "fim": "17:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Farmacêuticos",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Acadêmicos",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Profissionais da Saúde",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "Google Meet",
+   "certificado": {
+    "trecho": "CERTIFICADO: 03 horas",
+    "horas": 3
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-595513",
+   "nome": "V Congresso Nacional de Ciências Médicas e da Saúde On-line (V CONACIMES)",
+   "resumo": "Venha participar do V Congresso Nacional de Ciências Médicas e da Saúde On-line (V CONACIMES), que será realizado de 03 a 05 de dezembro de 2026, 100% on-line.",
+   "url": "https://www.even3.com.br/conacimes-595513/",
+   "urlFinal": null,
+   "data": "2026-12-03",
+   "dataFim": "2026-12-05",
+   "inicio": "18:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 31,50 a R$ 58,50",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Lote promocional (Valido para todos as categorias)",
+     "valor": "R$ 31,41",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Graduando",
+     "valor": "R$ 27,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Graduando",
+     "valor": "R$ 31,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Graduando",
+     "valor": "R$ 36,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Graduando",
+     "valor": "R$ 40,50",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Pós-graduando",
+     "valor": "R$ 36,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Pós-graduando",
+     "valor": "R$ 40,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Pós-graduando",
+     "valor": "R$ 45,00",
+     "situacao": "encerrado"
+    }
+   ],
+   "plataforma": "YouTube, Zoom, WhatsApp",
+   "certificado": {
+    "trecho": "Durante o evento, teremos palestras, minicursos e apresentações de trabalhos em Vídeo-pôster premiação de menção honrosa para os três melhores trabalhos apresentados, com certificado de 30 horas de atividades.",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": "fraco",
+    "motivos": [
+     "texto: “odontologia” (odontologia)"
+    ],
+    "porque": "uma menção só no texto: odontologia"
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-797656",
+   "nome": "Escrita científica na prática: do texto à publicação",
+   "resumo": "O curso de Escrita Científica tem como objetivo apresentar os fundamentos da produção de textos científicos, auxiliando estudantes, pesquisadores e profissionais a desenvolverem habilidades para escrever com clareza, organização e rigor acadêmico.",
+   "url": "https://www.even3.com.br/escrita-cientifica-na-pratica-do-texto-a-publicacao-797656/",
+   "urlFinal": null,
+   "data": "2026-12-03",
+   "dataFim": "2026-12-04",
+   "inicio": "19:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "R$ 45,00",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Outras categorias",
+     "valor": "R$ 45,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Estudantes",
+     "valor": "R$ 45,00",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "O curso será realizado na modalidade on-line, nos dias 3 e 4 de dezembro de 2026, das 19h às 21h, com emissão de certificado.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 201,
+  "sem certificado para o participante": 9,
+  "inscrições fechadas": 18
+ },
+ "foraLista": [
+  {
+   "nome": "CONGRESSO NACIONAL DE ENTOMOLOGIA & BIOINOVAÇÃO",
+   "url": "https://www.even3.com.br/congresso-nacional-de-entomologia-bioinovacao-776359/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "teste key vault",
+   "url": "https://www.even3.com.br/teste-key-vault-805378/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "ASSEMBLEIA GERAL – FARMACÊUTICOS(AS) EM FARMÁCIAS E DROGARIAS NO ESTADO DE SÃO PAULO.",
+   "url": "https://www.even3.com.br/sinfar-814706/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Acne Além da Pele by Rebeca Muniz",
+   "url": "https://www.even3.com.br/acne-alem-da-pele-805453/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "VIII Simpósio de Psicologia Esportiva da LAPSE",
+   "url": "https://www.even3.com.br/viii-simposio-de-psicologia-esportiva-da-lapse-813704/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Jornada 3 em 30 - Matemática para iniciantes",
+   "url": "https://www.even3.com.br/jornada-3-em-30-matematica-para-iniciantes-805298/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Simpósio TCR Brasil 2026",
+   "url": "https://www.even3.com.br/ii-tcr-brazil-conference-798373/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "NORMAS DE SAÚDE E SEGURANÇA DO TRABALHO",
+   "url": "https://www.even3.com.br/normas-de-saude-e-seguranca-do-trabalho-814643/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Laboratorizando: Treinamento e Desenvolvimento",
+   "url": "https://www.even3.com.br/laboratorizando-treinamento-e-desenvolvimento-806848/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Sexualidade em tempos de antidepressivo",
+   "url": "https://www.even3.com.br/sexualidade-em-tempos-de-antidepressivo-805289/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Reconecta 2026 - Conferência e Exposição Nacional de Inclusão e Acessibilidade - 03/12/2026",
+   "url": "https://www.even3.com.br/reconecta-2026-conferencia-e-exposicao-nacional-de-inclusao-e-acessibilidade-812812/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Webinário |Estamos preparados para construir o Conselho Tutelar que queremos? Desafios e perspectivas para o processo de",
+   "url": "https://www.even3.com.br/webinario-estamos-preparados-para-construir-o-conselho-tutelar-814098/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "ESTRESSE O ESPECIALISTA - PROGRAMA #5 - AO VIVO - 25. 11. 2026",
+   "url": "https://www.even3.com.br/estresse-o-especialista-programa-5-ao-vivo-25-11-2026-805135/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "PRIMEIRO COLÓQUIO INTERNACIONAL MEIO AMBIENTE E SUSTENTABILIDADE DIA MUNDIAL DE COMBATE AO USO DE AGROTÓXICOS E TRANSGÊN",
+   "url": "https://www.even3.com.br/primeiro-coloquio-internacional-meio-ambiente-e-sustentabilidade-dia-mundial-de-combate-ao-uso-agrotoxicos-e-transgenicos-812562/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Samuel Santos de Morais",
+   "url": "https://www.even3.com.br/samuel-santos-de-morais-805485/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "V jornada de extensão da UFRR Amazônia em rede",
+   "url": "https://www.even3.com.br/v-jornada-de-extensao-da-ufrr-amazonia-em-rede-805008/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "III Encontro Anual INCT-PROBIAM Pharmaceuticals",
+   "url": "https://www.even3.com.br/iii-encontro-anual-inct-probiam-pharmaceuticals-811662/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "236810418",
+   "url": "https://www.even3.com.br/236810418-805091/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Virtual: Jataí - Oficina de Orientação e Treinamento de SIPIACT, Formação e Ação para o Fortalecimento dos Direitos da C",
+   "url": "https://www.even3.com.br/virtual-jatai-oficina-de-orientacao-e-treinamento-de-sipiact-formacao-e-acao-para-o-fortalecimento-dos-direitos-da-crianca-e-do-adolescente-2026-810760/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Oficina Webscrapping de Dados Jurídicos com Agentes de IA",
+   "url": "https://www.even3.com.br/oficina-webscrapping-de-dados-juridicos-com-agentes-de-ia-813039/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Universidade Uninove",
+   "url": "https://www.even3.com.br/universidade-uninove-805011/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Estratégias e Acomodações Sensoriais no Autismo",
+   "url": "https://www.even3.com.br/estrategias-e-acomodacoes-sensoriais-no-autismo-805365/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "COSTOS CON PROPÓSITO",
+   "url": "https://www.even3.com.br/costos-con-proposito-805028/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Mudanças na Norma ISO 9001 - 2026",
+   "url": "https://www.even3.com.br/mudancas-na-norma-iso-9001-2026-805163/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Automatisation IA",
+   "url": "https://www.even3.com.br/automatisation-ia-805185/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "VI Seminário de Postura e Locomoção: Desvendando mecanismos neurais e sensoriais do movimento humano",
+   "url": "https://www.even3.com.br/VI_Seminario_de_Postura_e_Locomocao/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Aulas IDR",
+   "url": "https://www.even3.com.br/aulas-idr-805006/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  }
+ ],
+ "totalDia": 231,
+ "modos": {
+  "off": 201,
+  "on": 30
+ },
+ "odontologia": 0,
+ "duracaoS": 71
+}
