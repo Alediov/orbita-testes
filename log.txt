@@ -1,0 +1,400 @@
+  robos: ok (39 versões, 42 pedidos, 108.0 s)
+  cartões: football-data.org 2026-12-04–2026-12-13: 0 árbitros
+  apostas: ok (17 versões, 2 pedidos, 2.5 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC na Base do projeto moonwell
+  looping: ok (13 versões, 8 pedidos, 1.7 s)
+  opcoes: ok (18 versões, 16 pedidos, 4.7 s)
+  pools: gauge: RPC eth_call: execution reverted
+  pools: ok (68 versões, 48 pedidos, 20.5 s)
+  previsao: ok (8 versões, 219 pedidos, 51.0 s)
+fim: 507 pedidos, 337 s
+rodada 2026-12-05 22:06Z
+  cartões: football-data.org 2026-12-04–2026-12-13: 0 árbitros
+  apostas: ok (17 versões, 2 pedidos, 2.8 s)
+fim: 3 pedidos, 4 s
+rodada 2026-12-05 22:37Z
+  HTTP 429 em GeckoTerminal /networks/solana/pools/A2CaThJ9YAPtA5Dry4SqdWiPmTFkH5Fr8XFdW; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/A2CaThJ9YAPtA5Dry4SqdWiPmTFkH5Fr8XFdW; espera 60s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/RRBRmSQRUNvn7sM489EH3tuioXB79PszP8ij; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/DAv8MPkQE3oDtfHurMpqKCgQikYLQvHeQAGJ; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/Hj2c1CGrttJpFdmAc2mipDLev4M1Z2eKd9iv; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/GTDNcxoS56eTiQSBxE3Gq4By3LKqNwm1FVcu; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/2RHbQbVSKgVsKSsGjKjcQtMbEVU8RmDWDFKm; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/Gp1ExYQ6SQnYMPNyi3ebUPFAiziQU1uv8SEo; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/CtyiWsSM6dy8E8fzenM2niB5jm81WsidwqcLQ; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/C49iaFeT4Kx9aQBQoWyuBowDMLEugpCQ44iFd; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/DT7Kb95KhCEgpsX8s8grERzUV4EyCfzETn3jm; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/7xYPDDAdhBnAuZfPXuu4ugn7G2N8nSJHNGy2; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/2ydRG9vpY9d2tHtXxfppWnWFym2jNxYGsuJL; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/6iEvFDqNE6vz4FZMC4hvL1UwNjyc3qdrhQjz4; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/5AUorW3zsv1VNF1pR449WNtGGmg1ev5Ywpy5d; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/3a12KrgWf4EwRB2yuKXAa4dtS1Scxc7XYPmD; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/2N54g5ZkLoBaF7N2r8wdZbJWZ6nn8P4e5ZNY; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/DE5jdS1B8poCZKzF69uKz874o9kTRo7b8HGh; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/J5AZtD9aSDSya3AjQYQXDmYqc4gES9ospabKr; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/3PrWDP2LWpSPCsnpfVBGrB2RcnnQqrdhRQ9H; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/2ciW6zn4u5foadSFsXUTRH6wLTTZT9jNcHGm6; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/F5ZKvbRsvqiR8AX4DEqZzPXtffqsGfSqvgZr; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/5htstuNgxv1m1hkcbPqLGXwQtFES3z4aFZSe; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/AQb7E5yKHvhpcu6AcZR7z6JLyyWVsTYQZQc1i; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/3ZX4HeDVTKqmScQZraD2CCpYUdqUYGZeEpwY; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/H4UVHL57ZNGEEhXm2PQ6PrBqzKWTP7dso4oo; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/3bKENXBz1xVq4Ru9rT1GpyiGW9Srci9CMHcQ; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/9eZpQWtYiXQc7Gj1xgxKvqRo7bExejtrBpjs; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/DD9pPBtQqUfaMG9Zp4NCnFD5DyRNjkLcWBkxv; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/8B1tvJL2a8bAAUvpJFnRvsmgEcDLtFiBWwhtE; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/ARBgDrGpinuy6TmxRfX6gAXcRKoCc88bs5V9; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/8g9P2tdV2nB6mgz2WoHeSa1neLMM6H3Dhbvt; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/4SBTFXXtqGr5K3qYFiyVtXMXQT1fDCLokHdt; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/CX8kqua7xvE9EP4RHAQLnFvzGAYjzaaDzSNf; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/JDvimiSHviyZP9Dh3oQ3bLDdPdJknYM8yHgQ; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/34r5QTMcxbwuAtGapCy1PgbPGTWKHHZLESyS; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/EdqARKAP3v41BSQ5GuR7jQqrUTvo8rJvYb8cm; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/APrjKo6VaFfrN7ZvpAkr17VrtzELXUvmbH6e; espera 30s
+  memes: amostra de 2026-12-04 analisada (80 tokens)
+  memes: ok (8 versões, 156 pedidos, 1439.1 s)
+fim: 157 pedidos, 1441 s
+rodada 2026-12-05 23:27Z
+  cartões: football-data.org 2026-12-04–2026-12-13: 0 árbitros
+  apostas: ok (17 versões, 2 pedidos, 3.3 s)
+fim: 3 pedidos, 6 s
+rodada 2026-12-06 00:49Z
+  apostas: Premier League: 10 jogos na lista (3 novos)
+  apostas: La Liga: 9 jogos na lista (5 novos)
+  apostas: Série A (Itália): 9 jogos na lista (5 novos)
+  apostas: Bundesliga: 8 jogos na lista (2 novos)
+  apostas: Ligue 1: 8 jogos na lista (3 novos)
+  cartões: football-data.org 2026-12-04–2026-12-13: 24 árbitros
+  cartões: 12 listas de jogos e 25 resumos; 484 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 44 pedidos, 32.4 s)
+fim: 45 pedidos, 35 s
+rodada 2026-12-06 01:11Z
+  HTTP 429 em GeckoTerminal /networks/solana/pools/8jHiZPiZPh8ZQdKma54RJBJDYiCzegkMapiQp; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/C8eUrgsfUDFGybmEPfu4EVTDpkdpyenXFETAz; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/3pghZWw8FcSWpTpuA4SjZuHyUPRgxhoSpvs7P; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/2McT1cpXwjX4M8AVrDPvcFYX19MzoziuU5X3S; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/BcvQRCRf1S6hmwMd41b89sgo1BjKBMSoTuvsh; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/79vGWZnLXuS5mWnut8jBLFbv6Z2vqGNrsaACJ; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/Fw8HsAXLxDQ79Bch9oWJxpwN5waKWaC5TP3RS; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/9TNVUTJzJpqWeLzQx4Mrrv1wWbLPSsygvbzrm; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/46nrGykizDTQ7B9XgkpPuahewg872m1Rvjj5s; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/HhREzkdMy1gtGS8sgb5fgbgCeMTeJ2nYoPAu8; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/5CUwXgWoMabMahQMkwwCfZfkBYXDmzsQBnqse; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/5os8foARFPxQxutueHptL1U4hfSy2hDi9r7CU; espera 30s
+  memes: 38 tokens vistos de novo depois de 7 dias
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  memes: amostra nova: 29 de 29 lançamentos em 591 s
+  memes: ok (8 versões, 222 pedidos, 1450.5 s)
+fim: 223 pedidos, 1453 s
+rodada 2026-12-06 01:36Z
+  cartões: planilha dos árbitros: 510 jogos, 25 árbitros, 0 jogos daqui preenchidos; escanteios de 2360 jogos em 5 ligas
+  cartões: football-data.org 2026-12-05–2026-12-14: 0 árbitros
+  cartões: 12 listas de jogos e 0 resumos; 484 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 24 pedidos, 14.5 s)
+fim: 25 pedidos, 17 s
+rodada 2026-12-06 02:40Z
+  cartões: football-data.org 2026-12-05–2026-12-14: 0 árbitros
+  cartões: 12 listas de jogos e 0 resumos; 484 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 14 pedidos, 4.6 s)
+fim: 15 pedidos, 7 s
+rodada 2026-12-06 03:47Z
+  CDI do Banco Central: The read operation timed out; ficam os 620 dias já guardados e, depois deles, 13.65% ao ano
+  cofre × líder: 5 de 5 cofres em dia
+  evolução (cofres): banco com 81 cofres; 78 andaram até hoje
+  evolução (cofres): laboratório na geração 200, melhor 0.02124
+  cofres: ok (10 versões, 140 pedidos, 102.1 s)
+  evolução (funding): laboratório na geração 200, melhor 0.00456
+  funding: ok (13 versões, 30 pedidos, 42.9 s)
+  robos: gbtc10 425 velas de 1m, patrimônio 594,40
+  robos: gbtc20r 425 velas de 1m, patrimônio 697,53
+  robos: dca 425 velas de 1m, patrimônio 917,26
+  robos: dcaqueda 425 velas de 1m, patrimônio 918,26
+  robos: dcam1 425 velas de 1m, patrimônio 596,14
+  robos: gvol2 425 velas de 1m, patrimônio 643,96
+  robos: gvol4 425 velas de 1m, patrimônio 668,58
+  robos: dcaC 425 velas de 1m, patrimônio 938,08
+  robos: tcruz 425 velas de 1m, patrimônio 905,25
+  robos: trompe 425 velas de 1m, patrimônio 1.000,00
+  robos: tmovel 425 velas de 1m, patrimônio 1.000,00
+  robos: rfaixa 425 velas de 1m, patrimônio 792,05
+  robos: rfaixavol 425 velas de 1m, patrimônio 786,70
+  robos: rbandas 425 velas de 1m, patrimônio 870,76
+  robos: rbandastend 425 velas de 1m, patrimônio 1.000,00
+  robos: rrsi 425 velas de 1m, patrimônio 788,93
+  robos: indichi 425 velas de 1m, patrimônio 951,92
+  robos: inddmi 425 velas de 1m, patrimônio 943,21
+  robos: indvwap 425 velas de 1m, patrimônio 917,42
+  robos: indkst 425 velas de 1m, patrimônio 914,42
+  robos: indck 425 velas de 1m, patrimônio 978,59
+  robos: indpivo 425 velas de 1m, patrimônio 1.009,78
+  robos: indmm 425 velas de 1m, patrimônio 1.023,51
+  robos: segbtc 425 velas de 1m, patrimônio 588,68
+  robos: geth10 425 velas de 1m, patrimônio 635,59
+  robos: tcruzeth 425 velas de 1m, patrimônio 869,89
+  robos: segeth 425 velas de 1m, patrimônio 655,10
+  robos: gneutra1 425 velas de 1m, patrimônio 641,57
+  robos: gneutra3 425 velas de 1m, patrimônio 0,00
+  robos: dcam3 425 velas de 1m, patrimônio 0,00
+  robos: gsaida1 425 velas de 1m, patrimônio 880,42
+  robos: gsaida3 425 velas de 1m, patrimônio 677,61
+  robos: tcruzls 425 velas de 1m, patrimônio 1.130,59
+  robos: rbandasls 425 velas de 1m, patrimônio 930,87
+  robos: irbandas 425 velas de 1m, patrimônio 1.058,90
+  robos: irsi 425 velas de 1m, patrimônio 1.134,89
+  robos: icruzls 425 velas de 1m, patrimônio 801,16
+  robos: gsol1 425 velas de 1m, patrimônio 756,66
+  robos: ghype1 425 velas de 1m, patrimônio 935,48
+  robos: ok (39 versões, 10 pedidos, 11.2 s)
+  evolução (apostas): laboratório na geração 120, melhor 0.00531
+  cartões: football-data.org 2026-12-05–2026-12-14: 0 árbitros
+  cartões: 12 listas de jogos e 0 resumos; 484 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 14 pedidos, 5.6 s)
+  looping: Morpho (blue-api): HTTP 400 em Morpho GraphQL; tentando a DefiLlama
+  looping: moonwell: DefiLlama: nenhum pool de USDC na Base do projeto moonwell
+  evolução (looping, laço): laboratório na geração 120, melhor 0.00193
+  evolução (looping, ether alavancado): laboratório na geração 120, melhor 0.00304
+  looping: ok (13 versões, 12 pedidos, 12.8 s)
+  evolução (opções): laboratório na geração 180, melhor 0.05273
+  opcoes: ok (18 versões, 16 pedidos, 5.1 s)
+  pools: gauge: RPC eth_call: execution reverted
+  HTTP 429 em GeckoTerminal /networks/base/pools/0x7a33000372f3f028f074182ccb9d16cbeefbf; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/pools; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/pools/0xab07de353e15b80fa3b4224d5c8fdf3ac9f50; espera 30s
+  pools arrojadas: 40 na lista, 16 no pré-filtro, 0 no filtro; do dia: nenhum (controle: NVDAc / WETH 0.054%)
+  evolução (pools): laboratório na geração 120, melhor 0.06116
+  pools: ok (68 versões, 67 pedidos, 142.9 s)
+  evolução (previsão): laboratório na geração 180, melhor 13.04743
+  previsao: ok (8 versões, 225 pedidos, 54.7 s)
+fim: 515 pedidos, 451 s
+rodada 2026-12-06 05:08Z
+  cartões: football-data.org 2026-12-05–2026-12-14: 0 árbitros
+  apostas: ok (17 versões, 2 pedidos, 2.7 s)
+fim: 3 pedidos, 4 s
+rodada 2026-12-06 06:29Z
+  cartões: football-data.org 2026-12-05–2026-12-14: 0 árbitros
+  apostas: ok (17 versões, 2 pedidos, 3.2 s)
+fim: 3 pedidos, 4 s
+rodada 2026-12-06 07:51Z
+  cartões: football-data.org 2026-12-05–2026-12-14: 0 árbitros
+  apostas: ok (17 versões, 2 pedidos, 3.2 s)
+fim: 3 pedidos, 5 s
+rodada 2026-12-06 07:51Z
+  cofre × líder: 5 de 5 cofres em dia
+  cofres: ok (10 versões, 116 pedidos, 72.7 s)
+  funding: ok (13 versões, 30 pedidos, 43.2 s)
+  robos: gbtc10 244 velas de 1m, patrimônio 590,24
+  robos: gbtc20r 244 velas de 1m, patrimônio 693,57
+  robos: dca 244 velas de 1m, patrimônio 916,07
+  robos: dcaqueda 244 velas de 1m, patrimônio 917,06
+  robos: dcam1 244 velas de 1m, patrimônio 591,92
+  robos: gvol2 244 velas de 1m, patrimônio 639,43
+  robos: gvol4 244 velas de 1m, patrimônio 663,90
+  robos: dcaC 244 velas de 1m, patrimônio 937,13
+  robos: tcruz 244 velas de 1m, patrimônio 905,25
+  robos: trompe 244 velas de 1m, patrimônio 1.000,00
+  robos: tmovel 244 velas de 1m, patrimônio 1.000,00
+  robos: rfaixa 244 velas de 1m, patrimônio 786,43
+  robos: rfaixavol 244 velas de 1m, patrimônio 781,11
+  robos: rbandas 244 velas de 1m, patrimônio 870,76
+  robos: rbandastend 244 velas de 1m, patrimônio 1.000,00
+  robos: rrsi 244 velas de 1m, patrimônio 788,93
+  robos: indichi 244 velas de 1m, patrimônio 951,92
+  robos: inddmi 244 velas de 1m, patrimônio 943,21
+  robos: indvwap 244 velas de 1m, patrimônio 910,91
+  robos: indkst 244 velas de 1m, patrimônio 907,92
+  robos: indck 244 velas de 1m, patrimônio 974,01
+  robos: indpivo 244 velas de 1m, patrimônio 1.002,61
+  robos: indmm 244 velas de 1m, patrimônio 1.023,51
+  robos: segbtc 244 velas de 1m, patrimônio 584,49
+  robos: geth10 244 velas de 1m, patrimônio 636,66
+  robos: tcruzeth 244 velas de 1m, patrimônio 869,89
+  robos: segeth 244 velas de 1m, patrimônio 656,23
+  robos: gneutra1 244 velas de 1m, patrimônio 637,80
+  robos: gneutra3 244 velas de 1m, patrimônio 0,00
+  robos: dcam3 244 velas de 1m, patrimônio 0,00
+  robos: gsaida1 244 velas de 1m, patrimônio 880,42
+  robos: gsaida3 244 velas de 1m, patrimônio 677,61
+  robos: tcruzls 244 velas de 1m, patrimônio 1.135,00
+  robos: rbandasls 244 velas de 1m, patrimônio 930,87
+  robos: irbandas 244 velas de 1m, patrimônio 1.063,12
+  robos: irsi 244 velas de 1m, patrimônio 1.139,68
+  robos: icruzls 244 velas de 1m, patrimônio 795,86
+  robos: gsol1 244 velas de 1m, patrimônio 754,47
+  robos: ghype1 244 velas de 1m, patrimônio 926,50
+  robos: ok (39 versões, 10 pedidos, 10.4 s)
+  cartões: football-data.org 2026-12-05–2026-12-14: 0 árbitros
+  apostas: ok (17 versões, 2 pedidos, 2.8 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC na Base do projeto moonwell
+  looping: ok (13 versões, 4 pedidos, 1.6 s)
+  opcoes: ok (18 versões, 16 pedidos, 2.5 s)
+  pools: gauge: RPC eth_call: execution reverted
+  pools: ok (68 versões, 40 pedidos, 12.2 s)
+  previsao: ok (8 versões, 224 pedidos, 52.7 s)
+fim: 443 pedidos, 200 s
+rodada 2026-12-06 09:13Z
+  cartões: football-data.org 2026-12-05–2026-12-14: 0 árbitros
+  apostas: ok (17 versões, 2 pedidos, 2.9 s)
+fim: 3 pedidos, 5 s
+rodada 2026-12-06 09:31Z
+  apostas: evolução: banco posto em dia (811 jogos da temporada de agora; 5128 no total)
+  cartões: football-data.org 2026-12-05–2026-12-14: 0 árbitros
+  apostas: ok (17 versões, 8 pedidos, 8.5 s)
+fim: 9 pedidos, 10 s
+rodada 2026-12-06 10:54Z
+  cartões: football-data.org 2026-12-05–2026-12-14: 0 árbitros
+  apostas: ok (17 versões, 2 pedidos, 2.8 s)
+fim: 3 pedidos, 4 s
+rodada 2026-12-06 11:14Z
+  HTTP 429 em GeckoTerminal /networks/solana/pools/FKihiZgwpggNQyNgs9itMaQtsQqtVMgJvoF2g; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/4i7czLvDV5nmdiS5LDFTzRtzPMoqyckiD51q3; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/7eDnssh84Geo56b2NruA9coUgt1iaHEzRDvDi; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/2yAtBY6v6f4zZcVxT8RvuRojn6qQrKiyEjpMY; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/CUYiZFocVpLdgbEuW6YFsxvnQPBQknQch7K88; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/GwMSvpGpXHCFeeyy2kathLW79t44AufRctze3; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/4iFiXfURZQkR3K9DWvQVmpkxfBL3K4UnEAmsf; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/Fp2FrRhWq1PKH6uc7gdezG3r4GbHZhPT2TF5N; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/9qhzMCxLjE85v8bqnFzr1VgqGr2MmPyfWiRt1; espera 30s
+  memes: 27 tokens vistos de novo depois de 7 dias
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  memes: amostra nova: 16 de 16 lançamentos em 600 s
+  memes: ok (8 versões, 217 pedidos, 1359.2 s)
+fim: 218 pedidos, 1360 s
+rodada 2026-12-06 12:15Z
+  cartões: football-data.org 2026-12-05–2026-12-14: 0 árbitros
+  apostas: ok (17 versões, 2 pedidos, 6.7 s)
+fim: 3 pedidos, 8 s
+rodada 2026-12-06 12:33Z
+  HTTP 429 em GeckoTerminal /networks/solana/pools/DUD5XqtdkvGboog3ruvTrVur1WgsQwaaKyfJB; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/PYdq8E7hjyYwk1Bv5RuAX3z2cyWmyEnMfZvhe; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/2GbHqxBafzMa9j84LeJ2wp5NgxGLjdeEK1ows; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/2uYNVjnPivfjkqEvH54B6JCHGPNpXFLicqYad; espera 30s
+  memes: amostra de 2026-12-05 analisada (17 tokens)
+  memes: ok (8 versões, 30 pedidos, 160.6 s)
+fim: 31 pedidos, 162 s
+rodada 2026-12-06 13:37Z
+  cartões: football-data.org 2026-12-05–2026-12-14: 0 árbitros
+  apostas: ok (17 versões, 2 pedidos, 3.4 s)
+fim: 3 pedidos, 5 s
+rodada 2026-12-06 14:53Z
+  cofre × líder: 5 de 5 cofres em dia
+  cofres: ok (10 versões, 139 pedidos, 100.9 s)
+  funding: ok (13 versões, 30 pedidos, 43.4 s)
+  robos: gbtc10 422 velas de 1m, patrimônio 615,64
+  robos: gbtc20r 422 velas de 1m, patrimônio 717,07
+  robos: dca 422 velas de 1m, patrimônio 923,34
+  robos: dcaqueda 422 velas de 1m, patrimônio 924,37
+  robos: dcam1 422 velas de 1m, patrimônio 617,68
+  robos: gvol2 422 velas de 1m, patrimônio 667,07
+  robos: gvol4 422 velas de 1m, patrimônio 692,46
+  robos: dcaC 422 velas de 1m, patrimônio 943,10
+  robos: tcruz 422 velas de 1m, patrimônio 905,25
+  robos: trompe 422 velas de 1m, patrimônio 1.000,00
+  robos: tmovel 422 velas de 1m, patrimônio 1.000,00
+  robos: rfaixa 422 velas de 1m, patrimônio 820,76
+  robos: rfaixavol 422 velas de 1m, patrimônio 815,22
+  robos: rbandas 422 velas de 1m, patrimônio 870,76
+  robos: rbandastend 422 velas de 1m, patrimônio 1.000,00
+  robos: rrsi 422 velas de 1m, patrimônio 788,93
+  robos: indichi 422 velas de 1m, patrimônio 951,92
+  robos: inddmi 422 velas de 1m, patrimônio 943,21
+  robos: indvwap 422 velas de 1m, patrimônio 950,68
+  robos: indkst 422 velas de 1m, patrimônio 947,57
+  robos: indck 422 velas de 1m, patrimônio 1.016,53
+  robos: indpivo 422 velas de 1m, patrimônio 1.058,10
+  robos: indmm 422 velas de 1m, patrimônio 1.042,45
+  robos: segbtc 422 velas de 1m, patrimônio 610,06
+  robos: geth10 422 velas de 1m, patrimônio 648,69
+  robos: tcruzeth 422 velas de 1m, patrimônio 869,89
+  robos: segeth 422 velas de 1m, patrimônio 668,84
+  robos: gneutra1 422 velas de 1m, patrimônio 662,52
+  robos: gneutra3 422 velas de 1m, patrimônio 0,00
+  robos: dcam3 422 velas de 1m, patrimônio 0,00
+  robos: gsaida1 422 velas de 1m, patrimônio 880,42
+  robos: gsaida3 422 velas de 1m, patrimônio 677,61
+  robos: tcruzls 422 velas de 1m, patrimônio 1.106,07
+  robos: rbandasls 422 velas de 1m, patrimônio 930,87
+  robos: irbandas 422 velas de 1m, patrimônio 1.027,12
+  robos: irsi 422 velas de 1m, patrimônio 1.108,21
+  robos: icruzls 422 velas de 1m, patrimônio 830,60
+  robos: gsol1 422 velas de 1m, patrimônio 775,85
+  robos: ghype1 422 velas de 1m, patrimônio 950,36
+  robos: ok (39 versões, 12 pedidos, 13.4 s)
+  cartões: football-data.org 2026-12-05–2026-12-14: 0 árbitros
+  apostas: ok (17 versões, 4 pedidos, 6.1 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC na Base do projeto moonwell
+  looping: teste no passado refeito (2025-12-05 a 2026-12-05)
+  looping: staking − juro do ether no ano: média 0,16% ao ano (de -1,79% a 13,04%); montar custa ~0,13% do dinheiro por × a mais
+  looping: ok (13 versões, 4 pedidos, 1.0 s)
+  opcoes: ok (18 versões, 16 pedidos, 4.1 s)
+  pools: gauge: RPC eth_call: execution reverted
+  pools: ok (68 versões, 52 pedidos, 27.1 s)
+  previsao: ok (8 versões, 222 pedidos, 51.5 s)
+fim: 480 pedidos, 249 s
+rodada 2026-12-06 16:15Z
+  cartões: football-data.org 2026-12-05–2026-12-14: 0 árbitros
+  apostas: ok (17 versões, 4 pedidos, 6.1 s)
+fim: 5 pedidos, 8 s
