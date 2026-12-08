@@ -18,9 +18,11 @@ DIA = 86_400_000
 # chave → (nível, peso dos regimes, desvio)
 NIVEIS = {"sup:WETH": (0.016, 0.006), "bor:WETH": (0.024, 0.008), "sup:wstETH": (0.0003, 0.0001),
           "sup:USDC": (0.042, 0.010), "bor:USDC": (0.058, 0.012), "stake": (0.028, 0.002),
-          "sup:morpho": (0.052, 0.008), "sup:moonwell": (0.047, 0.009)}
+          "sup:morpho": (0.052, 0.008), "sup:moonwell": (0.047, 0.009), "sup:cbBTC": (0.0005, 0.0002),
+          "pool:eth": (0.14, 0.04)}
 MORPHO_COFRE = "0xbeeF010f9cb27031ad51e3333f9aF9C6B1228183"  # um endereço com cara de cofre (de mentira)
-LLAMA_POOLS = {"morpho": "4ad1b6a3-0000-4000-8000-00000000beef", "moonwell": "9b3f1c2e-0000-4000-8000-00000000d00d"}
+LLAMA_POOLS = {"morpho": "4ad1b6a3-0000-4000-8000-00000000beef", "moonwell": "9b3f1c2e-0000-4000-8000-00000000d00d",
+               "eth": "7c1e0d55-0000-4000-8000-0000000e7e7e"}
 SIMBOLO = {v.lower(): k for k, v in LP.ENDERECOS.items()}
 
 
@@ -108,13 +110,17 @@ class Falso:
                  "apyBase": round(self._juros["sup:moonwell"][hoje] * 100, 5), "apyReward": 1.2, "apy": 6.0},
                 {"chain": "Base", "project": "moonwell-lending", "symbol": "WETH", "tvlUsd": 9e7, "pool": "y", "apyBase": 1.0},
                 {"chain": "Base", "project": "morpho-blue", "symbol": "USDC", "tvlUsd": 3.0e8, "pool": LLAMA_POOLS["morpho"],
-                 "apyBase": round(self._juros["sup:morpho"][hoje] * 100, 5), "apyReward": 0.4}]
+                 "apyBase": round(self._juros["sup:morpho"][hoje] * 100, 5), "apyReward": 0.4},
+                {"chain": "Base", "project": "uniswap-v3", "symbol": "WETH-USDC", "tvlUsd": 5.0e7, "pool": LLAMA_POOLS["eth"],
+                 "apyBase": round(self._juros["pool:eth"][hoje] * 100, 5), "poolMeta": "0.05%"},
+                {"chain": "Base", "project": "aerodrome-slipstream", "symbol": "WETH-USDC", "tvlUsd": 2.0e7, "pool": "z",
+                 "apyBase": 30.0}]
             if getattr(self, "sem_moonwell", False):  # teste: a Moonwell sumiu da DefiLlama
                 pools = [x for x in pools if not x["project"].startswith("moonwell")]
             return {"status": "success", "data": pools}
         for nome, pid in LLAMA_POOLS.items():
             if pid in caminho:
-                s = self._juros["sup:" + nome]
+                s = self._juros["pool:eth" if nome == "eth" else "sup:" + nome]
                 return {"status": "success", "data": [{"timestamp": f"{d}T23:01:00.000Z", "tvlUsd": 4e7, "apy": round(s[d] * 100, 5),
                                                        "apyBase": round(s[d] * 100, 5), "apyReward": None} for d in sorted(s) if d <= hoje]}
         if LP.LIDO_LLAMA not in caminho:
@@ -129,6 +135,7 @@ class Falso:
             raise LP.rede.Erro("RPC eth_call: execution reverted", codigo=3)
         tok = "0x" + dados[-40:]
         sim = SIMBOLO.get(tok.lower())
-        ltv, lt, bonus = {"WETH": (8100, 8400, 10500), "wstETH": (7500, 7900, 10600), "USDC": (7500, 7800, 10500)}.get(sim, (0, 0, 0))
+        ltv, lt, bonus = {"WETH": (8100, 8400, 10500), "wstETH": (7500, 7900, 10600), "USDC": (7500, 7800, 10500),
+                         "cbBTC": (7300, 7800, 10750)}.get(sim, (0, 0, 0))
         cfg = ltv | (lt << 16) | (bonus << 32) | (18 << 48)
         return "0x" + f"{cfg:064x}" + "0" * 64 * 14

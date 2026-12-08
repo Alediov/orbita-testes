@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.join(AQUI, "..", "mercado"))
 sys.path.insert(0, AQUI)  # antes do mercado: os dois têm um falso.py
 
 import falso  # noqa: E402
+import garantia as G  # noqa: E402
 import looping as LP  # noqa: E402
 import papel  # noqa: E402
 from teste_papel import conferir_forma  # noqa: E402
@@ -46,7 +47,7 @@ def com_custos(g):
 
 def taxas_fixas(**kw):
     """Taxas constantes ao ano (as chaves de Taxas: "sup:WETH", "bor:WETH", "sup:wstETH", "sup:USDC", "bor:USDC", "stake")."""
-    base = {"sup:WETH": 0.0, "bor:WETH": 0.0, "sup:wstETH": 0.0, "sup:USDC": 0.0, "bor:USDC": 0.0, "stake": 0.0}
+    base = {"sup:WETH": 0.0, "bor:WETH": 0.0, "sup:wstETH": 0.0, "sup:USDC": 0.0, "bor:USDC": 0.0, "stake": 0.0, "sup:cbBTC": 0.0}
     base.update({k.replace("_", ":"): v for k, v in kw.items()})
     return LP.Taxas({}, base)
 
@@ -367,10 +368,70 @@ def ler(pasta):
         return json.load(f)
 
 
+GIDS = {v[0] for v in G.VERSOES}
+
+
+def conferir_garantia(vs):
+    ids = {v["id"]: v for v in vs}
+    assert ids["btcPool"]["grupo"] == G.GRUPO and ids["btc1"]["grupo"] == "Referência"
+    assert ids["btcPool"]["contra"] == "btc1" and ids["btc1"]["contra"] == "cdi"
+    for v in vs:
+        assert v["medida"] == "dolar"
+        for k in ("aoVivo", "historico"):
+            c = v[k]
+            assert c is not None, (v["id"], k)
+            assert {"hf", "naPool", "taxaPool", "porDentro", "precoBtc"} <= set(c["extra"]), (v["id"], k)
+        assert v["historico"]["aproximado"] is True
+    p = ids["btcPool"]["aoVivo"]["extra"]
+    assert p["naPool"] > 0 and p["hf"] and p["taxaPoolFonte"] == "DefiLlama"
+    assert ids["btcPool"]["pool"]["projeto"] == "uniswap-v3"   # a de mais dinheiro, não a de taxa maior
+    assert ids["btc1"]["aoVivo"]["extra"]["naPool"] == 0
+
+
+def teste_garantia_contas():
+    """BTC de garantia + pool: montar com 30%, a pool anda com a raiz do ether, a liquidação pela mínima do bitcoin e a
+    defesa que tira da pool."""
+    g = sem_custos()
+    try:
+        tx = taxas_fixas(bor_USDC=0.0)
+        c = G.Conta(next(x for x in G.VERSOES if x[0] == "btcPool"), T0, params())
+        c.passo(T0, 0, 100_000, 100_000, 4_000, tx, apr=0.0)
+        assert perto(c.a * 100_000, 1000) and perto(c.b, 300) and perto(c.pool_us(4_000), 300)
+        assert perto(c.valor(100_000, 4_000), 1000)
+        # o ether ×4: a pool dobra (raiz), o bitcoin parado
+        c.passo(T0 + HORA, HORA, 100_000, 100_000, 16_000, tx, apr=0.0)
+        assert perto(c.pool_us(16_000), 600) and perto(c.valor(100_000, 16_000), 1300)
+        # a taxa da pool: 1 ano a 10% → +10% na pool
+        d = G.Conta(next(x for x in G.VERSOES if x[0] == "btcPool"), T0, params())
+        d.passo(T0, 0, 100_000, 100_000, 4_000, tx, apr=0.1)
+        d.passo(T0 + 365 * DIA, 365 * DIA, 100_000, 100_000, 4_000, tx, apr=0.1)
+        assert perto(d.pool_us(4_000), 330, 1e-4)
+        # liquidação: fator de saúde 0,78 / 0,30 = 2,6 → o bitcoin a ~38% do preço liquida
+        assert perto(c.preco_liquidacao(), 300 / (0.01 * 0.78))
+        c.passo(T0 + 2 * HORA, HORA, 50_000, 35_000, 16_000, tx, apr=0.0)
+        assert c.acc["liq"] > 0 and (c.saude(35_000) or 9) >= 1   # abaixo de 0,95: toda a dívida
+        # defesa: o bitcoin cai 40% → a dívida passa de 45% da garantia (0,30/0,6 = 50%) → tira da pool e volta a 30%
+        e = G.Conta(next(x for x in G.VERSOES if x[0] == "btcPoolDef"), T0, params())
+        e.passo(T0, 0, 100_000, 100_000, 4_000, tx, apr=0.0)
+        e.passo(T0 + HORA, HORA, 60_000, 60_000, 4_000, tx, apr=0.0)
+        assert e.acc["defesas"] == 1 and perto(e.b / (e.a * 60_000), 0.30) and e.acc["liq"] == 0
+        # a régua não pega nada emprestado
+        r = G.Conta(next(x for x in G.VERSOES if x[0] == "btc1"), T0, params())
+        r.passo(T0, 0, 100_000, 100_000, 4_000, tx)
+        assert r.b == 0 and r.L == 0 and r.saude(100_000) is None
+        # estado vai e volta
+        e2 = G.Conta(next(x for x in G.VERSOES if x[0] == "btcPoolDef"), T0, params(), e.para_json())
+        assert e2.para_json() == e.para_json()
+    finally:
+        com_custos(g)
+
+
 def conferir(d):
     conferir_forma(d, "looping")
     assert d["padrao"] == "wst3" and d["nome"] == "Looping"
-    assert {v["id"] for v in d["versoes"]} == {v[0] for v in LP.VERSOES}
+    assert {v["id"] for v in d["versoes"]} == {v[0] for v in LP.VERSOES} | {v[0] for v in G.VERSOES}
+    conferir_garantia([v for v in d["versoes"] if v["id"] in GIDS])
+    d = dict(d, versoes=[v for v in d["versoes"] if v["id"] not in GIDS])
     for v in d["versoes"]:
         assert v["alav"] <= LP.ALAV_MAX
         for k in ("aoVivo", "historico"):
@@ -425,7 +486,7 @@ def teste_rodadas():
             est = json.load(f)["formas"]["looping"]
         assert est["params"]["fontes"] == {"reservas": "getReserveData", "emode": "GraphQL"}
         assert perto(est["params"]["WETH"]["lt"], 0.84) and perto(est["params"]["emode"]["lt"], 0.93)
-        assert set(est["taxas"]["serie"]) == {"sup:WETH", "bor:WETH", "sup:wstETH", "sup:USDC", "bor:USDC", "stake"}
+        assert set(est["taxas"]["serie"]) == {"sup:WETH", "bor:WETH", "sup:wstETH", "sup:USDC", "bor:USDC", "stake", "sup:cbBTC"}
         # o wstETH é medido em ether: o ether do mundo de mentira andou muito, a conta pouco
         w = next(v for v in da["versoes"] if v["id"] == "wst3")["aoVivo"]
         assert abs(w["retorno"]) < 0.02 and w["extra"]["emDolar"] > 0
@@ -517,6 +578,7 @@ if __name__ == "__main__":
     teste_estresse()
     teste_por_dentro_e_empate()
     teste_janelas()
+    teste_garantia_contas()
     teste_rodadas()
     teste_estado_antigo()
     teste_dolar_sem_dados()

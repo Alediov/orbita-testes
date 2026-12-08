@@ -165,6 +165,10 @@ acabavam; aqui os executores padrão não têm limite.
 - **Krystal nas Pools** (25/11/2026, proposta da Antena aprovada): `krystal10`/`krystal5` no WETH/USDC (`grupo`
   "Automático (Krystal)"): remonta depois de 1 h fora e reinveste as taxas todo dia, com as taxas da Krystal;
   FORMATO.md, "Pools". Teste `teste_krystal` em `teste_pools.py`.
+- **Ideias do 1.0 da Caixa** (08/12/2026, pedido do Alediov: "pode montar todas, exceto as das macros"): nas Pools,
+  a versão `taxas` (as taxas ganhas como orçamento da perda; `teste_taxas_orcamento` em `teste_pools.py`); no Looping,
+  `garantia.py` (BTC de garantia no Aave + 30% emprestado numa pool de WETH/USDC: `btcPool`, `btcPoolDef`, régua
+  `btc1`; `teste_garantia_contas` em `teste_looping.py`). FORMATO.md, "BTC de garantia + pool" e "Pools".
 - **A melhor casa** (24/11/2026): `valor3m`/`valor5m` das apostas, a maior odd entre a Betano e a Bet365 (e as casas da
   API-Football nos jogos do Theo), sem pedido a mais; FORMATO.md, "Apostas, a melhor casa".
 - **Seguir o BDM** (pedido do Alediov, 09/11/2026; só esta conta, nenhum mercado novo): versão `bdm` das apostas, que

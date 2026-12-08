@@ -704,7 +704,21 @@ são opcionais):
   "rv", "rv7", "razao", "caro", "fonteIv": "dvol" | "atm" } } }, `caixa` { `ida`, `volta`, `ponte`, `juroAgora` },
   `estresse` { `choques`, `vol`, `dias` }, `janelas` { `dias`, `passo` }; `taxas` ganhou `spot` e `deslizeSpot`.
 
+### BTC de garantia + pool (08/12/2026, `garantia.py`)
+
+Ideia do Órbita 1.0 (Canal do Marinho, ava0lOIC8qY), montada a pedido do Alediov. Versões no mesmo `looping.json`,
+`grupo` "BTC de garantia + pool": `btcPool` (cbBTC de garantia no Aave da Base, 30% do valor em USDC emprestado e posto
+na pool de WETH/USDC da Base com mais dinheiro na DefiLlama, como faixa cheia, com a taxa `apyBase` de cada dia),
+`btcPoolDef` (a mesma, tirando da pool e pagando a dívida quando ela passa de 45% da garantia) e a régua `btc1` (só o
+bitcoin no Aave; `contra` das outras duas). `medida` "dolar"; `extra`: `hf`, `precoLiquidacao` (do bitcoin),
+`emprestado`, `naPool`, `taxaPool`, `taxaPoolFonte` ("DefiLlama" | "padrão"), `precoBtc`, `precoEth` e `porDentro`
+(dep, juro, pool, troca, desl, gas, liq, defesas). Cada versão com pool leva `pool` (projeto, tvl, taxa, fonte, motivo).
+A pool do vídeo (Robinhood, Crystal Finance) não tem dados públicos: a Base fica no lugar (aviso). O estado da pool lida
+fica em `looping.poolEth`; o teste no passado é refeito pelo `HIST_V` 4.
+
 ## Pools (`pools.json`)
+
+Versão `taxas` (08/12/2026, ideia do Órbita 1.0, Canal do Marinho LxHQ2G-3X_Y) no WETH/USDC (±5%) e nos pools novos (faixa média): olha 1×/dia; fora há 3 dias e longe, as taxas ganhas desde a última remontagem são o orçamento da perda (`orc` no estado). Se a perda impermanente de remontar no centro cabe nele, remonta no centro; senão vende no máximo 3% da moeda que sobrou e monta a faixa do mesmo tamanho com o preço logo dentro. Reinveste a cada 15 dias. Grupo "Espera fora (Marinho)".
 
 Pools de liquidez concentrada na Base (`pools.py`): cada troca do pool pelo RPC público (eventos `Swap`, o mesmo tópico no
 Uniswap v3 e no Aerodrome Slipstream); a taxa e o valor da posição saem exatos pela matemática do v3. O "teste no
