@@ -292,6 +292,45 @@ def teste_marinho():
         com_custos(g)
 
 
+def teste_taxas_orcamento():
+    """"taxas": fora há 3 dias e longe, remonta no centro se a perda cabe nas taxas ganhas; senão vende só 3% e põe o
+    preço logo dentro da faixa nova."""
+    g = sem_custos()
+    try:
+        # sem taxas ganhas (o preço sai na 1ª troca): a perda não cabe → vende 3% e fica quase toda em ether
+        c = PL.Conta(cfg("taxas"), T0)
+        c.troca(T0, None, sq(2500), 0)
+        c.orc = 0.0
+        c.troca(T0 + HORA, sq(2500), sq(2125), 0)
+        for d in range(1, 4):
+            c.troca(T0 + d * DIA + 16 * HORA, sq(2125), sq(2125), 0)
+        assert c.acc["repos"] == 1 and c.dentro(sq(2125))
+        x, y = c.tokens(sq(2125))
+        parte = y / (x * 2125 + y)
+        assert 0.02 < parte < 0.04, parte          # ~3% em dólar, o resto em ether
+        # com orçamento maior que a perda: remonta no centro e gasta o orçamento
+        d2 = PL.Conta(cfg("taxas"), T0)
+        d2.troca(T0, None, sq(2500), 0)
+        d2.troca(T0 + HORA, sq(2500), sq(2125), 0)
+        perda = -d2.perda_imp(sq(2125))
+        d2.orc = perda + 10
+        for d in range(1, 4):
+            d2.troca(T0 + d * DIA + 16 * HORA, sq(2125), sq(2125), 0)
+        assert d2.acc["repos"] == 1 and d2.dentro(sq(2125))
+        x, y = d2.tokens(sq(2125))
+        assert 0.4 < y / (x * 2125 + y) < 0.6       # no centro: metade em cada
+        assert abs(d2.orc - 10) < 1e-6
+        # o orçamento cresce com as taxas e vai no estado
+        e = PL.Conta(cfg("taxas"), T0)
+        e.troca(T0, None, sq(2500), 0)
+        for i in range(1, 20):
+            e.troca(T0 + i * MIN, sq(2500 + (i % 2) * 5), sq(2500 + ((i + 1) % 2) * 5), 0)
+        assert e.orc > 0 and abs(e.orc - e.acc["taxas"]) < 1e-9
+        assert PL.Conta(cfg("taxas"), T0, e.para_json()).orc == e.orc
+    finally:
+        com_custos(g)
+
+
 def rodar(cli, pasta, quando, prazo=20):
     cli.agora = quando
     return papel.rodada(cli, pasta, quando, formas=["pools"], prazo_min=prazo, exemplo=True, buscar_cdi=False,
@@ -651,6 +690,7 @@ if __name__ == "__main__":
     teste_gauge()
     teste_ler_trocas()
     teste_marinho()
+    teste_taxas_orcamento()
     teste_arrojadas()
     teste_rodadas()
     teste_migracao()

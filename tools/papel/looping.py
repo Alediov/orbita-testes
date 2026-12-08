@@ -82,7 +82,7 @@ except ImportError:  # pragma: no cover
 
 NOME = "Looping"
 VERSAO = 1
-HIST_V = 3                # subir refaz o teste no passado (3: a regra nova do laço quando compensa, 09/11/2026)
+HIST_V = 4                # subir refaz o teste no passado (3: a regra nova do laço quando compensa, 09/11/2026)
 
 POOL = "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5"  # Pool do Aave v3 na Base (conferido no Teste de alcance)
 CHAIN = 8453
@@ -90,9 +90,11 @@ ENDERECOS = {  # reserva, se o GraphQL não trouxer o endereço (o WETH foi conf
     "WETH": "0x4200000000000000000000000000000000000006",
     "wstETH": "0xc1CBa3fCea344f92D9239c08C0568f6F2F0ee452",
     "USDC": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "cbBTC": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",  # a garantia do garantia.py (08/12/2026)
 }
 LIDO_LLAMA = "747c1d2a-c668-4682-b9f9-296708a3dd90"  # Lido stETH na DefiLlama (conferido na lista de pools)
-PARAMS_PADRAO = {"WETH": {"lt": 0.84, "bonus": 0.05}, "wstETH": {"lt": 0.79, "bonus": 0.06}, "USDC": {"lt": 0.78, "bonus": 0.05}}
+PARAMS_PADRAO = {"WETH": {"lt": 0.84, "bonus": 0.05}, "wstETH": {"lt": 0.79, "bonus": 0.06}, "USDC": {"lt": 0.78, "bonus": 0.05},
+                 "cbBTC": {"lt": 0.78, "bonus": 0.075}}
 EMODE_PADRAO = {"lt": 0.93, "bonus": 0.01, "ltv": 0.90, "nome": "ETH correlated"}
 STAKING_PADRAO = 0.028
 ANO_MS = 365 * DIA
@@ -876,7 +878,7 @@ def janelas(conta, contra, cdi=None, cdi_ano=0.149, regua=None, dias=JANELA_DIAS
     vence = sum(1 for x in lista if (1 + x[1]) > (1 + x[2]) + 1e-12)
     pior = min(lista, key=lambda x: x[1])
     melhor = max(lista, key=lambda x: x[1])
-    nomes = {"cdi": "CDI", "ether": "o ether parado", "wst1": "Só wstETH", "eth1": "Só ETH"}
+    nomes = {"cdi": "CDI", "ether": "o ether parado", "wst1": "Só wstETH", "eth1": "Só ETH", "btc1": "Só BTC no Aave"}
     out = {"dias": dias, "passo": passo, "n": n, "contra": {"id": contra, "nome": nomes.get(contra, contra)},
            "vence": vence, "mediana": round(mediana, 6),
            "pior": {"de": pior[0], "retorno": pior[1], "ref": pior[2]},
@@ -901,10 +903,10 @@ Q_MERCADOS = "{ markets(request:{chainIds:[%d]}) { name address reserves { under
 Q_MERCADOS_CONFERIDA = "{ markets(request:{chainIds:[%d]}) { name address reserves { underlyingToken { symbol } supplyInfo { apy { value } } borrowInfo { apy { value } } } } }"
 Q_EMODE = "{ markets(request:{chainIds:[%d]}) { address eModeCategories { id label maxLTV { value } liquidationThreshold { value } liquidationPenalty { value } } } }"
 Q_HIST = '{ %s(request:{market:"%s", underlyingToken:"%s", window: LAST_YEAR, chainId: %d}) { date avgRate { value } } }'
-SIMBOLOS = {"WETH": ["WETH"], "wstETH": ["wstETH", "WSTETH"], "USDC": ["USDC"]}
+SIMBOLOS = {"WETH": ["WETH"], "wstETH": ["wstETH", "WSTETH"], "USDC": ["USDC"], "cbBTC": ["cbBTC", "CBBTC"]}
 SERIES = [("sup:WETH", "supplyAPYHistory", "WETH"), ("bor:WETH", "borrowAPYHistory", "WETH"),
           ("sup:wstETH", "supplyAPYHistory", "wstETH"), ("sup:USDC", "supplyAPYHistory", "USDC"),
-          ("bor:USDC", "borrowAPYHistory", "USDC")]
+          ("bor:USDC", "borrowAPYHistory", "USDC"), ("sup:cbBTC", "supplyAPYHistory", "cbBTC")]
 # Morpho (blue-api, GraphQL público). NÃO conferidos daqui (a rede da sessão não alcança): os nomes vêm da documentação
 # pública da API; a 1ª rodada registra a estrutura no log. Os campos do histórico são tentados em ordem.
 Q_MORPHO_COFRES = ('{ vaults(first: 10, orderBy: TotalAssetsUsd, orderDirection: Desc, where: { chainId_in: [%d], '
@@ -1285,12 +1287,20 @@ def rodar(ctx):
                 erros.append(f"{vid} ao vivo: {e}")
                 log(f"  looping: {vid} ao vivo: {e}")
 
+        # ---------------------------------------------------------------- BTC de garantia + pool (garantia.py)
+        import garantia as G
+        pool_eth = G.ler_pool(ctx, est, log, erros, agora)
+        h_btc = G.velas_btc(cli, "1h", ini_vivo - HORA, agora, erros)
+        G.ao_vivo(vivo, G.VERSOES, h_btc, horarias, fim, tx, params, ev, pool_eth, erros, log)
+
         # ---------------------------------------------------------------- teste no passado (velas de 1 dia)
         hist = est.get("hist") or {}
         if not hist or agora - int(hist.get("em") or 0) >= HIST_REFAZER or hist.get("v") != HIST_V:
             inicio = agora - (HIST_DIAS + 1) * DIA
             res = teste_no_passado(diarias, tx, params, inicio=inicio,
                                    versoes=[c for c in VERSOES if not sem_dados_de(c, tx, dolar)])
+            d_btc = G.velas_btc(cli, "1d", inicio - 2 * DIA, agora, erros)
+            res.update(G.teste_no_passado([x for x in d_btc if x[0] <= agora], diarias, tx, params, pool_eth, inicio=inicio))
             if res:
                 hist = {"v": HIST_V, "em": agora, "versoes": res}
                 est["hist"] = hist
@@ -1344,6 +1354,16 @@ def rodar(ctx):
             except (TypeError, ValueError, ZeroDivisionError, KeyError) as x:
                 erros.append(f"{vid} estresse: {x}")
             versoes.append(v)
+        for cfg in G.VERSOES:
+            h = hv.get(cfg[0])
+            if h is not None:
+                h = dict(h)
+                contra = G.contra_de(cfg)
+                try:
+                    h["janelas"] = janelas(h, contra, cdi, cdi_ano, regua=dict((hv.get(contra) or {}).get("serie") or []))
+                except (TypeError, ValueError, ZeroDivisionError, OverflowError, KeyError):
+                    h["janelas"] = None
+            versoes.append(G.versao_saida(cfg, vivo.get(cfg[0]), h, pool_eth))
         itens = [{"ativo": "wstETH", "deposito": atual.get("sup:wstETH"), "staking": atual.get("stake"),
                   "lt": params["emode"]["lt"], "bonus": params["emode"]["bonus"], "nota": "no e-mode do ether"},
                  {"ativo": "WETH", "deposito": atual.get("sup:WETH"), "emprestimo": atual.get("bor:WETH"),
@@ -1367,7 +1387,7 @@ def rodar(ctx):
         ctx.est.clear()
         ctx.est.update(est)
         return {"frase": FRASE, "comoFunciona": COMO_FUNCIONA, "padrao": "wst3", "versoes": versoes,
-                "eventos": est["eventos"], "itens": itens, "avisos": AVISOS, "dolar": onde, "evolucao": evolucao,
+                "eventos": est["eventos"], "itens": itens, "avisos": AVISOS + G.AVISOS, "dolar": onde, "evolucao": evolucao,
                 "config": {"frequencia": "a cada 6 h (de hora em hora pelas velas)", "rede": "Base", "protocolo": "Aave v3",
                            "pool": POOL, "alavMax": ALAV_MAX, "emode": params["emode"], "fontesParametros": params.get("fontes"),
                            "custos": {"troca": TAXA_TROCA, "deslize": DESLIZE, "relampago": TAXA_RELAMPAGO, "gas": GAS_US},

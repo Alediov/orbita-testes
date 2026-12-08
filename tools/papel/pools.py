@@ -139,8 +139,15 @@ REINVESTIR_DIAS = 7                    # "dia": a cada quantos dias põe as taxa
 #   "sobra": fora há 3 dias, não troca nada: remonta a faixa, do mesmo tamanho, logo do outro lado do preço, só com a
 #     moeda que sobrou (tudo ether depois de uma queda → a faixa fica logo ACIMA do preço; tudo dólar depois de uma
 #     alta → logo abaixo). Paga só o gás; se o preço volta, a posição vende aos poucos e ganha a taxa no caminho.
-REGRAS_MAO = ("dia", "espera3", "espera7", "sobra")
-ESPERA_DIAS = {"espera3": 3, "espera7": 7, "sobra": 3}
+#   "taxas" (vídeo do Canal do Marinho LxHQ2G-3X_Y, ideia do Órbita 1.0 montada a pedido do Alediov em 08/12/2026):
+#     fora há 3 dias e longe, as taxas ganhas desde a última remontagem são o ORÇAMENTO da perda: se a perda
+#     impermanente que remontar no centro tornaria definitiva cabe nele, remonta no centro (e gasta o orçamento); se
+#     não cabe, vende no máximo TAXAS_VENDA_MAX da moeda que sobrou e monta a faixa do mesmo tamanho com o preço logo
+#     dentro dela, quase toda na moeda que tem. As taxas voltam à posição a cada TAXAS_REINV_DIAS.
+REGRAS_MAO = ("dia", "espera3", "espera7", "sobra", "taxas")
+ESPERA_DIAS = {"espera3": 3, "espera7": 7, "sobra": 3, "taxas": 3}
+TAXAS_VENDA_MAX = 0.03                 # "taxas": no máximo 3% da moeda que sobrou é vendida (o vídeo fala em 1 a 3%)
+TAXAS_REINV_DIAS = 15                  # "taxas": as taxas voltam à posição a cada 15 dias
 PERTO = 0.5                            # "espera": fora, mas a menos de meia largura da borda → não mexe
 FOLGA_SOBRA = 0.002                    # "sobra": a borda nova a 0,2% do preço (fora da faixa de propósito)
 GAS_REINVESTIR = 0.6                   # coletar + aumentar a liquidez: ~60% do gás de um reposicionamento
@@ -191,6 +198,10 @@ VERSOES = [
     ("sobra", "±5% · remonta com o que sobrou", 0.05, "sobra", "médio",
      "Com o preço fora há 3 dias, não vende na baixa: monta a faixa de novo logo do outro lado do preço, só com a moeda "
      "que sobrou (de propósito fora da faixa). Se o preço volta, vai trocando aos poucos e ganhando a taxa."),
+    ("taxas", "±5% · remonta com as taxas", 0.05, "taxas", "médio",
+     "Fora há 3 dias, usa as taxas ganhas como orçamento da perda: se a perda de remontar cabe nelas, remonta no "
+     "centro; se não, vende no máximo 3% da moeda que sobrou e monta a faixa com o preço logo dentro. Põe as taxas de "
+     "volta a cada 15 dias."),
     ("krystal10", "±10% · automático (Krystal)", 0.10, "krystal", "médio",
      "O auto rebalance da Krystal que o Marinho mostra: faixa de 10% para cada lado; com o preço fora há 1 hora, o robô "
      "da Krystal remonta a faixa em volta do preço, e uma vez por dia põe as taxas de volta (paga 0,01% da posição a "
@@ -226,6 +237,9 @@ VERSOES_VOL = [
     ("sobra", "Média · remonta com o que sobrou", 3.0, "sobra", "médio",
      "Fora há 3 dias, não vende na baixa: monta a faixa (hoje ±{w}) logo do outro lado do preço, só com a moeda que "
      "sobrou."),
+    ("taxas", "Média · remonta com as taxas", 3.0, "taxas", "médio",
+     "Fora há 3 dias, usa as taxas ganhas como orçamento da perda: se cabe, remonta no centro (hoje ±{w}); se não, "
+     "vende no máximo 3% da moeda que sobrou e monta a faixa com o preço logo dentro."),
     ("cheia", "Faixa cheia", None, "nunca", "médio",
      "A faixa inteira: nunca sai, ganha bem menos por dólar e não precisa reposicionar."),
     ("segurar", "Segurar 50/50", None, "segurar", "médio",
@@ -573,6 +587,7 @@ class Conta:
         self.w = e.get("w")              # a largura usada na faixa de agora (pools novos)
         self.aero = float(e.get("aero", 0.0))  # AERO ganho e ainda não vendido
         self.pref = e.get("pref")        # medida em bitcoin: o preço do bitcoin quando a conta começou
+        self.orc = float(e.get("orc", 0.0))  # "taxas": o orçamento da perda (taxas desde a última remontagem, unidade da conta)
         self._aero_info = None
         self._gas = None
 
@@ -580,7 +595,8 @@ class Conta:
         return {"curva": self.curva.para_json(), "L": self.L, "sa": self.sa, "sb": self.sb, "fx": self.fx, "fy": self.fy,
                 "x": self.x, "y": self.y, "dep": self.dep, "montada": self.montada, "fora": self.fora, "t": self.t,
                 "marca": self.marca, "s": self.s, "acc": self.acc, "dia": self.dia, "avisoFora": self.aviso_fora,
-                "olhou": self.olhou, "reinvestiu": self.reinvestiu, "w": self.w, "aero": self.aero, "pref": self.pref}
+                "olhou": self.olhou, "reinvestiu": self.reinvestiu, "w": self.w, "aero": self.aero, "pref": self.pref,
+                **({"orc": self.orc} if self.regra == "taxas" else {})}
 
     def _ev(self, ev, t, tipo, texto):
         if ev is not None:
@@ -742,6 +758,68 @@ class Conta:
         self._ev(ev, t, "reequilibrou", f"Fora havia {ESPERA_DIAS['sobra']} dias: remontou sem vender, na faixa de "
                                         f"{self._txt(lo)} a {self._txt(hi)}, só com o que sobrou.")
 
+    def remontar_taxas(self, t, s, gas_wei, sigma=None, ev=None):
+        """"taxas": se a perda impermanente que remontar no centro realiza cabe no orçamento (as taxas desde a última
+        remontagem), remonta no centro; senão vende no máximo TAXAS_VENDA_MAX da moeda que sobrou e põe a faixa do mesmo
+        tamanho com o preço logo dentro (a parte vendida é a fração da outra moeda)."""
+        perda = max(0.0, -self.perda_imp(s))
+        if perda <= self.orc:
+            self.orc -= perda
+            self.reposicionar(t, s, gas_wei, sigma)
+            lo, hi = self.faixa_precos()
+            self._ev(ev, t, "reequilibrou", f"Fora havia {ESPERA_DIAS['taxas']} dias: a perda ({moeda_br(perda)}) cabia "
+                                            f"nas taxas ganhas; remontou no centro, de {self._txt(lo)} a {self._txt(hi)}.")
+            return
+        x, y = self.tokens(s)
+        u1 = self.u1(s)
+        P = preco_de(s)
+        c = self.par.custo
+        razao = self.sb / self.sa if self.sa > 0 else (1.05 ** 0.5) / (0.95 ** 0.5)
+        gas = self._gas_t1(gas_wei, s, t)
+        self.acc["pi"] += self.perda_imp(s)
+        f = TAXAS_VENDA_MAX
+        if s < self.sa:      # tudo na moeda 0: vende f dela pela moeda 1
+            X = x + self.fx - gas / P
+            if X <= 0:
+                return
+            vendido = X * f * P
+            Y = vendido * (1 - c) + self.fy
+            X *= 1 - f
+        else:                # tudo na moeda 1: vende f dela pela moeda 0
+            Y = y + self.fy - gas
+            if Y <= 0:
+                return
+            vendido = Y * f
+            X = vendido / P * (1 - c) + self.fx
+            Y *= 1 - f
+        alvo = Y / (X * P + Y)   # a parte da moeda 1 no valor
+        lo_, hi_ = s / razao, s  # sa entre s/razão (tudo moeda 1) e s (tudo moeda 0)
+        for _ in range(80):
+            sa = (lo_ + hi_) / 2
+            x1, y1 = quantias(1.0, s, sa, sa * razao)
+            parte = y1 / (x1 * P + y1)
+            if parte > alvo:
+                lo_ = sa
+            else:
+                hi_ = sa
+        self.sa = (lo_ + hi_) / 2
+        self.sb = self.sa * razao
+        x1, y1 = quantias(1.0, s, self.sa, self.sb)
+        self.L = min(X / x1 if x1 > 0 else float("inf"), Y / y1 if y1 > 0 else float("inf"))
+        self.fx = self.fy = 0.0
+        self.dep = list(quantias(self.L, s, self.sa, self.sb))
+        resto = (X * P + Y) - (self.dep[0] * P + self.dep[1])   # o que não coube (arredondamento): fica guardado
+        self.fy += max(0.0, resto)
+        self.curva.operou((gas + vendido * c) * u1, 1)
+        self.acc["gas"] += gas * u1
+        self.acc["repos"] += 1
+        self.acc["diaRepos"] += 1
+        self.fora = None
+        lo, hi = self.faixa_precos()
+        self._ev(ev, t, "reequilibrou", f"Fora havia {ESPERA_DIAS['taxas']} dias: a perda ({moeda_br(perda)}) passava das "
+                                        f"taxas ganhas ({moeda_br(self.orc)}); vendeu só {round(f * 100)}% e remontou de "
+                                        f"{self._txt(lo)} a {self._txt(hi)}, quase toda na moeda que sobrou.")
+
     def remontar_krystal(self, t, s, gas_wei, sigma=None):
         """O auto rebalance da Krystal: a taxa dela (KRYSTAL_REBAL da posição) sai das moedas antes de remontar."""
         x, y = self.tokens(s)
@@ -806,14 +884,16 @@ class Conta:
             elif t - self.fora >= espera:
                 if self.regra == "sobra":
                     self.remontar_sobra(t, s, gas_wei, ev)
-                elif not self.perto(s):
+                elif self.regra == "taxas" and not self.perto(s):
+                    self.remontar_taxas(t, s, gas_wei, sigma, ev)
+                elif self.regra != "taxas" and not self.perto(s):
                     self.reposicionar(t, s, gas_wei, sigma)
-        cada = self.opc.get("reinvDias", REINVESTIR_DIAS)
+        cada = self.opc.get("reinvDias", TAXAS_REINV_DIAS if self.regra == "taxas" else REINVESTIR_DIAS)
         if self.reinvestiu is None:
             self.reinvestiu = d
         elif cada and d - self.reinvestiu >= cada:
             if self.reinvestir(t, s, gas_wei):
-                self._ev(ev, t, "reequilibrou", f"Pôs de volta na posição as taxas da semana (até agora "
+                self._ev(ev, t, "reequilibrou", f"Pôs de volta na posição as taxas {'dos 15 dias' if self.regra == 'taxas' else 'da semana'} (até agora "
                                                 f"{moeda_br(self.acc['taxas'])} ganhos no total).")
             self.reinvestiu = d
 
@@ -874,6 +954,8 @@ class Conta:
                     self.fx += fx
                     self.fy += fy
                     self.acc["taxas"] += (fx * preco_de(s1) + fy) * self.u1(s1)
+                    if self.regra == "taxas":
+                        self.orc += (fx * preco_de(s1) + fy) * self.u1(s1)
             if self.dentro(s1):
                 self.fora = None
                 if self.aviso_fora:
