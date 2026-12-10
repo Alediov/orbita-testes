@@ -58,6 +58,10 @@ jobs:
         run: |
           if [ "${{ inputs.descobrir }}" = "sim" ]; then CADA=0; else CADA=7; fi
           python -I tools/ideias/descobrir.py --dados dados --cada "$CADA"
+      - name: Foto e números dos canais (1×/dia)
+        if: always()
+        continue-on-error: true
+        run: python -I tools/ideias/perfis.py --dados dados --cada 20
       - name: Guardar no ramo ideias
         if: always()
         env:

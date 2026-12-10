@@ -77,6 +77,11 @@ acabavam; aqui os executores padrão não têm limite.
   seguidos, os `dispensados`, quem não posta há 60 dias e quem não escreve em português (`idiomas`). Saída
   `sugestoes.json` no ramo `ideias`. Só sugere: Seguir/Dispensar é no app, que grava `config/ideias-canais.json`
   (o canal novo em `canais`, o dispensado em `dispensados`). Teste: `python3 tools/ideias/teste_descobrir.py`.
+- **Canais acompanhados com foto e números** (pedido do Alediov, 10/12/2026, aba Ideias do Órbita 2.0):
+  `tools/ideias/perfis.py`, passo do `ideias.yml` (1×/dia, `--cada 20` h): da página pública de cada canal a foto, a
+  descrição, inscritos e total de vídeos; do feed, visualizações e curtidas dos 15 últimos; do `indice.json`, o que a
+  antena achou. Grava `canais.json` no ramo `ideias` com histórico diário (crescimento em 30 dias). Sem chave.
+  Teste: `python3 tools/ideias/teste_perfis.py`.
 - **Revisão de 09/11/2026** (pedido do Alediov: "aprimorar cada um dos Testes"; olhando as rodadas reais de 03 a
   09/11): (1) **métricas comuns** em toda conta com série (`conta.metricas`, posto pelo `papel.py` em todas as formas e
   pelo `mercado.py` em cada conta do copy trading, que agora lê `tools/papel` no checkout): CDI no MESMO período,
