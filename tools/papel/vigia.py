@@ -22,6 +22,11 @@ LIMITES = {
 }
 APOSTAS_MAX = 80 * 60        # o papel só com as apostas: a cada hora
 PAPEL_MAX = 7 * HORA         # a rodada inteira do papel: a cada 6 h (pela hora dos cofres no ramo papel)
+# O resumo do app (10/12/2026): as rodadas que o próprio vigia dispara (as apostas de hora em hora) não acordam o
+# `workflow_run` do app.yml, e o agendamento de 3 em 3 h dele quase não roda; o app.json ficava horas atrás do papel
+# (em 10/12, das 10h às 12h47 UTC, nenhum resumo novo). Se o ramo papel ou o mercado mudou depois do último resumo
+# (com essa folga, para não disparar no meio de uma rodada que ainda vai acordar o app.yml), o vigia dispara o app.yml.
+APP_FOLGA = 10 * 60
 
 
 def gh(*args):
@@ -67,6 +72,21 @@ def agora_do_ramo(arquivo):
         return None
 
 
+def data_do_ramo(ramo):
+    """Quando o último commit do ramo foi feito (segundos)."""
+    x = gh("api", f"repos/{repo()}/commits/{ramo}", "--jq", ".commit.committer.date").strip()
+    return dt.datetime.fromisoformat(x.replace("Z", "+00:00")).timestamp()
+
+
+def resumo_atrasado(agora, xs, ramos):
+    """O app.yml deve rodar? `xs` = as últimas rodadas dele; `ramos` = [quando cada ramo de dados mudou]."""
+    if na_fila(xs):
+        return False
+    ult = max((t for t, _s in xs), default=0)
+    novo = max((t for t in ramos if t), default=0)
+    return novo > ult and agora - novo > APP_FOLGA
+
+
 def main():
     def log(x):
         print(x)
@@ -92,6 +112,18 @@ def main():
                 disparar("papel.yml", {"formas": "apostas"}, f"a última foi há {(agora - ult) / 60:.0f} min", log)
     except Exception as e:  # noqa: BLE001
         log(f"vigia: papel.yml: {e}")
+    try:
+        xs = ultimas("app.yml")
+        ramos = []
+        for r in ("papel", "mercado"):
+            try:
+                ramos.append(data_do_ramo(r))
+            except Exception as e:  # noqa: BLE001
+                log(f"vigia: ramo {r}: {e}")
+        if resumo_atrasado(agora, xs, ramos):
+            disparar("app.yml", {}, "o papel mudou depois do último resumo", log)
+    except Exception as e:  # noqa: BLE001
+        log(f"vigia: app.yml: {e}")
     return 0
 
 

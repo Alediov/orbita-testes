@@ -11,7 +11,8 @@ on:
       - "Testes de mercado (memecoins, observatório no papel)"
       - "Testes de mercado (Evolução, no papel)"
     types: [completed]
-  # se o GitHub pular o workflow_run, a cada 3 h basta
+  # se o GitHub pular o workflow_run, a cada 3 h basta; e o vigia (tools/papel/vigia.py) dispara este quando o papel
+  # ou o mercado mudou depois do último resumo (as rodadas que ele mesmo dispara não acordam o workflow_run; 10/12/2026)
   schedule:
     - cron: "41 */3 * * *"
   workflow_dispatch:
