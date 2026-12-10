@@ -219,10 +219,10 @@ class Falso:
             lado = (0 if m["o"] else 1) if certo else (1 if m["o"] else 0)
             p = self._p(m, t)
             p = p if lado == 0 else 1 - p
-            out.append({"proxyWallet": c["end"], "side": "BUY", "asset": m["toks"][lado], "conditionId": m["cond"],
+            out.append({"proxy_wallet": c["end"], "side": "BUY", "token_id": m["toks"][lado], "condition_id": m["cond"],
                         "size": round(r.uniform(80, 3000), 2), "price": round(p, 4), "timestamp": t // 1000,
-                        "title": m["q"], "outcome": "Yes" if lado == 0 else "No", "outcomeIndex": lado,
-                        "pseudonym": f"Apelido-{c['k']}", "transactionHash": "0x" + "ab" * 32})
+                        "title": m["q"], "outcome": "Yes" if lado == 0 else "No", "outcome_index": lado,
+                        "pseudonym": f"Apelido-{c['k']}", "transaction_hash": "0x" + "ab" * 32})
             if r.random() < 0.25 and t + 2 * HORA <= ag:
                 p2 = self._p(m, t + 2 * HORA)
                 out.append({**out[-1], "side": "SELL", "price": round(p2 if lado == 0 else 1 - p2, 4),
@@ -264,14 +264,14 @@ class Falso:
                 lado = (0 if m["o"] else 1) if r.random() < c["hab"] else (1 if m["o"] else 0)
                 p = self._p(m, t)
                 for _ in range(3):
-                    out.append({"proxyWallet": c["end"], "side": "BUY", "asset": m["toks"][lado], "conditionId": m["cond"],
+                    out.append({"proxy_wallet": c["end"], "side": "BUY", "token_id": m["toks"][lado], "condition_id": m["cond"],
                                 "size": round(r.uniform(100, 2000), 2), "price": round(p if lado == 0 else 1 - p, 4),
-                                "timestamp": t // 1000, "outcomeIndex": lado, "pseudonym": f"Apelido-{c['k']}"})
-            return out[:500]
+                                "timestamp": t // 1000, "outcome_index": lado, "pseudonym": f"Apelido-{c['k']}"})
+            return {"data": out[:500], "pagination": {"has_more": False}}  # como a v2 de verdade (snake_case, em data)
         if u.path == "/v2/trades":
             end = q["user"][0].lower()
             c = next((c for c in self._carteiras if c["end"] == end), None)
-            return self._trades(c) if c else []
+            return {"data": self._trades(c) if c else [], "pagination": {"has_more": False}}
         raise rede.Erro(f"Data API de mentira: {u.path}")
 
     def pmlb(self, caminho):
