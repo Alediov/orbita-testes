@@ -107,6 +107,8 @@ HIST_JEITOS = [
 PMDATA = "/v2"                # a Data API v1 foi aposentada (HTTP 410 com "migration": ".../v2/") na 2ª rodada real
 RANK_MERCADOS = 15            # mercados resolvidos na semana anterior lidos para montar o ranking
 RANK_MIN_NEGOCIOS = 3
+# A Data API v2 responde em snake_case (proxy_wallet, token_id, condition_id, outcome_index; conferido em 10/12/2026):
+# lendo só os nomes da v1, nenhuma carteira entrava no ranking e o "seguir" ficou parado de 09/11 a 10/12.
 
 CATEGORIAS = ["Esportes", "Política", "Cripto", "Economia", "Cultura", "Ciência e tecnologia", "Outros"]
 _PALAVRAS = [  # (categoria, palavras) na ordem de prioridade; casa palavra inteira, sem acento e sem maiúscula
@@ -856,12 +858,12 @@ def ranking(R, agora):
         for x in R.lista(t, "data", "trades"):
             if not isinstance(x, dict):
                 continue
-            end = str(x.get("proxyWallet") or x.get("user") or "").lower()
-            asset = str(x.get("asset") or x.get("asset_id") or "")
+            end = str(x.get("proxy_wallet") or x.get("proxyWallet") or x.get("user") or "").lower()
+            asset = str(x.get("token_id") or x.get("asset") or x.get("asset_id") or "")
             preco, tam = _f(x.get("price")), _f(x.get("size"), 0.0)
             if not re.fullmatch(r"0x[0-9a-f]{40}", end) or preco is None or not tam:
                 continue
-            k = mk["toks"].index(asset) if asset in mk["toks"] else _f(x.get("outcomeIndex"))
+            k = mk["toks"].index(asset) if asset in mk["toks"] else _f(x.get("outcome_index", x.get("outcomeIndex")))
             if k not in (0, 1, 0.0, 1.0):
                 continue
             paga = mk["resultado"] if int(k) == 0 else 1 - mk["resultado"]
@@ -1319,9 +1321,9 @@ def rodar(ctx):
         for t, x in trs:
             if copiadas >= SEG_MAX_RODADA or not R.tempo(60):
                 break
-            lado_txt, asset = str(x.get("side") or "").upper(), str(x.get("asset") or x.get("asset_id") or "")
+            lado_txt, asset = str(x.get("side") or "").upper(), str(x.get("token_id") or x.get("asset") or x.get("asset_id") or "")
             preco_c, tam = _f(x.get("price")), _f(x.get("size"), 0.0)
-            cond = str(x.get("conditionId") or x.get("market") or "")
+            cond = str(x.get("condition_id") or x.get("conditionId") or x.get("market") or "")
             if not asset:
                 seg["cursor"][end] = t
                 continue
