@@ -1,0 +1,80 @@
+{
+ "versao": 1,
+ "data": "2026-12-11",
+ "video": {
+  "id": "CyJp-Jzwn1E",
+  "publicado": "2026-12-10T21:00:01+00:00"
+ },
+ "palpites": [
+  {
+   "id": "CyJp-Jzwn1E-1",
+   "mandante": "Hamburgo",
+   "visitante": "Schalke 04",
+   "competicao": "Bundesliga",
+   "inicio": "2026-12-11",
+   "mercado": "btts",
+   "linha": null,
+   "selecao": "sim",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "CyJp-Jzwn1E-2",
+   "mandante": "Hamburgo",
+   "visitante": "Schalke 04",
+   "competicao": "Bundesliga",
+   "inicio": "2026-12-11",
+   "mercado": "dupla",
+   "linha": null,
+   "selecao": "1x",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "baixa"
+  },
+  {
+   "id": "CyJp-Jzwn1E-3",
+   "mandante": "Hamburgo",
+   "visitante": "Schalke 04",
+   "competicao": "Bundesliga",
+   "inicio": "2026-12-11",
+   "mercado": "ou",
+   "linha": 2.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  },
+  {
+   "id": "CyJp-Jzwn1E-4",
+   "mandante": "Elche",
+   "visitante": "Sevilla",
+   "competicao": "La Liga",
+   "inicio": "2026-12-11",
+   "mercado": "dnb",
+   "linha": null,
+   "selecao": "visitante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "CyJp-Jzwn1E-5",
+   "mandante": "Elche",
+   "visitante": "Sevilla",
+   "competicao": "La Liga",
+   "inicio": "2026-12-11",
+   "mercado": "btts",
+   "linha": null,
+   "selecao": "sim",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "baixa"
+  }
+ ]
+}
