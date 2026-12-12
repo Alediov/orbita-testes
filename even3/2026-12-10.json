@@ -1,0 +1,621 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-10",
+ "geradoEm": "2026-12-09T22:28:52+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 45,
+ "analisados": 45,
+ "eventos": [
+  {
+   "id": "e3-814108",
+   "nome": "3ª edição do Minicurso de Medicina Felina",
+   "resumo": "Cuidados práticos e suporte ao paciente felino: da clínica ao domicílio sob a ótica do baixo estresse",
+   "url": "https://www.even3.com.br/3medfelina-814108/",
+   "urlFinal": null,
+   "data": "2026-12-10",
+   "dataFim": "2026-12-11",
+   "inicio": "18:00",
+   "fim": "21:30",
+   "formato": "online",
+   "preco": "R$ 36,19 a R$ 62,59",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Estudante de Graduação",
+     "valor": "R$ 28,60",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante de Graduação",
+     "valor": "R$ 39,49",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante de Graduação",
+     "valor": "R$ 43,89",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 38,39",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 51,59",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 62,59",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Grupos de 3 - Estudantes e/ou Profissionais",
+     "valor": "R$ 27,40",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Grupos de 3 - Estudantes e/ou Profissionais",
+     "valor": "R$ 35,09",
+     "situacao": "encerrado"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "✔ Certificado de 12h",
+    "horas": 12
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-755708",
+   "nome": "VIII CONGRESSO INTERNACIONAL EM CIÊNCIAS DA SAÚDE ÚNICA",
+   "resumo": "A comissão organizadora do VIII Congresso Internacional em Ciências da Saúde Única (CICISU) torna públicas as informações referentes a este evento científico e de qualidade.",
+   "url": "https://www.even3.com.br/8CICISU-755708/",
+   "urlFinal": "https://www.even3.com.br/8cicisu-755708/",
+   "data": "2026-12-10",
+   "dataFim": "2026-12-12",
+   "inicio": "18:00",
+   "fim": "19:00",
+   "formato": "online",
+   "preco": "R$ 97,38 a R$ 106,48",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Estudante de graduação (Certificado do trabalho + certificado de participação +…",
+     "valor": "R$ 45,51",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante de graduação (Certificado do trabalho + certificado de participação +…",
+     "valor": "R$ 51,88",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante de graduação (Certificado do trabalho + certificado de participação +…",
+     "valor": "R$ 59,16",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante de graduação (Certificado do trabalho + certificado de participação +…",
+     "valor": "R$ 65,53",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante de graduação (Certificado do trabalho + certificado de participação +…",
+     "valor": "R$ 71,90",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante de graduação (Certificado do trabalho + certificado de participação +…",
+     "valor": "R$ 78,27",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante de graduação (Certificado do trabalho + certificado de participação +…",
+     "valor": "R$ 84,64",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante de graduação (Certificado do trabalho + certificado de participação +…",
+     "valor": "R$ 91,01",
+     "situacao": "encerrado"
+    }
+   ],
+   "plataforma": "WhatsApp",
+   "certificado": {
+    "trecho": "Estudante de graduação (Certificado do trabalho + certificado de participação + anais do eventos com ISBN e DOI)",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-812142",
+   "nome": "Palestra: exercício físico e o sistema imunológico",
+   "resumo": "O exercício físico vai muito além dos benefícios cardiovasculares e musculares: ele também desempenha um papel fundamental na regulação do sistema imunológico.",
+   "url": "https://www.even3.com.br/palestra-exercicio-fisico-e-o-sistema-imunologico-812142/",
+   "urlFinal": null,
+   "data": "2026-12-10",
+   "dataFim": null,
+   "inicio": "19:00",
+   "fim": "23:59",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Estudantes e profissionais da saúde - *Sem opção de certificado.",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Emissão de certificado",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-812790",
+   "nome": "WORKSHOP DE TECNOLOGIAS REGENERATIVAS | TERAPIAS PRÓ-OXIDATIVAS NO TRATAMENTO AVANÇADO DE FERIDAS",
+   "resumo": "WORKSHOP DE TECNOLOGIAS REGENERATIVAS | TERAPIAS PRÓ-OXIDATIVAS NO TRATAMENTO AVANÇADO DE FERIDAS",
+   "url": "https://www.even3.com.br/workshop-de-tecnologias-regenerativas-terapias-pro-oxidativas-no-tratamento-avancado-de-feridas-812790/",
+   "urlFinal": null,
+   "data": "2026-12-10",
+   "dataFim": null,
+   "inicio": "19:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "R$ 17,40",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Enfermeiro",
+     "valor": "R$ 17,40",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Acadêmico de Enfermagem",
+     "valor": "R$ 17,40",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "✉️ Certificado de Participação",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-812035",
+   "nome": "Ciclo de Palestras em Novas Tecnologias e Medicamentos: Peptídeos",
+   "resumo": "O Conselho Regional de Medicina do Paraná (CRM-PR), por meio do Projeto de Educação Médica Continuada e em parceria com a Comissão de Novas Tecnologias e Medicamentos do CRM-PR, promove o Ciclo de Palestras com o tema “Peptídeos”.",
+   "url": "https://www.even3.com.br/novas-tecnologias-e-medicamentos-812035/",
+   "urlFinal": null,
+   "data": "2026-12-10",
+   "dataFim": null,
+   "inicio": "19:30",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Médicos",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Estudante de medicina",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Autoridades de mesa e Palestrante",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Haverá emissão de certificado, conforme os critérios estabelecidos para o evento.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-814650",
+   "nome": "Inteligência Artificial, Segurança de Dados e Governança Digital: sua gestão está preparada para o futuro?",
+   "resumo": "Inteligência Artificial, Segurança de Dados e Governança Digital: sua gestão está preparada para o futuro?",
+   "url": "https://www.even3.com.br/inteligencia-artificial-seguranca-de-dados-e-governanca-digital-sua-gestao-esta-preparada-para-o-futuro-814650/",
+   "urlFinal": null,
+   "data": "2026-12-10",
+   "dataFim": null,
+   "inicio": "19:30",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Inscrição gratuita – Live com certificado",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Inscrição gratuita – Live com certificado",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-761317",
+   "nome": "II Congresso Acadêmico de Ciências da Saúde Online",
+   "resumo": "O Combo Acadêmico permite a participação como autor ou coautor em até 8 trabalhos científicos, entre artigos, capítulos de livro, resumos simples e expandidos.",
+   "url": "https://www.even3.com.br/ii-congresso-academico-de-ciencias-da-saude-online-761317/",
+   "urlFinal": null,
+   "data": "2026-12-10",
+   "dataFim": "2026-12-14",
+   "inicio": null,
+   "fim": null,
+   "formato": "online",
+   "preco": "R$ 27,00 a R$ 135,00",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "OUVINTE - COMBO ACADÊMICO| ATÉ 8 PUBLICAÇÕES (GRATIS) + 70 HORAS",
+     "valor": "R$ 41,39",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "OUVINTE - COMBO ACADÊMICO| ATÉ 8 PUBLICAÇÕES (GRATIS) + 70 HORAS",
+     "valor": "R$ 50,39",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "OUVINTE - COMBO ACADÊMICO| ATÉ 8 PUBLICAÇÕES (GRATIS) + 70 HORAS",
+     "valor": "R$ 45,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "OUVINTE - COMBO ACADÊMICO| ATÉ 8 PUBLICAÇÕES (GRATIS) + 70 HORAS",
+     "valor": "R$ 45,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "MONITORIA ACADÊMICA | 160 HORAS",
+     "valor": "R$ 90,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "COMISSÃO ORGANIZADORA EXTERNA | 160 HORAS",
+     "valor": "R$ 135,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "COMBO PROMOCAO.",
+     "valor": "R$ 40,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "VOLUNTARIADO ACADÊMICO | 160 HORAS",
+     "valor": "R$ 135,00",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Inclui inscrição no congresso, certificado de 70 horas e possibilidade de publicação em anais com ISBN, mediante aprovação dos trabalhos e cumprimento das normas do edital.",
+    "horas": 70
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": "fraco",
+    "motivos": [
+     "texto: “implantodontia” (implantodontia)"
+    ],
+    "porque": "uma menção só no texto: implantodontia"
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 226,
+  "inscrições fechadas": 23,
+  "sem certificado para o participante": 15
+ },
+ "foraLista": [
+  {
+   "nome": "SEMANA DA MUSICA - EDUCASOM",
+   "url": "https://www.even3.com.br/semana-da-musica-educasom-807953/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Faculdade",
+   "url": "https://www.even3.com.br/faculdade-807935/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "amigo secreto",
+   "url": "https://www.even3.com.br/amigo-secreto-808970/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Enpafic",
+   "url": "https://www.even3.com.br/enpafic-807959/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Programação de MAC em Simulação com IHM – Plataforma Sysmac Studio",
+   "url": "https://www.even3.com.br/programacao-de-mac-em-simulacao-com-ihm-plataforma-sysmac-studio-775818/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Suturando",
+   "url": "https://www.even3.com.br/suturando-807774/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Oficina de Contratos: da teoria à minuta",
+   "url": "https://www.even3.com.br/oficina-de-contratos-da-teoria-a-minuta-805032/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "even3",
+   "url": "https://www.even3.com.br/even3-808976/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Guia Digital Online",
+   "url": "https://www.even3.com.br/guia-digital-online-807592/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "GRUPO DE ESTUDOS NIETZSCHE",
+   "url": "https://www.even3.com.br/grupo-de-estudos-nietzsche-807858/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "XI Simpósio Nacional de Representações Sociais e Educação e VI Conferência Internacional de RS e Subjetividade",
+   "url": "https://www.even3.com.br/xi-simposio-nacional-de-representacoes-sociais-e-educacao-809483/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Seminário Ética, Instrumentalidade e Direitos Humanos (online)",
+   "url": "https://www.even3.com.br/seminario-etica-instrumentalidade-e-direitos-humanos-815884/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "TARE ou TEA: Discussão de casos clínicos",
+   "url": "https://www.even3.com.br/tare-ou-tea-discussao-de-casos-clinicos-812457/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Integração de Condutas no Manejo do Paciente com Câncer de Cabeça e Pescoço",
+   "url": "https://www.even3.com.br/integracao-de-condutas-no-manejo-do-paciente-com-cancer-de-cabeca-e-pescoco-813980/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "TRAUMA RAQUIMEDULAR",
+   "url": "https://www.even3.com.br/trauma-raquimedular-667290/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "5 EDIÇÃO PROFISSÃO MOTORISTA",
+   "url": "https://www.even3.com.br/5-edicao-profissao-motorista-807922/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Live - RecLab - UFRPE | LAEPCI - UFPB",
+   "url": "https://www.even3.com.br/live-reclab-ufrpe-laepci-ufpb-812866/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Webinário - Conselhos da Comunidade em Goiás: constituição, prestação de contas e boas práticas",
+   "url": "https://www.even3.com.br/webinario-de-qualificacao-dos-conselhos-da-comunidade-do-estado-de-goias-797508/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Abra e descubra",
+   "url": "https://www.even3.com.br/abra-e-descubra-808992/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "ORCID na prática: identidade acadêmica e conexão com o Lattes",
+   "url": "https://www.even3.com.br/orcid-na-pratica-identidade-academica-e-conexao-com-o-lattes-815439/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Certificado | Aula 9 Curso de Formação Política para Psicólogas",
+   "url": "https://www.even3.com.br/certificado-aula-9-curso-de-formacao-politica-para-psicologas-808982/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "TESTE",
+   "url": "https://www.even3.com.br/teste-807676/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Amigo secreto",
+   "url": "https://www.even3.com.br/amigo-secreto-807932/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "I CONGRESSO NACIONAL DE DERMATOLOGIA E ALERGOLOGIA VETERINÁRIA",
+   "url": "https://www.even3.com.br/i-congresso-nacional-de-dermatologia-e-alergologia-veterinaria-807850/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Laudo Audiológico",
+   "url": "https://www.even3.com.br/laudo-audiologico-744642/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Grupo de estudos + leitura | Sábado",
+   "url": "https://www.even3.com.br/grupo-de-estudos-leitura-sabado-809003/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Oficina gratuita de Como escrever análise, discussão e implicações sem ficar descritivo",
+   "url": "https://www.even3.com.br/oficina-gratuita-de-como-escrever-analise-discussao-e-implicacoes-sem-ficar-descritivo-807572/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "CAN YAMAN",
+   "url": "https://www.even3.com.br/can-yaman-807842/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Do 6x1 ao 5x2: como ajustar suas escalas na prática",
+   "url": "https://www.even3.com.br/do-6x1-ao-5x2-como-ajustar-suas-escalas-na-pratica-816504/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "II Semana de ATER",
+   "url": "https://www.even3.com.br/ii-semana-de-ater-804002/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "VIª JORNADA BÍBLICA ACADÊMICA INTERNACIONAL",
+   "url": "https://www.even3.com.br/vi-jornada-biblica-academica-internacional-796365/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "O Desafio das Pessoas PCDs no Mercado de Trabalho",
+   "url": "https://www.even3.com.br/o-desafio-das-pessoas-pcds-no-mercado-de-trabalho-816079/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "3º Simpósio de Gestão, Inovação e Empreendedorismo",
+   "url": "https://www.even3.com.br/3-simposio-de-gestao-inovacao-e-empreendedorismo-814089/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "teste transmissão",
+   "url": "https://www.even3.com.br/teste-transmissao-807939/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "IX Seminário de Boas Práticas de Ensino e Aprendizagem (SBPEA) da EEL-USP",
+   "url": "https://www.even3.com.br/sbpea2026-807039/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "O fim da escala 6x1: princípios, mudanças e efeitos da Emenda Constitucional 141/2026",
+   "url": "https://www.even3.com.br/o-fim-da-escala-6x1-principios-mudancas-e-efeitos-da-emenda-constitucional-1412026-807857/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "CONGRESSO NACIONAL DE MICROBIOLOGIA & BIOMEDICINA AVANÇADA",
+   "url": "https://www.even3.com.br/congresso-nacional-de-microbiologia-biomedicina-avancada-776362/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "KNOW-HOW: do reconhecimento jurídico à gestão estratégica na economia do conhecimento",
+   "url": "https://www.even3.com.br/know-how-do-reconhecimento-juridico-a-gestao-estrategica-na-economia-do-conhecimento-815120/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  }
+ ],
+ "totalDia": 271,
+ "modos": {
+  "off": 226,
+  "on": 45
+ },
+ "odontologia": 0,
+ "duracaoS": 65
+}

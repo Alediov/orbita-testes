@@ -1,0 +1,187 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-06",
+ "geradoEm": "2026-12-05T16:24:26+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 27,
+ "analisados": 27,
+ "eventos": [],
+ "descartados": {
+  "formato presencial": 136,
+  "inscrições fechadas": 22,
+  "sem certificado para o participante": 5
+ },
+ "foraLista": [
+  {
+   "nome": "IMERSAO PROFILÁTICA 2026",
+   "url": "https://www.even3.com.br/imersao-profilatica-2026-806584/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "teste1",
+   "url": "https://www.even3.com.br/teste1-806567/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "DESMITICANDO A INTERPRETAÇÃO DA GASOMETRIA ARTERIAL",
+   "url": "https://www.even3.com.br/desmiticando-a-interpretacao-da-gasometria-arterial-806817/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Ruta Estratégica hacia las Especialidades Clínicas en Chile",
+   "url": "https://www.even3.com.br/ruta-estrategica-hacia-las-especialidades-clinicas-en-chile-814896/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Grupo de Apoio Domingos 19h dezembro 2026",
+   "url": "https://www.even3.com.br/grupo-de-apoio-domingos-19h-dezembro-2026-814540/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "DFX Intelligence Spring 2026 - Demo Day",
+   "url": "https://www.even3.com.br/dfx-intelligence-spring-2026-demo-day-747955/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Dia D de Prevenção e Diagnóstico Precoce do Câncer de Boca",
+   "url": "https://www.even3.com.br/dia-d-de-prevencao-e-diagnostico-precoce-do-cancer-de-boca-806555/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "12ª Conferência Fonte da Centelha",
+   "url": "https://www.even3.com.br/12-conferencia-fonte-da-centelha-806905/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "3 jocc jogos oeste de capoeira",
+   "url": "https://www.even3.com.br/3-jocc-jogos-oeste-de-capoeira-806787/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Certificado | Psicologia, Educação e Marxismo",
+   "url": "https://www.even3.com.br/certificado-psicologia-educacao-e-marxismo-806781/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Certificado | Psicologia e Suicídio: Uma Perspectiva Crítica",
+   "url": "https://www.even3.com.br/certificado-psicologia-e-suicidio-uma-perspectiva-critica-806788/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Maratona tech",
+   "url": "https://www.even3.com.br/maratona-tech-806420/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Jeito de Viver",
+   "url": "https://www.even3.com.br/jeito-de-viver-806779/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "evento",
+   "url": "https://www.even3.com.br/evento-806522/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "12ª CONFERÊNCIA FONTE DA CENTELHA DO GET-Angola",
+   "url": "https://www.even3.com.br/12-conferencia-fonte-da-centelha-do-get-angola-806056/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "curso Tatuagem Basic",
+   "url": "https://www.even3.com.br/curso-tatuagem-basic-806507/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Zumbido em Evidência – Avanços e possibilidades na fisioterapia aplicada ao zumbido",
+   "url": "https://www.even3.com.br/zumbido-em-evidencia-avancos-e-possibilidades-na-fisioterapia-aplicada-ao-zumbido-806709/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Feridas na Atenção Básica: Reconhecer e Avaliar",
+   "url": "https://www.even3.com.br/feridas-na-atencao-basica-reconhecer-e-avaliar-806595/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Workshop ABRedes - Fortinet | Segurança para Redes Modernas",
+   "url": "https://www.even3.com.br/workshop-abredes-seguranca-para-redes-modernas-810482/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Atendimento de clientes com queixas sobre a segurança dos alimentos: como proceder?",
+   "url": "https://www.even3.com.br/atendimento-de-clientes-com-queixas-sobre-a-seguranca-dos-alimentos-como-proceder-801681/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Evento Teste API",
+   "url": "https://www.even3.com.br/evento-teste-api-806553/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Teste API 2",
+   "url": "https://www.even3.com.br/teste-api-2-806714/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "I Simpósio de Psicologia nos Cuidados Paliativos",
+   "url": "https://www.even3.com.br/i-simposio-de-psicologia-nos-cuidados-paliativos-798715/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Entendendo a Quimioterapia",
+   "url": "https://www.even3.com.br/entendendo-a-quimioterapia-806764/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Empreendedorismo",
+   "url": "https://www.even3.com.br/empreendedorismo-806828/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "PREPARA OAB",
+   "url": "https://www.even3.com.br/prepara-oab-806663/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Fortalezas del grupo de comunicación",
+   "url": "https://www.even3.com.br/fortalezas-del-grupo-de-comunicacion-806463/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  }
+ ],
+ "totalDia": 163,
+ "modos": {
+  "on": 27,
+  "off": 136
+ },
+ "odontologia": 0,
+ "duracaoS": 68
+}

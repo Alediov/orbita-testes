@@ -1,0 +1,429 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-02",
+ "geradoEm": "2026-12-01T22:26:04+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 42,
+ "analisados": 42,
+ "eventos": [
+  {
+   "id": "e3-779146",
+   "nome": "I Congresso Nacional de Educação e Cidadania",
+   "resumo": "O I Congresso Nacional de Educação e Cidadania – Diversidade, inclusão e equidade para uma sociedade mais justa será realizado totalmente online, de 02 a 04 de dezembro de 2026, reunindo pesquisadores, professores, estudantes, profissionais da educação e demais interessados em um espaço de diálogo,…",
+   "url": "https://www.even3.com.br/iconeci-779146/",
+   "urlFinal": null,
+   "data": "2026-12-02",
+   "dataFim": "2026-12-04",
+   "inicio": "18:00",
+   "fim": "23:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Estudante - SEM submissão de trabalho",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Professor - SEM submissão de trabalho",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Estudante / Professor - COM submissão de trabalho",
+     "valor": "R$ 27,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante / Professor - COM submissão de trabalho",
+     "valor": "R$ 36,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante / Professor - COM submissão de trabalho",
+     "valor": "R$ 45,00",
+     "situacao": "encerrado"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Certificado de Participação de 30 horas.",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-809218",
+   "nome": "Ciclo de Palestra em Endocrinologia e Metabologia: Diabetes Tipo 2: O Papel da Insulinização na era dos novos fármacos",
+   "resumo": "Ciclo de Palestra em Endocrinologia e Metabologia: Diabetes Tipo 2: O Papel da Insulinização na era dos novos fármacos",
+   "url": "https://www.even3.com.br/diabetes-tipo2-809218/",
+   "urlFinal": null,
+   "data": "2026-12-02",
+   "dataFim": null,
+   "inicio": "19:30",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Autoridade de mesa e Palestrante",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Médicos e Estudantes de Medicina",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Haverá emissão de certificado, desde que cumpridos os pré-requisitos.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-814838",
+   "nome": "Quando a morte salva vidas: Morte encefálica, evolução do conceito de morte e transplante de órgãos",
+   "resumo": "Quando a morte salva vidas: Morte encefálica, evolução do conceito de morte e transplante de órgãos",
+   "url": "https://www.even3.com.br/morte-encefalica-814838/",
+   "urlFinal": null,
+   "data": "2026-12-02",
+   "dataFim": null,
+   "inicio": "19:30",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Médicos e Estudantes de Medicina",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Autoridades de Mesa e Palestrantes",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Público geral",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Haverá emissão de certificado, conforme os critérios estabelecidos para o evento.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-798878",
+   "nome": "ACUNATURES UNILOGOS: 4º Simpósio Internacional de Naturopatia e Acupuntura da Unilogos",
+   "resumo": "ACUNATURES UNILOGOS: 4º Simpósio Internacional de Naturopatia e Acupuntura da Unilogos",
+   "url": "https://www.even3.com.br/acunaturesunilogos2026-798878/",
+   "urlFinal": null,
+   "data": "2026-12-02",
+   "dataFim": "2026-12-04",
+   "inicio": "20:00",
+   "fim": "23:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "INSCRIÇÃO ÚNICA",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "YouTube",
+   "certificado": {
+    "trecho": "🎓 Inscrição e certificado gratuitos, conforme o regulamento do evento",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 224,
+  "sem certificado para o participante": 21,
+  "inscrições fechadas": 17
+ },
+ "foraLista": [
+  {
+   "nome": "7º ENCONTRO CATARINENSE MULTIPROFISSIONAL EM QUEIMADURAS",
+   "url": "https://www.even3.com.br/7-encontro-catarinense-multiprofissional-em-queimaduras-c0af3954-1d99-479c-a211-6bf977353d0b-803774/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "II ensinar Libras, aprender com LIBRAS",
+   "url": "https://www.even3.com.br/ii-ensinar-libras-aprender-com-libras-804908/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "II Congresso Nacional do Sus 360°",
+   "url": "https://www.even3.com.br/iisus360-794732/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "1º Seminário Nacional de História Publica Digital -UFS",
+   "url": "https://www.even3.com.br/1-seminario-nacional-de-historia-publica-digital-ufs-770557/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "XV SIMPÓSIO DE BIOTECNOLOGIA AMBIENTAL",
+   "url": "https://www.even3.com.br/xv-simposio-de-biotecnologia-ambiental-801131/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "IV Colóquio Internacional da Rede de Pesquisa \"Rede de Pesquisa História do Catolicismo no Mundo Contemporâneo\"",
+   "url": "https://www.even3.com.br/iv-coloqui-internacional-da-rede-de-pesquisa-historia-e-catolicismo-no-mundo-contemporaneo-781486/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "3º Fórum de Mobilidade da Região dos Lagos",
+   "url": "https://www.even3.com.br/3-forum-de-mobilidade-da-regiao-dos-lagos-810002/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Aniversário da Ana Laura",
+   "url": "https://www.even3.com.br/aniversario-da-ana-laura-804986/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Como criar projetos acadêmicos?",
+   "url": "https://www.even3.com.br/como-criar-projetos-academicos-804854/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Josiele Ferreira Martins",
+   "url": "https://www.even3.com.br/josiele-ferreira-martins-804845/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "II Simpósio de Entomologia da Bahia",
+   "url": "https://www.even3.com.br/ii-simposio-de-entomologia-da-bahia-753856/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Aula Aberta com Luna Azevedo - Exames Bioquímicos na prática clínica",
+   "url": "https://www.even3.com.br/aula-aberta-com-luna-azevedo-exames-bioquimicos-na-pratica-clinica-814120/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Live Cátedra Bíblica PUC-Rio Dezembro 2026",
+   "url": "https://www.even3.com.br/live-catedra-biblica-puc-rio-dezembro-2026-812869/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Pix premiado",
+   "url": "https://www.even3.com.br/pix-premiado-804964/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Parada Pedagógica - Formação Pedagógica para Docentes do Curso da Área de Engenharias",
+   "url": "https://www.even3.com.br/parada-pedagogica-formacao-pedagogica-para-docentes-do-curso-da-area-de-engenharias-807335/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Entre Territórios e Saberes: construindo redes para além das fronteiras.",
+   "url": "https://www.even3.com.br/entre-territorios-e-saberes-construindo-redes-para-alem-das-fronteiras-811933/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Oficina de Portfólio - PETDesign",
+   "url": "https://www.even3.com.br/oficina-de-portfolio-petdesign-813633/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "ConBRepro e CIGELUBRA 2026",
+   "url": "https://www.even3.com.br/conbrepro-cigelubra-2026-721151/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Mistura Cariri: Conversando sobre Interculturalidade",
+   "url": "https://www.even3.com.br/mistura-cariri-conversando-sobre-interculturalidade-814172/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Software ACE 4 e Programação V+ para os Robôs Fixos",
+   "url": "https://www.even3.com.br/software-ace-4-e-programacao-v-para-os-robos-fixos-704213/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Tire seu livro da gaveta",
+   "url": "https://www.even3.com.br/tire-seu-livro-da-gaveta-798869/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "campeonato de vôlei",
+   "url": "https://www.even3.com.br/campeonato-de-volei-804936/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "XV Workshop do GEAAC",
+   "url": "https://www.even3.com.br/xv-workshop-do-geaac-812113/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Capacitação de Mpox",
+   "url": "https://www.even3.com.br/capacitacao-de-mpox-814116/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Aula Aberta - Diagnóstico por Imagem no Trauma Torácico: TC e RM",
+   "url": "https://www.even3.com.br/aula-aberta-diagnostico-por-imagem-no-trauma-toracico-tc-e-rm-812132/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "XXI Jornada Científica CEDSA",
+   "url": "https://www.even3.com.br/xxi-jornada-cientifica-cedsa-787652/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "XVIII CASI",
+   "url": "https://www.even3.com.br/18casi-738082/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Como criar uma empresa de Noticias do zero",
+   "url": "https://www.even3.com.br/como-criar-uma-empresa-de-noticias-do-zero-804925/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "V Encontro Integrado de Trabalhos Acadêmicos em Andamento e V Seminário de Egressos do Programa de Pós-Graduação em Ling",
+   "url": "https://www.even3.com.br/v-encontro-integrado-de-trabalhos-academicos-em-andamento-806034/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Inteligência Emocional",
+   "url": "https://www.even3.com.br/inteligencia-emocional-804866/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Programa Conexão Saúde",
+   "url": "https://www.even3.com.br/programa-conexao-saude-804893/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "MENTORIA DE MULHERES TRIUNFANTES",
+   "url": "https://www.even3.com.br/mentoria-de-mulheres-triunfantes-804898/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "X Fórum de Desenvolvimento de Leopoldina e Região",
+   "url": "https://www.even3.com.br/x-forum-de-desenvolvimento-de-leopoldina-e-regiao-813273/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "A Pesquisa na Carreira em Saúde: Da Graduação à Pós-Graduação e à Prática Baseada em Evidências",
+   "url": "https://www.even3.com.br/pesquisa-na-saude-fvs/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "A Pesquisa na Carreira em Saúde: Da Graduação à Pós-Graduação e à Prática Baseada em Evidências",
+   "url": "https://www.even3.com.br/pesquisa-na-saude/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "LIVE Prestação de Contas FEAS 2024",
+   "url": "https://www.even3.com.br/feas0212-814129/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "FÓRUNS - I SEMINÁRIO DE HISTÓRIA PÚBLICA DIGITAL",
+   "url": "https://www.even3.com.br/FORUNS2026-814867/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Edital de Apoio à Publicação 2026",
+   "url": "https://www.even3.com.br/editaldeapoio2026/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  }
+ ],
+ "totalDia": 266,
+ "modos": {
+  "off": 224,
+  "on": 42
+ },
+ "odontologia": 0,
+ "duracaoS": 122
+}

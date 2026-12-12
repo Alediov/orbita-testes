@@ -1,0 +1,800 @@
+===== 2026-12-12T00:32:52+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-12 (agora em Brasília: 2026-12-11 21:32)
+[   0.8s] sitemap: 4945 eventos futuros
+[   0.8s] índice: 4945 no sitemap, 4795 já conhecidas, 1129 para ler
+[  27.0s] índice: 1129 lidas, 0 erros
+[  27.2s] 2026-12-12: 223 eventos começam no dia (modos {'off': 192, 'on': 31}); sem data no índice: 4
+[  27.2s] abrindo 31 páginas online do dia
+[  48.0s] · Chá revelação — fora: inscrições fechadas (ingressos: não disponível)
+[  48.0s] · 1° Encontro de Formação Crítica em Psicologia | Não Existe Neutralidad — fora: sem certificado para o participante
+[  48.0s] · Desafios Frente ao Desmame Ventilatório na Ventilação Mecânica Prolong — fora: inscrições fechadas (ingressos: em breve)
+[  48.0s] · Oficina Técnica para Médicos Veterinários Habilitados no PNCEBT — fora: inscrições fechadas (ingressos: encerrado)
+[  48.0s] · Encontro com Deus Mulheres virtuosas — fora: inscrições fechadas (ingressos: não disponível)
+[  48.0s] ✓ CONBRASIS – Congresso Brasileiro de Ciências da Saúde. — None–19:00 · R$ 27,00 · None · cert None
+[  48.0s] · Desafios Frente ao Desmame Ventilatório na Ventilação Mecânica Prolong — fora: inscrições fechadas (ingressos: encerrado)
+[  48.0s] · VI CONGRESSO LUSO-BRASILEIRO DE ATENÇÃO INTEGRAL À SAÚDE (ON-LINE) [odonto fraco] — fora: inscrições fechadas (ingressos: encerrado)
+[  48.0s] · Reuniões OEs — fora: inscrições fechadas (ingressos: não disponível)
+[  48.0s] · Aniversário — fora: inscrições fechadas (ingressos: não disponível)
+[  48.0s] · IIP | Encontro de Cartéis — fora: sem certificado para o participante
+[  48.0s] · Mastercard Renova — fora: inscrições fechadas (ingressos: em breve)
+[  48.0s] · Transtorno Borderline - Estratégias Terapêuticas — fora: sem certificado para o participante
+[  48.0s] · III Encontro Internacional do Empodera Mulher — fora: sem certificado para o participante
+[  48.0s] · NOÇÕES DE VIGILÂNCIA SANITÁRIA — fora: sem certificado para o participante
+[  48.0s] · A Clínica do Luto - Fundamentos e caminhos para o cuidado psicológico  — fora: inscrições fechadas (ingressos: encerrado)
+[  48.0s] · CapacitAIChE UERJ - Segurança de Processos — fora: inscrições fechadas (ingressos: encerrado)
+[  48.0s] · CARTAS E OUTRAS HISTÓRIAS: arquivo, cultura escrita e memória migratór [odonto fraco] — fora: sem certificado para o participante
+[  48.0s] · Hippocurso de Ecologia II Edição — fora: sem certificado para o participante
+[  48.0s] · DOMINE - escalas e contratos de trabalho em 2026 — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  48.0s] · GASOMETRIA ARTERIAL NA PRÁTICA CLÍNICA — fora: inscrições fechadas (ingressos: encerrado)
+[  48.0s] · Organização Senec — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  48.0s] · Criando pontes com meu adolescente — fora: inscrições fechadas (ingressos: encerrado)
+[  48.0s] · I Seminário de Arte, Cultura, Tecnologia e Inovação na Produção de Eve — fora: inscrições fechadas (ingressos: encerrado)
+[  48.0s] · CONGRESSO LUZ CONSCIÊNCIA — fora: sem certificado para o participante
+[  48.0s] · MÓDULO 1 — Fundamentos da Visão e Introdução à Estimulação Visual na T — fora: inscrições fechadas (ingressos: encerrado)
+[  48.1s] · I CONFIRES - Congresso de Fisioterapia Intensiva, Respiratória e Cardi — fora: sem certificado para o participante
+[  48.1s] · Avanços e possibilidades na fisioterapia aplicada ao zumbido — fora: inscrições fechadas (ingressos: encerrado)
+[  48.1s] · Portal Energético Prana - 12/12 — fora: inscrições fechadas (ingressos: encerrado)
+[  48.1s] · Saúde Talk — fora: inscrições fechadas (ingressos: encerrado)
+[  48.1s] · Entre Artigos e Palavras - Descomplicando a Escrita Acadêmica — fora: sem certificado para o participante
+[  48.1s] fim: 1 eventos aceitos (0 de Odontologia) de 31 online no dia; descartados {'formato presencial': 192, 'inscrições fechadas': 20, 'sem certificado para o participante': 10}; erro: None
+[  48.1s] apaguei 2026-11-26.json (mais de 14 dias)
+
+===== 2026-12-11T00:14:24+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-11 (agora em Brasília: 2026-12-10 21:13)
+[   4.0s] sitemap: 5083 eventos futuros
+[   4.0s] índice: 5083 no sitemap, 4916 já conhecidas, 1499 para ler
+[   4.7s]   erro em https://www.even3.com.br/pg20271-816973/: HTTP Error 404: Not Found
+[   9.3s]   erro em https://www.even3.com.br/entre-amigas-de-novo-its-cool-2-edicao-1312-814402/: HTTP Error 404: Not Found
+[  46.1s] índice: 1497 lidas, 2 erros
+[  46.1s] 2026-12-11: 207 eventos começam no dia (modos {'off': 175, 'on': 32}); sem data no índice: 6
+[  46.1s] abrindo 32 páginas online do dia
+[  70.3s] · Cuidados Interdisciplinar na Primeira Infância — fora: sem certificado para o participante
+[  70.3s] · Collab — fora: sem certificado para o participante
+[  70.3s] · Sorteio de uma bike — fora: inscrições fechadas (ingressos: não disponível)
+[  70.3s] · 1o Encontro Multidisciplinar de Pesquisa Científica — fora: inscrições fechadas (ingressos: encerrado)
+[  70.3s] ✓ 5º Congresso Nacional Online de Fisioterapia Hospitalar - V CONAFIH — 14:00–23:00 · R$ 126,00 a R$ 252,00 · None · cert 60
+[  70.3s] · Mudanças Climáticas e seus Impactos na Saúde Humana. — fora: sem certificado para o participante
+[  70.3s] · Convite de natal — fora: inscrições fechadas (ingressos: não disponível)
+[  70.3s] · Saneamento Seguro — fora: inscrições fechadas (ingressos: não disponível)
+[  70.3s] · I Congresso Internacional de Educação Inclusiva e Diversidade Humana ( — fora: sem certificado para o participante
+[  70.3s] · A IA no Mercado de Trabalho — fora: sem certificado para o participante
+[  70.3s] · REUNIAO 1 — fora: inscrições fechadas (ingressos: não disponível)
+[  70.3s] · MVP no Mobile Legends Bang Bang — fora: inscrições fechadas (ingressos: não disponível)
+[  70.3s] · Direitos Humanos — fora: inscrições fechadas (ingressos: não disponível)
+[  70.4s] · Pre- inscricao — fora: inscrições fechadas (ingressos: não disponível)
+[  70.4s] · Criminologia & direito penal — fora: inscrições fechadas (ingressos: em breve)
+[  70.4s] · . . . . — fora: sem certificado para o participante
+[  70.4s] · Workshop Mediação na Prática Jurídica — fora: inscrições fechadas (ingressos: não disponível)
+[  70.4s] · Paciente não é conteúdo: direitos do paciente, redes sociais, prontuár — fora: inscrições fechadas (ingressos: em breve)
+[  70.4s] · Cuidados Paliativos Domiciliares: Levando o cuidado para dentro de cas — fora: sem certificado para o participante
+[  70.4s] · Seminários de Pesquisa CMU: História e Memória - CMU 40 ANOS X — fora: sem certificado para o participante
+[  70.4s] · V Jornada Acadêmica de Psicologia: Psicologia do Envelhecimento — um o — fora: inscrições fechadas (ingressos: não disponível)
+[  70.4s] ✓ A Operação da Ausência Negra na História do Brasil, escrita no IHGB (1 — 19:00–09:00 · R$ 45,00 · Even3 (área do participante) · cert None
+[  70.4s] · Tese de Investimento para Acumular Ativos Financeiros — fora: inscrições fechadas (ingressos: em breve)
+[  70.4s] ✓ Oficinas Rota: Meu currículo em português — 19:00–20:00 · Gratuito · YouTube · cert 30
+[  70.4s] · Sorteio Natal e Ano Novo — fora: inscrições fechadas (ingressos: em breve)
+[  70.4s] · Workshop — fora: inscrições fechadas (ingressos: não disponível)
+[  70.4s] · Mesa redonda interdisciplinar DTM e Bruxismo [ODONTO] — fora: sem certificado para o participante
+[  70.4s] · II NATIONAL EMI WEBINAR: English as a Medium of Instruction in Higher  — fora: sem certificado para o participante
+[  70.4s] · V Jornada Acadêmica de Psicologia: Psicologia do Envelhecimento — um o — fora: inscrições fechadas (ingressos: não disponível)
+[  70.4s] · 1ªJornada de Iniciação Científica do INCT-Antirracismo — fora: sem certificado para o participante
+[  70.4s] · Curso Interpretação de Desenhos Infantis — fora: inscrições fechadas (ingressos: em breve)
+[  70.4s] · Conecta Rio Saúde — fora: sem certificado para o participante
+[  70.4s] fim: 3 eventos aceitos (0 de Odontologia) de 32 online no dia; descartados {'formato presencial': 175, 'sem certificado para o participante': 12, 'inscrições fechadas': 17}; erro: None
+[  70.4s] apaguei 2026-11-25.json (mais de 14 dias)
+
+===== 2026-12-09T22:29:57+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-10 (agora em Brasília: 2026-12-09 19:28)
+[   4.1s] sitemap: 5187 eventos futuros
+[   4.1s] índice: 5187 no sitemap, 5187 já conhecidas, 693 para ler
+[  10.4s]   erro em https://www.even3.com.br/cimc-congresso-internacional-multidisciplinar-de-cirurgia-756340/: HTTP Error 404: Not Found
+[  13.9s]   erro em https://www.even3.com.br/capacita-fames-violencia-sexual-contra-criancas-e-adolescentes-815669/: HTTP Error 404: Not Found
+[  28.6s]   erro em https://www.even3.com.br/cidades-possiveis-816789/: HTTP Error 404: Not Found
+[  29.3s]   erro em https://www.even3.com.br/evento-demo-juliana-even3-490393/: HTTP Error 500: Internal Server Error
+[  29.3s] índice: 689 lidas, 4 erros
+[  29.4s] 2026-12-10: 271 eventos começam no dia (modos {'off': 226, 'on': 45}); sem data no índice: 8
+[  29.4s] abrindo 45 páginas online do dia
+[  65.2s] · SEMANA DA MUSICA - EDUCASOM — fora: inscrições fechadas (ingressos: encerrado)
+[  65.2s] · Faculdade — fora: inscrições fechadas (ingressos: não disponível)
+[  65.2s] ✓ Palestra: exercício físico e o sistema imunológico — 19:00–23:59 · Gratuito · None · cert None
+[  65.2s] ✓ 3ª edição do Minicurso de Medicina Felina — 18:00–21:30 · R$ 36,19 a R$ 62,59 · None · cert 12
+[  65.2s] · amigo secreto — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  65.2s] · Enpafic — fora: inscrições fechadas (ingressos: não disponível)
+[  65.2s] · Programação de MAC em Simulação com IHM – Plataforma Sysmac Studio — fora: sem certificado para o participante
+[  65.2s] · Suturando — fora: inscrições fechadas (ingressos: não disponível)
+[  65.2s] · Oficina de Contratos: da teoria à minuta — fora: inscrições fechadas (ingressos: encerrado)
+[  65.3s] · even3 — fora: inscrições fechadas (ingressos: não disponível)
+[  65.3s] · Guia Digital Online — fora: sem certificado para o participante
+[  65.3s] ✓ II Congresso Acadêmico de Ciências da Saúde Online [odonto fraco] — None–None · R$ 27,00 a R$ 135,00 · None · cert 70
+[  65.3s] · GRUPO DE ESTUDOS NIETZSCHE — fora: sem certificado para o participante
+[  65.3s] · XI Simpósio Nacional de Representações Sociais e Educação e VI Conferê — fora: sem certificado para o participante
+[  65.3s] · Seminário Ética, Instrumentalidade e Direitos Humanos (online) — fora: sem certificado para o participante
+[  65.3s] · TARE ou TEA: Discussão de casos clínicos — fora: inscrições fechadas (ingressos: encerrado)
+[  65.3s] · Integração de Condutas no Manejo do Paciente com Câncer de Cabeça e Pe — fora: sem certificado para o participante
+[  65.3s] · TRAUMA RAQUIMEDULAR — fora: inscrições fechadas (ingressos: encerrado)
+[  65.3s] · 5 EDIÇÃO PROFISSÃO MOTORISTA — fora: inscrições fechadas (ingressos: não disponível)
+[  65.3s] · Live - RecLab - UFRPE | LAEPCI - UFPB — fora: sem certificado para o participante
+[  65.3s] · Webinário - Conselhos da Comunidade em Goiás: constituição, prestação  — fora: sem certificado para o participante
+[  65.3s] · Abra e descubra — fora: inscrições fechadas (ingressos: não disponível)
+[  65.3s] · ORCID na prática: identidade acadêmica e conexão com o Lattes — fora: sem certificado para o participante
+[  65.3s] · Certificado | Aula 9 Curso de Formação Política para Psicólogas — fora: inscrições fechadas (ingressos: encerrado)
+[  65.3s] · TESTE — fora: inscrições fechadas (ingressos: encerrado)
+[  65.3s] ✓ Inteligência Artificial, Segurança de Dados e Governança Digital: sua  — 19:30–21:00 · Gratuito · None · cert None
+[  65.3s] ✓ Ciclo de Palestras em Novas Tecnologias e Medicamentos: Peptídeos — 19:30–21:00 · Gratuito · None · cert None
+[  65.3s] ✓ VIII CONGRESSO INTERNACIONAL EM CIÊNCIAS DA SAÚDE ÚNICA — 18:00–19:00 · R$ 97,38 a R$ 106,48 · WhatsApp · cert None
+[  65.3s] · Amigo secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  65.3s] · I CONGRESSO NACIONAL DE DERMATOLOGIA E ALERGOLOGIA VETERINÁRIA — fora: inscrições fechadas (ingressos: não disponível)
+[  65.3s] · Laudo Audiológico — fora: inscrições fechadas (ingressos: encerrado)
+[  65.3s] · Grupo de estudos + leitura | Sábado — fora: inscrições fechadas (ingressos: não disponível)
+[  65.3s] · Oficina gratuita de Como escrever análise, discussão e implicações sem — fora: inscrições fechadas (ingressos: encerrado)
+[  65.3s] · CAN YAMAN — fora: inscrições fechadas (ingressos: não disponível)
+[  65.3s] · Do 6x1 ao 5x2: como ajustar suas escalas na prática — fora: sem certificado para o participante
+[  65.3s] ✓ WORKSHOP DE TECNOLOGIAS REGENERATIVAS | TERAPIAS PRÓ-OXIDATIVAS NO TRA — 19:00–21:00 · R$ 17,40 · None · cert None
+[  65.4s] · II Semana de ATER — fora: sem certificado para o participante
+[  65.4s] · VIª JORNADA BÍBLICA ACADÊMICA INTERNACIONAL — fora: sem certificado para o participante
+[  65.4s] · O Desafio das Pessoas PCDs no Mercado de Trabalho — fora: inscrições fechadas (ingressos: em breve)
+[  65.4s] · 3º Simpósio de Gestão, Inovação e Empreendedorismo — fora: sem certificado para o participante
+[  65.4s] · teste transmissão — fora: inscrições fechadas (ingressos: encerrado)
+[  65.4s] · IX Seminário de Boas Práticas de Ensino e Aprendizagem (SBPEA) da EEL- — fora: sem certificado para o participante
+[  65.4s] · O fim da escala 6x1: princípios, mudanças e efeitos da Emenda Constitu — fora: inscrições fechadas (ingressos: encerrado)
+[  65.4s] · CONGRESSO NACIONAL DE MICROBIOLOGIA & BIOMEDICINA AVANÇADA — fora: sem certificado para o participante
+[  65.4s] · KNOW-HOW: do reconhecimento jurídico à gestão estratégica na economia  — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  65.4s] fim: 7 eventos aceitos (0 de Odontologia) de 45 online no dia; descartados {'formato presencial': 226, 'inscrições fechadas': 23, 'sem certificado para o participante': 15}; erro: None
+
+===== 2026-12-09T21:38:26+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-10 (agora em Brasília: 2026-12-09 18:37)
+[   0.8s] sitemap: 5187 eventos futuros
+[   0.8s] índice: 5187 no sitemap, 5002 já conhecidas, 1203 para ler
+[   3.3s]   erro em https://www.even3.com.br/cidades-possiveis-816789/: HTTP Error 404: Not Found
+[  12.6s]   erro em https://www.even3.com.br/cimc-congresso-internacional-multidisciplinar-de-cirurgia-756340/: HTTP Error 404: Not Found
+[  15.5s]   erro em https://www.even3.com.br/capacita-fames-violencia-sexual-contra-criancas-e-adolescentes-815669/: HTTP Error 404: Not Found
+[  43.3s]   erro em https://www.even3.com.br/evento-demo-juliana-even3-490393/: HTTP Error 500: Internal Server Error
+[  43.4s] índice: 1199 lidas, 4 erros
+[  43.4s] 2026-12-10: 271 eventos começam no dia (modos {'off': 226, 'on': 45}); sem data no índice: 8
+[  43.4s] abrindo 45 páginas online do dia
+[  80.0s] · SEMANA DA MUSICA - EDUCASOM — fora: inscrições fechadas (ingressos: encerrado)
+[  80.0s] · Faculdade — fora: inscrições fechadas (ingressos: não disponível)
+[  80.0s] ✓ Palestra: exercício físico e o sistema imunológico — 19:00–23:59 · Gratuito · None · cert None
+[  80.0s] ✓ 3ª edição do Minicurso de Medicina Felina — 18:00–21:30 · R$ 36,19 a R$ 62,59 · None · cert 12
+[  80.0s] · amigo secreto — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  80.0s] · Enpafic — fora: inscrições fechadas (ingressos: não disponível)
+[  80.0s] · Programação de MAC em Simulação com IHM – Plataforma Sysmac Studio — fora: sem certificado para o participante
+[  80.0s] · Suturando — fora: inscrições fechadas (ingressos: não disponível)
+[  80.0s] · Oficina de Contratos: da teoria à minuta — fora: inscrições fechadas (ingressos: encerrado)
+[  80.0s] · even3 — fora: inscrições fechadas (ingressos: não disponível)
+[  80.0s] · Guia Digital Online — fora: sem certificado para o participante
+[  80.0s] ✓ II Congresso Acadêmico de Ciências da Saúde Online [odonto fraco] — None–None · R$ 27,00 a R$ 135,00 · None · cert 70
+[  80.0s] · GRUPO DE ESTUDOS NIETZSCHE — fora: sem certificado para o participante
+[  80.0s] · XI Simpósio Nacional de Representações Sociais e Educação e VI Conferê — fora: sem certificado para o participante
+[  80.0s] · Seminário Ética, Instrumentalidade e Direitos Humanos (online) — fora: sem certificado para o participante
+[  80.0s] · TARE ou TEA: Discussão de casos clínicos — fora: inscrições fechadas (ingressos: encerrado)
+[  80.0s] · Integração de Condutas no Manejo do Paciente com Câncer de Cabeça e Pe — fora: sem certificado para o participante
+[  80.0s] · TRAUMA RAQUIMEDULAR — fora: inscrições fechadas (ingressos: encerrado)
+[  80.0s] · 5 EDIÇÃO PROFISSÃO MOTORISTA — fora: inscrições fechadas (ingressos: não disponível)
+[  80.0s] · Live - RecLab - UFRPE | LAEPCI - UFPB — fora: sem certificado para o participante
+[  80.0s] · Webinário - Conselhos da Comunidade em Goiás: constituição, prestação  — fora: sem certificado para o participante
+[  80.0s] · Abra e descubra — fora: inscrições fechadas (ingressos: não disponível)
+[  80.0s] · ORCID na prática: identidade acadêmica e conexão com o Lattes — fora: sem certificado para o participante
+[  80.0s] · Certificado | Aula 9 Curso de Formação Política para Psicólogas — fora: inscrições fechadas (ingressos: encerrado)
+[  80.0s] · TESTE — fora: inscrições fechadas (ingressos: encerrado)
+[  80.0s] ✓ Inteligência Artificial, Segurança de Dados e Governança Digital: sua  — 19:30–21:00 · Gratuito · None · cert None
+[  80.0s] ✓ Ciclo de Palestras em Novas Tecnologias e Medicamentos: Peptídeos — 19:30–21:00 · Gratuito · None · cert None
+[  80.1s] ✓ VIII CONGRESSO INTERNACIONAL EM CIÊNCIAS DA SAÚDE ÚNICA — 18:00–19:00 · R$ 97,38 a R$ 106,48 · WhatsApp · cert None
+[  80.1s] · Amigo secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  80.1s] · I CONGRESSO NACIONAL DE DERMATOLOGIA E ALERGOLOGIA VETERINÁRIA — fora: inscrições fechadas (ingressos: não disponível)
+[  80.1s] · Laudo Audiológico — fora: inscrições fechadas (ingressos: encerrado)
+[  80.1s] · Grupo de estudos + leitura | Sábado — fora: inscrições fechadas (ingressos: não disponível)
+[  80.1s] · Oficina gratuita de Como escrever análise, discussão e implicações sem — fora: inscrições fechadas (ingressos: encerrado)
+[  80.1s] · CAN YAMAN — fora: inscrições fechadas (ingressos: não disponível)
+[  80.1s] · Do 6x1 ao 5x2: como ajustar suas escalas na prática — fora: sem certificado para o participante
+[  80.1s] ✓ WORKSHOP DE TECNOLOGIAS REGENERATIVAS | TERAPIAS PRÓ-OXIDATIVAS NO TRA — 19:00–21:00 · R$ 17,40 · None · cert None
+[  80.1s] · II Semana de ATER — fora: sem certificado para o participante
+[  80.1s] · VIª JORNADA BÍBLICA ACADÊMICA INTERNACIONAL — fora: sem certificado para o participante
+[  80.1s] · O Desafio das Pessoas PCDs no Mercado de Trabalho — fora: inscrições fechadas (ingressos: em breve)
+[  80.1s] · 3º Simpósio de Gestão, Inovação e Empreendedorismo — fora: sem certificado para o participante
+[  80.1s] · teste transmissão — fora: inscrições fechadas (ingressos: encerrado)
+[  80.1s] · IX Seminário de Boas Práticas de Ensino e Aprendizagem (SBPEA) da EEL- — fora: sem certificado para o participante
+[  80.1s] · O fim da escala 6x1: princípios, mudanças e efeitos da Emenda Constitu — fora: inscrições fechadas (ingressos: encerrado)
+[  80.1s] · CONGRESSO NACIONAL DE MICROBIOLOGIA & BIOMEDICINA AVANÇADA — fora: sem certificado para o participante
+[  80.1s] · KNOW-HOW: do reconhecimento jurídico à gestão estratégica na economia  — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  80.1s] fim: 7 eventos aceitos (0 de Odontologia) de 45 online no dia; descartados {'formato presencial': 226, 'inscrições fechadas': 23, 'sem certificado para o participante': 15}; erro: None
+[  80.1s] apaguei 2026-11-24.json (mais de 14 dias)
+
+===== 2026-12-08T19:35:35+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-09 (agora em Brasília: 2026-12-08 16:33)
+[   0.8s] sitemap: 5121 eventos futuros
+[   0.8s] índice: 5121 no sitemap, 4920 já conhecidas, 2122 para ler
+[   4.8s]   erro em https://www.even3.com.br/retiro-de-carnaval-2027-816315/: HTTP Error 404: Not Found
+[  60.3s]   erro em https://www.even3.com.br/evento-demo-juliana-even3-490393/: HTTP Error 500: Internal Server Error
+[  75.4s] índice: 2120 lidas, 2 erros
+[  75.5s] 2026-12-09: 259 eventos começam no dia (modos {'off': 211, 'on': 48}); sem data no índice: 8
+[  75.5s] abrindo 48 páginas online do dia
+[ 108.7s] · VIII Encontro das Secretarias e Auxiliares Institucionais do IFPA — fora: inscrições fechadas (ingressos: encerrado)
+[ 108.7s] · COOTAGRO – Programa de Capacitação e Desenvolvimento dos Cooperados. — fora: inscrições fechadas (ingressos: não disponível)
+[ 108.7s] · Método canva lucrativo — fora: inscrições fechadas (ingressos: não disponível)
+[ 108.7s] · fiscalizar é legal — fora: inscrições fechadas (ingressos: não disponível)
+[ 108.7s] ✓ Introdução ao Materialismo Histórico-Dialético — 09:00–12:00 · Gratuito (há ingressos pagos) · None · cert 12
+[ 108.7s] · Curso de violão — fora: inscrições fechadas (ingressos: não disponível)
+[ 108.7s] · Palestra Hands of Justice: Comunicação Preventiva — fora: inscrições fechadas (ingressos: encerrado)
+[ 108.7s] · IV Simpósio de Gestão e Avaliação de Políticas Públicas em Educação Pr — fora: inscrições fechadas (ingressos: encerrado)
+[ 108.7s] · Reunião do Conselho Municipal da Pessoa Idosa — fora: inscrições fechadas (ingressos: não disponível)
+[ 108.7s] · Teste — fora: inscrições fechadas (ingressos: não disponível)
+[ 108.7s] · VII GEPPFOR - Mulheres na Ciência — fora: inscrições fechadas (ingressos: encerrado)
+[ 108.7s] · Aula aberta NEXOS: Como criar o seu Currículo Lattes [odonto fraco] — fora: inscrições fechadas (ingressos: encerrado)
+[ 108.7s] · TRATAMENTO DE FERIDAS — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 108.8s] ✓ IV Simpósio Brasileiro de Águas Urbanas — None–None · Gratuito · YouTube, Even3 (área do participante) · cert 30
+[ 108.8s] · Educação Inclusiva — fora: inscrições fechadas (ingressos: não disponível)
+[ 108.8s] · Fármacogenética e Farmacogênomica — fora: inscrições fechadas (ingressos: encerrado)
+[ 108.8s] · Webinários IFPE 2026 - Educação e Direitos Humanos — fora: inscrições fechadas (ingressos: em breve)
+[ 108.8s] · A utilização da inteligência Artificial na Agricultura — fora: inscrições fechadas (ingressos: encerrado)
+[ 108.8s] · Cortes de suíno — fora: inscrições fechadas (ingressos: não disponível)
+[ 108.8s] · Elaboração de Inventário de Gases de Efeito Estufa (GEE) — fora: inscrições fechadas (ingressos: não disponível)
+[ 108.8s] · Aprimoramento — fora: sem certificado para o participante
+[ 108.8s] · IV Seminário Internacional de Educação, Empreendedorismo e Gestão de P — fora: sem certificado para o participante
+[ 108.8s] · III ExporPIBID e o Seminid 2026 — fora: sem certificado para o participante
+[ 108.8s] · Programação de IHM da família NB — fora: sem certificado para o participante
+[ 108.8s] · Reforma Tributária no Mercado de Arte: impactos nas operações de galer — fora: inscrições fechadas (ingressos: encerrado)
+[ 108.8s] · Infantário: Um portal para o fantástico universo da Literatura infanto — fora: inscrições fechadas (ingressos: não disponível)
+[ 108.8s] · Rede Samaúma - Roda de Conversa — fora: inscrições fechadas (ingressos: encerrado)
+[ 108.8s] ✓ Imersão — Do Prompt ao Agente de IA — 15:00–17:30 · R$ 25,11 a R$ 89,01 · Zoom · cert 4
+[ 108.8s] · Curso URÂNIA - Horários Escolares — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 108.8s] · III SIMPÓSIO DE LINGUÍSTICA ANTROPOLÓGICA DO PPGA - Vozes da / na Amaz — fora: sem certificado para o participante
+[ 108.9s] · Thesis Pitch 2026 — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 108.9s] · Anatomia Humana — fora: inscrições fechadas (ingressos: não disponível)
+[ 108.9s] ✓ 3º Congresso Brasileiro Online das Especialidades de Fisioterapia em T — 19:00–23:00 · R$ 207,90 a R$ 328,90 · None · cert 40
+[ 108.9s] · VII Fórum de Escolas de Minas Gerais — fora: sem certificado para o participante
+[ 108.9s] ✓ IV Congresso Nacional de Citologia, Genética e Biologia Molecular On-l — 14:00–22:00 · R$ 45,00 a R$ 63,00 · YouTube, Zoom, WhatsApp · cert 30
+[ 108.9s] ✓ I Congresso Nacional de Odontologia e Integração de Saberes [ODONTO] — 18:00–23:00 · R$ 17,50 a R$ 45,00 · None · cert 30
+[ 108.9s] · PRÉ VENDA DE AGENDAS APP SINDICATO 2027 — fora: inscrições fechadas (ingressos: não disponível)
+[ 108.9s] · IV Congresso Nacional de Microbiologia, Micologia e Parasitologia On-l — fora: sem certificado para o participante
+[ 108.9s] · INSCRIÇÃO PARA STAFF DO BAR DO CARLINHOS. — fora: inscrições fechadas (ingressos: não disponível)
+[ 108.9s] · VI Encontro de Estágio Supervisionado do Curso de Licenciatura em Quím — fora: sem certificado para o participante
+[ 108.9s] ✓ Imersão Pré-Temporada no Futebol: da reapresentação à estreia — 19:00–22:00 · R$ 69,30 · None · cert 3
+[ 108.9s] · Rede Samaúma - Roda de Conversa — fora: inscrições fechadas (ingressos: em breve)
+[ 109.0s] · I ENCONTRO INTERNACIONAL DE FILOSOFIAS AFRICANAS EM REDE DA UNEB — fora: sem certificado para o participante
+[ 109.0s] ✓ I CICLO DE PALESTRAS EM FONOAUDIOLOGIA DA UNIFATECIE CIPFONOUNI — 08:00–23:59 · Gratuito · Even3 (área do participante) · cert None
+[ 109.0s] · Workshop Transformando Ciência em Negócios — fora: sem certificado para o participante
+[ 109.0s] ✓ Seminário Neurodesign I — 08:45–15:00 · Gratuito · None · cert None
+[ 109.0s] · XVI Seminário da Consciência Negra do NEABI-IFMA: Memória, Reparação e — fora: sem certificado para o participante
+[ 109.0s] ✓ Faturando com Agentes de IA — 08:00–17:00 · R$ 1.529,00 · None · cert None
+[ 109.0s] fim: 10 eventos aceitos (1 de Odontologia) de 48 online no dia; descartados {'formato presencial': 211, 'inscrições fechadas': 27, 'sem certificado para o participante': 11}; erro: None
+[ 109.0s] apaguei 2026-11-23.json (mais de 14 dias)
+
+===== 2026-12-07T20:49:02+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-08 (agora em Brasília: 2026-12-07 17:48)
+[   0.9s] sitemap: 5068 eventos futuros
+[   0.9s] índice: 5068 no sitemap, 4968 já conhecidas, 972 para ler
+[   1.4s]   erro em https://www.even3.com.br/congresso-nacional-de-historia-social-poderes-resistencias-e-narrativas-812789/: HTTP Error 404: Not Found
+[  13.1s]   erro em https://www.even3.com.br/ceic-prudente-797845/: HTTP Error 404: Not Found
+[  28.1s]   erro em https://www.even3.com.br/evento-demo-juliana-even3-490393/: HTTP Error 500: Internal Server Error
+[  30.9s] índice: 969 lidas, 3 erros
+[  30.9s] 2026-12-08: 104 eventos começam no dia (modos {'off': 83, 'on': 21}); sem data no índice: 8
+[  30.9s] abrindo 21 páginas online do dia
+[  46.7s] · Simpósio Acadêmico de Otorrinolaringologia — fora: inscrições fechadas (ingressos: não disponível)
+[  46.7s] · Izar't — fora: inscrições fechadas (ingressos: não disponível)
+[  46.7s] · Your Geek Squad subscription Auto Payment of $499. 99 has been success — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  46.7s] ✓ Doença e Subjetividade: um olhar para a corporeidade — 19:30–22:00 · R$ 33,30 a R$ 78,30 · Google Meet, Even3 (área do participante) · cert 20
+[  46.7s] ✓ Programa de Difusão Científica — 20:30–21:30 · Gratuito · None · cert None
+[  46.7s] ✓ Paternidade Adotiva 08/12/26 — 20:00–22:00 · Gratuito · Zoom · cert None
+[  46.7s] · Oficina de Avaliação do 5º Ciclo do Projeto Cuidar em Redes Potiguar/P — fora: sem certificado para o participante
+[  46.7s] · Formação continuada — fora: inscrições fechadas (ingressos: não disponível)
+[  46.7s] · veterinaria palestra — fora: inscrições fechadas (ingressos: não disponível)
+[  46.7s] · A Profecia Autônoma no Antigo Testamento — fora: inscrições fechadas (ingressos: não disponível)
+[  46.7s] · Como Preparar os Líderes e Colaboradores para a Acreditação em Saúde — fora: sem certificado para o participante
+[  46.7s] · O Estudo de caso e os Planos de Atendimento Especializados de acordo c — fora: sem certificado para o participante
+[  46.7s] · Francisco maquenga Antonio — fora: inscrições fechadas (ingressos: não disponível)
+[  46.7s] ✓ Ciclo de Palestras em Obstetrícia e Ginecologia: Endometriose novos de — 19:30–21:00 · Gratuito · None · cert None
+[  46.7s] · I Escola Nacional dos Direitos Humanos — fora: sem certificado para o participante
+[  46.7s] · Conecta CREA — fora: sem certificado para o participante
+[  46.7s] · Curso limpeza de pele — fora: inscrições fechadas (ingressos: em breve)
+[  46.7s] · Minicurso de Integração de Dados Geoquímicos e Geofísicos para Análise — fora: inscrições fechadas (ingressos: encerrado)
+[  46.7s] · Feridas e Curativos: Fundamentos da Avaliação e do Cuidado — fora: inscrições fechadas (ingressos: não disponível)
+[  46.7s] · IX Seminário Práticas Socioculturais e Discurso: Estudos do Discurso n — fora: sem certificado para o participante
+[  46.7s] ✓ I Congresso de Nacional de Ecologia, Conservação e Sustentabilidade Am — 08:00–22:00 · R$ 22,50 a R$ 89,91 · YouTube, Zoom · cert 40
+[  46.7s] fim: 5 eventos aceitos (0 de Odontologia) de 21 online no dia; descartados {'formato presencial': 83, 'inscrições fechadas': 10, 'sem certificado para o participante': 6}; erro: None
+[  46.7s] apaguei 2026-11-22.json (mais de 14 dias)
+
+===== 2026-12-06T16:25:28+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-07 (agora em Brasília: 2026-12-06 13:24)
+[   4.7s] sitemap: 5137 eventos futuros
+[   4.7s] índice: 5137 no sitemap, 5053 já conhecidas, 782 para ler
+[  31.8s]   erro em https://www.even3.com.br/evento-demo-juliana-even3-490393/: HTTP Error 500: Internal Server Error
+[  33.8s] índice: 781 lidas, 1 erros
+[  33.8s] 2026-12-07: 138 eventos começam no dia (modos {'off': 95, 'on': 43}); sem data no índice: 7
+[  33.8s] abrindo 43 páginas online do dia
+[  57.8s] · I CONGRESSO NACIONAL DE DERMATOLOGIA E ALERGOLOGIA VETERINÁRIA — fora: sem certificado para o participante
+[  57.8s] · Educação — fora: inscrições fechadas (ingressos: não disponível)
+[  57.8s] · O telefone que não toca: como construir uma empresa que funciona sem v — fora: sem certificado para o participante
+[  57.8s] · África — fora: inscrições fechadas (ingressos: não disponível)
+[  57.8s] ✓ I Simpósio de Zoologia: Explorando a Diversidade Animal — 19:00–None · R$ 22,50 · Google Meet · cert None
+[  57.8s] · Teste — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  57.8s] · FILHOS DO SERTÃO 2027 — fora: inscrições fechadas (ingressos: não disponível)
+[  57.8s] · ME ELIJO — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  57.8s] · Oficina de Avaliação do 5º Ciclo do Projeto Cuidar em Redes Potiguar/P — fora: sem certificado para o participante
+[  57.8s] ✓ Curso de Elaboração de Projetos de Mestrado e Doutorado - TURMA DE DEZ — 19:00–22:00 · R$ 132,00 · Zoom · cert 3
+[  57.8s] · WEBINAR | Venenos Neurotóxicos em Víboras — fora: inscrições fechadas (ingressos: encerrado)
+[  57.8s] · VI CONEC - Congresso Nacional de Educação na Contemporaneidade — fora: sem certificado para o participante
+[  57.9s] ✓ Python para Pesquisadores: Análise e Visualização de Dados Científicos — 19:00–21:00 · Gratuito (há ingressos pagos) · None · cert 6
+[  57.9s] · Oficina de Avaliação do 5º Ciclo do Projeto Cuidar em Redes Potiguar/P — fora: sem certificado para o participante
+[  57.9s] · Webinar: Doenças Transmitidas pela Água — fora: sem certificado para o participante
+[  57.9s] ✓ Grupos de Estudo — 18:00–20:00 · R$ 13,40 a R$ 32,31 · None · cert 20
+[  57.9s] · Oficina Enfermagem Forense na Prática: reconhecer a violência, acolher — fora: sem certificado para o participante
+[  57.9s] ✓ Ciclo de Palestras em Medicina do Tráfego: Interfaces entre a medicina — 19:30–21:00 · Gratuito · Even3 (área do participante) · cert None
+[  57.9s] · Papo de quarta 4a. edição. Quem tem direito à cidade? — fora: sem certificado para o participante
+[  57.9s] ✓ Workshop de Modelagem de Nicho Ecológico: Aplicações em Paleontologia — 18:00–21:00 · R$ 33,00 a R$ 38,50 · None · cert None
+[  57.9s] · Reunião dezembro 2026 — fora: inscrições fechadas (ingressos: encerrado)
+[  57.9s] · Férias com Histórias em Inglês — fora: sem certificado para o participante
+[  57.9s] · Curso Assistente Técnico Judicial — fora: inscrições fechadas (ingressos: encerrado)
+[  57.9s] · Certificado Assinantes | Psicologia, Educação e Marxismo — fora: inscrições fechadas (ingressos: encerrado)
+[  57.9s] · Programação de CLP em Simulação com IHM – Plataforma CX-One — fora: sem certificado para o participante
+[  57.9s] · Redes Sociais e a construção do Self na adolescência — fora: inscrições fechadas (ingressos: encerrado)
+[  57.9s] · Grupo de Apoio Segunda 19h - Dezembro — fora: sem certificado para o participante
+[  57.9s] · Semana de Direitos Humanos – ICIS — fora: sem certificado para o participante
+[  57.9s] · DESTRAVE E SEJA PROTAGONISTA DO SEU NEGÓCIO — fora: sem certificado para o participante
+[  57.9s] ✓ Reforma Tributária no Protheus: o que muda em 01/01/2027 e o que preci — 14:00–15:00 · Gratuito · None · cert None
+[  57.9s] ✓ 1º Congresso Brasileiro Online das Especialidades de Fisioterapia Resp — 19:00–22:30 · R$ 130,90 a R$ 218,90 · None · cert 40
+[  57.9s] · Congresso de urgência e emergência — fora: inscrições fechadas (ingressos: não disponível)
+[  57.9s] · DEZEMBRO ACADÊMICO — fora: sem certificado para o participante
+[  57.9s] · TECNOCIÊNCIA SITUADA | REALIZAÇÕES nos ENCONTROS DO TATÁ — fora: sem certificado para o participante
+[  57.9s] · O Mapa da Assessoria Completa — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  57.9s] · Como elaborar Plano de Classificação e Tabela de Temporalidade e Desti — fora: sem certificado para o participante
+[  57.9s] · O JOGO POR TRAS DO JOGO - DA INICIAÇÃO A FORMAÇÃO — fora: sem certificado para o participante
+[  57.9s] · Webnário sobre Estudos Metodológicos — fora: sem certificado para o participante
+[  57.9s] · XV SEMINÁRIO DE ATUALIZAÇÃO EM HIV/AIDS — fora: sem certificado para o participante
+[  57.9s] ✓ II Congresso Nacional de Ciências Agrárias — 19:00–22:00 · R$ 40,50 a R$ 58,50 · YouTube, Zoom, Even3 (área do participante), WhatsApp · cert 30
+[  58.0s] · Semana dos Profissionais Auxiliares e Técnicos em Saúde Bucal do CRO-M [ODONTO] — fora: sem certificado para o participante
+[  58.0s] · II Semana de Nefrointensivismo em Pequenos Animais — fora: sem certificado para o participante
+[  58.0s] · II Semana de Nefrointensivismo em Pequenos Animais — fora: inscrições fechadas (ingressos: encerrado)
+[  58.0s] fim: 9 eventos aceitos (0 de Odontologia) de 43 online no dia; descartados {'formato presencial': 95, 'sem certificado para o participante': 21, 'inscrições fechadas': 13}; erro: None
+[  58.0s] apaguei 2026-11-21.json (mais de 14 dias)
+
+===== 2026-12-05T16:25:33+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-06 (agora em Brasília: 2026-12-05 13:24)
+[   4.2s] sitemap: 5333 eventos futuros
+[   4.2s] índice: 5333 no sitemap, 5183 já conhecidas, 1246 para ler
+[  41.6s]   erro em https://www.even3.com.br/evento-demo-juliana-even3-490393/: HTTP Error 500: Internal Server Error
+[  49.6s] índice: 1245 lidas, 1 erros
+[  49.6s] 2026-12-06: 163 eventos começam no dia (modos {'on': 27, 'off': 136}); sem data no índice: 7
+[  49.6s] abrindo 27 páginas online do dia
+[  67.7s] · IMERSAO PROFILÁTICA 2026 — fora: inscrições fechadas (ingressos: não disponível)
+[  67.7s] · teste1 — fora: inscrições fechadas (ingressos: não disponível)
+[  67.7s] · DESMITICANDO A INTERPRETAÇÃO DA GASOMETRIA ARTERIAL — fora: inscrições fechadas (ingressos: não disponível)
+[  67.7s] · Ruta Estratégica hacia las Especialidades Clínicas en Chile — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  67.7s] · Grupo de Apoio Domingos 19h dezembro 2026 — fora: sem certificado para o participante
+[  67.7s] · DFX Intelligence Spring 2026 - Demo Day — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  67.7s] · Dia D de Prevenção e Diagnóstico Precoce do Câncer de Boca — fora: inscrições fechadas (ingressos: encerrado)
+[  67.7s] · 12ª Conferência Fonte da Centelha — fora: inscrições fechadas (ingressos: encerrado)
+[  67.7s] · 3 jocc jogos oeste de capoeira — fora: inscrições fechadas (ingressos: não disponível)
+[  67.7s] · Certificado | Psicologia, Educação e Marxismo — fora: inscrições fechadas (ingressos: encerrado)
+[  67.7s] · Certificado | Psicologia e Suicídio: Uma Perspectiva Crítica — fora: inscrições fechadas (ingressos: encerrado)
+[  67.7s] · Maratona tech — fora: inscrições fechadas (ingressos: não disponível)
+[  67.7s] · Jeito de Viver — fora: inscrições fechadas (ingressos: não disponível)
+[  67.7s] · evento — fora: inscrições fechadas (ingressos: não disponível)
+[  67.8s] · 12ª CONFERÊNCIA FONTE DA CENTELHA DO GET-Angola — fora: inscrições fechadas (ingressos: encerrado)
+[  67.8s] · curso Tatuagem Basic — fora: sem certificado para o participante
+[  67.8s] · Zumbido em Evidência – Avanços e possibilidades na fisioterapia aplica [odonto fraco] — fora: inscrições fechadas (ingressos: encerrado)
+[  67.8s] · Feridas na Atenção Básica: Reconhecer e Avaliar — fora: inscrições fechadas (ingressos: encerrado)
+[  67.8s] · Workshop ABRedes - Fortinet | Segurança para Redes Modernas — fora: sem certificado para o participante
+[  67.8s] · Atendimento de clientes com queixas sobre a segurança dos alimentos: c — fora: inscrições fechadas (ingressos: encerrado)
+[  67.8s] · Evento Teste API — fora: sem certificado para o participante
+[  67.8s] · Teste API 2 — fora: sem certificado para o participante
+[  67.8s] · I Simpósio de Psicologia nos Cuidados Paliativos — fora: inscrições fechadas (ingressos: encerrado)
+[  67.8s] · Entendendo a Quimioterapia — fora: inscrições fechadas (ingressos: não disponível)
+[  67.8s] · Empreendedorismo — fora: inscrições fechadas (ingressos: não disponível)
+[  67.8s] · PREPARA OAB — fora: inscrições fechadas (ingressos: encerrado)
+[  67.8s] · Fortalezas del grupo de comunicación — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  67.8s] fim: 0 eventos aceitos (0 de Odontologia) de 27 online no dia; descartados {'formato presencial': 136, 'inscrições fechadas': 22, 'sem certificado para o participante': 5}; erro: None
+[  67.8s] apaguei 2026-11-20.json (mais de 14 dias)
+
+===== 2026-12-04T15:59:39+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-05 (agora em Brasília: 2026-12-04 12:58)
+[   4.0s] sitemap: 5458 eventos futuros
+[   4.0s] índice: 5458 no sitemap, 5458 já conhecidas, 566 para ler
+[  23.6s]   erro em https://www.even3.com.br/evento-demo-juliana-even3-490393/: HTTP Error 500: Internal Server Error
+[  23.6s] índice: 565 lidas, 1 erros
+[  23.6s] 2026-12-05: 273 eventos começam no dia (modos {'off': 236, 'on': 37}); sem data no índice: 7
+[  23.6s] abrindo 37 páginas online do dia
+[  52.0s] · IV Jornada On-line - Prática baseada em pesquisa em OPC: Rigor científ — fora: sem certificado para o participante
+[  52.0s] · SIMTO - Simpósio Nacional de Terapia Ocupacional — fora: inscrições fechadas (ingressos: encerrado)
+[  52.0s] · Reunião do Grupo de Pesquisa Reconhecimento e Garantia dos Direitos da — fora: inscrições fechadas (ingressos: encerrado)
+[  52.0s] · Reconhecer o caminho — fora: inscrições fechadas (ingressos: não disponível)
+[  52.0s] · Conferência de Residências de Medicina de Família e Comunidade do Esta — fora: inscrições fechadas (ingressos: encerrado)
+[  52.0s] · I Fórum Científico Internacional FEBRAFISIO — fora: sem certificado para o participante
+[  52.0s] · AGENDA MÊS DE NOVEMBRO — fora: inscrições fechadas (ingressos: não disponível)
+[  52.0s] · Assembleia Geral Híbrida – SinproSP — fora: sem certificado para o participante
+[  52.0s] · formação de facilitadores de Jogo de pintar _ turma 35 — fora: sem certificado para o participante
+[  52.0s] · Clube Flores no Asfalto: Eu que Nunca Conheci os Homens - Novembro/202 — fora: sem certificado para o participante
+[  52.0s] · HJDJYDFFYU — fora: inscrições fechadas (ingressos: não disponível)
+[  52.0s] · A3-Solução de Problemas Aplicado ao Gerenciamento de Riscos Ocupaciona — fora: sem certificado para o participante
+[  52.0s] · Desafio Impulso 2026 — fora: inscrições fechadas (ingressos: encerrado)
+[  52.0s] · Sexologia em Diálogo Perspectivas desde la obra Atención Sexológica de — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  52.0s] · CURSO DE TREINAMENTO - Como acessar e analisar os Microdados do Censo  — fora: sem certificado para o participante
+[  52.0s] · SUMMIT-2026 — fora: inscrições fechadas (ingressos: encerrado)
+[  52.1s] · Gabriel correa simchen — fora: inscrições fechadas (ingressos: não disponível)
+[  52.1s] · PRETTY G! RL TOUR — fora: inscrições fechadas (ingressos: em breve)
+[  52.1s] · Farmacologia Básica Aplicada a Fisioterapia — fora: inscrições fechadas (ingressos: encerrado)
+[  52.1s] · MAPFRE SEMANA1 Novembro — fora: inscrições fechadas (ingressos: não disponível)
+[  52.1s] · WEBINÁRIO PARA RESPONSÁVEIS TÉCNICOS DE FRIGORÍFICOS REGISTRADOS NO SI — fora: inscrições fechadas (ingressos: encerrado)
+[  52.1s] · Desfibrilador Philips — fora: sem certificado para o participante
+[  52.1s] · Clintech — fora: inscrições fechadas (ingressos: não disponível)
+[  52.1s] · 9ª Turma do Curso de Extensão do GEPSS — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  52.1s] · Boi de Paneiro 2027 — fora: inscrições fechadas (ingressos: não disponível)
+[  52.1s] · Mentoria para educadores pais e professores — fora: inscrições fechadas (ingressos: não disponível)
+[  52.1s] · Webinário - Comportamento Alimentar e Análogos de GLP-1: Abordagem Nut — fora: inscrições fechadas (ingressos: encerrado)
+[  52.1s] · Curso Livre | Introdução à Psicologia Latino Americana — fora: sem certificado para o participante
+[  52.1s] · Minicurso - Desvendando o Teste Pfister — fora: inscrições fechadas (ingressos: encerrado)
+[  52.1s] ✓ I CONAFROEDU – Congresso Nacional de Africanidades na Educação 2026 — 08:00–None · R$ 54,00 a R$ 67,50 · None · cert None
+[  52.1s] · VI TURMA: Curso de Metodologia Cientifica para Escrita e Submissão em  — fora: inscrições fechadas (ingressos: encerrado)
+[  52.1s] · Formação Mensal de POED - Outubro — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  52.1s] · 1º Encontro Acadêmico em Psicologia e Políticas Públicas da Saúde: cui — fora: inscrições fechadas (ingressos: encerrado)
+[  52.1s] · Batidores da Podução Cultural: do planejamento ao palco! — fora: sem certificado para o participante
+[  52.1s] · Avaliação Multidimensional da Pessoa Idosa utilizando o IVCF-20 — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  52.1s] · 7º Encontro Temático Suleando Winnicott: "Winnicott, branquitude e rac — fora: sem certificado para o participante
+[  52.1s] · Aulão Preparatório para Prova de Especialista do Coffito — fora: sem certificado para o participante
+[  52.1s] fim: 1 eventos aceitos (0 de Odontologia) de 37 online no dia; descartados {'formato presencial': 236, 'sem certificado para o participante': 12, 'inscrições fechadas': 24}; erro: None
+
+===== 2026-12-04T11:08:57+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-05 (agora em Brasília: 2026-12-04 08:07)
+[   3.9s] sitemap: 5458 eventos futuros
+[   3.9s] índice: 5458 no sitemap, 5237 já conhecidas, 1140 para ler
+[  32.1s]   erro em https://www.even3.com.br/hands-on-de-sutura-08531b51-3b9a-4722-a96f-9ca162ab1c2f/: HTTP Error 500: Internal Server Error
+[  35.0s]   erro em https://www.even3.com.br/evento-demo-juliana-even3-490393/: HTTP Error 500: Internal Server Error
+[  39.3s] índice: 1138 lidas, 2 erros
+[  39.3s] 2026-12-05: 273 eventos começam no dia (modos {'off': 236, 'on': 37}); sem data no índice: 8
+[  39.3s] abrindo 37 páginas online do dia
+[  69.8s] · IV Jornada On-line - Prática baseada em pesquisa em OPC: Rigor científ — fora: sem certificado para o participante
+[  69.8s] · SIMTO - Simpósio Nacional de Terapia Ocupacional — fora: inscrições fechadas (ingressos: encerrado)
+[  69.8s] · Reunião do Grupo de Pesquisa Reconhecimento e Garantia dos Direitos da — fora: inscrições fechadas (ingressos: encerrado)
+[  69.8s] · Reconhecer o caminho — fora: inscrições fechadas (ingressos: não disponível)
+[  69.8s] · Conferência de Residências de Medicina de Família e Comunidade do Esta — fora: inscrições fechadas (ingressos: encerrado)
+[  69.8s] · I Fórum Científico Internacional FEBRAFISIO — fora: sem certificado para o participante
+[  69.8s] · AGENDA MÊS DE NOVEMBRO — fora: inscrições fechadas (ingressos: não disponível)
+[  69.8s] · Assembleia Geral Híbrida – SinproSP — fora: sem certificado para o participante
+[  69.8s] · formação de facilitadores de Jogo de pintar _ turma 35 — fora: sem certificado para o participante
+[  69.8s] · Clube Flores no Asfalto: Eu que Nunca Conheci os Homens - Novembro/202 — fora: sem certificado para o participante
+[  69.8s] · HJDJYDFFYU — fora: inscrições fechadas (ingressos: não disponível)
+[  69.8s] · A3-Solução de Problemas Aplicado ao Gerenciamento de Riscos Ocupaciona — fora: sem certificado para o participante
+[  69.8s] · Desafio Impulso 2026 — fora: inscrições fechadas (ingressos: encerrado)
+[  69.8s] · Sexologia em Diálogo Perspectivas desde la obra Atención Sexológica de — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  69.8s] · CURSO DE TREINAMENTO - Como acessar e analisar os Microdados do Censo  — fora: sem certificado para o participante
+[  69.8s] · SUMMIT-2026 — fora: inscrições fechadas (ingressos: encerrado)
+[  69.8s] · Gabriel correa simchen — fora: inscrições fechadas (ingressos: não disponível)
+[  69.8s] · PRETTY G! RL TOUR — fora: inscrições fechadas (ingressos: em breve)
+[  69.8s] · Farmacologia Básica Aplicada a Fisioterapia — fora: inscrições fechadas (ingressos: encerrado)
+[  69.8s] · MAPFRE SEMANA1 Novembro — fora: inscrições fechadas (ingressos: não disponível)
+[  69.9s] · WEBINÁRIO PARA RESPONSÁVEIS TÉCNICOS DE FRIGORÍFICOS REGISTRADOS NO SI — fora: inscrições fechadas (ingressos: encerrado)
+[  69.9s] · Desfibrilador Philips — fora: sem certificado para o participante
+[  69.9s] · Clintech — fora: inscrições fechadas (ingressos: não disponível)
+[  69.9s] · 9ª Turma do Curso de Extensão do GEPSS — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  69.9s] · Boi de Paneiro 2027 — fora: inscrições fechadas (ingressos: não disponível)
+[  69.9s] · Mentoria para educadores pais e professores — fora: inscrições fechadas (ingressos: não disponível)
+[  69.9s] · Webinário - Comportamento Alimentar e Análogos de GLP-1: Abordagem Nut — fora: inscrições fechadas (ingressos: encerrado)
+[  69.9s] · Curso Livre | Introdução à Psicologia Latino Americana — fora: sem certificado para o participante
+[  69.9s] · Minicurso - Desvendando o Teste Pfister — fora: inscrições fechadas (ingressos: encerrado)
+[  69.9s] ✓ I CONAFROEDU – Congresso Nacional de Africanidades na Educação 2026 — 08:00–None · R$ 54,00 a R$ 67,50 · None · cert None
+[  69.9s] · VI TURMA: Curso de Metodologia Cientifica para Escrita e Submissão em  — fora: inscrições fechadas (ingressos: encerrado)
+[  69.9s] · Formação Mensal de POED - Outubro — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  69.9s] · 1º Encontro Acadêmico em Psicologia e Políticas Públicas da Saúde: cui — fora: inscrições fechadas (ingressos: encerrado)
+[  69.9s] · Batidores da Podução Cultural: do planejamento ao palco! — fora: sem certificado para o participante
+[  69.9s] · Avaliação Multidimensional da Pessoa Idosa utilizando o IVCF-20 — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  69.9s] · 7º Encontro Temático Suleando Winnicott: "Winnicott, branquitude e rac — fora: sem certificado para o participante
+[  69.9s] · Aulão Preparatório para Prova de Especialista do Coffito — fora: sem certificado para o participante
+[  69.9s] fim: 1 eventos aceitos (0 de Odontologia) de 37 online no dia; descartados {'formato presencial': 236, 'sem certificado para o participante': 12, 'inscrições fechadas': 24}; erro: None
+[  69.9s] apaguei 2026-11-19.json (mais de 14 dias)
+
+===== 2026-12-03T09:05:21+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-04 (agora em Brasília: 2026-12-03 06:04)
+[   0.9s] sitemap: 5489 eventos futuros
+[   0.9s] índice: 5489 no sitemap, 5489 já conhecidas, 693 para ler
+[  15.0s]   erro em https://www.even3.com.br/hands-on-de-sutura-08531b51-3b9a-4722-a96f-9ca162ab1c2f/: HTTP Error 500: Internal Server Error
+[  15.4s]   erro em https://www.even3.com.br/evento-demo-juliana-even3-490393/: HTTP Error 500: Internal Server Error
+[  15.4s] índice: 691 lidas, 2 erros
+[  15.4s] 2026-12-04: 258 eventos começam no dia (modos {'off': 218, 'on': 40}); sem data no índice: 8
+[  15.4s] abrindo 40 páginas online do dia
+[  43.5s] · Inclusão Na Primeira Infância 2026 — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  43.5s] · Semana academia unimais — fora: inscrições fechadas (ingressos: não disponível)
+[  43.5s] · Proleei — fora: inscrições fechadas (ingressos: não disponível)
+[  43.5s] · Mundo SENAI - Banco de talentos — fora: inscrições fechadas (ingressos: não disponível)
+[  43.5s] · Crescimento para iniciantes — fora: inscrições fechadas (ingressos: em breve)
+[  43.5s] · Solutions without Problems: The Role of Evidence in Public Policy - Ea — fora: sem certificado para o participante
+[  43.5s] · Tec Talk — fora: inscrições fechadas (ingressos: não disponível)
+[  43.5s] · Mostra Científica de Estudos de Caso em Estágio Supervisionado de Fisi — fora: inscrições fechadas (ingressos: não disponível)
+[  43.5s] · MANEJO DA INSUFICIÊNCIA RESPIRATÓRIA NA SALA VERMELHA — fora: sem certificado para o participante
+[  43.5s] · Palestra: A dimensão cidadã da atividade empresarial: inclusão econômi — fora: inscrições fechadas (ingressos: encerrado)
+[  43.5s] · Espanhol para empresas — fora: inscrições fechadas (ingressos: não disponível)
+[  43.5s] · Semana de tecnologia — fora: inscrições fechadas (ingressos: não disponível)
+[  43.5s] · FISSURAS: I Seminário dos Estudos em Justiça Social e Inovações em Pol — fora: inscrições fechadas (ingressos: encerrado)
+[  43.5s] ✓ COINTERS 2026 - Congresso Online Interdisciplinar de Saúde [odonto fraco] — None–None · R$ 5,50 a R$ 141,58 · None · cert 60
+[  43.5s] · Métodos matemáticos Aplicados a Engenharia — fora: sem certificado para o participante
+[  43.5s] · Perfusão extracorpórea — fora: inscrições fechadas (ingressos: encerrado)
+[  43.5s] · Arte Intuitiva — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  43.5s] · TERAPIA TEA FEMININO — fora: inscrições fechadas (ingressos: em breve)
+[  43.5s] · 12º Encontro de Estudantes da ABPMC — fora: sem certificado para o participante
+[  43.5s] · ELETROCARDIOGRAMA — fora: inscrições fechadas (ingressos: não disponível)
+[  43.5s] · MENTORIA EM ORIENTAÇÃO PROFISSIONAL — fora: inscrições fechadas (ingressos: em breve)
+[  43.5s] · Volei — fora: inscrições fechadas (ingressos: não disponível)
+[  43.5s] · I Webnário: todos pelo fim da violência — fora: sem certificado para o participante
+[  43.5s] · Reconecta 2026 - Conferência e Exposição Nacional de Inclusão e Acessi — fora: inscrições fechadas (ingressos: em breve)
+[  43.5s] · treinamento — fora: inscrições fechadas (ingressos: não disponível)
+[  43.5s] · 8a. Validação de Trabalhos de Computação Unifaccamp 2026 — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  43.5s] · Capacitação Técnica sobre Sistema de Informação e Dados de vacinação _ — fora: inscrições fechadas (ingressos: não disponível)
+[  43.5s] · Consultoria Online — fora: inscrições fechadas (ingressos: não disponível)
+[  43.5s] · VACINAÇÃO — fora: inscrições fechadas (ingressos: não disponível)
+[  43.6s] · Live 30 anos LEPED — fora: inscrições fechadas (ingressos: não disponível)
+[  43.6s] · 3º WIATS — fora: inscrições fechadas (ingressos: em breve)
+[  43.6s] · Laboratório de Soluções Inteligentes — Teste 01 — fora: sem certificado para o participante
+[  43.6s] · Lutas — fora: inscrições fechadas (ingressos: não disponível)
+[  43.6s] · Dia do Neuropsicopedagogo — fora: inscrições fechadas (ingressos: encerrado)
+[  43.6s] · Projeto Asas — fora: inscrições fechadas (ingressos: não disponível)
+[  43.6s] · Esporte jogos/torneio — fora: inscrições fechadas (ingressos: não disponível)
+[  43.6s] · aula aberta — fora: inscrições fechadas (ingressos: não disponível)
+[  43.6s] · Oficina de Comunicação científica, apresentação em eventos e visibilid — fora: sem certificado para o participante
+[  43.6s] · Grupo de Apoio Sexta 19h - Dezembro — fora: sem certificado para o participante
+[  43.6s] · Ciclo de Seminários sobre Resolução de Problemas Socioambientais — fora: sem certificado para o participante
+[  43.6s] fim: 1 eventos aceitos (0 de Odontologia) de 40 online no dia; descartados {'formato presencial': 218, 'inscrições fechadas': 30, 'sem certificado para o participante': 9}; erro: None
+
+===== 2026-12-03T06:34:11+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-04 (agora em Brasília: 2026-12-03 03:32)
+[   4.5s] sitemap: 5489 eventos futuros
+[   4.5s] índice: 5489 no sitemap, 5015 já conhecidas, 1562 para ler
+[  57.4s]   erro em https://www.even3.com.br/hands-on-de-sutura-08531b51-3b9a-4722-a96f-9ca162ab1c2f/: HTTP Error 500: Internal Server Error
+[  66.9s]   erro em https://www.even3.com.br/evento-demo-juliana-even3-490393/: HTTP Error 500: Internal Server Error
+[  66.9s] índice: 1560 lidas, 2 erros
+[  66.9s] 2026-12-04: 258 eventos começam no dia (modos {'off': 218, 'on': 40}); sem data no índice: 8
+[  66.9s] abrindo 40 páginas online do dia
+[  93.5s] · Inclusão Na Primeira Infância 2026 — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  93.5s] · Semana academia unimais — fora: inscrições fechadas (ingressos: não disponível)
+[  93.5s] · Proleei — fora: inscrições fechadas (ingressos: não disponível)
+[  93.5s] · Mundo SENAI - Banco de talentos — fora: inscrições fechadas (ingressos: não disponível)
+[  93.5s] · Crescimento para iniciantes — fora: inscrições fechadas (ingressos: em breve)
+[  93.5s] · Solutions without Problems: The Role of Evidence in Public Policy - Ea — fora: sem certificado para o participante
+[  93.5s] · Tec Talk — fora: inscrições fechadas (ingressos: não disponível)
+[  93.5s] · Mostra Científica de Estudos de Caso em Estágio Supervisionado de Fisi — fora: inscrições fechadas (ingressos: não disponível)
+[  93.5s] · MANEJO DA INSUFICIÊNCIA RESPIRATÓRIA NA SALA VERMELHA — fora: sem certificado para o participante
+[  93.5s] · Palestra: A dimensão cidadã da atividade empresarial: inclusão econômi — fora: inscrições fechadas (ingressos: encerrado)
+[  93.5s] · Espanhol para empresas — fora: inscrições fechadas (ingressos: não disponível)
+[  93.5s] · Semana de tecnologia — fora: inscrições fechadas (ingressos: não disponível)
+[  93.5s] · FISSURAS: I Seminário dos Estudos em Justiça Social e Inovações em Pol — fora: inscrições fechadas (ingressos: encerrado)
+[  93.5s] ✓ COINTERS 2026 - Congresso Online Interdisciplinar de Saúde [odonto fraco] — None–None · R$ 5,50 a R$ 141,58 · None · cert 60
+[  93.5s] · Métodos matemáticos Aplicados a Engenharia — fora: sem certificado para o participante
+[  93.5s] · Perfusão extracorpórea — fora: inscrições fechadas (ingressos: encerrado)
+[  93.5s] · Arte Intuitiva — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  93.5s] · TERAPIA TEA FEMININO — fora: inscrições fechadas (ingressos: em breve)
+[  93.5s] · 12º Encontro de Estudantes da ABPMC — fora: sem certificado para o participante
+[  93.5s] · ELETROCARDIOGRAMA — fora: inscrições fechadas (ingressos: não disponível)
+[  93.5s] · MENTORIA EM ORIENTAÇÃO PROFISSIONAL — fora: inscrições fechadas (ingressos: em breve)
+[  93.5s] · Volei — fora: inscrições fechadas (ingressos: não disponível)
+[  93.5s] · I Webnário: todos pelo fim da violência — fora: sem certificado para o participante
+[  93.5s] · Reconecta 2026 - Conferência e Exposição Nacional de Inclusão e Acessi — fora: inscrições fechadas (ingressos: em breve)
+[  93.5s] · treinamento — fora: inscrições fechadas (ingressos: não disponível)
+[  93.5s] · 8a. Validação de Trabalhos de Computação Unifaccamp 2026 — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  93.5s] · Capacitação Técnica sobre Sistema de Informação e Dados de vacinação _ — fora: inscrições fechadas (ingressos: não disponível)
+[  93.5s] · Consultoria Online — fora: inscrições fechadas (ingressos: não disponível)
+[  93.5s] · VACINAÇÃO — fora: inscrições fechadas (ingressos: não disponível)
+[  93.5s] · Live 30 anos LEPED — fora: inscrições fechadas (ingressos: não disponível)
+[  93.6s] · 3º WIATS — fora: inscrições fechadas (ingressos: em breve)
+[  93.6s] · Laboratório de Soluções Inteligentes — Teste 01 — fora: sem certificado para o participante
+[  93.6s] · Lutas — fora: inscrições fechadas (ingressos: não disponível)
+[  93.6s] · Dia do Neuropsicopedagogo — fora: inscrições fechadas (ingressos: encerrado)
+[  93.6s] · Projeto Asas — fora: inscrições fechadas (ingressos: não disponível)
+[  93.6s] · Esporte jogos/torneio — fora: inscrições fechadas (ingressos: não disponível)
+[  93.6s] · aula aberta — fora: inscrições fechadas (ingressos: não disponível)
+[  93.6s] · Grupo de Apoio Sexta 19h - Dezembro — fora: sem certificado para o participante
+[  93.6s] · Ciclo de Seminários sobre Resolução de Problemas Socioambientais — fora: sem certificado para o participante
+[  93.6s] · Oficina de Comunicação científica, apresentação em eventos e visibilid — fora: sem certificado para o participante
+[  93.6s] fim: 1 eventos aceitos (0 de Odontologia) de 40 online no dia; descartados {'formato presencial': 218, 'inscrições fechadas': 30, 'sem certificado para o participante': 9}; erro: None
+[  93.6s] apaguei 2026-11-18.json (mais de 14 dias)
+
+===== 2026-12-02T04:32:01+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-03 (agora em Brasília: 2026-12-02 01:30)
+[   4.3s] sitemap: 5509 eventos futuros
+[   4.3s] índice: 5509 no sitemap, 5509 já conhecidas, 1263 para ler
+[   7.6s]   erro em https://www.even3.com.br/a-violencia-contra-a-mulher-com-deficiencia-813718/: HTTP Error 404: Not Found
+[  15.0s]   erro em https://www.even3.com.br/desafio-shopping-pelotas-de-remo-indoor-795032/: HTTP Error 404: Not Found
+[  34.5s]   erro em https://www.even3.com.br/evento-teste-814842/: HTTP Error 404: Not Found
+[  35.6s]   erro em https://www.even3.com.br/evento-teste2-814846/: HTTP Error 404: Not Found
+[  36.0s]   erro em https://www.even3.com.br/hands-on-de-sutura-08531b51-3b9a-4722-a96f-9ca162ab1c2f/: HTTP Error 500: Internal Server Error
+[  47.1s] índice: 1256 lidas, 7 erros
+[  47.1s] 2026-12-03: 231 eventos começam no dia (modos {'off': 201, 'on': 30}); sem data no índice: 11
+[  47.1s] abrindo 30 páginas online do dia
+[  70.8s] · CONGRESSO NACIONAL DE ENTOMOLOGIA & BIOINOVAÇÃO — fora: sem certificado para o participante
+[  70.8s] · teste key vault — fora: sem certificado para o participante
+[  70.8s] · ASSEMBLEIA GERAL – FARMACÊUTICOS(AS) EM FARMÁCIAS E DROGARIAS NO ESTAD — fora: sem certificado para o participante
+[  70.8s] · Acne Além da Pele by Rebeca Muniz — fora: inscrições fechadas (ingressos: encerrado)
+[  70.8s] · VIII Simpósio de Psicologia Esportiva da LAPSE — fora: sem certificado para o participante
+[  70.8s] · Jornada 3 em 30 - Matemática para iniciantes — fora: inscrições fechadas (ingressos: não disponível)
+[  70.8s] ✓ V Congresso Nacional de Ciências Médicas e da Saúde On-line (V CONACIM [odonto fraco] — 18:00–22:00 · R$ 31,50 a R$ 58,50 · YouTube, Zoom, WhatsApp · cert 30
+[  70.8s] · Simpósio TCR Brasil 2026 — fora: inscrições fechadas (ingressos: encerrado)
+[  70.8s] · NORMAS DE SAÚDE E SEGURANÇA DO TRABALHO — fora: sem certificado para o participante
+[  70.8s] · Laboratorizando: Treinamento e Desenvolvimento — fora: inscrições fechadas (ingressos: em breve)
+[  70.8s] ✓ Escrita científica na prática: do texto à publicação — 19:00–21:00 · R$ 45,00 · None · cert None
+[  70.9s] · Sexualidade em tempos de antidepressivo — fora: inscrições fechadas (ingressos: não disponível)
+[  70.9s] ✓ CRFTO ENSINA + Atuação do Farmacêutico Hospitalar na Área de Gases Med — 14:00–17:00 · Gratuito · Google Meet · cert 3
+[  70.9s] · Reconecta 2026 - Conferência e Exposição Nacional de Inclusão e Acessi — fora: inscrições fechadas (ingressos: em breve)
+[  70.9s] · Webinário |Estamos preparados para construir o Conselho Tutelar que qu — fora: sem certificado para o participante
+[  70.9s] · ESTRESSE O ESPECIALISTA - PROGRAMA #5 - AO VIVO - 25. 11. 2026 — fora: inscrições fechadas (ingressos: encerrado)
+[  70.9s] · PRIMEIRO COLÓQUIO INTERNACIONAL MEIO AMBIENTE E SUSTENTABILIDADE DIA M — fora: inscrições fechadas (ingressos: não disponível)
+[  70.9s] · Samuel Santos de Morais — fora: inscrições fechadas (ingressos: não disponível)
+[  70.9s] · V jornada de extensão da UFRR Amazônia em rede — fora: inscrições fechadas (ingressos: não disponível)
+[  70.9s] · III Encontro Anual INCT-PROBIAM Pharmaceuticals — fora: inscrições fechadas (ingressos: encerrado)
+[  70.9s] · 236810418 — fora: inscrições fechadas (ingressos: não disponível)
+[  70.9s] · Virtual: Jataí - Oficina de Orientação e Treinamento de SIPIACT, Forma — fora: sem certificado para o participante
+[  70.9s] · Oficina Webscrapping de Dados Jurídicos com Agentes de IA — fora: sem certificado para o participante
+[  70.9s] · Universidade Uninove — fora: inscrições fechadas (ingressos: não disponível)
+[  70.9s] · Estratégias e Acomodações Sensoriais no Autismo — fora: inscrições fechadas (ingressos: não disponível)
+[  70.9s] · COSTOS CON PROPÓSITO — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  70.9s] · Mudanças na Norma ISO 9001 - 2026 — fora: inscrições fechadas (ingressos: não disponível)
+[  70.9s] · Automatisation IA — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  70.9s] · VI Seminário de Postura e Locomoção: Desvendando mecanismos neurais e  — fora: inscrições fechadas (ingressos: encerrado)
+[  70.9s] · Aulas IDR — fora: sem certificado para o participante
+[  70.9s] fim: 3 eventos aceitos (0 de Odontologia) de 30 online no dia; descartados {'formato presencial': 201, 'sem certificado para o participante': 9, 'inscrições fechadas': 18}; erro: None
+[  70.9s] apaguei 2026-11-17.json (mais de 14 dias)
+
+===== 2026-12-01T22:28:06+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-02 (agora em Brasília: 2026-12-01 19:26)
+[   3.8s] sitemap: 5509 eventos futuros
+[   3.8s] índice: 5509 no sitemap, 5248 já conhecidas, 2463 para ler
+[   7.5s]   erro em https://www.even3.com.br/evento-teste-814842/: HTTP Error 404: Not Found
+[  11.2s]   erro em https://www.even3.com.br/evento-teste2-814846/: HTTP Error 404: Not Found
+[  25.0s]   erro em https://www.even3.com.br/a-violencia-contra-a-mulher-com-deficiencia-813718/: HTTP Error 404: Not Found
+[  32.0s]   erro em https://www.even3.com.br/desafio-shopping-pelotas-de-remo-indoor-795032/: HTTP Error 404: Not Found
+[  68.4s]   erro em https://www.even3.com.br/hands-on-de-sutura-08531b51-3b9a-4722-a96f-9ca162ab1c2f/: HTTP Error 500: Internal Server Error
+[  98.0s] índice: 2457 lidas, 6 erros
+[  98.1s] 2026-12-02: 266 eventos começam no dia (modos {'off': 224, 'on': 42}); sem data no índice: 11
+[  98.1s] abrindo 42 páginas online do dia
+[ 121.8s] · 7º ENCONTRO CATARINENSE MULTIPROFISSIONAL EM QUEIMADURAS — fora: sem certificado para o participante
+[ 121.8s] · II ensinar Libras, aprender com LIBRAS — fora: inscrições fechadas (ingressos: não disponível)
+[ 121.8s] · II Congresso Nacional do Sus 360° — fora: sem certificado para o participante
+[ 121.8s] · 1º Seminário Nacional de História Publica Digital -UFS — fora: sem certificado para o participante
+[ 121.8s] · XV SIMPÓSIO DE BIOTECNOLOGIA AMBIENTAL — fora: sem certificado para o participante
+[ 121.9s] · IV Colóquio Internacional da Rede de Pesquisa "Rede de Pesquisa Histór — fora: sem certificado para o participante
+[ 121.9s] ✓ I Congresso Nacional de Educação e Cidadania — 18:00–23:00 · Gratuito · None · cert 30
+[ 121.9s] · 3º Fórum de Mobilidade da Região dos Lagos — fora: sem certificado para o participante
+[ 121.9s] · Aniversário da Ana Laura — fora: inscrições fechadas (ingressos: não disponível)
+[ 121.9s] · Como criar projetos acadêmicos? — fora: inscrições fechadas (ingressos: não disponível)
+[ 121.9s] · Josiele Ferreira Martins — fora: inscrições fechadas (ingressos: não disponível)
+[ 121.9s] · II Simpósio de Entomologia da Bahia — fora: sem certificado para o participante
+[ 121.9s] · Aula Aberta com Luna Azevedo - Exames Bioquímicos na prática clínica — fora: sem certificado para o participante
+[ 121.9s] · Live Cátedra Bíblica PUC-Rio Dezembro 2026 — fora: sem certificado para o participante
+[ 121.9s] · Pix premiado — fora: inscrições fechadas (ingressos: não disponível)
+[ 121.9s] · Parada Pedagógica - Formação Pedagógica para Docentes do Curso da Área — fora: inscrições fechadas (ingressos: em breve)
+[ 121.9s] · Entre Territórios e Saberes: construindo redes para além das fronteira — fora: sem certificado para o participante
+[ 121.9s] · Oficina de Portfólio - PETDesign — fora: inscrições fechadas (ingressos: encerrado)
+[ 122.0s] · ConBRepro e CIGELUBRA 2026 — fora: sem certificado para o participante
+[ 122.0s] · Mistura Cariri: Conversando sobre Interculturalidade — fora: sem certificado para o participante
+[ 122.0s] ✓ ACUNATURES UNILOGOS: 4º Simpósio Internacional de Naturopatia e Acupun — 20:00–23:00 · Gratuito · YouTube · cert None
+[ 122.0s] · Software ACE 4 e Programação V+ para os Robôs Fixos — fora: sem certificado para o participante
+[ 122.0s] · Tire seu livro da gaveta — fora: inscrições fechadas (ingressos: em breve)
+[ 122.0s] · campeonato de vôlei — fora: inscrições fechadas (ingressos: não disponível)
+[ 122.0s] · XV Workshop do GEAAC — fora: inscrições fechadas (ingressos: encerrado)
+[ 122.0s] · Capacitação de Mpox — fora: sem certificado para o participante
+[ 122.0s] ✓ Ciclo de Palestra em Endocrinologia e Metabologia: Diabetes Tipo 2: O  — 19:30–21:00 · Gratuito · None · cert None
+[ 122.0s] · Aula Aberta - Diagnóstico por Imagem no Trauma Torácico: TC e RM — fora: sem certificado para o participante
+[ 122.0s] · XXI Jornada Científica CEDSA — fora: sem certificado para o participante
+[ 122.0s] · XVIII CASI — fora: sem certificado para o participante
+[ 122.0s] · Como criar uma empresa de Noticias do zero — fora: inscrições fechadas (ingressos: não disponível)
+[ 122.0s] · V Encontro Integrado de Trabalhos Acadêmicos em Andamento e V Seminári — fora: inscrições fechadas (ingressos: encerrado)
+[ 122.0s] · Inteligência Emocional — fora: inscrições fechadas (ingressos: não disponível)
+[ 122.0s] · Programa Conexão Saúde — fora: inscrições fechadas (ingressos: não disponível)
+[ 122.0s] · MENTORIA DE MULHERES TRIUNFANTES — fora: inscrições fechadas (ingressos: encerrado)
+[ 122.0s] · X Fórum de Desenvolvimento de Leopoldina e Região — fora: sem certificado para o participante
+[ 122.0s] · A Pesquisa na Carreira em Saúde: Da Graduação à Pós-Graduação e à Prát — fora: sem certificado para o participante
+[ 122.0s] · A Pesquisa na Carreira em Saúde: Da Graduação à Pós-Graduação e à Prát — fora: sem certificado para o participante
+[ 122.0s] · LIVE Prestação de Contas FEAS 2024 — fora: sem certificado para o participante
+[ 122.0s] · FÓRUNS - I SEMINÁRIO DE HISTÓRIA PÚBLICA DIGITAL — fora: inscrições fechadas (ingressos: em breve)
+[ 122.0s] ✓ Quando a morte salva vidas: Morte encefálica, evolução do conceito de  — 19:30–21:00 · Gratuito · None · cert None
+[ 122.0s] · Edital de Apoio à Publicação 2026 — fora: inscrições fechadas (ingressos: em breve)
+[ 122.0s] fim: 4 eventos aceitos (0 de Odontologia) de 42 online no dia; descartados {'formato presencial': 224, 'sem certificado para o participante': 21, 'inscrições fechadas': 17}; erro: None
+[ 122.0s] apaguei 2026-11-16.json (mais de 14 dias)
+
+===== 2026-11-30T20:17:35+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-01 (agora em Brasília: 2026-11-30 17:16)
+[   3.2s] sitemap: 5553 eventos futuros
+[   3.2s] índice: 5553 no sitemap, 5553 já conhecidas, 673 para ler
+[  12.5s]   erro em https://www.even3.com.br/intersaude-2026-congresso-nacional-de-praticas-avancadas-e-inovacao-em-saude-751963/: HTTP Error 404: Not Found
+[  32.1s]   erro em https://www.even3.com.br/hands-on-de-sutura-08531b51-3b9a-4722-a96f-9ca162ab1c2f/: HTTP Error 500: Internal Server Error
+[  32.6s] índice: 671 lidas, 2 erros
+[  32.6s] 2026-12-01: 198 eventos começam no dia (modos {'off': 165, 'on': 33}); sem data no índice: 7
+[  32.6s] abrindo 33 páginas online do dia
+[  60.6s] · Oficina Hands of Justice — fora: sem certificado para o participante
+[  60.6s] · Conformidades que salvam vidas: do erro ao aprendizado — fora: sem certificado para o participante
+[  60.6s] ✓ Workshop— Suporte Básico de Vida para Odontologia [ODONTO] — 19:00–21:00 · R$ 87,30 · Google Meet · cert None
+[  60.6s] · 12º Nas Nuvens. . . Congresso de Música — fora: inscrições fechadas (ingressos: em breve)
+[  60.6s] · Live Tess - Dezembro — fora: sem certificado para o participante
+[  60.6s] ✓ Dia Internacional Sobre a Captura Incidental 2026 — 19:00–21:00 · Gratuito · None · cert None
+[  60.6s] · Cozinha Escolar sem Erro — fora: sem certificado para o participante
+[  60.7s] ✓ V JORNADAS MULTILAB – UFPI 2026 — 19:00–21:00 · Gratuito · YouTube · cert 40
+[  60.7s] · Programa de Difusão Científica- UniLogos — fora: sem certificado para o participante
+[  60.7s] · Luto: Como acolher a dor e encontrar caminhos para seguir em frente? — fora: sem certificado para o participante
+[  60.7s] · Even3 — fora: inscrições fechadas (ingressos: não disponível)
+[  60.7s] ✓ IV CICLE — 19:30–21:00 · Gratuito · YouTube · cert None
+[  60.7s] ✓ Ciclo de Palestras em Dermatologia: Dezembro Laranja - Câncer de Pele — 19:30–21:00 · Gratuito · None · cert None
+[  60.7s] · Quer ser um político — fora: inscrições fechadas (ingressos: não disponível)
+[  60.7s] · Terras Raras: O Futuro da Mineração e a Transição Energética — fora: sem certificado para o participante
+[  60.7s] ✓ VI Jornada de Extensão - Estácio Brasília — 09:00–21:30 · Gratuito · Microsoft Teams · cert None
+[  60.7s] · II CONGRESSO INTERNACIONAL DO OIDDER Democracia, Desigualdades e Terri — fora: sem certificado para o participante
+[  60.7s] · VII Seminário Cearense de História da Matemática — fora: inscrições fechadas (ingressos: em breve)
+[  60.7s] · II JORNADA DE CAPACITAÇÃO DO LABORATÓRIO DE MICROBIOLGIA E IMUNOLOGIA  — fora: inscrições fechadas (ingressos: encerrado)
+[  60.7s] · Form(ação) e inclusão: reflexões a partir do projeto de extensão educa — fora: sem certificado para o participante
+[  60.7s] · Manejo na Piscicultura — fora: inscrições fechadas (ingressos: em breve)
+[  60.7s] · Solidaris Science — fora: inscrições fechadas (ingressos: encerrado)
+[  60.7s] · Encontro NowGirls | Novembro/26 — fora: sem certificado para o participante
+[  60.7s] · Campeonato ALG X1 — fora: inscrições fechadas (ingressos: não disponível)
+[  60.7s] · TESTE — fora: inscrições fechadas (ingressos: não disponível)
+[  60.7s] · I Congresso Nacional de Integração Médica — fora: sem certificado para o participante
+[  60.7s] · 1° Simpósio da Linha de Pesquisa: Educação Matemática para Deficiência — fora: inscrições fechadas (ingressos: encerrado)
+[  60.7s] · BSC x OKR - Interfaces do planejamento estratégico sob a Metodologia F — fora: inscrições fechadas (ingressos: encerrado)
+[  60.7s] · InterSaúde 2026: Congresso Nacional de Práticas Avançadas e Inovação e — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  60.7s] · Inscrições para novos integrantes. BAMAG. — fora: inscrições fechadas (ingressos: não disponível)
+[  60.7s] · Encontro com os Estagiários de Psicologia Esportiva — fora: sem certificado para o participante
+[  60.7s] · Desconstruindo a religião romana: circulação de deuses, intercâmbios c — fora: inscrições fechadas (ingressos: encerrado)
+[  60.7s] ✓ Curso Elaboração dos Documentos da Qualidade para Químicos — 18:00–22:00 · Gratuito · Microsoft Teams · cert None
+[  60.7s] fim: 7 eventos aceitos (1 de Odontologia) de 33 online no dia; descartados {'formato presencial': 165, 'sem certificado para o participante': 12, 'inscrições fechadas': 14}; erro: None
+
+===== 2026-11-30T18:21:55+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-01 (agora em Brasília: 2026-11-30 15:20)
+[   4.0s] sitemap: 5553 eventos futuros
+[   4.0s] índice: 5553 no sitemap, 5456 já conhecidas, 986 para ler
+[  21.0s]   erro em https://www.even3.com.br/intersaude-2026-congresso-nacional-de-praticas-avancadas-e-inovacao-em-saude-751963/: HTTP Error 404: Not Found
+[  42.2s]   erro em https://www.even3.com.br/hands-on-de-sutura-08531b51-3b9a-4722-a96f-9ca162ab1c2f/: HTTP Error 500: Internal Server Error
+[  49.4s] índice: 984 lidas, 2 erros
+[  49.5s] 2026-12-01: 198 eventos começam no dia (modos {'off': 165, 'on': 33}); sem data no índice: 7
+[  49.5s] abrindo 33 páginas online do dia
+[  71.0s] · Oficina Hands of Justice — fora: sem certificado para o participante
+[  71.0s] · Conformidades que salvam vidas: do erro ao aprendizado — fora: sem certificado para o participante
+[  71.0s] ✓ Workshop— Suporte Básico de Vida para Odontologia [ODONTO] — 19:00–21:00 · R$ 87,30 · Google Meet · cert None
+[  71.0s] · 12º Nas Nuvens. . . Congresso de Música — fora: inscrições fechadas (ingressos: em breve)
+[  71.0s] · Live Tess - Dezembro — fora: sem certificado para o participante
+[  71.0s] ✓ Dia Internacional Sobre a Captura Incidental 2026 — 19:00–21:00 · Gratuito · None · cert None
+[  71.0s] · Cozinha Escolar sem Erro — fora: sem certificado para o participante
+[  71.0s] ✓ V JORNADAS MULTILAB – UFPI 2026 — 19:00–21:00 · Gratuito · YouTube · cert 40
+[  71.0s] · Programa de Difusão Científica- UniLogos — fora: sem certificado para o participante
+[  71.0s] · Luto: Como acolher a dor e encontrar caminhos para seguir em frente? — fora: sem certificado para o participante
+[  71.0s] · Even3 — fora: inscrições fechadas (ingressos: não disponível)
+[  71.1s] ✓ IV CICLE — 19:30–21:00 · Gratuito · YouTube · cert None
+[  71.1s] ✓ Ciclo de Palestras em Dermatologia: Dezembro Laranja - Câncer de Pele — 19:30–21:00 · Gratuito · None · cert None
+[  71.1s] · Quer ser um político — fora: inscrições fechadas (ingressos: não disponível)
+[  71.1s] · Terras Raras: O Futuro da Mineração e a Transição Energética — fora: sem certificado para o participante
+[  71.1s] ✓ VI Jornada de Extensão - Estácio Brasília — 09:00–21:30 · Gratuito · Microsoft Teams · cert None
+[  71.1s] · II CONGRESSO INTERNACIONAL DO OIDDER Democracia, Desigualdades e Terri — fora: sem certificado para o participante
+[  71.1s] · VII Seminário Cearense de História da Matemática — fora: inscrições fechadas (ingressos: em breve)
+[  71.1s] · II JORNADA DE CAPACITAÇÃO DO LABORATÓRIO DE MICROBIOLGIA E IMUNOLOGIA  — fora: inscrições fechadas (ingressos: encerrado)
+[  71.1s] · Form(ação) e inclusão: reflexões a partir do projeto de extensão educa — fora: sem certificado para o participante
+[  71.1s] · Manejo na Piscicultura — fora: inscrições fechadas (ingressos: em breve)
+[  71.1s] · Solidaris Science — fora: inscrições fechadas (ingressos: encerrado)
+[  71.1s] · Encontro NowGirls | Novembro/26 — fora: sem certificado para o participante
+[  71.1s] · Campeonato ALG X1 — fora: inscrições fechadas (ingressos: não disponível)
+[  71.1s] · TESTE — fora: inscrições fechadas (ingressos: não disponível)
+[  71.1s] · I Congresso Nacional de Integração Médica — fora: sem certificado para o participante
+[  71.1s] · 1° Simpósio da Linha de Pesquisa: Educação Matemática para Deficiência — fora: inscrições fechadas (ingressos: encerrado)
+[  71.1s] · BSC x OKR - Interfaces do planejamento estratégico sob a Metodologia F — fora: inscrições fechadas (ingressos: encerrado)
+[  71.1s] · InterSaúde 2026: Congresso Nacional de Práticas Avançadas e Inovação e — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  71.1s] · Inscrições para novos integrantes. BAMAG. — fora: inscrições fechadas (ingressos: não disponível)
+[  71.1s] · Encontro com os Estagiários de Psicologia Esportiva — fora: sem certificado para o participante
+[  71.1s] · Desconstruindo a religião romana: circulação de deuses, intercâmbios c — fora: inscrições fechadas (ingressos: encerrado)
+[  71.1s] ✓ Curso Elaboração dos Documentos da Qualidade para Químicos — 18:00–22:00 · Gratuito · Microsoft Teams · cert None
+[  71.1s] fim: 7 eventos aceitos (1 de Odontologia) de 33 online no dia; descartados {'formato presencial': 165, 'sem certificado para o participante': 12, 'inscrições fechadas': 14}; erro: None
+[  71.1s] apaguei 2026-11-15.json (mais de 14 dias)
+
+===== 2026-11-29T16:19:17+00:00 =====
+[   0.0s] Even3 · eventos de 2026-11-30 (agora em Brasília: 2026-11-29 13:18)
+[   4.2s] sitemap: 5659 eventos futuros
+[   4.2s] índice: 5659 no sitemap, 5578 já conhecidas, 998 para ler
+[   6.2s]   erro em https://www.even3.com.br/ii-mostra-nacional-interdisciplinar-814412/: HTTP Error 404: Not Found
+[  35.8s]   erro em https://www.even3.com.br/hands-on-de-sutura-08531b51-3b9a-4722-a96f-9ca162ab1c2f/: HTTP Error 500: Internal Server Error
+[  40.7s] índice: 996 lidas, 2 erros
+[  40.7s] 2026-11-30: 288 eventos começam no dia (modos {'off': 231, 'on': 57}); sem data no índice: 8
+[  40.7s] abrindo 57 páginas online do dia
+[  75.6s] · Fisiopatología Neoplásica, Malignidade e Disseminação Metastásica — fora: inscrições fechadas (ingressos: não disponível)
+[  75.7s] · Talk Mulher - Fibromialgia: a dor é invisível, mas o impacto é real! — fora: inscrições fechadas (ingressos: encerrado)
+[  75.7s] · Minicurso Novo Lattes na Prática: Sua Trajetória Acadêmica em Destaque — fora: sem certificado para o participante
+[  75.7s] · TESTE — Sindicatto: demonstração de eventos — fora: sem certificado para o participante
+[  75.7s] · Curso para iniciante bory piercing — fora: inscrições fechadas (ingressos: em breve)
+[  75.7s] · IGUALDAD SALARIAL Y EQUIDAD EN EL TRABAJO — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  75.7s] · Curso Gratuito | Fundamentos da Psicanálise — fora: sem certificado para o participante
+[  75.7s] · Jornada Cosmovisões Femininas - Literatura e Análise do Discurso na Am — fora: inscrições fechadas (ingressos: encerrado)
+[  75.7s] ✓ Inteligência Artificial Aplicada à Química — 19:00–21:00 · Gratuito (há ingressos pagos) · None · cert 6
+[  75.7s] · Treinamento anyLogistix - 30 de Novembro — fora: inscrições fechadas (ingressos: encerrado)
+[  75.7s] · Novembro Azul: Saúde do Homem, Prevenção e Cuidado Integral — fora: sem certificado para o participante
+[  75.7s] · Congresso Nacional de Inovacao 2026 — fora: inscrições fechadas (ingressos: não disponível)
+[  75.7s] · Cultura — fora: inscrições fechadas (ingressos: não disponível)

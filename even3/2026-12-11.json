@@ -1,0 +1,340 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-11",
+ "geradoEm": "2026-12-11T00:13:14+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 32,
+ "analisados": 32,
+ "eventos": [
+  {
+   "id": "e3-795359",
+   "nome": "5º Congresso Nacional Online de Fisioterapia Hospitalar - V CONAFIH",
+   "resumo": "O 5º Congresso Nacional Online de Fisioterapia Hospitalar (V CONAFIH) será realizado entre os dias 11 e 13 de dezembro de 2026, reunindo profissionais, pesquisadores, docentes e estudantes de todo o país em um ambiente totalmente online, dinâmico e interativo.",
+   "url": "https://www.even3.com.br/5conafih-795359/",
+   "urlFinal": null,
+   "data": "2026-12-11",
+   "dataFim": "2026-12-13",
+   "inicio": "14:00",
+   "fim": "23:00",
+   "formato": "online",
+   "preco": "R$ 126,00 a R$ 252,00",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Graduação",
+     "valor": "R$ 31,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Graduação",
+     "valor": "R$ 63,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Graduação",
+     "valor": "R$ 126,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Pós-graduação",
+     "valor": "R$ 40,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Pós-graduação",
+     "valor": "R$ 81,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Pós-graduação",
+     "valor": "R$ 162,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Profissional Residente",
+     "valor": "R$ 49,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional Residente",
+     "valor": "R$ 99,00",
+     "situacao": "encerrado"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Mantendo seu compromisso com a produção e a valorização do conhecimento científico, o V CONAFIH contará também com submissão e apresentação de trabalhos científicos, com possibilidade de menções honrosas aos trabalhos d…",
+    "horas": 60
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-815087",
+   "nome": "A Operação da Ausência Negra na História do Brasil, escrita no IHGB (1839-1933)",
+   "resumo": "Como foi possível construir uma história branca do Brasil, o país mais negro fora do continente africano?",
+   "url": "https://www.even3.com.br/a-operacao-da-ausencia-negra-na-historia-do-brasil-escrita-no-ihgb-1839-1933-815087/",
+   "urlFinal": null,
+   "data": "2026-12-11",
+   "dataFim": "2026-12-12",
+   "inicio": "19:00",
+   "fim": "09:00",
+   "formato": "online",
+   "preco": "R$ 45,00",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Estudantes e Professores",
+     "valor": "R$ 45,00",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "Even3 (área do participante)",
+   "certificado": {
+    "trecho": "O curso conta com certificado válido e é indicado tanto para interessados no assunto, como estudantes de graduação em História, Filosofia ou Antropologia, assim como para professores e ensino médio e fundamental que pro…",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-814671",
+   "nome": "Oficinas Rota: Meu currículo em português",
+   "resumo": "Duas oficinas práticas, online e gratuitas, para migrantes e refugiados que querem preparar o currículo em português e usar o LinkedIn para buscar trabalho no Brasil.",
+   "url": "https://www.even3.com.br/oficinas-rota-meu-curriculo-em-portugues-814671/",
+   "urlFinal": null,
+   "data": "2026-12-11",
+   "dataFim": "2026-12-14",
+   "inicio": "19:00",
+   "fim": "20:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Participante",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "YouTube",
+   "certificado": {
+    "trecho": "Certificado de 30 horas",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 175,
+  "sem certificado para o participante": 12,
+  "inscrições fechadas": 17
+ },
+ "foraLista": [
+  {
+   "nome": "Cuidados Interdisciplinar na Primeira Infância",
+   "url": "https://www.even3.com.br/cuidados-interdisciplinar-na-primeira-infancia-809128/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Collab",
+   "url": "https://www.even3.com.br/collab-809350/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Sorteio de uma bike",
+   "url": "https://www.even3.com.br/sorteio-de-uma-bike-809099/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "1o Encontro Multidisciplinar de Pesquisa Científica",
+   "url": "https://www.even3.com.br/1o-encontro-multidisciplinar-de-pesquisa-cientifica-809382/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Mudanças Climáticas e seus Impactos na Saúde Humana.",
+   "url": "https://www.even3.com.br/mudancas-climaticas-e-seus-impactos-na-saude-humana-816463/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Convite de natal",
+   "url": "https://www.even3.com.br/convite-de-natal-809037/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Saneamento Seguro",
+   "url": "https://www.even3.com.br/saneamento-seguro-809046/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "I Congresso Internacional de Educação Inclusiva e Diversidade Humana (I CONED)",
+   "url": "https://www.even3.com.br/iconed-699110/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "A IA no Mercado de Trabalho",
+   "url": "https://www.even3.com.br/a-ia-no-mercado-de-trabalho-814608/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "REUNIAO 1",
+   "url": "https://www.even3.com.br/reuniao-1-809400/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "MVP no Mobile Legends Bang Bang",
+   "url": "https://www.even3.com.br/mvp-no-mobile-legends-bang-bang-809234/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Direitos Humanos",
+   "url": "https://www.even3.com.br/direitos-humanos-809049/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Pre- inscricao",
+   "url": "https://www.even3.com.br/pre-inscricao-809047/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Criminologia & direito penal",
+   "url": "https://www.even3.com.br/criminologia-direito-penal-734741/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": ". . . .",
+   "url": "https://www.even3.com.br/--809103/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Workshop Mediação na Prática Jurídica",
+   "url": "https://www.even3.com.br/workshop-mediacao-na-pratica-juridica-809222/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Paciente não é conteúdo: direitos do paciente, redes sociais, prontuário e responsabilidade civil do estudante de medici",
+   "url": "https://www.even3.com.br/paciente-nao-e-conteudo-direitos-do-paciente-redes-sociais-prontuario-e-responsabilidade-civil-do-estudante-de-medicina-813769/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Cuidados Paliativos Domiciliares: Levando o cuidado para dentro de casa",
+   "url": "https://www.even3.com.br/cuidados-paliativos-domiciliares-levando-o-cuidado-para-dentro-de-casa-815577/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Seminários de Pesquisa CMU: História e Memória - CMU 40 ANOS X",
+   "url": "https://www.even3.com.br/seminarios-de-pesquisa-cmu-historia-e-memoria-cmu-40-anos-x-812026/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "V Jornada Acadêmica de Psicologia: Psicologia do Envelhecimento — um olhar Interdisciplinar",
+   "url": "https://www.even3.com.br/v-jornada-academica-de-psicologia-psicologia-do-envelhecimento-um-olhar-interdisciplinar-809320/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Tese de Investimento para Acumular Ativos Financeiros",
+   "url": "https://www.even3.com.br/tese-de-investimento-para-acumular-ativos-financeiros-807112/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Sorteio Natal e Ano Novo",
+   "url": "https://www.even3.com.br/sorteio-natal-e-ano-novo-814215/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Workshop",
+   "url": "https://www.even3.com.br/workshop-809065/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Mesa redonda interdisciplinar DTM e Bruxismo",
+   "url": "https://www.even3.com.br/mesa-redonda-interdisciplinar-dtm-e-bruxismo-816741/",
+   "motivo": "sem certificado para o participante",
+   "odonto": true
+  },
+  {
+   "nome": "II NATIONAL EMI WEBINAR: English as a Medium of Instruction in Higher Education",
+   "url": "https://www.even3.com.br/iinationalemiwebinar/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "V Jornada Acadêmica de Psicologia: Psicologia do Envelhecimento — um olhar Interdisciplinar",
+   "url": "https://www.even3.com.br/v-jornada-academica-de-psicologia-psicologia-do-envelhecimento-um-olhar-interdisciplinar-809326/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "1ªJornada de Iniciação Científica do INCT-Antirracismo",
+   "url": "https://www.even3.com.br/1jornada-de-iniciacao-cientifica-do-inct-antirracismo-771080/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Curso Interpretação de Desenhos Infantis",
+   "url": "https://www.even3.com.br/curso-interpretacao-de-desenhos-infantis-806898/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Conecta Rio Saúde",
+   "url": "https://www.even3.com.br/conecta-rio-saude-812642/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  }
+ ],
+ "totalDia": 207,
+ "modos": {
+  "off": 175,
+  "on": 32
+ },
+ "odontologia": 0,
+ "duracaoS": 70
+}

@@ -1,0 +1,332 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-04",
+ "geradoEm": "2026-12-03T09:04:37+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 40,
+ "analisados": 40,
+ "eventos": [
+  {
+   "id": "e3-767448",
+   "nome": "COINTERS 2026 - Congresso Online Interdisciplinar de Saúde",
+   "resumo": "O COINTERS 2026 – Congresso Online Interdisciplinar de Saúde é um evento 100% online e multiprofissional, voltado a estudantes e profissionais da saúde que buscam certificação válida, atualização acadêmica e fortalecimento curricular.",
+   "url": "https://www.even3.com.br/cointers-2026-congresso-online-saude-767448/",
+   "urlFinal": null,
+   "data": "2026-12-04",
+   "dataFim": "2026-12-06",
+   "inicio": null,
+   "fim": null,
+   "formato": "online",
+   "preco": "R$ 5,50 a R$ 141,58",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Estudantes",
+     "valor": "R$ 41,31",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudantes",
+     "valor": "R$ 41,31",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudantes",
+     "valor": "R$ 41,31",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudantes",
+     "valor": "R$ 48,94",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudantes",
+     "valor": "R$ 54,39",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Profissionais",
+     "valor": "R$ 65,29",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissionais",
+     "valor": "R$ 65,29",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissionais",
+     "valor": "R$ 65,29",
+     "situacao": "encerrado"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Certificado de 60 horas com validação digital",
+    "horas": 60
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": "fraco",
+    "motivos": [
+     "texto: “odontologia” (odontologia)"
+    ],
+    "porque": "uma menção só no texto: odontologia"
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 218,
+  "inscrições fechadas": 30,
+  "sem certificado para o participante": 9
+ },
+ "foraLista": [
+  {
+   "nome": "Inclusão Na Primeira Infância 2026",
+   "url": "https://www.even3.com.br/inclusao-na-primeira-infancia-2026-805759/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Semana academia unimais",
+   "url": "https://www.even3.com.br/semana-academia-unimais-805535/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Proleei",
+   "url": "https://www.even3.com.br/proleei-805699/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Mundo SENAI - Banco de talentos",
+   "url": "https://www.even3.com.br/mundo-senai-banco-de-talentos-805522/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Crescimento para iniciantes",
+   "url": "https://www.even3.com.br/crescimento-para-iniciantes-805537/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Solutions without Problems: The Role of Evidence in Public Policy - Earl Babbie",
+   "url": "https://www.even3.com.br/ppgd-unirio-earl-babbie-813753/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Tec Talk",
+   "url": "https://www.even3.com.br/tec-talk-805948/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Mostra Científica de Estudos de Caso em Estágio Supervisionado de Fisioterapia 26. 2",
+   "url": "https://www.even3.com.br/mostra-cientifica-de-estudos-de-caso-em-estagio-supervisionado-de-fisioterapia-26-2-805897/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "MANEJO DA INSUFICIÊNCIA RESPIRATÓRIA NA SALA VERMELHA",
+   "url": "https://www.even3.com.br/manejo-da-insuficiencia-respiratoria-na-sala-vermelha-803908/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Palestra: A dimensão cidadã da atividade empresarial: inclusão econômica e solidariedade",
+   "url": "https://www.even3.com.br/palestra-a-dimensao-cidada-da-atividade-empresarial-inclusao-economica-e-solidariedade-805706/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Espanhol para empresas",
+   "url": "https://www.even3.com.br/espanhol-para-empresas-805955/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Semana de tecnologia",
+   "url": "https://www.even3.com.br/semana-de-tecnologia-805552/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "FISSURAS: I Seminário dos Estudos em Justiça Social e Inovações em Políticas Públicas",
+   "url": "https://www.even3.com.br/fissuras-i-seminario-dos-estudos-em-justica-social-e-inovacoes-em-politicas-publicas-783383/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Métodos matemáticos Aplicados a Engenharia",
+   "url": "https://www.even3.com.br/metodos-matematicos-aplicados-a-engenharia-813232/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Perfusão extracorpórea",
+   "url": "https://www.even3.com.br/perfusao-extracorporea-805787/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Arte Intuitiva",
+   "url": "https://www.even3.com.br/arte-intuitiva-805912/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "TERAPIA TEA FEMININO",
+   "url": "https://www.even3.com.br/terapia-tea-feminino-804263/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "12º Encontro de Estudantes da ABPMC",
+   "url": "https://www.even3.com.br/encontro-de-estudantes-abpmc-2026-811344/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "ELETROCARDIOGRAMA",
+   "url": "https://www.even3.com.br/eletrocardiograma-805971/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "MENTORIA EM ORIENTAÇÃO PROFISSIONAL",
+   "url": "https://www.even3.com.br/mentoria-em-orientacao-profissional-805703/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Volei",
+   "url": "https://www.even3.com.br/volei-805578/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "I Webnário: todos pelo fim da violência",
+   "url": "https://www.even3.com.br/i-webnario-todos-pelo-fim-da-violencia-813849/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Reconecta 2026 - Conferência e Exposição Nacional de Inclusão e Acessibilidade - 04/12/2026",
+   "url": "https://www.even3.com.br/reconecta-2026-conferencia-e-exposicao-nacional-de-inclusao-e-acessibilidade-dia-03-12-2026-812783/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "treinamento",
+   "url": "https://www.even3.com.br/treinamento-805514/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "8a. Validação de Trabalhos de Computação Unifaccamp 2026",
+   "url": "https://www.even3.com.br/unifaccamp-754406/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Capacitação Técnica sobre Sistema de Informação e Dados de vacinação _ URS de Leopoldina e seus municípios",
+   "url": "https://www.even3.com.br/capacitacao-tecnica-sobre-sistema-de-informacao-e-dados-de-vacinacao-urs-de-leopoldina-e-seus-municipios-805781/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Consultoria Online",
+   "url": "https://www.even3.com.br/consultoria-online-805782/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "VACINAÇÃO",
+   "url": "https://www.even3.com.br/vacinacao-805963/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Live 30 anos LEPED",
+   "url": "https://www.even3.com.br/live-30-anos-leped-805967/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "3º WIATS",
+   "url": "https://www.even3.com.br/3-wiats-667259/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Laboratório de Soluções Inteligentes — Teste 01",
+   "url": "https://www.even3.com.br/laboratorio-de-solucoes-inteligentes-teste-01-805992/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Lutas",
+   "url": "https://www.even3.com.br/lutas-805973/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Dia do Neuropsicopedagogo",
+   "url": "https://www.even3.com.br/dia-do-neuropsicopedagogo-811606/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Projeto Asas",
+   "url": "https://www.even3.com.br/projeto-asas-805941/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Esporte jogos/torneio",
+   "url": "https://www.even3.com.br/esporte-jogostorneio-805598/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "aula aberta",
+   "url": "https://www.even3.com.br/aula-aberta-805630/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Oficina de Comunicação científica, apresentação em eventos e visibilidade das publicações",
+   "url": "https://www.even3.com.br/oficina-de-comunicacao-cientifica-apresentacao-em-eventos-e-visibilidade-das-publicacoes-815174/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Grupo de Apoio Sexta 19h - Dezembro",
+   "url": "https://www.even3.com.br/grupo-de-apoio-sexta-19h-dezembro-813856/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Ciclo de Seminários sobre Resolução de Problemas Socioambientais",
+   "url": "https://www.even3.com.br/ciclo-de-seminarios-sobre-resolucao-de-problemas-socioambientais-814307/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  }
+ ],
+ "totalDia": 258,
+ "modos": {
+  "off": 218,
+  "on": 40
+ },
+ "odontologia": 0,
+ "duracaoS": 44
+}
