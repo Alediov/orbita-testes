@@ -1,0 +1,400 @@
+2026-12-06 15:34 rodada: 0 capturas, 8 créditos hoje, restam 444 na The Odds API
+2026-12-06 15:39 rodada: 0 capturas, 8 créditos hoje, restam 444 na The Odds API
+2026-12-06 15:44 75': Everton × Fulham (2 × 2, 85')
+2026-12-06 15:44 rodada: 1 capturas, 9 créditos hoje, restam 443 na The Odds API
+2026-12-06 15:49 rodada: 0 capturas, 9 créditos hoje, restam 443 na The Odds API
+2026-12-06 15:54 rodada: 0 capturas, 9 créditos hoje, restam 443 na The Odds API
+2026-12-06 15:59 rodada: 0 capturas, 9 créditos hoje, restam 443 na The Odds API
+2026-12-06 16:04 rodada: 0 capturas, 9 créditos hoje, restam 443 na The Odds API
+2026-12-06 16:10 intervalo: Athletic Club × Real Madrid (0 × 0), 3 mercados
+2026-12-06 16:10 rodada: 1 capturas, 11 créditos hoje, restam 441 na The Odds API
+2026-12-06 16:15 rodada: 0 capturas, 11 créditos hoje, restam 441 na The Odds API
+2026-12-06 16:20 rodada: 0 capturas, 11 créditos hoje, restam 441 na The Odds API
+2026-12-06 16:25 rodada: 0 capturas, 11 créditos hoje, restam 441 na The Odds API
+2026-12-06 16:30 rodada: 0 capturas, 11 créditos hoje, restam 441 na The Odds API
+2026-12-06 16:35 rodada: 0 capturas, 11 créditos hoje, restam 441 na The Odds API
+2026-12-06 16:40 rodada: 0 capturas, 11 créditos hoje, restam 441 na The Odds API
+2026-12-06 16:45 rodada: 0 capturas, 11 créditos hoje, restam 441 na The Odds API
+2026-12-06 16:50 75': Athletic Club × Real Madrid (1 × 1, 73')
+2026-12-06 16:50 rodada: 1 capturas, 12 créditos hoje, restam 440 na The Odds API
+2026-12-06 16:55 rodada: 0 capturas, 12 créditos hoje, restam 440 na The Odds API
+2026-12-06 17:00 rodada: 0 capturas, 12 créditos hoje, restam 440 na The Odds API
+2026-12-06 17:06 sem o evento da The Odds API de Stade Rennais × Brest (11 eventos em soccer_france_ligue_one)
+2026-12-06 17:06 rodada: 0 capturas, 12 créditos hoje, restam 440 na The Odds API
+2026-12-06 17:11 sem o evento da The Odds API de Stade Rennais × Brest (11 eventos em soccer_france_ligue_one)
+2026-12-06 17:11 rodada: 0 capturas, 12 créditos hoje, restam 440 na The Odds API
+2026-12-06 17:16 sem o evento da The Odds API de Stade Rennais × Brest (11 eventos em soccer_france_ligue_one)
+2026-12-06 17:16 rodada: 0 capturas, 12 créditos hoje, restam 440 na The Odds API
+2026-12-06 17:21 intervalo: Tottenham Hotspur × Arsenal (1 × 0), 1 mercados
+2026-12-06 17:21 sem créditos para SV Elversberg × VfB Stuttgart (13 hoje, restam 439)
+2026-12-06 17:21 rodada: 1 capturas, 13 créditos hoje, restam 439 na The Odds API
+2026-12-06 17:26 rodada: 0 capturas, 13 créditos hoje, restam 439 na The Odds API
+2026-12-06 17:31 rodada: 0 capturas, 13 créditos hoje, restam 439 na The Odds API
+2026-12-06 17:36 rodada: 0 capturas, 13 créditos hoje, restam 439 na The Odds API
+2026-12-06 17:41 rodada: 0 capturas, 13 créditos hoje, restam 439 na The Odds API
+2026-12-06 17:46 rodada: 0 capturas, 13 créditos hoje, restam 439 na The Odds API
+2026-12-06 17:51 rodada: 0 capturas, 13 créditos hoje, restam 439 na The Odds API
+2026-12-06 17:56 rodada: 0 capturas, 13 créditos hoje, restam 439 na The Odds API
+2026-12-06 18:02 rodada: 0 capturas, 13 créditos hoje, restam 439 na The Odds API
+2026-12-06 18:07 75': Tottenham Hotspur × Arsenal (1 × 1, 80')
+2026-12-06 18:07 rodada: 1 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 18:12 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 18:17 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 18:22 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 18:27 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 18:32 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 18:37 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 18:42 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 18:47 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 18:52 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 18:57 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 19:03 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 19:08 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 19:13 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 19:18 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 19:23 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 19:28 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 19:33 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 19:38 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 19:43 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 19:48 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 19:53 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 19:59 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 20:04 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 20:09 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 20:14 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 20:19 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 20:24 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 20:29 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 20:34 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 20:39 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 20:44 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 20:50 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 20:55 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 21:00 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 21:05 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 21:10 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 21:15 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 21:20 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 21:25 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 21:30 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 21:35 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 21:40 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 21:46 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 21:51 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 21:56 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 22:01 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 22:06 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 22:11 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 22:16 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 22:21 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 22:26 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 22:31 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 22:36 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 22:42 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 22:47 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 22:52 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 22:57 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 23:02 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 23:07 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 23:12 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 23:17 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 23:22 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 23:27 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 23:32 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 23:38 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 23:43 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 23:48 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 23:53 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-06 23:58 rodada: 0 capturas, 14 créditos hoje, restam 438 na The Odds API
+2026-12-08 18:37 intervalo: Viking FK × Feyenoord Rotterdam (2 × 1), 1 mercados
+2026-12-08 18:37 intervalo: Villarreal × Sabah FK (2 × 1), 1 mercados
+2026-12-08 18:37 rodada: 2 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 18:42 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 18:47 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 18:52 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 18:57 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 19:02 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 19:07 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 19:12 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 19:18 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 19:23 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 19:28 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 19:33 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 19:38 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 19:43 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 19:48 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 19:53 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 19:58 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 20:04 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 20:09 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 20:14 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 20:19 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 20:24 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 20:29 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 20:34 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 20:39 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 20:44 rodada: 0 capturas, 2 créditos hoje, restam 436 na The Odds API
+2026-12-08 20:50 intervalo: Aston Villa × Paris Saint-Germain (1 × 0), 1 mercados
+2026-12-08 20:50 sem o evento da The Odds API de Bayern Munich × Slavia Prague (16 eventos em soccer_uefa_champs_league)
+2026-12-08 20:50 intervalo: Manchester United × RB Leipzig (1 × 0), 1 mercados
+2026-12-08 20:50 intervalo: Napoli × Club Brugge (1 × 1), 2 mercados
+2026-12-08 20:50 rodada: 3 capturas, 6 créditos hoje, restam 432 na The Odds API
+2026-12-08 20:55 sem o evento da The Odds API de AS Roma × Sporting CP (16 eventos em soccer_uefa_champs_league)
+2026-12-08 20:55 rodada: 0 capturas, 6 créditos hoje, restam 432 na The Odds API
+2026-12-08 21:00 sem o evento da The Odds API de AS Roma × Sporting CP (16 eventos em soccer_uefa_champs_league)
+2026-12-08 21:00 rodada: 0 capturas, 6 créditos hoje, restam 432 na The Odds API
+2026-12-08 21:05 intervalo: AEK Athens × Galatasaray (1 × 1), 1 mercados
+2026-12-08 21:05 sem o evento da The Odds API de AS Roma × Sporting CP (16 eventos em soccer_uefa_champs_league)
+2026-12-08 21:05 rodada: 1 capturas, 7 créditos hoje, restam 431 na The Odds API
+2026-12-08 21:10 rodada: 0 capturas, 7 créditos hoje, restam 431 na The Odds API
+2026-12-08 21:15 rodada: 0 capturas, 7 créditos hoje, restam 431 na The Odds API
+2026-12-08 21:20 rodada: 0 capturas, 7 créditos hoje, restam 431 na The Odds API
+2026-12-08 21:25 rodada: 0 capturas, 7 créditos hoje, restam 431 na The Odds API
+2026-12-08 21:30 sem o evento da The Odds API de AS Roma × Sporting CP (16 eventos em soccer_uefa_champs_league)
+2026-12-08 21:30 75': Barcelona × Manchester City (1 × 1, 74')
+2026-12-08 21:30 75': Manchester United × RB Leipzig (1 × 1, 73')
+2026-12-08 21:30 75': Napoli × Club Brugge (1 × 1, 73')
+2026-12-08 21:30 rodada: 3 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 21:36 sem o evento da The Odds API de AS Roma × Sporting CP (16 eventos em soccer_uefa_champs_league)
+2026-12-08 21:36 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 21:41 sem o evento da The Odds API de AS Roma × Sporting CP (16 eventos em soccer_uefa_champs_league)
+2026-12-08 21:41 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 21:46 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 21:51 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 21:56 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 22:01 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 22:06 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 22:11 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 22:16 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 22:22 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 22:27 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 22:32 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 22:37 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 22:42 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 22:47 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 22:52 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 22:57 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 23:02 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 23:07 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 23:13 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 23:18 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 23:23 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 23:28 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 23:33 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 23:38 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 23:43 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 23:48 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 23:53 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-08 23:58 rodada: 0 capturas, 10 créditos hoje, restam 428 na The Odds API
+2026-12-09 18:32 intervalo: Real Betis × Como (0 × 0), 4 mercados
+2026-12-09 18:32 intervalo: Slovan Bratislava × Shakhtar Donetsk (0 × 1), 1 mercados
+2026-12-09 18:32 rodada: 2 capturas, 3 créditos hoje, restam 425 na The Odds API
+2026-12-09 18:37 rodada: 0 capturas, 3 créditos hoje, restam 425 na The Odds API
+2026-12-09 18:42 rodada: 0 capturas, 3 créditos hoje, restam 425 na The Odds API
+2026-12-09 18:47 rodada: 0 capturas, 3 créditos hoje, restam 425 na The Odds API
+2026-12-09 18:52 rodada: 0 capturas, 3 créditos hoje, restam 425 na The Odds API
+2026-12-09 18:57 rodada: 0 capturas, 3 créditos hoje, restam 425 na The Odds API
+2026-12-09 19:03 rodada: 0 capturas, 3 créditos hoje, restam 425 na The Odds API
+2026-12-09 19:08 rodada: 0 capturas, 3 créditos hoje, restam 425 na The Odds API
+2026-12-09 19:13 75': Real Betis × Como (0 × 0, 70')
+2026-12-09 19:13 rodada: 1 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 19:18 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 19:23 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 19:28 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 19:33 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 19:38 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 19:43 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 19:49 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 19:54 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 19:59 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 20:04 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 20:09 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 20:14 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 20:19 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 20:24 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 20:29 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 20:34 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 20:40 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 20:45 rodada: 0 capturas, 4 créditos hoje, restam 424 na The Odds API
+2026-12-09 20:50 intervalo: Borussia Dortmund × Internazionale (0 × 1), 1 mercados
+2026-12-09 20:50 intervalo: LASK Linz × Fenerbahce (0 × 1), 1 mercados
+2026-12-09 20:50 intervalo: Liverpool × FC Porto (0 × 0), 4 mercados
+2026-12-09 20:50 intervalo: PSV Eindhoven × Atlético Madrid (0 × 1), 1 mercados
+2026-12-09 20:50 intervalo: VfB Stuttgart × Lille (0 × 1), 1 mercados
+2026-12-09 20:50 rodada: 5 capturas, 10 créditos hoje, restam 418 na The Odds API
+2026-12-09 20:55 intervalo: Lens × Bodo/Glimt (2 × 0), 1 mercados
+2026-12-09 20:55 rodada: 1 capturas, 11 créditos hoje, restam 417 na The Odds API
+2026-12-09 21:00 rodada: 0 capturas, 11 créditos hoje, restam 417 na The Odds API
+2026-12-09 21:05 rodada: 0 capturas, 11 créditos hoje, restam 417 na The Odds API
+2026-12-09 21:10 rodada: 0 capturas, 11 créditos hoje, restam 417 na The Odds API
+2026-12-09 21:15 rodada: 0 capturas, 11 créditos hoje, restam 417 na The Odds API
+2026-12-09 21:21 rodada: 0 capturas, 11 créditos hoje, restam 417 na The Odds API
+2026-12-09 21:26 rodada: 0 capturas, 11 créditos hoje, restam 417 na The Odds API
+2026-12-09 21:31 75': LASK Linz × Fenerbahce (1 × 1, 73')
+2026-12-09 21:31 rodada: 1 capturas, 12 créditos hoje, restam 416 na The Odds API
+2026-12-09 21:36 75': Borussia Dortmund × Internazionale (1 × 1, 74')
+2026-12-09 21:36 rodada: 1 capturas, 13 créditos hoje, restam 415 na The Odds API
+2026-12-09 21:41 75': Liverpool × FC Porto (1 × 1, 82')
+2026-12-09 21:41 rodada: 1 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 21:46 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 21:51 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 21:56 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 22:01 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 22:07 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 22:12 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 22:17 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 22:22 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 22:27 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 22:32 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 22:37 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 22:42 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 22:47 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 22:52 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 22:57 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 23:03 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 23:08 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 23:13 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 23:18 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 23:23 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 23:28 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 23:33 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 23:39 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 23:44 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 23:49 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 23:54 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-09 23:59 rodada: 0 capturas, 14 créditos hoje, restam 414 na The Odds API
+2026-12-10 18:33 intervalo: Anderlecht × TSG Hoffenheim (0 × 3), 1 mercados
+2026-12-10 18:33 intervalo: AZ Alkmaar × SK Sturm Graz (0 × 0), 1 mercados
+2026-12-10 18:33 intervalo: Marseille × Celta Vigo (0 × 0), 2 mercados
+2026-12-10 18:33 sem o evento da The Odds API de F.C. København × FC Lugano (17 eventos em soccer_uefa_europa_conference_league)
+2026-12-10 18:33 intervalo: SK Brann × Braga (0 × 0), 1 mercados
+2026-12-10 18:33 rodada: 4 capturas, 5 créditos hoje, restam 409 na The Odds API
+2026-12-10 18:38 intervalo: Hapoel Be'er × Juventus (0 × 3), 2 mercados
+2026-12-10 18:38 intervalo: Jagiellonia Bialystok × Crystal Palace (2 × 1), 1 mercados
+2026-12-10 18:38 sem o evento da The Odds API de NK Celje × Olympiacos (18 eventos em soccer_uefa_europa_league)
+2026-12-10 18:38 sem o evento da The Odds API de F.C. København × FC Lugano (17 eventos em soccer_uefa_europa_conference_league)
+2026-12-10 18:38 intervalo: Iberia 1999 × Red Star Belgrade (0 × 0), 1 mercados
+2026-12-10 18:38 rodada: 3 capturas, 9 créditos hoje, restam 405 na The Odds API
+2026-12-10 18:43 sem o evento da The Odds API de NK Celje × Olympiacos (18 eventos em soccer_uefa_europa_league)
+2026-12-10 18:43 sem o evento da The Odds API de F.C. København × FC Lugano (17 eventos em soccer_uefa_europa_conference_league)
+2026-12-10 18:43 rodada: 0 capturas, 9 créditos hoje, restam 405 na The Odds API
+2026-12-10 18:48 rodada: 0 capturas, 9 créditos hoje, restam 405 na The Odds API
+2026-12-10 18:53 rodada: 0 capturas, 9 créditos hoje, restam 405 na The Odds API
+2026-12-10 18:58 rodada: 0 capturas, 9 créditos hoje, restam 405 na The Odds API
+2026-12-10 19:04 rodada: 0 capturas, 9 créditos hoje, restam 405 na The Odds API
+2026-12-10 19:09 rodada: 0 capturas, 9 créditos hoje, restam 405 na The Odds API
+2026-12-10 19:14 75': AZ Alkmaar × SK Sturm Graz (0 × 0, 72')
+2026-12-10 19:14 75': Marseille × Celta Vigo (0 × 0, 70')
+2026-12-10 19:14 sem o evento da The Odds API de NK Celje × Olympiacos (18 eventos em soccer_uefa_europa_league)
+2026-12-10 19:14 sem o evento da The Odds API de F.C. København × FC Lugano (17 eventos em soccer_uefa_europa_conference_league)
+2026-12-10 19:14 75': SK Brann × Braga (0 × 0, 72')
+2026-12-10 19:14 rodada: 3 capturas, 12 créditos hoje, restam 402 na The Odds API
+2026-12-10 19:19 75': Ararat-Armenia × NEC Nijmegen (2 × 2, 76')
+2026-12-10 19:19 75': Jagiellonia Bialystok × Crystal Palace (2 × 2, 72')
+2026-12-10 19:19 sem créditos para NK Celje × Olympiacos (14 hoje, restam 400)
+2026-12-10 19:19 rodada: 2 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 19:24 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 19:29 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 19:34 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 19:40 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 19:45 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 19:50 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 19:55 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 20:00 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 20:05 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 20:10 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 20:16 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 20:21 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 20:26 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 20:31 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 20:36 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 20:41 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 20:46 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 20:51 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 20:57 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 21:02 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 21:07 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 21:12 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 21:17 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 21:22 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 21:27 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 21:33 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 21:38 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 21:43 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 21:48 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 21:53 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 21:58 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 22:04 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 22:09 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 22:14 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 22:19 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 22:24 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 22:29 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 22:34 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 22:39 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 22:45 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 22:50 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 22:55 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 23:00 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 23:05 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 23:10 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 23:15 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 23:20 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 23:25 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 23:31 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 23:36 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 23:41 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 23:46 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 23:51 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-10 23:56 rodada: 0 capturas, 14 créditos hoje, restam 400 na The Odds API
+2026-12-11 20:23 intervalo: Hamburg SV × Schalke 04 (0 × 3), 1 mercados
+2026-12-11 20:23 rodada: 1 capturas, 1 créditos hoje, restam 399 na The Odds API
+2026-12-11 20:29 rodada: 0 capturas, 1 créditos hoje, restam 399 na The Odds API
+2026-12-11 20:34 intervalo: AJ Auxerre × Toulouse (0 × 0), 3 mercados
+2026-12-11 20:34 rodada: 1 capturas, 3 créditos hoje, restam 397 na The Odds API
+2026-12-11 20:39 intervalo: Udinese × Frosinone (1 × 2), 1 mercados
+2026-12-11 20:39 rodada: 1 capturas, 4 créditos hoje, restam 396 na The Odds API
+2026-12-11 20:44 rodada: 0 capturas, 4 créditos hoje, restam 396 na The Odds API
+2026-12-11 20:49 intervalo: Elche × Sevilla (0 × 0), 3 mercados
+2026-12-11 20:49 rodada: 1 capturas, 6 créditos hoje, restam 394 na The Odds API
+2026-12-11 20:54 rodada: 0 capturas, 6 créditos hoje, restam 394 na The Odds API
+2026-12-11 20:59 rodada: 0 capturas, 6 créditos hoje, restam 394 na The Odds API
+2026-12-11 21:04 rodada: 0 capturas, 6 créditos hoje, restam 394 na The Odds API
+2026-12-11 21:10 rodada: 0 capturas, 6 créditos hoje, restam 394 na The Odds API
+2026-12-11 21:15 rodada: 0 capturas, 6 créditos hoje, restam 394 na The Odds API
+2026-12-11 21:20 75': Udinese × Frosinone (2 × 2, 76')
+2026-12-11 21:20 rodada: 1 capturas, 7 créditos hoje, restam 393 na The Odds API
+2026-12-11 21:25 75': AJ Auxerre × Toulouse (1 × 1, 85')
+2026-12-11 21:25 rodada: 1 capturas, 8 créditos hoje, restam 392 na The Odds API
+2026-12-11 21:30 75': Elche × Sevilla (0 × 0, 70')
+2026-12-11 21:30 rodada: 1 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 21:35 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 21:40 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 21:45 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 21:51 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 21:56 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 22:01 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 22:06 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 22:11 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 22:16 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 22:21 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 22:26 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 22:31 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 22:36 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 22:42 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 22:47 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 22:52 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 22:57 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 23:02 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 23:07 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 23:12 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 23:17 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 23:22 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 23:28 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 23:33 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 23:38 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 23:43 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 23:48 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 23:53 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
+2026-12-11 23:58 rodada: 0 capturas, 9 créditos hoje, restam 391 na The Odds API
