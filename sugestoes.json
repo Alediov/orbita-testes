@@ -1,0 +1,557 @@
+{
+ "versao": 1,
+ "em": "2026-12-11T02:38:13Z",
+ "proxima": "2026-12-18T02:38:13Z",
+ "sobre": "Canais parecidos com os que a antena segue (tools/ideias/descobrir.py, 1×/semana). Só sugestões: seguir ou dispensar é no app.",
+ "buscas": [
+  "ganhar dinheiro com IA",
+  "renda extra com inteligência artificial",
+  "pools de liquidez",
+  "renda passiva DeFi",
+  "faucet bitcoin grátis",
+  "airdrop cripto grátis",
+  "apostas de valor futebol",
+  "trader esportivo",
+  "apps que pagam via pix",
+  "testei apps de renda extra",
+  "aplicativo pagando no automático",
+  "novo app que paga no pix",
+  "faucet pagando 2026",
+  "faucetpay saque ao vivo",
+  "apps que pagam via pix",
+  "renda passiva internet ociosa",
+  "aplicativo que paga para deixar o celular ligado",
+  "faucet pagando 2026",
+  "app de mineração no celular pagando"
+ ],
+ "fontes": {
+  "destaque": 0,
+  "busca": 204,
+  "citado": 9
+ },
+ "candidatos": 184,
+ "canais": [
+  {
+   "chave": "appsmoneybrasil",
+   "nome": "Apps Money Brasil",
+   "handle": "appsmoneybrasil",
+   "channel_id": "UCP9jv7j_jrskndqWOjZulXA",
+   "url": "https://www.youtube.com/@appsmoneybrasil",
+   "nota": 99,
+   "parecidoCom": "Manual Da Sabrina 2",
+   "parecidoComChave": "sabrina",
+   "parecenca": 0.335,
+   "videos30": 13,
+   "ultimo": 1.2,
+   "inscritos": 2620,
+   "origens": [
+    "busca"
+   ],
+   "motivo": "busca “apps que pagam via pix”; busca “testei apps de renda extra”; busca “aplicativo pagando no automático”",
+   "titulos": [
+    "Como Ganhar em Dólar Pelo Celular: 💸 Testei 4 Apps no Mês! Qual Rendeu Mais?",
+    "COMO GANHAR DINHEIRO PELO CELULAR EM 2027? 📱 4 Apps Que Merecem Sua Atenção!",
+    "APP AHABI PAGA MESMO? Fiz um Saque no Pix e Mostrei o Resultado na Tela!",
+    "COMO CONSEGUIR 100 REAIS POR DIA? 💰 O Que Aprendi Trabalhando no Mako!"
+   ],
+   "primeiraVez": "2026-12-04T01:41:11Z",
+   "novo": false
+  },
+  {
+   "chave": "appsmoneye1y",
+   "nome": "apps money br",
+   "handle": "appsmoney-e1y",
+   "channel_id": "UCLvD_PpIhBvDAb2yfm2KNfw",
+   "url": "https://www.youtube.com/@appsmoney-e1y",
+   "nota": 89,
+   "parecidoCom": "Tusa Renda Extra",
+   "parecidoComChave": "tusa",
+   "parecenca": 0.385,
+   "videos30": 15,
+   "ultimo": 0.2,
+   "inscritos": 2910,
+   "origens": [
+    "busca"
+   ],
+   "motivo": "busca “novo app que paga no pix”",
+   "titulos": [
+    "Saquei hoje novo app que paga dinheiro real no pix ",
+    "Ganhei dinheiro com esse app saquei nele ganhe jogando jogos",
+    "App novo dando 1 Pix grátis saque na mesma hora com esse app",
+    "Novo site para ganhar dinheiro assistindo vídeos app pagou"
+   ],
+   "primeiraVez": "2026-12-04T01:41:11Z",
+   "novo": false
+  },
+  {
+   "chave": "ganhecomfaucet",
+   "nome": "Ganhe com faucet",
+   "handle": "ganhecomfaucet",
+   "channel_id": "UCfchcFpj4uO07Sd8hYejL2g",
+   "url": "https://www.youtube.com/@ganhecomfaucet",
+   "nota": 86,
+   "parecidoCom": "Tusa Renda Extra",
+   "parecidoComChave": "tusa",
+   "parecenca": 0.507,
+   "videos30": 3,
+   "ultimo": 2.3,
+   "inscritos": 1230,
+   "origens": [
+    "busca"
+   ],
+   "motivo": "busca “faucet bitcoin grátis”; busca “faucet pagando 2026”",
+   "titulos": [
+    "🚨 DOGE GRÁTIS! Gamerlee PAGANDO NA HORA na FaucetPay (+ Prova de Pagamento)",
+    "🔥 LIMERCOIN, GANHE MÁQUINAS JOGANDO E MINERE BITCOIN GRÁTIS. MONTE SUA SALA DE MINERAÇÃO.",
+    "🔥 FAUCET DO CANAL, GANHE COM FAUCET. GANHE BTC CADA 2 MINUTOS! #btc #solana",
+    "CRYPTOFLARE PAGANDO DIRETO NA FAUCETPAY!"
+   ],
+   "primeiraVez": "2026-11-11T21:17:57Z",
+   "novo": false
+  },
+  {
+   "chave": "ramoncunha",
+   "nome": "Ramon Cunha",
+   "handle": "Ramon_Cunha",
+   "channel_id": "UCBcV3Bks6FkOHn6aiEN1_Tg",
+   "url": "https://www.youtube.com/@Ramon_Cunha",
+   "nota": 81,
+   "parecidoCom": "Canal do Marinho",
+   "parecidoComChave": "marinho",
+   "parecenca": 0.181,
+   "videos30": 15,
+   "ultimo": 0.2,
+   "inscritos": 59100,
+   "origens": [
+    "busca"
+   ],
+   "motivo": "busca “pools de liquidez”",
+   "titulos": [
+    "Vendeu a CASA para comprar BITCOIN e o Preço DERRETEU",
+    "Faturar R$ 20 Mil Pode Render Mais Que R$ 100 Mil",
+    "Cartão de Cripto Não Cobra IOF?",
+    "Previsão de 77% na Pool: Dá Para Confiar?"
+   ],
+   "primeiraVez": "2026-11-11T21:17:57Z",
+   "novo": false
+  },
+  {
+   "chave": "criptomindbr",
+   "nome": "CriptoMindBR",
+   "handle": "CriptoMindBR",
+   "channel_id": "UCbfOPsak_OJ1Cq-5iZsCikQ",
+   "url": "https://www.youtube.com/@CriptoMindBR",
+   "nota": 80,
+   "parecidoCom": "Cripto BR",
+   "parecidoComChave": "criptobr",
+   "parecenca": 0.189,
+   "videos30": 9,
+   "ultimo": 5.4,
+   "inscritos": 570,
+   "origens": [
+    "busca"
+   ],
+   "motivo": "busca “app de mineração no celular pagando”",
+   "titulos": [
+    " Tokens ITLG Transferíveis! O Que Fazer Agora?",
+    "O mercado cripto despencou e o silêncio veio 📉 #Criptomoedas #Bitcoin #MercadoCripto #Shorts",
+    "AZTLACOIN: Nova Função AztlaPlay para Aumentar seu Poder Totalmente FREE! ",
+    "ITLG SERÁ DESBLOQUEADO! COMO RESGATAR? 🚀#InterLink, #ITLG, #InterLinkLabs, #ITLGdesbloqueado"
+   ],
+   "primeiraVez": "2026-12-04T01:41:11Z",
+   "novo": false
+  },
+  {
+   "chave": "rendaextraonlineofc",
+   "nome": "Renda Extra Online",
+   "handle": "RendaExtraOnlineOFC",
+   "channel_id": "UCAEEJsgcUtpwRhWtHNlzpeg",
+   "url": "https://www.youtube.com/@RendaExtraOnlineOFC",
+   "nota": 70,
+   "parecidoCom": "Manual Da Sabrina 2",
+   "parecidoComChave": "sabrina",
+   "parecenca": 0.142,
+   "videos30": 7,
+   "ultimo": 2.5,
+   "inscritos": 20300,
+   "origens": [
+    "busca"
+   ],
+   "motivo": "busca “testei apps de renda extra”",
+   "titulos": [
+    "Shopee Vídeo: EU TESTEI ISSO e CONSEGUI PELA PRIMEIRA VEZ! ",
+    "TESTEI 2 JOGOS NO MEU TEMPO LIVRE E ME SURPREENDI! SEM CONVIDAR NINGUÉM ",
+    "EU TESTEI ESSE JOGO LANÇAMENTO E GOSTEI! NÃO PRECISA CONVIDAR!",
+    "TESTEI ESSE JOGO LANÇAMENTO E ME SURPREENDI! NÃO PRECISA CONVIDAR "
+   ],
+   "primeiraVez": "2026-12-11T02:38:13Z",
+   "novo": true
+  },
+  {
+   "chave": "jornadadefibr",
+   "nome": "JornadaDefi",
+   "handle": "JornadaDefiBR",
+   "channel_id": "UCZecy2-Ech9LZM3MkVB1_JA",
+   "url": "https://www.youtube.com/@JornadaDefiBR",
+   "nota": 64,
+   "parecidoCom": "Canal do Marinho",
+   "parecidoComChave": "marinho",
+   "parecenca": 0.284,
+   "videos30": 1,
+   "ultimo": 16.2,
+   "inscritos": 1370,
+   "origens": [
+    "busca"
+   ],
+   "motivo": "busca “renda passiva DeFi”",
+   "titulos": [
+    "Bot de Pools na Meteora!! Monte, desmonte e automatize pools com 1 clique!!",
+    "Bots e Sites que fiz usando AI pra imprimir no Defi",
+    "Como Pools BID ASK Imprimem Com Pouco IL",
+    "Viver de Defi Está Cada Vez Mais Fácil com IA + RobinHood"
+   ],
+   "primeiraVez": "2026-11-11T21:17:57Z",
+   "novo": false
+  },
+  {
+   "chave": "defiemfoco",
+   "nome": "DeFi em Foco",
+   "handle": "DEFIEMFOCO",
+   "channel_id": "UCHrsqdrZW3GbBkaR7Xqgv5g",
+   "url": "https://www.youtube.com/@DEFIEMFOCO",
+   "nota": 61,
+   "parecidoCom": "Canal do Marinho",
+   "parecidoComChave": "marinho",
+   "parecenca": 0.08,
+   "videos30": 15,
+   "ultimo": 0.5,
+   "inscritos": 11800,
+   "origens": [
+    "busca"
+   ],
+   "motivo": "busca “renda passiva DeFi”",
+   "titulos": [
+    "BITCOIN E MERCADOS. AGORA VAI???",
+    "BITCOIN E A DESISTENCIA DO MERCADO",
+    "BITCOIN E A ''OPORTUNIDADE''",
+    "BITCOIN NUNCA MAIS VOLTA AO TOPO?"
+   ],
+   "primeiraVez": "2026-11-26T03:34:48Z",
+   "novo": false
+  },
+  {
+   "chave": "primorendaextrabr",
+   "nome": "PRIMO RENDA EXTRA BR",
+   "handle": "PRIMORENDAEXTRABR",
+   "channel_id": "UCk4-F4IfMaWEMSGll14qmyw",
+   "url": "https://www.youtube.com/@PRIMORENDAEXTRABR",
+   "nota": 60,
+   "parecidoCom": "Manual Da Sabrina 2",
+   "parecidoComChave": "sabrina",
+   "parecenca": 0.074,
+   "videos30": 15,
+   "ultimo": 0.1,
+   "inscritos": 16000,
+   "origens": [
+    "busca"
+   ],
+   "motivo": "busca “testei apps de renda extra”",
+   "titulos": [
+    "app Pair Mahjong Tile Rush P4ga Mesmo? Real ou Fake? Testando o Novo Joguinho!",
+    "Arrow Path Rush P4ga Mesmo? Real ou Fake? Testando o S4que!",
+    "MonsterFaucet P4ga Mesmo? Como Funciona o Joguinho de Batalhas e Recompensas!",
+    "Fazenda de Abelhas Ainda P4ga em USDT? Novos Eventos e Atualizações!"
+   ],
+   "primeiraVez": "2026-12-04T01:41:11Z",
+   "novo": false
+  },
+  {
+   "chave": "upignata1",
+   "nome": "UPignata",
+   "handle": "UPignata1",
+   "channel_id": "UC3_A6CJU-l0wTCoVPTQ3STw",
+   "url": "https://www.youtube.com/@UPignata1",
+   "nota": 58,
+   "parecidoCom": "Renda com Aplicativos",
+   "parecidoComChave": "rendaapps",
+   "parecenca": 0.133,
+   "videos30": 6,
+   "ultimo": 17.2,
+   "inscritos": 1570,
+   "origens": [
+    "busca"
+   ],
+   "motivo": "busca “app de mineração no celular pagando”",
+   "titulos": [
+    "SERÁ ESSE O MELHOR PROGRAMA DE 2026 PARA MINERAR CRIPTOMOEDAS NO PC? 😱 UPRIG-PC",
+    "UPRIG ATUALIZADO! MINERAÇÃO SOLO NA HELIOSPOOL PELO CELULAR? 😱",
+    "ZPOOL MINERA VERUSCOIN? FIZ O TESTE COM O UPRIG!",
+    "🔥 MINERANDO VERUSCOIN NO CELULAR! Veja Como É Fácil com UPRIG!"
+   ],
+   "primeiraVez": "2026-11-26T20:26:07Z",
+   "novo": false
+  },
+  {
+   "chave": "phfaucets",
+   "nome": "phFaucets",
+   "handle": "phfaucets",
+   "channel_id": "UCVZFg05hBXMaupHdTEAM6fA",
+   "url": "https://www.youtube.com/@phfaucets",
+   "nota": 57,
+   "parecidoCom": "Tusa Renda Extra",
+   "parecidoComChave": "tusa",
+   "parecenca": 0.184,
+   "videos30": 2,
+   "ultimo": 21.2,
+   "inscritos": 4,
+   "origens": [
+    "busca"
+   ],
+   "motivo": "busca “faucetpay saque ao vivo”",
+   "titulos": [
+    "KRYPTEX PAGANDO!!! COMPROVANTE DE SAQUE",
+    "PAGANDO MUITO, DIRETAMENTE NA FAUCETPAY!!! EARNCRYPTOWRS"
+   ],
+   "primeiraVez": "2026-12-11T02:38:13Z",
+   "novo": true
+  },
+  {
+   "chave": "rendacomianapratica",
+   "nome": "Renda Com IA na Prática",
+   "handle": "rendacomianapratica",
+   "channel_id": "UCfSnIFEHQ2outrrEqYYgTnw",
+   "url": "https://www.youtube.com/@rendacomianapratica",
+   "nota": 55,
+   "parecidoCom": "Craft Gold",
+   "parecidoComChave": "craftgold",
+   "parecenca": 0.235,
+   "videos30": 0,
+   "ultimo": 58.8,
+   "inscritos": 1,
+   "origens": [
+    "busca"
+   ],
+   "motivo": "busca “renda extra com inteligência artificial”",
+   "titulos": [
+    "Como Criar um E-book de 10 Páginas com IA Usando o Gamma | Passo a Passo ",
+    "2032: A Inteligência Artificial Vai Acabar com os Empregos",
+    "Como Usar IA para Criar Renda Extra pelo Celular",
+    "Como fazer seu celular ou notebook   gerar renda ! #ganhardinheiro #negóciosdigitais #rendaextra"
+   ],
+   "primeiraVez": "2026-11-11T21:17:57Z",
+   "novo": false
+  }
+ ],
+ "ignorados": {
+  "sem postar": 41,
+  "nota baixa": 0
+ },
+ "avaliados": [
+  {
+   "nome": "Apps Money Brasil",
+   "nota": 99,
+   "parecenca": 0.335,
+   "perto": "sabrina",
+   "videos30": 13,
+   "pt": 0.29,
+   "peso": 0.98
+  },
+  {
+   "nome": "apps money br",
+   "nota": 89,
+   "parecenca": 0.385,
+   "perto": "tusa",
+   "videos30": 15,
+   "pt": 0.36,
+   "peso": 0.46
+  },
+  {
+   "nome": "Ganhe com faucet",
+   "nota": 86,
+   "parecenca": 0.507,
+   "perto": "tusa",
+   "videos30": 3,
+   "pt": 0.2,
+   "peso": 1.0
+  },
+  {
+   "nome": "Ramon Cunha",
+   "nota": 81,
+   "parecenca": 0.181,
+   "perto": "marinho",
+   "videos30": 15,
+   "pt": 0.24,
+   "peso": 0.48
+  },
+  {
+   "nome": "CriptoMindBR",
+   "nota": 80,
+   "parecenca": 0.189,
+   "perto": "criptobr",
+   "videos30": 9,
+   "pt": 0.18,
+   "peso": 0.44
+  },
+  {
+   "nome": "Renda Extra Online",
+   "nota": 70,
+   "parecenca": 0.142,
+   "perto": "sabrina",
+   "videos30": 7,
+   "pt": 0.26,
+   "peso": 0.46
+  },
+  {
+   "nome": "JornadaDefi",
+   "nota": 64,
+   "parecenca": 0.284,
+   "perto": "marinho",
+   "videos30": 1,
+   "pt": 0.24,
+   "peso": 0.46
+  },
+  {
+   "nome": "DeFi em Foco",
+   "nota": 61,
+   "parecenca": 0.08,
+   "perto": "marinho",
+   "videos30": 15,
+   "pt": 0.09,
+   "peso": 0.5
+  },
+  {
+   "nome": "PRIMO RENDA EXTRA BR",
+   "nota": 60,
+   "parecenca": 0.074,
+   "perto": "sabrina",
+   "videos30": 15,
+   "pt": 0.17,
+   "peso": 0.48
+  },
+  {
+   "nome": "UPignata",
+   "nota": 58,
+   "parecenca": 0.133,
+   "perto": "rendaapps",
+   "videos30": 6,
+   "pt": 0.19,
+   "peso": 0.46
+  },
+  {
+   "nome": "phFaucets",
+   "nota": 57,
+   "parecenca": 0.184,
+   "perto": "tusa",
+   "videos30": 2,
+   "pt": 0.27,
+   "peso": 0.48
+  },
+  {
+   "nome": "Renda Com IA na Prática",
+   "nota": 55,
+   "parecenca": 0.235,
+   "perto": "craftgold",
+   "videos30": 0,
+   "pt": 0.3,
+   "peso": 0.5
+  },
+  {
+   "nome": "eeuteus",
+   "nota": 55,
+   "parecenca": 0.111,
+   "perto": "rendaapps",
+   "videos30": 3,
+   "pt": 0.33,
+   "peso": 0.48
+  },
+  {
+   "nome": "Renda Extra no Pix | Apps que Pagam",
+   "nota": 54,
+   "parecenca": 0.286,
+   "perto": "rendaapps",
+   "videos30": 0,
+   "pt": 0.33,
+   "peso": 0.46
+  },
+  {
+   "nome": "Nettuno - Trader Esportivo",
+   "nota": 53,
+   "parecenca": 0.038,
+   "perto": "theoborges",
+   "videos30": 15,
+   "pt": 0.29,
+   "peso": 0.5
+  },
+  {
+   "nome": "Renda Extra com IA",
+   "nota": 53,
+   "parecenca": 0.043,
+   "perto": "craftgold",
+   "videos30": 15,
+   "pt": 0.22,
+   "peso": 0.46
+  },
+  {
+   "nome": "Dinheiro com IA",
+   "nota": 53,
+   "parecenca": 0.132,
+   "perto": "rendaapps",
+   "videos30": 1,
+   "pt": 0.5,
+   "peso": 0.44
+  },
+  {
+   "nome": "Jonathan Godoy",
+   "nota": 46,
+   "parecenca": 0.146,
+   "perto": "craftgold",
+   "videos30": 1,
+   "pt": 0.23,
+   "peso": 0.48
+  }
+ ],
+ "dispensados": 0,
+ "vistos": {
+  "UCYFernhiwoC2qOrOIkNY8Xg": "2026-11-11T21:10:32Z",
+  "UC6iL_ebwOrIzvUx7uG5E8-A": "2026-11-11T21:10:32Z",
+  "UCBcV3Bks6FkOHn6aiEN1_Tg": "2026-11-11T21:17:57Z",
+  "UCVYomcwGfbA1eCqb3nsk86A": "2026-11-11T21:17:57Z",
+  "UCZecy2-Ech9LZM3MkVB1_JA": "2026-11-11T21:17:57Z",
+  "UCW8pUg1HYjkrzxkmW8gm-Kg": "2026-11-11T21:17:57Z",
+  "UCfchcFpj4uO07Sd8hYejL2g": "2026-11-11T21:17:57Z",
+  "UCgZHUsIfZnqHPNg03vht7pg": "2026-11-11T21:17:57Z",
+  "UC9MMn_6qKyuk4RjDRJV0CKA": "2026-11-11T21:17:57Z",
+  "UCfSnIFEHQ2outrrEqYYgTnw": "2026-11-11T21:17:57Z",
+  "UC47HCgMIr0dOnKktoz1ADNA": "2026-11-11T21:17:57Z",
+  "UCeOlO_8twGQEm3SUpP_8qJQ": "2026-11-11T21:17:57Z",
+  "UCINztrlU6mXEH0H4r31oEGw": "2026-11-11T21:17:57Z",
+  "UCFa0L3uDOgBnxoT17Z4KgEQ": "2026-11-19T02:35:05Z",
+  "UCtWjL95b4wsQZ4IWYlvvdlQ": "2026-11-19T02:35:05Z",
+  "UC1hR2rnLEr4whKKIsDiMU3A": "2026-11-19T02:35:05Z",
+  "UCk9fXOH4sM6C8dRpWztXKFQ": "2026-11-19T02:35:05Z",
+  "UCHrsqdrZW3GbBkaR7Xqgv5g": "2026-11-26T03:34:48Z",
+  "UC9btJUE2BQS0ZUOBQp14PBQ": "2026-11-26T03:34:48Z",
+  "UCGqR8hjrr6fXBJwDQv2M7Sw": "2026-11-26T03:34:48Z",
+  "UCZf4bWFfuHotqwg5YVmyrFw": "2026-11-26T20:26:07Z",
+  "UCIjUCaOLKEfNEPMheoAnpMA": "2026-11-26T20:26:07Z",
+  "UCQI2PbPce_y1B7xUP5VgWBw": "2026-11-26T20:26:07Z",
+  "UCPiFnumppJKeNVGo5DS-xKQ": "2026-11-26T20:26:07Z",
+  "UC9LxHk6jkjIGO5cRrgo4xRQ": "2026-11-26T20:26:07Z",
+  "UC3_A6CJU-l0wTCoVPTQ3STw": "2026-11-26T20:26:07Z",
+  "UCd0jaU3BBwAc0qRC8TRYLxA": "2026-11-26T20:26:07Z",
+  "UCVyOIUY3CdszULZGQ_6ZC-Q": "2026-11-26T20:26:07Z",
+  "UCLvD_PpIhBvDAb2yfm2KNfw": "2026-12-04T01:41:11Z",
+  "UCP9jv7j_jrskndqWOjZulXA": "2026-12-04T01:41:11Z",
+  "UCe1C6C3asgEWvVmMxXBF6qQ": "2026-12-04T01:41:11Z",
+  "UChAxJ1dpTUtRzzuKevZjhUg": "2026-12-04T01:41:11Z",
+  "UCbfOPsak_OJ1Cq-5iZsCikQ": "2026-12-04T01:41:11Z",
+  "UCKxlOKYQI9dn4pGb2knv-rw": "2026-12-04T01:41:11Z",
+  "UCk4-F4IfMaWEMSGll14qmyw": "2026-12-04T01:41:11Z",
+  "UCcKHI4vw8c-g-a5dZH4MSwQ": "2026-12-04T01:41:11Z",
+  "UCAEEJsgcUtpwRhWtHNlzpeg": "2026-12-11T02:38:13Z",
+  "UCVZFg05hBXMaupHdTEAM6fA": "2026-12-11T02:38:13Z"
+ },
+ "erros": [
+  "feed interlinklabs.org: HTTP Error 404: Not Found"
+ ]
+}

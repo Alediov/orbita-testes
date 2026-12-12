@@ -1,0 +1,343 @@
+{
+ "versao": 1,
+ "em": "2026-12-11T16:39:51Z",
+ "sobre": "Canais que a antena de ideias acompanha, com foto e números públicos (tools/ideias/perfis.py).",
+ "canais": [
+  {
+   "chave": "craftgold",
+   "nome": "Craft Gold",
+   "handle": "craftgold19",
+   "channel_id": "UCo-JPwjQ6wEMLXhPJDV7xLg",
+   "url": "https://www.youtube.com/channel/UCo-JPwjQ6wEMLXhPJDV7xLg",
+   "foco": "ideias de coisas novas para ganhar dinheiro, quase tudo feito com IA",
+   "seguidoEm": null,
+   "sugerido": false,
+   "foto": "https://yt3.googleusercontent.com/aAJDinBdBmB-2N4XUF6ujaRzG03xkH7KRuMBBmmGZECdY2Arbz9BLwE7UHN8bDaQTAvBvjWs7mg=s176-c-k-c0x00ffffff-no-rj",
+   "descricao": "Em construção \nemail: craftgold19@gmail.com",
+   "inscritos": 9140,
+   "videos": 491,
+   "historico": [
+    {
+     "dia": "2026-12-10",
+     "inscritos": 9130,
+     "videos": 491
+    },
+    {
+     "dia": "2026-12-11",
+     "inscritos": 9140,
+     "videos": 491
+    }
+   ],
+   "recentes": {
+    "n": 15,
+    "viewsMedia": 460,
+    "viewsMediana": 285,
+    "curtidasMedia": 10,
+    "porMes": 19.7,
+    "ultimo": "2026-12-08T16:47:14Z",
+    "melhor": {
+     "id": "JUH_H1pXmdc",
+     "titulo": "SE VOCÊ JOGA SUBTERRA PARE DE PERDER DINHEIRO, OLHE ESSE VÍDEO",
+     "views": 1516,
+     "url": "https://www.youtube.com/watch?v=JUH_H1pXmdc"
+    }
+   },
+   "atualizado": "2026-12-11T16:39:51Z",
+   "erro": null,
+   "cresc30": null,
+   "antena": {
+    "achados": 52,
+    "comTranscricao": 1,
+    "ultimoVisto": "2026-12-08T21:22:04Z"
+   }
+  },
+  {
+   "chave": "marinho",
+   "nome": "Canal do Marinho",
+   "handle": "novocanaldomarinho",
+   "channel_id": "UCgO3Yasdf1gbLwtbZ69o_6w",
+   "url": "https://www.youtube.com/channel/UCgO3Yasdf1gbLwtbZ69o_6w",
+   "foco": "pools de liquidez (série Aposentadoria sem Governo)",
+   "seguidoEm": null,
+   "sugerido": false,
+   "foto": "https://yt3.googleusercontent.com/7LZcJXXfIw3xGUtlLJcV0oSjLPgYAKLPyBeymh_LKeiItJREJqXJBm30CLX6lQ6aBjcOR26wKiE=s176-c-k-c0x00ffffff-no-rj",
+   "descricao": "💻 Canal do Marinho \n\nO canal de Jogos NFT mais sincero do Youtube! \n\nAqui você vai encontrar muitos vídeos com Jogos Gratuitos Para Ganhar Dinheiro. E também vai encontrar outros que necessitam de um pequeno investimento, mas o foco é ganhar dinheiro ao mesmo tempo que se diverte com os Games!\n\n⚠️ Nenhum vídeo desse canal deve ser interpretado como uma indicação de investimento, o objetivo é ser um canal educativo e de entretenimento 🚨\n\n🎯 Jogos NFT;\n🎮 Jogue pra ganhar;\n💵 Free to earn;\n💰 Games NFT\n🤑 Play to Earn;\n💱 Jogos na Blockchain;\n💥 Cripto Games;\n\n📞 Contato, parcerias e afins:\n📧 E-mail: ma",
+   "inscritos": 16700,
+   "videos": 875,
+   "historico": [
+    {
+     "dia": "2026-12-10",
+     "inscritos": 16700,
+     "videos": 875
+    },
+    {
+     "dia": "2026-12-11",
+     "inscritos": 16700,
+     "videos": 875
+    }
+   ],
+   "recentes": {
+    "n": 15,
+    "viewsMedia": 4282,
+    "viewsMediana": 2266,
+    "curtidasMedia": 121,
+    "porMes": 28.0,
+    "ultimo": "2026-12-11T15:00:27Z",
+    "melhor": {
+     "id": "zlTIHAJ7DvA",
+     "titulo": "2 Jogos pagando em Dólar para começar hoje (Mesmo sem investir)",
+     "views": 23116,
+     "url": "https://www.youtube.com/watch?v=zlTIHAJ7DvA"
+    }
+   },
+   "atualizado": "2026-12-11T16:39:51Z",
+   "erro": null,
+   "cresc30": null,
+   "antena": {
+    "achados": 58,
+    "comTranscricao": 0,
+    "ultimoVisto": "2026-12-11T16:39:23Z"
+   }
+  },
+  {
+   "chave": "criptobr",
+   "nome": "Cripto BR",
+   "handle": "criptobr",
+   "channel_id": "UCD9A8nZLAtZiM_1ZgLkn-kg",
+   "url": "https://www.youtube.com/channel/UCD9A8nZLAtZiM_1ZgLkn-kg",
+   "foco": "faucets, check-ins e macros novas",
+   "seguidoEm": null,
+   "sugerido": false,
+   "foto": "https://yt3.googleusercontent.com/6yHItA5hY9WIaeis910Gi9QpVMKZ4M0e3ABJXRGRPTrpFzmYQVSmUmQ-i059LJh958LKMFvrNxE=s176-c-k-c0x00ffffff-no-rj",
+   "descricao": "Meu nome é Marcel sou um entusiasta em criptomoedas e seja bem-vindo ao canal CriptoBr®, onde você encontrará conteúdo exclusivo. Se você é novo no mundo das criptomoedas e está procurando por informações úteis e fáceis de entender, este é o lugar certo para você.\n\n🟢 PARCERIAS: \nTELEGRAM: https://t.me/criptobr_parcerias\n@criptobr_parcerias\nE-MAIL: criptobrparcerias@gmail.com\n\n🚫 Isenção de responsabilidade:\nEste canal é apenas para fins educacionais e de entretenimento.\nAs informações estão sendo apresentadas sem levar em consideração os objetivos de investimento, a tolerância ao risco ou as ci",
+   "inscritos": 182000,
+   "videos": 1800,
+   "historico": [
+    {
+     "dia": "2026-12-10",
+     "inscritos": 182000,
+     "videos": 1800
+    },
+    {
+     "dia": "2026-12-11",
+     "inscritos": 182000,
+     "videos": 1800
+    }
+   ],
+   "recentes": {
+    "n": 15,
+    "viewsMedia": 3467,
+    "viewsMediana": 3585,
+    "curtidasMedia": 98,
+    "porMes": 20.7,
+    "ultimo": "2026-12-10T21:19:18Z",
+    "melhor": {
+     "id": "Qe6HZdx0Hv0",
+     "titulo": "Simulador de Mineração? Novo Jogo Web3 de Mineração e Forja (Análise Prática) Subterra",
+     "views": 6040,
+     "url": "https://www.youtube.com/watch?v=Qe6HZdx0Hv0"
+    }
+   },
+   "atualizado": "2026-12-11T16:39:51Z",
+   "erro": null,
+   "cresc30": null,
+   "antena": {
+    "achados": 53,
+    "comTranscricao": 1,
+    "ultimoVisto": "2026-12-11T02:37:45Z"
+   }
+  },
+  {
+   "chave": "theoborges",
+   "nome": "Theo Borges",
+   "handle": "theoborges",
+   "channel_id": "UCLWt2kCXdBlc2qWlUrP4vqw",
+   "url": "https://www.youtube.com/channel/UCLWt2kCXdBlc2qWlUrP4vqw",
+   "foco": "apostas esportivas (ideias para o teste de Apostas de valor no papel)",
+   "seguidoEm": null,
+   "sugerido": false,
+   "foto": "https://yt3.googleusercontent.com/ljeqIO7jui_qoBTZO8lrji9dh_erafLn2oTAYAZVPgfCHHU1hWWqRIsaerOAd48LtFNPRa0u=s176-c-k-c0x00ffffff-no-rj",
+   "descricao": "Apostador profissional. Analisando o futebol e seus mercados desde 2012. Vídeos com comentários e análises do futebol brasileiro e mundial.",
+   "inscritos": 441000,
+   "videos": 1100,
+   "historico": [
+    {
+     "dia": "2026-12-10",
+     "inscritos": 441000,
+     "videos": 1100
+    },
+    {
+     "dia": "2026-12-11",
+     "inscritos": 441000,
+     "videos": 1100
+    }
+   ],
+   "recentes": {
+    "n": 15,
+    "viewsMedia": 12340,
+    "viewsMediana": 12070,
+    "curtidasMedia": 632,
+    "porMes": 30.5,
+    "ultimo": "2026-12-10T21:00:01Z",
+    "melhor": {
+     "id": "7E5hKQ-fGmQ",
+     "titulo": "Análise de Futebol | Terça de Champions League",
+     "views": 20534,
+     "url": "https://www.youtube.com/watch?v=7E5hKQ-fGmQ"
+    }
+   },
+   "atualizado": "2026-12-11T16:39:51Z",
+   "erro": null,
+   "cresc30": null,
+   "antena": {
+    "achados": 55,
+    "comTranscricao": 1,
+    "ultimoVisto": "2026-12-11T02:37:45Z"
+   }
+  },
+  {
+   "chave": "sabrina",
+   "nome": "Manual Da Sabrina 2",
+   "handle": "Manualdasabrinanovo",
+   "channel_id": "UCZf4bWFfuHotqwg5YVmyrFw",
+   "url": "https://www.youtube.com/channel/UCZf4bWFfuHotqwg5YVmyrFw",
+   "foco": "apps e sites que pagam no Pix, testados com prova de pagamento",
+   "seguidoEm": "2026-11-26",
+   "sugerido": false,
+   "foto": "https://yt3.googleusercontent.com/h2h4vHE9qvDDPa0znAJ9Qm9CAWfQ-MHe1J7wjMHO1t81a-tsZm93t09OjQB8lcNEILppjvl4=s176-c-k-c0x00ffffff-no-rj",
+   "descricao": "💰 Dicas de renda extra sem investir nada!\n\nAqui você encontra apps e sites gratuitos que pagam no Pix, testados e com provas de pagamento reais.\nVídeos toda semana com formas simples de ganhar dinheiro online, usando só o celular.\nSe inscreva e comece sua renda extra hoje!",
+   "inscritos": 12600,
+   "videos": 142,
+   "historico": [
+    {
+     "dia": "2026-12-10",
+     "inscritos": 12600,
+     "videos": 142
+    },
+    {
+     "dia": "2026-12-11",
+     "inscritos": 12600,
+     "videos": 142
+    }
+   ],
+   "recentes": {
+    "n": 15,
+    "viewsMedia": 7898,
+    "viewsMediana": 5527,
+    "curtidasMedia": 216,
+    "porMes": 11.0,
+    "ultimo": "2026-12-09T17:21:55Z",
+    "melhor": {
+     "id": "1DnjEaMwIes",
+     "titulo": "5 MELHORES APPS de RENDA EXTRA para receber NO PIX e SEM INDICAR",
+     "views": 39532,
+     "url": "https://www.youtube.com/watch?v=1DnjEaMwIes"
+    }
+   },
+   "atualizado": "2026-12-11T16:39:51Z",
+   "erro": null,
+   "cresc30": null,
+   "antena": {
+    "achados": 35,
+    "comTranscricao": 0,
+    "ultimoVisto": "2026-12-10T00:05:36Z"
+   }
+  },
+  {
+   "chave": "rendaapps",
+   "nome": "Renda com Aplicativos",
+   "handle": "RENDACOMAPLICATIVOS-2025",
+   "channel_id": "UCIjUCaOLKEfNEPMheoAnpMA",
+   "url": "https://www.youtube.com/channel/UCIjUCaOLKEfNEPMheoAnpMA",
+   "foco": "lançamentos de apps que pagam no Pix (tarefas, anúncios, no automático)",
+   "seguidoEm": "2026-11-26",
+   "sugerido": false,
+   "foto": "https://yt3.googleusercontent.com/9TBkg6l55fGk-p6tUe-6Kq_XCXyNe3ppbhyjOaJHlw1kDMjBt3y-ggCHKCDJowEiWHDGBRStgD0=s176-c-k-c0x00ffffff-no-rj",
+   "descricao": "🎯 Bem-vindo ao canal RENDA COM APLICATIVOS!\n📲 Aqui quem fala é Valdeir Rodrigues, e meu objetivo é te mostrar como ganhar dinheiro de verdade usando apenas o celular!\n\nSe você quer aprender a gerar renda extra ou até viver da internet com os melhores aplicativos que pagam de verdade, está no lugar certo!\n\n📈 Todos os dias da semana trago dicas, tutoriais e provas de pagamento para você não cair em furadas e aproveitar as melhores oportunidades. \n\nHorário Dos Videos: 18:50 \n\n📌 Inscreva-se e ative o sininho para não perder nenhum conteúdo!\n\n______________________________________\n\n📞𝐂𝐎𝐍𝐓𝐀𝐓𝐎 𝐏𝐑𝐎𝐅𝐈𝐒𝐒",
+   "inscritos": 3920,
+   "videos": 202,
+   "historico": [
+    {
+     "dia": "2026-12-10",
+     "inscritos": 3920,
+     "videos": 202
+    },
+    {
+     "dia": "2026-12-11",
+     "inscritos": 3920,
+     "videos": 202
+    }
+   ],
+   "recentes": {
+    "n": 15,
+    "viewsMedia": 214,
+    "viewsMediana": 202,
+    "curtidasMedia": 17,
+    "porMes": 46.1,
+    "ultimo": "2026-12-11T14:05:22Z",
+    "melhor": {
+     "id": "6wjYKUC2V5E",
+     "titulo": "💥SENSACIONAL !! GANHE DINHEIRO COM O TIKTOK | APLICATIVO PARA GANHAR DINHEIRO DE VERDADE VIA PIX",
+     "views": 334,
+     "url": "https://www.youtube.com/watch?v=6wjYKUC2V5E"
+    }
+   },
+   "atualizado": "2026-12-11T16:39:51Z",
+   "erro": null,
+   "cresc30": null,
+   "antena": {
+    "achados": 56,
+    "comTranscricao": 1,
+    "ultimoVisto": "2026-12-11T16:39:23Z"
+   }
+  },
+  {
+   "chave": "tusa",
+   "nome": "Tusa Renda Extra",
+   "handle": "tusarendaextra398",
+   "channel_id": "UCQI2PbPce_y1B7xUP5VgWBw",
+   "url": "https://www.youtube.com/channel/UCQI2PbPce_y1B7xUP5VgWBw",
+   "foco": "faucets e sites de cripto grátis, com saque ao vivo",
+   "seguidoEm": "2026-11-26",
+   "sugerido": false,
+   "foto": "https://yt3.googleusercontent.com/YZ21Hp2bI9uQFcxvsyeeW5vlHMPSng911vxqowYgUTukUoIqXhEPfet0F_cAD1wuR1m5ZADPHw=s176-c-k-c0x00ffffff-no-rj",
+   "descricao": "Sejam Todos Bem-Vindos ao Canal '' TUSA RENDA EXTRA'' 🤗🎬🚀\nMeu nome é Tusa e sou o Apresentadora desse Canal.\nNesse Canal você encontrará Dicas de renda extra .\n\n🎬VIDEOS SEMANAIS ÁS TERÇAS E SEXTA FEIRAS🎬\n⏰ÁS 20 HORAS.\n📍ESCREVA-SE NO CANAL😘",
+   "inscritos": 1540,
+   "videos": 136,
+   "historico": [
+    {
+     "dia": "2026-12-10",
+     "inscritos": 1540,
+     "videos": 136
+    },
+    {
+     "dia": "2026-12-11",
+     "inscritos": 1540,
+     "videos": 136
+    }
+   ],
+   "recentes": {
+    "n": 15,
+    "viewsMedia": 198,
+    "viewsMediana": 141,
+    "curtidasMedia": 7,
+    "porMes": 7.0,
+    "ultimo": "2026-12-05T23:30:13Z",
+    "melhor": {
+     "id": "BGuP2NNIZ7U",
+     "titulo": "🔥FaucetPayME | FAUCET PAGANDO CRIPTOMOEDAS GRÁTIS DIRETO NA FAUCEPAY",
+     "views": 539,
+     "url": "https://www.youtube.com/watch?v=BGuP2NNIZ7U"
+    }
+   },
+   "atualizado": "2026-12-11T16:39:51Z",
+   "erro": null,
+   "cresc30": null,
+   "antena": {
+    "achados": 34,
+    "comTranscricao": 0,
+    "ultimoVisto": "2026-12-06T02:20:54Z"
+   }
+  }
+ ]
+}
