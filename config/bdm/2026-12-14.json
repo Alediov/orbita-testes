@@ -1,0 +1,66 @@
+{
+ "versao": 1,
+ "data": "2026-12-14",
+ "video": {
+  "id": "tcKf6R4W_l4",
+  "publicado": "2026-12-14T00:10:41+00:00"
+ },
+ "palpites": [
+  {
+   "id": "tcKf6R4W_l4-1",
+   "mandante": "Atalanta",
+   "visitante": "Genoa",
+   "competicao": "Serie A",
+   "inicio": "2026-12-14T14:00:00-03:00",
+   "mercado": "ou",
+   "linha": 2.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  },
+  {
+   "id": "tcKf6R4W_l4-2",
+   "mandante": "Juventus",
+   "visitante": "Monza",
+   "competicao": "Serie A",
+   "inicio": "2026-12-14",
+   "mercado": "ou",
+   "linha": 2.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  },
+  {
+   "id": "tcKf6R4W_l4-3",
+   "mandante": "Benfica",
+   "visitante": "Braga",
+   "competicao": "Liga Portugal",
+   "inicio": "2026-12-14",
+   "mercado": "btts",
+   "linha": null,
+   "selecao": "sim",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "tcKf6R4W_l4-4",
+   "mandante": "Benfica",
+   "visitante": "Braga",
+   "competicao": "Liga Portugal",
+   "inicio": "2026-12-14",
+   "mercado": "ou",
+   "linha": 2.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "baixa"
+  }
+ ]
+}
