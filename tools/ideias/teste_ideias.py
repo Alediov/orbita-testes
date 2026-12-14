@@ -274,6 +274,68 @@ def teste_feeds_de_fora():
         shutil.rmtree(d)
 
 
+def teste_sites_sem_feed():
+    """Sites sem RSS (14/12/2026): links da página inicial, artigo com vídeo completa o vídeo, sem vídeo vira registro."""
+    corpo = "<p>" + "Testei o app na prática, a missão diária paga em token e o saque mínimo é baixo. " * 8 + "</p>"
+    inicio = """<html><body><nav><a href="/">Início</a><a href="/Politica">Política</a><a href="/contato">Contato</a>
+      <a href="/Sobre-Nos">Sobre</a></nav>
+      <a href="https://site.test/FlowDrap">SAIBA MAIS</a><a href="/sem-video">SAIBA MAIS</a>
+      <a href="/velho">SAIBA MAIS</a><a href="/?native_url=1&page=2">2</a><a href="/search">Ver todos</a>
+      <a href="https://www.youtube.com/channel/UCx">Inscreva-se</a><a href="https://chat.whatsapp.com/x">Grupo</a>
+      <a href="/img/logo.png">logo</a><a href="/FlowDrap">de novo</a></body></html>"""
+    art1 = f"""<html><head><meta property="og:title" content="Testei o FlowDrap na Pr&aacute;tica">
+      <meta property="og:description" content="Neste vídeo, apresento o FlowDrap"></head><body><nav>menu</nav><article>
+      <h1>FlowDrap</h1>{corpo}<iframe src="https://www.youtube.com/embed/a1"></iframe></article><footer>rodapé</footer></body></html>"""
+    art1 = art1.replace("embed/a1", "embed/aaaaaaaaa01")
+    art2 = f"""<html><head><title>Sem vídeo | Site</title><meta property="article:published_time" content="2026-12-13T10:00:00Z">
+      </head><body><main>{corpo}</main></body></html>"""
+    art3 = "<html><head><meta property='og:title' content='Velho'></head><body><article>curto <a href='https://youtu.be/bbbbbbbbb02'>v</a></article></body></html>"
+    paginas = {"https://site.test/": inicio, "https://site.test/FlowDrap": art1, "https://site.test/sem-video": art2,
+               "https://site.test/velho": art3}
+    pedidos = []
+    def chamar(url, prazo=30):
+        pedidos.append(url)
+        if url in paginas:
+            return paginas[url]
+        if url == "https://quebrado.test/":
+            raise RuntimeError("HTTP Error 503")
+        raise RuntimeError("HTTP Error 404: " + url)
+    links = I.links_do_site(inicio, "https://site.test/")
+    assert links == ["https://site.test/FlowDrap", "https://site.test/sem-video", "https://site.test/velho"], links
+    cfg = {"canais": [], "sites": [
+        {"chave": "sitecb", "nome": "Site", "url": "https://site.test/", "canal": "criptobr", "max": 2},
+        {"chave": "quebrado", "nome": "Quebrado", "url": "https://quebrado.test/"},
+        {"chave": "off", "nome": "Off", "url": "https://off.test/", "ativo": False}]}
+    d = tempfile.mkdtemp()
+    try:
+        yt = YtFalso({})
+        api = I.TranscriptApi(buscar=api_falsa(set()))
+        idx = I.rodada(d, cfg, baixar_fn=chamar, ytdlp=yt, api=api, pausa=0, agora="2026-12-14T21:00:00Z", log=I.Log(eco=False))
+        ids = {v["id"]: v for v in idx["videos"]}
+        assert set(ids) == {"aaaaaaaaa01", I.id_do_site("https://site.test/sem-video")}, ids   # max 2: o velho fica
+        v1 = json.load(open(os.path.join(d, "videos", "aaaaaaaaa01.json")))
+        assert v1["canal"] == "criptobr" and v1["fonte"] == "site" and v1["site"] == "https://site.test/FlowDrap"
+        assert v1["titulo"] == "Testei o FlowDrap na Prática" and "missão diária" in v1["transcricao"]
+        assert "rodapé" not in v1["transcricao"] and "menu" not in v1["transcricao"] and "tipo" not in v1
+        assert v1["url"] == "https://www.youtube.com/watch?v=aaaaaaaaa01" and v1["publicadoAprox"] is True
+        assert not yt.chamadas, "o texto do site dispensa a transcrição"
+        v2 = ids[I.id_do_site("https://site.test/sem-video")]
+        assert v2["tipo"] == "site" and v2["fonte"] == "site" and v2["publicado"].startswith("2026-12-13") and v2["canal"] == "sitecb"
+        assert idx["canais"]["sitecb"]["feed"] is True and idx["canais"]["sitecb"]["achados"] == 3
+        assert idx["canais"]["quebrado"]["feed"] is False and "off" not in idx["canais"]
+        # 2ª rodada: só o velho (artigo curto: o vídeo dele fica para transcrever); os outros não são abertos de novo
+        pedidos.clear()
+        idx2 = I.rodada(d, cfg, baixar_fn=chamar, ytdlp=yt, api=api, pausa=0, agora="2026-12-15T09:00:00Z", log=I.Log(eco=False))
+        assert "https://site.test/FlowDrap" not in pedidos and "https://site.test/velho" in pedidos
+        v3 = json.load(open(os.path.join(d, "videos", "bbbbbbbbb02.json")))
+        assert v3["site"] == "https://site.test/velho" and v3["fonte"] != "site"
+        assert idx2["total"] == 3
+        idx3 = I.rodada(d, cfg, baixar_fn=chamar, ytdlp=yt, api=api, pausa=0, log=I.Log(eco=False))
+        assert idx3["rodadas"][-1]["novos"] == 0
+    finally:
+        shutil.rmtree(d)
+
+
 if __name__ == "__main__":
     for nome, f in list(globals().items()):
         if nome.startswith("teste_") and callable(f):

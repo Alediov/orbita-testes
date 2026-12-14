@@ -1,5 +1,5 @@
 {
-  "_sobre": "Canais que a antena de ideias acompanha (tools/ideias/ideias.py, workflow ideias.yml). channel_id achado na página do @handle em 09/11/2026; se o feed falhar, o programa procura de novo pelo handle. `buscas`: o que procurar para achar canais parecidos (tools/ideias/descobrir.py, 1×/semana). `dispensados`: canais que o Alediov dispensou no app (não voltam). Seguir/Dispensar no app grava este arquivo. `feeds` (11/11/2026): blogs, newsletters e podcasts por RSS/Atom (tools/ideias/ideias.py `coletar_feeds`): o texto vem do próprio item; `palavras` deixa entrar só os itens com uma delas (sites de notícia postam dezenas por dia), `max` itens novos por rodada, `ativo: false` desliga.",
+  "_sobre": "Canais que a antena de ideias acompanha (tools/ideias/ideias.py, workflow ideias.yml). channel_id achado na página do @handle em 09/11/2026; se o feed falhar, o programa procura de novo pelo handle. `buscas`: o que procurar para achar canais parecidos (tools/ideias/descobrir.py, 1×/semana). `dispensados`: canais que o Alediov dispensou no app (não voltam). Seguir/Dispensar no app grava este arquivo. `feeds` (11/11/2026): blogs, newsletters e podcasts por RSS/Atom (tools/ideias/ideias.py `coletar_feeds`): o texto vem do próprio item; `palavras` deixa entrar só os itens com uma delas (sites de notícia postam dezenas por dia), `max` itens novos por rodada, `ativo: false` desliga. `sites` (14/12/2026): sites SEM RSS (tools/ideias/ideias.py `coletar_sites`): a página inicial dá os links dos artigos, `max` artigos novos abertos por rodada; artigo com vídeo do YouTube embutido vira o texto daquele vídeo (canal = `canal`), sem vídeo vira um registro como o dos blogs; `ignorar` tira links que não são artigos, `padrao` (regex) escolhe só os que casam.",
   "canais": [
     {
       "chave": "craftgold",
@@ -184,5 +184,23 @@
     "aplicativo que paga para deixar o celular ligado",
     "faucet pagando 2026",
     "app de mineração no celular pagando"
+  ],
+  "sites": [
+    {
+      "chave": "canalcriptobr",
+      "nome": "Canal Cripto BR (site)",
+      "url": "https://canalcriptobr.com.br/",
+      "tipo": "site",
+      "canal": "criptobr",
+      "foco": "o texto de cada vídeo do Cripto BR: jogos e apps web3, airdrops, faucets e check-ins testados na prática",
+      "max": 4,
+      "ignorar": [
+        "home",
+        "Politica",
+        "Sobre-Nos",
+        "contato",
+        "search"
+      ]
+    }
   ]
 }

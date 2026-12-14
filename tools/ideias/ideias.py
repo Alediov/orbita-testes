@@ -26,6 +26,13 @@ item (content:encoded > description > summary, sem HTML; nos podcasts, as notas 
 transcrever. `palavras` (opcional) só deixa entrar os itens com uma delas no título ou no resumo (sites de notícia
 postam dezenas por dia; o filtro de IA tem 30 pedidos por dia); `max` (padrão 5) itens novos por rodada por fonte.
 
+Sites sem feed (pedido do Alediov, 14/12/2026): `sites` na config ({chave, nome, url, tipo, foco, canal?, max?,
+ignorar?, padrao?}). A página `url` dá os links dos artigos (mesmo site, um só pedaço de caminho, fora os de `ignorar`
+e os comuns como contato/sobre; ou os que casam com a regex `padrao`), na ordem da página; até `max` (padrão 4) artigos
+novos são abertos por rodada. Artigo com vídeo do YouTube embutido completa o registro DO VÍDEO (canal = `canal`): o
+texto do artigo vira a transcrição (fonte "site") e `site` guarda o link. Sem vídeo: registro como o dos blogs (id "s" +
+10 hex do link, `tipo` = o da fonte).
+
 Só biblioteca padrão; o yt-dlp e o youtube-transcript-api são opcionais (o workflow instala os dois).
 Uso: python3 -I tools/ideias/ideias.py --dados dados [--config config/ideias-canais.json] [--inicio 30]
 """
@@ -217,6 +224,147 @@ def coletar_feeds(config, videos, baixar_fn, agora, log):
                                "motivoSemTranscricao": None if tem else "só o resumo do feed",
                                "tentativas": MAX_TENTATIVAS, "visto": agora, "atualizado": agora}
         log(f"{chave}: {len(itens)} itens no feed ({st['tipo']}), {n} novos")
+        out[chave] = st
+    return out, novos
+
+
+# ------------------------------------------------------------------------------------------- sites sem feed
+# Pedido do Alediov (14/12/2026): acompanhar também sites que não têm RSS (o primeiro foi o canalcriptobr.com.br, o
+# site do próprio Cripto BR, com um texto por vídeo). A página inicial dá a lista dos artigos (os links do mesmo site
+# com um só pedaço de caminho, na ordem da página: o mais novo primeiro); cada artigo novo é aberto e vira um registro.
+# Se o artigo traz um vídeo do YouTube embutido, o registro é o do VÍDEO (id do vídeo, canal = `canal` da config) e o
+# texto do artigo vale como a transcrição (fonte "site"): o vídeo não precisa mais ser transcrito. Sem vídeo, é um
+# registro como o dos blogs (id "s" + 10 hex do link, `tipo` = o da fonte).
+MAX_SITE = 4               # artigos abertos por rodada por site
+MAX_TEXTO_SITE = 20000
+IGNORAR_SITE = {"", "home", "inicio", "search", "busca", "contato", "sobre", "sobre-nos", "politica",
+                "politica-de-privacidade", "privacidade", "termos", "termos-de-uso", "login", "entrar", "cadastro",
+                "categoria", "categorias", "tag", "tags", "autor", "feed", "rss", "sitemap.xml"}
+_HREF = re.compile(r"""(?is)<a\b[^>]*?href\s*=\s*["']([^"'#]+)["']""")
+_YT = re.compile(r"(?:youtube(?:-nocookie)?\.com/(?:embed/|watch\?v=|shorts/)|youtu\.be/)([\w-]{11})")
+
+
+def id_do_site(link):
+    import hashlib
+    return "s" + hashlib.sha1((link or "").encode("utf-8")).hexdigest()[:10]
+
+
+def links_do_site(pagina, base, ignorar=(), padrao=None):
+    """Os links de artigo da página inicial, sem repetir, na ordem da página."""
+    from urllib.parse import urljoin, urlsplit
+    raiz = urlsplit(base)
+    host = raiz.netloc.lower().removeprefix("www.")
+    fora = IGNORAR_SITE | {i.lower().strip("/") for i in ignorar}
+    out = []
+    for href in _HREF.findall(pagina or ""):
+        u = urlsplit(urljoin(base, html.unescape(href.strip())))
+        if u.scheme not in ("http", "https") or u.netloc.lower().removeprefix("www.") != host or u.query:
+            continue
+        caminho = u.path.strip("/")
+        if padrao:
+            if not re.search(padrao, u.path):
+                continue
+        elif "/" in caminho or caminho.lower() in fora or "." in caminho:
+            continue
+        link = f"{raiz.scheme}://{raiz.netloc}/{caminho}"
+        if caminho and link not in out:
+            out.append(link)
+    return out
+
+
+def _meta(pagina, nome):
+    for pad in (rf"""<meta[^>]+(?:property|name|itemprop)=["']{re.escape(nome)}["'][^>]*content=["']([^"']*)["']""",
+                rf"""<meta[^>]+content=["']([^"']*)["'][^>]*(?:property|name|itemprop)=["']{re.escape(nome)}["']"""):
+        m = re.search(pad, pagina or "", re.I)
+        if m:
+            return html.unescape(m.group(1)).strip()
+    return None
+
+
+def ler_artigo(pagina):
+    """Um artigo → {titulo, resumo, texto, publicado, youtube}."""
+    titulo = _meta(pagina, "og:title")
+    if not titulo:
+        m = re.search(r"(?is)<h1[^>]*>(.*?)</h1>", pagina or "") or re.search(r"(?is)<title[^>]*>(.*?)</title>", pagina or "")
+        titulo = texto_de_html(m.group(1)) if m else ""
+    pub = _meta(pagina, "article:published_time") or _meta(pagina, "datePublished")
+    if not pub:
+        m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', pagina or "")
+        pub = m.group(1) if m else None
+    corpo = None
+    for tag in ("article", "main"):
+        m = re.search(rf"(?is)<{tag}\b[^>]*>(.*)</{tag}>", pagina or "")
+        if m:
+            corpo = m.group(1)
+            break
+    if corpo is None:
+        m = re.search(r"(?is)<body\b[^>]*>(.*)</body>", pagina or "")
+        corpo = m.group(1) if m else (pagina or "")
+    corpo = re.sub(r"(?is)<(nav|header|footer|aside|form)\b[^>]*>.*?</\1>", " ", corpo)
+    yt = _YT.search(pagina or "")
+    return {"titulo": titulo or "", "resumo": (_meta(pagina, "og:description") or _meta(pagina, "description") or "")[:600],
+            "texto": texto_de_html(corpo)[:MAX_TEXTO_SITE], "publicado": data_do_item(pub),
+            "youtube": yt.group(1) if yt else None}
+
+
+def coletar_sites(config, videos, baixar_fn, agora, log):
+    """Põe em `videos` os artigos novos dos sites sem feed (`sites` da config). → ({chave: estado}, novos)"""
+    out, novos = {}, 0
+    for s in config.get("sites") or []:
+        if s.get("ativo") is False:
+            continue
+        chave = s["chave"]
+        st = {"nome": s.get("nome") or chave, "tipo": s.get("tipo") or "site", "url": s.get("url"), "foco": s.get("foco"),
+              "canal": s.get("canal"), "feed": None, "erro": None, "achados": 0, "fora": True}
+        try:
+            links = links_do_site(baixar_fn(s["url"]), s["url"], s.get("ignorar") or (), s.get("padrao"))
+            st["feed"] = True
+        except Exception as e:  # noqa: BLE001
+            st["feed"], st["erro"] = False, f"site: {e}"
+            log(f"{chave}: site falhou ({e})")
+            out[chave] = st
+            continue
+        st["achados"] = len(links)
+        vistos = {v.get("site") for v in videos.values()} | {v.get("url") for v in videos.values()}
+        n, ligados = 0, 0
+        for link in links:
+            if link in vistos:
+                continue
+            if n >= int(s.get("max") or MAX_SITE):
+                break
+            n += 1
+            try:
+                a = ler_artigo(baixar_fn(link))
+            except Exception as e:  # noqa: BLE001
+                log(f"{chave}: artigo {link} falhou ({e})")
+                continue
+            tem = len(a["texto"]) >= MIN_TEXTO
+            vid = a["youtube"]
+            if vid:
+                v = videos.get(vid)
+                if v is None:
+                    v = {"canal": s.get("canal") or chave, "id": vid, "titulo": a["titulo"],
+                         "publicado": a["publicado"] or agora, "publicadoAprox": not a["publicado"],
+                         "url": VIDEO.format(vid), "duracao": None, "descricao": a["resumo"], "transcricao": None,
+                         "idioma": None, "fonte": None, "motivoSemTranscricao": "ainda não tentada", "tentativas": 0,
+                         "visto": agora}
+                    videos[vid] = v
+                    novos += 1
+                v["site"] = link
+                v["atualizado"] = agora
+                if tem and not v.get("transcricao"):
+                    v.update(transcricao=a["texto"], idioma="pt", fonte="site", motivoSemTranscricao=None)
+                ligados += 1
+            else:
+                i = id_do_site(link)
+                videos[i] = {"canal": chave, "id": i, "titulo": a["titulo"], "publicado": a["publicado"] or agora,
+                             "url": link, "duracao": None, "descricao": a["resumo"], "tipo": st["tipo"],
+                             "transcricao": a["texto"] if tem else None, "idioma": None, "fonte": "site" if tem else None,
+                             "motivoSemTranscricao": None if tem else "artigo curto", "tentativas": MAX_TENTATIVAS,
+                             "visto": agora, "atualizado": agora, "site": link}
+                novos += 1
+            vistos.add(link)
+        log(f"{chave}: {len(links)} artigos na página, {n} abertos ({ligados} com vídeo do YouTube)")
         out[chave] = st
     return out, novos
 
@@ -488,12 +636,18 @@ def rodada(dados, config, baixar_fn=baixar, ytdlp=None, api=None, inicio=30, max
                 for k in ("titulo", "publicado", "descricao", "duracao"):
                     if a.get(k) and not v.get(k):
                         v[k] = a[k]
+                if v.get("publicadoAprox") and a.get("publicado"):
+                    v.pop("publicadoAprox")
+                    v["publicado"] = a["publicado"]  # veio antes pelo site, sem data: vale a do YouTube
         st["achados"] = len(achados)
         canais_out[chave] = st
         log(f"{chave}: {len(achados)} no feed/lista, channel_id {cid}")
     fora, novos_fora = coletar_feeds(config, videos, baixar_fn, agora, log)
     canais_out.update(fora)
     novos += novos_fora
+    sites, novos_sites = coletar_sites(config, videos, baixar_fn, agora, log)
+    canais_out.update(sites)
+    novos += novos_sites
     log(f"{novos} vídeos novos")
 
     # 2) transcrever (mais novos primeiro; os nunca tentados antes dos que já falharam)
