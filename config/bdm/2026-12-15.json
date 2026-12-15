@@ -1,0 +1,94 @@
+{
+ "versao": 1,
+ "data": "2026-12-15",
+ "video": {
+  "id": "szy--1Au4zQ",
+  "publicado": "2026-12-14T22:00:39+00:00"
+ },
+ "palpites": [
+  {
+   "id": "szy--1Au4zQ-1",
+   "mandante": "Real Zaragoza",
+   "visitante": "Barcelona",
+   "competicao": "Copa do Rei",
+   "inicio": "2026-12-15",
+   "mercado": "ah",
+   "linha": -1.5,
+   "selecao": "visitante",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "baixa"
+  },
+  {
+   "id": "szy--1Au4zQ-2",
+   "mandante": "Real Zaragoza",
+   "visitante": "Barcelona",
+   "competicao": "Copa do Rei",
+   "inicio": "2026-12-15",
+   "mercado": "ou",
+   "linha": 2.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  },
+  {
+   "id": "szy--1Au4zQ-3",
+   "mandante": "Bologna",
+   "visitante": "Palermo",
+   "competicao": "Copa Itália",
+   "inicio": "2026-12-15",
+   "mercado": "ou",
+   "linha": 2.5,
+   "selecao": "menos",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "baixa"
+  },
+  {
+   "id": "szy--1Au4zQ-4",
+   "mandante": "Bologna",
+   "visitante": "Palermo",
+   "competicao": "Copa Itália",
+   "inicio": "2026-12-15",
+   "mercado": "ou",
+   "linha": 2.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  },
+  {
+   "id": "szy--1Au4zQ-5",
+   "mandante": "Manchester City",
+   "visitante": "Bradford City",
+   "competicao": "Copa da Liga Inglesa",
+   "inicio": "2026-12-15",
+   "mercado": "ah",
+   "linha": -1.5,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "condicional",
+   "conviccao": "baixa"
+  },
+  {
+   "id": "szy--1Au4zQ-6",
+   "mandante": "Manchester City",
+   "visitante": "Bradford City",
+   "competicao": "Copa da Liga Inglesa",
+   "inicio": "2026-12-15",
+   "mercado": "ou",
+   "linha": 2.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  }
+ ]
+}
