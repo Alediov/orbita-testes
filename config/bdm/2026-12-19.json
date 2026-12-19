@@ -1,0 +1,122 @@
+{
+ "versao": 1,
+ "data": "2026-12-19",
+ "video": {
+  "id": "n2UQ_a9lkd4",
+  "publicado": "2026-12-18T16:01:28+00:00"
+ },
+ "palpites": [
+  {
+   "id": "n2UQ_a9lkd4-1",
+   "mandante": "Bayer Leverkusen",
+   "visitante": "Eintracht Frankfurt",
+   "competicao": "Bundesliga",
+   "inicio": "2026-12-19",
+   "mercado": "btts",
+   "linha": null,
+   "selecao": "sim",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "n2UQ_a9lkd4-2",
+   "mandante": "Bayer Leverkusen",
+   "visitante": "Eintracht Frankfurt",
+   "competicao": "Bundesliga",
+   "inicio": "2026-12-19",
+   "mercado": "ou",
+   "linha": 2.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "n2UQ_a9lkd4-3",
+   "mandante": "Manchester City",
+   "visitante": "Hull City",
+   "competicao": "Premier League",
+   "inicio": "2026-12-19",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "n2UQ_a9lkd4-4",
+   "mandante": "Galatasaray",
+   "visitante": "Alanyaspor",
+   "competicao": "Süper Lig",
+   "inicio": "2026-12-19",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "baixa"
+  },
+  {
+   "id": "n2UQ_a9lkd4-5",
+   "mandante": "Roma",
+   "visitante": "Juventus",
+   "competicao": "Serie A",
+   "inicio": "2026-12-19",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "empate",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "n2UQ_a9lkd4-6",
+   "mandante": "Roma",
+   "visitante": "Juventus",
+   "competicao": "Serie A",
+   "inicio": "2026-12-19",
+   "mercado": "ou",
+   "linha": 1.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "n2UQ_a9lkd4-7",
+   "mandante": "Barcelona",
+   "visitante": "Real Sociedad",
+   "competicao": "La Liga",
+   "inicio": "2026-12-19T17:00:00-03:00",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "alta"
+  },
+  {
+   "id": "n2UQ_a9lkd4-8",
+   "mandante": "Barcelona",
+   "visitante": "Real Sociedad",
+   "competicao": "La Liga",
+   "inicio": "2026-12-19T17:00:00-03:00",
+   "mercado": "ah",
+   "linha": -1.5,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  }
+ ]
+}
