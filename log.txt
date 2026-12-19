@@ -1,0 +1,400 @@
+  apostas: ok (17 versões, 36 pedidos, 11.6 s)
+fim: 37 pedidos, 26 s
+rodada 2026-12-19 02:44Z
+  cartões: football-data.org 2026-12-07–2026-12-16: 3 árbitros
+  cartões: football-data.org 2026-12-18–2026-12-27: 0 árbitros
+  cartões: 24 listas de jogos e 3 resumos; 91 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 30 pedidos, 7.3 s)
+fim: 31 pedidos, 10 s
+rodada 2026-12-19 04:08Z
+  evolução (apostas): laboratório na geração 20, melhor -0.00144
+  cartões: football-data.org 2026-12-06–2026-12-15: 15 árbitros
+  cartões: football-data.org 2026-12-18–2026-12-27: 0 árbitros
+  cartões: 24 listas de jogos e 17 resumos; 108 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 44 pedidos, 13.9 s)
+fim: 45 pedidos, 16 s
+rodada 2026-12-19 05:15Z
+  cofre × líder: 5 de 5 cofres em dia
+  evolução (cofres): banco com 72 cofres; 71 andaram até hoje
+  evolução (cofres): laboratório na geração 20, melhor 0.08266
+  cofres: ok (10 versões, 24 pedidos, 7.3 s)
+  evolução (funding): laboratório na geração 20, melhor 0.00524
+  funding: ok (13 versões, 30 pedidos, 7.9 s)
+  robos: gbtc10 423 velas de 1m, patrimônio 1.012,13
+  robos: gbtc20r 423 velas de 1m, patrimônio 1.012,65
+  robos: dca 423 velas de 1m, patrimônio 1.001,23
+  robos: dcaqueda 423 velas de 1m, patrimônio 1.001,27
+  robos: dcam1 423 velas de 1m, patrimônio 1.001,00
+  robos: gvol2 423 velas de 1m, patrimônio 1.010,95
+  robos: gvol4 423 velas de 1m, patrimônio 1.011,97
+  robos: dcaC 423 velas de 1m, patrimônio 999,83
+  robos: tcruz 423 velas de 1m, patrimônio 1.001,32
+  robos: trompe 423 velas de 1m, patrimônio 1.000,00
+  robos: tmovel 423 velas de 1m, patrimônio 1.000,00
+  robos: rfaixa 423 velas de 1m, patrimônio 1.000,00
+  robos: rfaixavol 423 velas de 1m, patrimônio 1.000,00
+  robos: rbandas 423 velas de 1m, patrimônio 1.000,00
+  robos: rbandastend 423 velas de 1m, patrimônio 1.000,00
+  robos: rrsi 423 velas de 1m, patrimônio 1.000,00
+  robos: indichi 423 velas de 1m, patrimônio 1.024,02
+  robos: inddmi 423 velas de 1m, patrimônio 995,88
+  robos: indvwap 423 velas de 1m, patrimônio 1.025,36
+  robos: indkst 423 velas de 1m, patrimônio 1.025,36
+  robos: indck 423 velas de 1m, patrimônio 1.025,36
+  robos: indpivo 423 velas de 1m, patrimônio 1.000,00
+  robos: indmm 423 velas de 1m, patrimônio 1.000,00
+  robos: segbtc 423 velas de 1m, patrimônio 1.024,54
+  robos: geth10 423 velas de 1m, patrimônio 1.016,39
+  robos: tcruzeth 423 velas de 1m, patrimônio 1.034,59
+  robos: segeth 423 velas de 1m, patrimônio 1.034,52
+  robos: gneutra1 423 velas de 1m, patrimônio 999,28
+  robos: gneutra3 423 velas de 1m, patrimônio 997,85
+  robos: dcam3 423 velas de 1m, patrimônio 1.003,66
+  robos: gsaida1 423 velas de 1m, patrimônio 999,28
+  robos: gsaida3 423 velas de 1m, patrimônio 997,85
+  robos: tcruzls 423 velas de 1m, patrimônio 974,83
+  robos: rbandasls 423 velas de 1m, patrimônio 1.002,12
+  robos: irbandas 423 velas de 1m, patrimônio 995,99
+  robos: irsi 423 velas de 1m, patrimônio 995,99
+  robos: icruzls 423 velas de 1m, patrimônio 1.019,33
+  robos: gsol1 423 velas de 1m, patrimônio 997,24
+  robos: ghype1 423 velas de 1m, patrimônio 1.002,91
+  robos: ok (39 versões, 10 pedidos, 6.6 s)
+  cartões: football-data.org 2026-12-04–2026-12-13: 27 árbitros
+  cartões: football-data.org 2026-12-18–2026-12-27: 0 árbitros
+  cartões: 24 listas de jogos e 29 resumos; 137 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 56 pedidos, 18.3 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC na Base do projeto moonwell
+  evolução (looping, laço): laboratório na geração 20, melhor 0.0019
+  evolução (looping, ether alavancado): laboratório na geração 20, melhor -0.00663
+  looping: ok (16 versões, 5 pedidos, 9.1 s)
+  evolução (opções): laboratório na geração 20, melhor 0.02652
+  opcoes: ok (18 versões, 16 pedidos, 7.6 s)
+  pools: brz não andou nesta rodada: BRZ/USDC: nenhum candidato com trocas na última hora (3 conferidos)
+  HTTP 429 em GeckoTerminal /networks/base/pools; espera 30s
+  pools arrojadas: 40 na lista, 13 no pré-filtro, 0 no filtro; do dia: nenhum (controle: AERO / WETH 0.138%)
+  evolução (pools): laboratório na geração 20, melhor -0.00684
+  pools: ok (73 versões, 80 pedidos, 74.2 s)
+  previsão: estrutura de gamma /markets (por id): [{"id": "str", "question": "str", "conditionId": "str", "slug": "str", "resolutionSource": "str", "endDate": "str", "liquidity": "str", "startDate": "str", "image": "str", "icon": "str"}]
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsao: ok (8 versões, 67 pedidos, 21.8 s)
+fim: 289 pedidos, 156 s
+rodada 2026-12-19 05:29Z
+  cofre × líder: 5 de 5 cofres em dia
+  cofres: ok (10 versões, 19 pedidos, 3.9 s)
+  funding: ok (13 versões, 30 pedidos, 5.6 s)
+  robos: gbtc10 14 velas de 1m, patrimônio 1.012,76
+  robos: gbtc20r 14 velas de 1m, patrimônio 1.013,48
+  robos: dca 14 velas de 1m, patrimônio 1.001,31
+  robos: dcaqueda 14 velas de 1m, patrimônio 1.001,36
+  robos: dcam1 14 velas de 1m, patrimônio 1.001,08
+  robos: gvol2 14 velas de 1m, patrimônio 1.011,48
+  robos: gvol4 14 velas de 1m, patrimônio 1.012,69
+  robos: dcaC 14 velas de 1m, patrimônio 999,92
+  robos: tcruz 14 velas de 1m, patrimônio 1.003,03
+  robos: trompe 14 velas de 1m, patrimônio 1.000,00
+  robos: tmovel 14 velas de 1m, patrimônio 1.000,00
+  robos: rfaixa 14 velas de 1m, patrimônio 1.000,00
+  robos: rfaixavol 14 velas de 1m, patrimônio 1.000,00
+  robos: rbandas 14 velas de 1m, patrimônio 1.000,00
+  robos: rbandastend 14 velas de 1m, patrimônio 1.000,00
+  robos: rrsi 14 velas de 1m, patrimônio 1.000,00
+  robos: indichi 14 velas de 1m, patrimônio 1.025,76
+  robos: inddmi 14 velas de 1m, patrimônio 997,57
+  robos: indvwap 14 velas de 1m, patrimônio 1.027,11
+  robos: indkst 14 velas de 1m, patrimônio 1.027,11
+  robos: indck 14 velas de 1m, patrimônio 1.027,11
+  robos: indpivo 14 velas de 1m, patrimônio 1.000,00
+  robos: indmm 14 velas de 1m, patrimônio 1.000,00
+  robos: segbtc 14 velas de 1m, patrimônio 1.026,29
+  robos: geth10 14 velas de 1m, patrimônio 1.016,90
+  robos: tcruzeth 14 velas de 1m, patrimônio 1.036,25
+  robos: segeth 14 velas de 1m, patrimônio 1.036,19
+  robos: gneutra1 14 velas de 1m, patrimônio 998,63
+  robos: gneutra3 14 velas de 1m, patrimônio 995,88
+  robos: dcam3 14 velas de 1m, patrimônio 1.003,97
+  robos: gsaida1 14 velas de 1m, patrimônio 998,63
+  robos: gsaida3 14 velas de 1m, patrimônio 995,88
+  robos: tcruzls 14 velas de 1m, patrimônio 976,91
+  robos: rbandasls 14 velas de 1m, patrimônio 999,99
+  robos: irbandas 14 velas de 1m, patrimônio 998,11
+  robos: irsi 14 velas de 1m, patrimônio 998,11
+  robos: icruzls 14 velas de 1m, patrimônio 1.017,15
+  robos: gsol1 14 velas de 1m, patrimônio 995,41
+  robos: ghype1 14 velas de 1m, patrimônio 1.002,82
+  robos: ok (39 versões, 10 pedidos, 4.2 s)
+  cartões: football-data.org 2026-12-02–2026-12-11: 19 árbitros
+  cartões: football-data.org 2026-12-18–2026-12-27: 0 árbitros
+  cartões: 24 listas de jogos e 21 resumos; 158 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 48 pedidos, 8.3 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC na Base do projeto moonwell
+  looping: ok (16 versões, 5 pedidos, 1.2 s)
+  opcoes: ok (18 versões, 16 pedidos, 2.0 s)
+  pools: brz não andou nesta rodada: BRZ/USDC: nenhum candidato com trocas na última hora (3 conferidos)
+  pools: ok (73 versões, 57 pedidos, 8.0 s)
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsão: sem o histórico de preços do mercado 7817781 duas vezes: pulado
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsao: ok (8 versões, 54 pedidos, 18.0 s)
+fim: 240 pedidos, 53 s
+rodada 2026-12-19 06:52Z
+  cartões: football-data.org 2026-11-30–2026-12-09: 4 árbitros
+  cartões: football-data.org 2026-12-18–2026-12-27: 0 árbitros
+  cartões: 24 listas de jogos e 4 resumos; 162 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 31 pedidos, 8.3 s)
+fim: 32 pedidos, 10 s
+rodada 2026-12-19 08:14Z
+  CDI do Banco Central: Expecting value: line 1 column 1 (char 0); ficam os 620 dias já guardados e, depois deles, 13.65% ao ano
+  cartões: football-data.org 2026-11-28–2026-12-07: 36 árbitros
+  cartões: football-data.org 2026-12-18–2026-12-27: 0 árbitros
+  cartões: 24 listas de jogos e 40 resumos; 202 jogos guardados, 9 esperando o resumo
+  apostas: ok (17 versões, 67 pedidos, 22.2 s)
+fim: 68 pedidos, 37 s
+rodada 2026-12-19 08:42Z
+  cartões: football-data.org 2026-11-26–2026-12-05: 15 árbitros
+  cartões: football-data.org 2026-12-18–2026-12-27: 0 árbitros
+  cartões: 24 listas de jogos e 35 resumos; 237 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 62 pedidos, 11.3 s)
+fim: 63 pedidos, 14 s
+rodada 2026-12-19 09:04Z
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  memes: amostra nova: 80 de 84 lançamentos em 579 s
+  memes: ok (8 versões, 334 pedidos, 1440.6 s)
+fim: 335 pedidos, 1443 s
+rodada 2026-12-19 09:36Z
+  memes: ok (8 versões, 0 pedidos, 0.1 s)
+fim: 1 pedidos, 2 s
+rodada 2026-12-19 10:06Z
+  cartões: football-data.org 2026-11-24–2026-12-03: 16 árbitros
+  cartões: football-data.org 2026-12-18–2026-12-27: 0 árbitros
+  cartões: 24 listas de jogos e 20 resumos; 257 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 47 pedidos, 11.8 s)
+fim: 48 pedidos, 14 s
+rodada 2026-12-19 11:20Z
+  cartões: football-data.org 2026-11-22–2026-12-01: 24 árbitros
+  cartões: football-data.org 2026-12-18–2026-12-27: 0 árbitros
+  cartões: 24 listas de jogos e 27 resumos; 284 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 54 pedidos, 9.0 s)
+fim: 55 pedidos, 10 s
+rodada 2026-12-19 12:33Z
+  cofre × líder: 5 de 5 cofres em dia
+  cofres: ok (10 versões, 87 pedidos, 39.1 s)
+  funding: ok (13 versões, 30 pedidos, 43.5 s)
+  robos: gbtc10 424 velas de 1m, patrimônio 1.014,13
+  robos: gbtc20r 424 velas de 1m, patrimônio 1.015,30
+  robos: dca 424 velas de 1m, patrimônio 1.001,51
+  robos: dcaqueda 424 velas de 1m, patrimônio 1.001,55
+  robos: dcam1 424 velas de 1m, patrimônio 1.001,26
+  robos: gvol2 424 velas de 1m, patrimônio 1.012,93
+  robos: gvol4 424 velas de 1m, patrimônio 1.014,60
+  robos: dcaC 424 velas de 1m, patrimônio 1.000,14
+  robos: tcruz 424 velas de 1m, patrimônio 1.006,76
+  robos: trompe 424 velas de 1m, patrimônio 1.000,00
+  robos: tmovel 424 velas de 1m, patrimônio 1.000,00
+  robos: rfaixa 424 velas de 1m, patrimônio 1.000,00
+  robos: rfaixavol 424 velas de 1m, patrimônio 1.000,00
+  robos: rbandas 424 velas de 1m, patrimônio 1.000,00
+  robos: rbandastend 424 velas de 1m, patrimônio 1.000,00
+  robos: rrsi 424 velas de 1m, patrimônio 1.000,00
+  robos: indichi 424 velas de 1m, patrimônio 1.029,58
+  robos: inddmi 424 velas de 1m, patrimônio 1.001,29
+  robos: indvwap 424 velas de 1m, patrimônio 1.030,93
+  robos: indkst 424 velas de 1m, patrimônio 1.030,93
+  robos: indck 424 velas de 1m, patrimônio 1.030,93
+  robos: indpivo 424 velas de 1m, patrimônio 1.000,00
+  robos: indmm 424 velas de 1m, patrimônio 1.000,00
+  robos: segbtc 424 velas de 1m, patrimônio 1.030,11
+  robos: geth10 424 velas de 1m, patrimônio 1.018,62
+  robos: tcruzeth 424 velas de 1m, patrimônio 1.040,51
+  robos: segeth 424 velas de 1m, patrimônio 1.040,45
+  robos: gneutra1 424 velas de 1m, patrimônio 997,66
+  robos: gneutra3 424 velas de 1m, patrimônio 992,99
+  robos: dcam3 424 velas de 1m, patrimônio 1.004,42
+  robos: gsaida1 424 velas de 1m, patrimônio 997,66
+  robos: gsaida3 424 velas de 1m, patrimônio 992,99
+  robos: tcruzls 424 velas de 1m, patrimônio 979,97
+  robos: rbandasls 424 velas de 1m, patrimônio 996,87
+  robos: irbandas 424 velas de 1m, patrimônio 1.001,23
+  robos: irsi 424 velas de 1m, patrimônio 1.001,23
+  robos: icruzls 424 velas de 1m, patrimônio 1.013,94
+  robos: gsol1 424 velas de 1m, patrimônio 994,74
+  robos: ghype1 424 velas de 1m, patrimônio 1.002,98
+  robos: ok (39 versões, 10 pedidos, 11.2 s)
+  cartões: football-data.org 2026-11-20–2026-11-29: 31 árbitros
+  cartões: football-data.org 2026-12-18–2026-12-27: 0 árbitros
+  cartões: 24 listas de jogos e 33 resumos; 317 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 60 pedidos, 11.6 s)
+  looping: Morpho (blue-api): HTTP 400 em Morpho GraphQL; tentando a DefiLlama
+  looping: moonwell: DefiLlama: nenhum pool de USDC na Base do projeto moonwell
+  looping: ok (16 versões, 15 pedidos, 4.2 s)
+  opcoes: ok (18 versões, 16 pedidos, 2.9 s)
+  pools: brz não andou nesta rodada: BRZ/USDC: nenhum candidato com trocas na última hora (3 conferidos)
+  pools: ok (73 versões, 74 pedidos, 17.2 s)
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsao: ok (8 versões, 61 pedidos, 21.6 s)
+fim: 354 pedidos, 154 s
+rodada 2026-12-19 12:36Z
+  cofre × líder: 5 de 5 cofres em dia
+  cofres: ok (10 versões, 81 pedidos, 30.4 s)
+  funding: ok (13 versões, 30 pedidos, 43.2 s)
+  robos: gbtc10 3 velas de 1m, patrimônio 1.014,23
+  robos: gbtc20r 3 velas de 1m, patrimônio 1.015,43
+  robos: dca 3 velas de 1m, patrimônio 1.001,52
+  robos: dcaqueda 3 velas de 1m, patrimônio 1.001,56
+  robos: dcam1 3 velas de 1m, patrimônio 1.001,28
+  robos: gvol2 3 velas de 1m, patrimônio 1.012,99
+  robos: gvol4 3 velas de 1m, patrimônio 1.014,70
+  robos: dcaC 3 velas de 1m, patrimônio 1.000,15
+  robos: tcruz 3 velas de 1m, patrimônio 1.007,01
+  robos: trompe 3 velas de 1m, patrimônio 1.000,00
+  robos: tmovel 3 velas de 1m, patrimônio 1.000,00
+  robos: rfaixa 3 velas de 1m, patrimônio 1.000,00
+  robos: rfaixavol 3 velas de 1m, patrimônio 1.000,00
+  robos: rbandas 3 velas de 1m, patrimônio 1.000,00
+  robos: rbandastend 3 velas de 1m, patrimônio 1.000,00
+  robos: rrsi 3 velas de 1m, patrimônio 1.000,00
+  robos: indichi 3 velas de 1m, patrimônio 1.029,84
+  robos: inddmi 3 velas de 1m, patrimônio 1.001,54
+  robos: indvwap 3 velas de 1m, patrimônio 1.031,19
+  robos: indkst 3 velas de 1m, patrimônio 1.031,19
+  robos: indck 3 velas de 1m, patrimônio 1.031,19
+  robos: indpivo 3 velas de 1m, patrimônio 1.000,00
+  robos: indmm 3 velas de 1m, patrimônio 1.000,00
+  robos: segbtc 3 velas de 1m, patrimônio 1.030,37
+  robos: geth10 3 velas de 1m, patrimônio 1.018,85
+  robos: tcruzeth 3 velas de 1m, patrimônio 1.041,04
+  robos: segeth 3 velas de 1m, patrimônio 1.040,99
+  robos: gneutra1 3 velas de 1m, patrimônio 997,49
+  robos: gneutra3 3 velas de 1m, patrimônio 992,47
+  robos: dcam3 3 velas de 1m, patrimônio 1.004,50
+  robos: gsaida1 3 velas de 1m, patrimônio 997,49
+  robos: gsaida3 3 velas de 1m, patrimônio 992,47
+  robos: tcruzls 3 velas de 1m, patrimônio 980,51
+  robos: rbandasls 3 velas de 1m, patrimônio 996,32
+  robos: irbandas 3 velas de 1m, patrimônio 1.001,79
+  robos: irsi 3 velas de 1m, patrimônio 1.001,79
+  robos: icruzls 3 velas de 1m, patrimônio 1.013,37
+  robos: gsol1 3 velas de 1m, patrimônio 994,57
+  robos: ghype1 3 velas de 1m, patrimônio 1.003,90
+  robos: ok (39 versões, 10 pedidos, 9.2 s)
+  cartões: football-data.org 2026-11-19–2026-11-28: 2 árbitros
+  cartões: football-data.org 2026-12-18–2026-12-27: 0 árbitros
+  cartões: 12 listas de jogos e 3 resumos; 320 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 18 pedidos, 7.2 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC na Base do projeto moonwell
+  looping: ok (16 versões, 5 pedidos, 1.1 s)
+  opcoes: ok (18 versões, 16 pedidos, 2.9 s)
+  pools: brz não andou nesta rodada: BRZ/USDC: nenhum candidato com trocas na última hora (3 conferidos)
+  pools: ok (73 versões, 57 pedidos, 10.1 s)
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsao: ok (8 versões, 51 pedidos, 18.1 s)
+fim: 269 pedidos, 124 s
+rodada 2026-12-19 13:55Z
+  cartões: football-data.org 2026-12-18–2026-12-27: 0 árbitros
+  apostas: ok (17 versões, 2 pedidos, 3.9 s)
+fim: 3 pedidos, 5 s
+rodada 2026-12-19 14:44Z
+  cartões: football-data.org 2026-12-18–2026-12-27: 0 árbitros
+  apostas: ok (17 versões, 2 pedidos, 2.8 s)
+fim: 3 pedidos, 6 s
+rodada 2026-12-19 14:55Z
+  evolucao: 4319 velas de 1 h de @142 (2026-06-22 a 2026-12-19)
+  evolucao: 4319 velas de 1 h de BTC (2026-06-22 a 2026-12-19)
+  evolucao: 4319 velas de 1 h de @151 (2026-06-22 a 2026-12-19)
+  evolucao: 4319 velas de 1 h de ETH (2026-06-22 a 2026-12-19)
+  evolucao: 4319 velas de 1 h de @156 (2026-06-22 a 2026-12-19)
+  evolucao: 4319 velas de 1 h de SOL (2026-06-22 a 2026-12-19)
+  evolucao: 4319 velas de 1 h de @107 (2026-06-22 a 2026-12-19)
+  evolucao: 4319 velas de 1 h de HYPE (2026-06-22 a 2026-12-19)
+  evolucao: grade geração 10 (10 hoje)
+  evolucao: bandas geração 10 (10 hoje)
+  evolucao: tendencia geração 10 (10 hoje)
+  evolucao: indicadores geração 10 (10 hoje)
+  evolucao: dca geração 10 (10 hoje)
+  evolucao: grade começou a liga
+  evolucao: bandas começou a liga
+  evolucao: tendencia começou a liga
+  evolucao: indicadores começou a liga
+  evolucao: dca começou a liga
+  evolucao: ok (0 versões, 47 pedidos, 174.8 s)
+fim: 48 pedidos, 176 s
+rodada 2026-12-19 16:01Z
+  memes: ok (8 versões, 0 pedidos, 0.1 s)
+fim: 1 pedidos, 2 s
+rodada 2026-12-19 16:08Z
+  apostas: formato de /historical-odds: {'fixtureId': 'str', 'bookmakers': {'betano': {'markets': {'101': {'outcomes': {'101': {'players': {'0': '…'}}, '102': {'players': {'0': '…'}}, '103': {'players': {'0': '…'}}}}, '1010': {'outcomes': {'1010': {'players': {'0': '…'}}, '1011': {'players': {'0': '…'}}}}, '101002': {'outcomes': {'101002': {'players': {'0': '…'}}, '101003': {'players': {'0': '…'}}}}, '101006': {'outcomes': {'101006': {'players': {'0': '…'}}, '101007': {'players': {'0': '…'}}}}, '101010': {'outcomes': {'101010': {'players': {'0': '…'}}, '101011': {'players': {'0': '…'}}}}, '101022': {'outcomes': {'101022': {'players': {'0': '…'}}, '101023': {'players': {'0': '…'}}}}, '101026': {'outcomes': {'101026': {'players': {'0': '…'}}, '101027': {'players': {'0': '…'}}}}, '101030': {'outcomes': {'101030': {'players': {'0': '…'}}, '101031': {'players': {'0': '…'}}}}}}, 'pinnacle': {'markets': {'101': {'outcomes': {'101': {'players': {'0': '…'}}, '102': {'players': {'0': '…'}}, '103': {'players': {'0': '…'}}}}, '1010': {'outcomes': {'1010': {'players': {'0': '…'}}, '1011': {'players': {'0': '…'}}}}, '101000': {'outcomes': {'101000': {'players': {'0': '…'}}, '101001': {'players': {'0': '…'}}}}, '101026': {'outcomes': {'101026': {'players': {'0': '…'}}, '101027': {'players': {'0': '…'}}}}, '101070': {'outcomes': {'101070': {'players': {'0': '…'}}, '101071': {'players': {'0': '…'}}}}, '1012': {'outcomes': {'1012': {'players': {'0': '…'}}, '1013': {'players': {'0': '…'}}}}, '10128': {'outcomes': {'10128': {'players': {'0': '…'}}, '10129': {'players': {'0': '…'}}, '10130': {'players': {'0': '…'}}}}, '10131': {'outcomes': {'10131': {'players': {'0': '…'}}, '10132': {'players': {'0': '…'}}, '10133': {'players': {'0': '…'}}}}}}}}
+  cartões: football-data.org 2026-12-18–2026-12-27: 0 árbitros
+  apostas: ok (17 versões, 6 pedidos, 14.3 s)
+fim: 7 pedidos, 17 s
