@@ -1,0 +1,103 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-20",
+ "geradoEm": "2026-12-19T13:15:25+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 13,
+ "analisados": 13,
+ "eventos": [],
+ "descartados": {
+  "formato presencial": 79,
+  "inscrições fechadas": 11,
+  "sem certificado para o participante": 2
+ },
+ "foraLista": [
+  {
+   "nome": "Brincar é Aprender - O poder do Brincar Livre na Educação Infantil",
+   "url": "https://www.even3.com.br/brincar-e-aprender-o-poder-do-brincar-livre-na-educacao-infantil-812185/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Certificado",
+   "url": "https://www.even3.com.br/certificado-812153/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "DEEP OCEAN - Biodiversidade de Mar Pro via Even3",
+   "url": "https://www.even3.com.br/deep-ocean-biodiversidade-de-mar-pro-via-even3-812164/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "I Congresso Internacional de Avaliação na Perspectiva da Educação Inclusiva",
+   "url": "https://www.even3.com.br/i-congresso-internacional-de-avaliacao-na-perspectiva-da-educacao-inclusiva-812249/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Mentoria Web Java",
+   "url": "https://www.even3.com.br/mentoria-web-java-812200/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "ACTIVADE ALUSIVO AO ENCERRAMENTO DO ANO",
+   "url": "https://www.even3.com.br/activade-alusivo-ao-encerramento-do-ano-812231/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Clube Flores no Asfalto: Allan Souza Lima - Dezembro/2026",
+   "url": "https://www.even3.com.br/clube-flores-no-asfalto-allan-souza-lima-dezembro2026-803185/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Educação Infantil - Como montar uma aula que prende atenção",
+   "url": "https://www.even3.com.br/educacao-infantil-como-montar-uma-aula-que-prende-atencao-812243/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "O Papel da Auxiliar da Educação Infantil: Muito além de Cuidar",
+   "url": "https://www.even3.com.br/o-papel-da-auxiliar-da-educacao-infantil-muito-alem-de-cuidar-812252/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Curso online",
+   "url": "https://www.even3.com.br/curso-online-812154/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Transição da Educação Infantil para o Fundamental",
+   "url": "https://www.even3.com.br/transicao-da-educacao-infantil-para-o-fundamental-812247/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Rifa de importados",
+   "url": "https://www.even3.com.br/rifa-de-importados-812161/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Florescer na Menopausa",
+   "url": "https://www.even3.com.br/florescer-na-menopausa-812163/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  }
+ ],
+ "totalDia": 92,
+ "modos": {
+  "off": 79,
+  "on": 13
+ },
+ "odontologia": 0,
+ "duracaoS": 34
+}

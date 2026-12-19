@@ -1,0 +1,251 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-12",
+ "geradoEm": "2026-12-12T00:32:04+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 31,
+ "analisados": 31,
+ "eventos": [
+  {
+   "id": "e3-809675",
+   "nome": "CONBRASIS – Congresso Brasileiro de Ciências da Saúde.",
+   "resumo": "Novas tecnologias, protocolos atualizados e a necessidade de uma abordagem cada vez mais integrada exigem que profissionais e acadêmicos estejam em constante atualização.",
+   "url": "https://www.even3.com.br/congresso-de-saude-809675/",
+   "urlFinal": null,
+   "data": "2026-12-12",
+   "dataFim": "2027-03-12",
+   "inicio": null,
+   "fim": "19:00",
+   "formato": "online",
+   "preco": "R$ 27,00",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Congressistas",
+     "valor": "R$ 12,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Congressistas",
+     "valor": "R$ 27,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Congressistas",
+     "valor": "R$ 40,50",
+     "situacao": "em breve"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Produção Científica e Reconhecimento: Espaço dedicado à apresentação de trabalhos científicos, incentivando a pesquisa acadêmica e enriquecendo o seu currículo com certificação de peso.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 192,
+  "inscrições fechadas": 20,
+  "sem certificado para o participante": 10
+ },
+ "foraLista": [
+  {
+   "nome": "Chá revelação",
+   "url": "https://www.even3.com.br/cha-revelacao-809488/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "1° Encontro de Formação Crítica em Psicologia | Não Existe Neutralidade na Psicologia",
+   "url": "https://www.even3.com.br/1-encontro-de-formacao-critica-em-psicologia-nao-existe-neutralidade-na-psicologia-815019/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Desafios Frente ao Desmame Ventilatório na Ventilação Mecânica Prolongada",
+   "url": "https://www.even3.com.br/desafios-frente-ao-desmame-ventilatorio-na-ventilacao-mecanica-prolongada-809739/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Oficina Técnica para Médicos Veterinários Habilitados no PNCEBT",
+   "url": "https://www.even3.com.br/oficina-tecnica-para-medicos-veterinarios-habilitados-no-pncebt-809603/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Encontro com Deus Mulheres virtuosas",
+   "url": "https://www.even3.com.br/encontro-com-deus-mulheres-virtuosas-809469/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Desafios Frente ao Desmame Ventilatório na Ventilação Mecânica Prolongada",
+   "url": "https://www.even3.com.br/desafios-frente-ao-desmame-ventilatorio-na-ventilacao-mecanica-prolongada-809744/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "VI CONGRESSO LUSO-BRASILEIRO DE ATENÇÃO INTEGRAL À SAÚDE (ON-LINE)",
+   "url": "https://www.even3.com.br/vicolubrais2026-790273/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Reuniões OEs",
+   "url": "https://www.even3.com.br/reunioes-oes-809735/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Aniversário",
+   "url": "https://www.even3.com.br/aniversario-809479/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "IIP | Encontro de Cartéis",
+   "url": "https://www.even3.com.br/encontro-de-carteis-810027/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Mastercard Renova",
+   "url": "https://www.even3.com.br/mastercard-renova-812415/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Transtorno Borderline - Estratégias Terapêuticas",
+   "url": "https://www.even3.com.br/transtorno-borderline-treinamento-clinico-para-psicologas-797333/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "III Encontro Internacional do Empodera Mulher",
+   "url": "https://www.even3.com.br/iii-encontro-internacional-do-empodera-mulher-806861/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "NOÇÕES DE VIGILÂNCIA SANITÁRIA",
+   "url": "https://www.even3.com.br/nocoes-de-vigilancia-sanitaria-815230/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "A Clínica do Luto - Fundamentos e caminhos para o cuidado psicológico diante da perda",
+   "url": "https://www.even3.com.br/a-clinica-do-luto-810859/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "CapacitAIChE UERJ - Segurança de Processos",
+   "url": "https://www.even3.com.br/capacitaiche-wallace-tavares-seguranca-de-processos-810959/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "CARTAS E OUTRAS HISTÓRIAS: arquivo, cultura escrita e memória migratória do século XX",
+   "url": "https://www.even3.com.br/cartas-e-outras-historias-arquivo-cultura-escrita-e-memoria-migratoria-do-seculo-xx-37cc88f3-a382-45d1-942e-b0acaf4f96c2-807188/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Hippocurso de Ecologia II Edição",
+   "url": "https://www.even3.com.br/hippocurso-de-ecologia-814331/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "DOMINE - escalas e contratos de trabalho em 2026",
+   "url": "https://www.even3.com.br/domine-escalas-e-contratos-de-trabalho-em-2026-813344/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "GASOMETRIA ARTERIAL NA PRÁTICA CLÍNICA",
+   "url": "https://www.even3.com.br/gasometria-arterial-na-pratica-clinica-aprenda-a-interpretar-gasometrias-em-poucos-minutos-e-tome-decisoes-clinicas-com-mais-seguranca-803516/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Organização Senec",
+   "url": "https://www.even3.com.br/organizacao-senec-809646/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Criando pontes com meu adolescente",
+   "url": "https://www.even3.com.br/criando-pontes-com-meu-adolescente-798648/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "I Seminário de Arte, Cultura, Tecnologia e Inovação na Produção de Eventos",
+   "url": "https://www.even3.com.br/i-seminario-de-arte-cultura-tecnologia-e-inovacao-na-producao-de-eventos-812945/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "CONGRESSO LUZ CONSCIÊNCIA",
+   "url": "https://www.even3.com.br/congresso-luz-consciencia-740840/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "MÓDULO 1 — Fundamentos da Visão e Introdução à Estimulação Visual na Terapia Ocupacional",
+   "url": "https://www.even3.com.br/estimulacao-visual-para-terapeutas-ocupacionais-modulo-1-fundamentos-avaliacao-e-possibilidades-de-intervencao-803511/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "I CONFIRES - Congresso de Fisioterapia Intensiva, Respiratória e Cardiovascular",
+   "url": "https://www.even3.com.br/i-confires-congresso-de-fisioterapia-intensiva-respiratoria-e-cardiovascular-816455/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Avanços e possibilidades na fisioterapia aplicada ao zumbido",
+   "url": "https://www.even3.com.br/avancos-e-possibilidades-na-fisioterapia-aplicada-ao-zumbido-809561/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Portal Energético Prana - 12/12",
+   "url": "https://www.even3.com.br/portal-energetico-prana-1212-811576/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Saúde Talk",
+   "url": "https://www.even3.com.br/saude-talk-807414/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Entre Artigos e Palavras - Descomplicando a Escrita Acadêmica",
+   "url": "https://www.even3.com.br/entre-artigos-e-palavras-descomplicando-a-escrita-academica-816843/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  }
+ ],
+ "totalDia": 223,
+ "modos": {
+  "off": 192,
+  "on": 31
+ },
+ "odontologia": 0,
+ "duracaoS": 48
+}

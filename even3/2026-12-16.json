@@ -1,0 +1,336 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-16",
+ "geradoEm": "2026-12-16T02:57:41+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 33,
+ "analisados": 33,
+ "eventos": [
+  {
+   "id": "e3-815424",
+   "nome": "\"Estágio de sucesso\"",
+   "resumo": "O estágio é muito mais do que uma etapa da formação acadêmica: é uma oportunidade de transformar conhecimento em experiência, desenvolver competências e construir os alicerces de uma trajetória profissional de sucesso.",
+   "url": "https://www.even3.com.br/estagio-de-sucesso-815424/",
+   "urlFinal": null,
+   "data": "2026-12-16",
+   "dataFim": null,
+   "inicio": "12:00",
+   "fim": "13:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Estagiários",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "YouTube",
+   "certificado": {
+    "trecho": "Para obter o certificado de participação é necessário estar inscrito no Canal Usina de Talentos e fazer a inscrição neste curso",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-776121",
+   "nome": "II Congresso Nacional de Educação, Inovação e Tecnologias",
+   "resumo": "O II Congresso Nacional de Educação, Inovação e Tecnologias será realizado nos dias 16 a 18 de dezembro de 2026, em formato totalmente online, reunindo pesquisadores, professores, estudantes, profissionais da educação e demais interessados em discutir os desafios, as tendências e as transformações…",
+   "url": "https://www.even3.com.br/iiconeite-776121/",
+   "urlFinal": null,
+   "data": "2026-12-16",
+   "dataFim": "2026-12-19",
+   "inicio": "18:00",
+   "fim": "23:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Estudante - SEM submissão de trabalho",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Professor - SEM submissão de trabalho",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Estudante / Professor - COM submissão de trabalho",
+     "valor": "R$ 27,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante / Professor - COM submissão de trabalho",
+     "valor": "R$ 36,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante / Professor - COM submissão de trabalho",
+     "valor": "R$ 45,00",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Certificado de participação de 30 horas",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-817298",
+   "nome": "Reabilitação Cardíaca",
+   "resumo": "O Conselho Regional de Fisioterapia e Terapia Ocupacional da 14ª Região (CREFITO-14) realiza, no dia 16 de dezembro, às 19h, o curso on-line “Reabilitação Cardíaca”, ministrado pela Dra.",
+   "url": "https://www.even3.com.br/reabilitacao-cardiaca-817298/",
+   "urlFinal": null,
+   "data": "2026-12-16",
+   "dataFim": null,
+   "inicio": "19:00",
+   "fim": null,
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Fisioterapeutas",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "ESTUDANTES DE FISIOTERAPIA",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "Zoom",
+   "certificado": {
+    "trecho": "Utilize um e-mail ativo, pois todas as comunicações e o certificado de participação serão enviados para ele.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 129,
+  "inscrições fechadas": 18,
+  "sem certificado para o participante": 12
+ },
+ "foraLista": [
+  {
+   "nome": "Workshop S&MC",
+   "url": "https://www.even3.com.br/workshop-smc-810914/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Oscar Natal dos Ferreiras",
+   "url": "https://www.even3.com.br/oscar-natal-dos-ferreiras-810873/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "jonatas evento",
+   "url": "https://www.even3.com.br/jonatas-evento-810943/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Curso lalalalala",
+   "url": "https://www.even3.com.br/curso-lalalalala-810586/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Curso Livre | Subjetividade, Trabalho e Tecnologias",
+   "url": "https://www.even3.com.br/curso-livre-subjetividade-trabalho-e-tecnologias-815015/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Webinar: Euchroma gigantea (Coleoptera): o curioso caso de uma espécie polimórfica",
+   "url": "https://www.even3.com.br/webinar-euchroma-gigantea-coleoptera-o-curioso-caso-de-uma-especie-polimorfica-810301/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "AULÃO - COLUNA DESTRAVADA NA PRÁTICA",
+   "url": "https://www.even3.com.br/aulao-coluna-destravada-na-pratica-810573/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Amigo Doce",
+   "url": "https://www.even3.com.br/amigo-doce-810591/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Amigos do Instagram",
+   "url": "https://www.even3.com.br/amigos-do-instagram-810877/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Reunião Técnica PA Orlando Imbassahy",
+   "url": "https://www.even3.com.br/reuniao-tecnica-pa-orlando-imbassahy-810928/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Live Farma",
+   "url": "https://www.even3.com.br/live-farma-810673/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Atuação fonoaudiológica na disfagia em doenças neurodegenerativas: desafios e manejo clínico",
+   "url": "https://www.even3.com.br/atuacao-fonoaudiologica-na-disfagia-em-doencas-neurodegenerativas-desafios-e-manejo-clinico-816655/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "IM 24 - extra para certificado",
+   "url": "https://www.even3.com.br/im-24-extra-para-certificado-810646/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Curso: escrita acadêmica",
+   "url": "https://www.even3.com.br/curso-escrita-academica-810813/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Seminário extensionista \"Bioquímica e interdependências: diálogo entre a vida e o meio ambiente\"",
+   "url": "https://www.even3.com.br/seminario-extensionista-813072/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Desafio Ct palco treino premiado e confraternização xco",
+   "url": "https://www.even3.com.br/desafio-ct-palco-treino-premiado-e-confraternizacao-xco-810726/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Impacto Alimentação e Nutrição",
+   "url": "https://www.even3.com.br/impacto-alimentacao-e-nutricao-810941/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Ciência em foco com a LAIFA UFJF GV",
+   "url": "https://www.even3.com.br/cienciaemfocoLAIFA-815429/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Webinário - Mudanças Climáticas e Saúde Bucal: impactos, desafios e estratégias de enfrentamento",
+   "url": "https://www.even3.com.br/webinario-mudancas-climaticas-e-saude-bucal-impactos-desafios-e-estrategias-de-enfrentamento-810756/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": true
+  },
+  {
+   "nome": "V Congresso Nacional de Iniciação Científica e Pesquisa",
+   "url": "https://www.even3.com.br/v-congresso-nacional-de-iniciacao-cientifica-e-pesquisa-794739/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Feridas: como reconhecer e qual conduta tomar?",
+   "url": "https://www.even3.com.br/feridas-como-reconhecer-e-qual-conduta-tomar-810879/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "45º Business Partner - SETECO - REFORMA TRIBUTÁRIA",
+   "url": "https://www.even3.com.br/45-business-partner-seteco-reforma-tributaria-816751/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "GVMUN Online 2026",
+   "url": "https://www.even3.com.br/gvmunonline-804850/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "I Seminário Nacional Práxis da Pedagogia Crítica",
+   "url": "https://www.even3.com.br/i-seminario-nacional-praxis-da-pedagogia-critica-809381/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "SAUTO 2026",
+   "url": "https://www.even3.com.br/sauto-2026-815750/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Desarrollando caminos para la articulación de las MTCI en los servicios y sistemas de salud con enfoque intercultural en",
+   "url": "https://www.even3.com.br/desarrollando-caminos-para-la-articulacion-de-las-mtci-en-los-servicios-y-sistemas-de-salud-con-enfoque-intercultural-en-la-region-de-sudamerica-815065/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Reforma Tributária sem medo para Fisioterapeutas",
+   "url": "https://www.even3.com.br/reforma-tributaria-para-fisioterapeutas-814474/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Semana Acadêmica de Gastronomia Gira 2026",
+   "url": "https://www.even3.com.br/semana-academica-de-gastronomia-gira-2026-816377/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Assistente Técnico Judicial",
+   "url": "https://www.even3.com.br/assistente-tecnico-judicial-810594/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "XXVI Jornada de Alimentação e Nutrição em Saúde Coletiva",
+   "url": "https://www.even3.com.br/xxvi-jornada-de-alimentacao-e-nutricao-em-saude-coletiva-817729/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  }
+ ],
+ "totalDia": 162,
+ "modos": {
+  "off": 129,
+  "on": 33
+ },
+ "odontologia": 0,
+ "duracaoS": 43
+}

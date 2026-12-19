@@ -1,0 +1,362 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-08",
+ "geradoEm": "2026-12-07T20:48:15+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 21,
+ "analisados": 21,
+ "eventos": [
+  {
+   "id": "e3-674874",
+   "nome": "I Congresso de Nacional de Ecologia, Conservação e Sustentabilidade Ambiental (I APROECO)",
+   "resumo": "I Congresso de Nacional de Ecologia, Conservação e Sustentabilidade Ambiental (I APROECO)",
+   "url": "https://www.even3.com.br/aproeco-674874/",
+   "urlFinal": null,
+   "data": "2026-12-08",
+   "dataFim": "2026-12-11",
+   "inicio": "08:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 22,50 a R$ 89,91",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Lote promocional",
+     "valor": "R$ 24,30",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Técnico e Graduando",
+     "valor": "R$ 27,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Técnico e Graduando",
+     "valor": "R$ 31,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Técnico e Graduando",
+     "valor": "R$ 35,91",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Pós-graduando",
+     "valor": "R$ 45,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Pós-graduando",
+     "valor": "R$ 58,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Pós-graduando",
+     "valor": "R$ 71,91",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 54,00",
+     "situacao": "encerrado"
+    }
+   ],
+   "plataforma": "YouTube, Zoom",
+   "certificado": {
+    "trecho": "Certificação: obtenha certificado de participação com carga horária total de 40 horas e certificados específicos das atividades realizadas, conforme os critérios do evento.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-791293",
+   "nome": "Ciclo de Palestras em Obstetrícia e Ginecologia: Endometriose novos desafios",
+   "resumo": "O Conselho Regional de Medicina do Paraná (CRM-PR), por meio do Projeto de Educação Médica Continuada e em parceria com a Câmara Técnica de Obstetrícia e Ginecologia do CRM-PR, promove o Ciclo de Palestras em Obstetrícia e Ginecologia, com o tema \"Endometriose: novos desafios\".",
+   "url": "https://www.even3.com.br/endometriose-novos-desafios-791293/",
+   "urlFinal": null,
+   "data": "2026-12-08",
+   "dataFim": null,
+   "inicio": "19:30",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Autoridade de mesa e Palestrante",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Médicos e Estudantes de Medicina",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Haverá emissão de certificado, desde que cumpridos os pré-requisitos.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-804957",
+   "nome": "Doença e Subjetividade: um olhar para a corporeidade",
+   "resumo": "Da escuta que se faz diante de um corpo adoecido, quando o diagnóstico não é suficiente para dizer o que aquela experiência representa para quem a vive.",
+   "url": "https://www.even3.com.br/doenca-e-subjetividade-um-olhar-para-a-corporeidade-804957/",
+   "urlFinal": null,
+   "data": "2026-12-08",
+   "dataFim": "2026-12-10",
+   "inicio": "19:30",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 33,30 a R$ 78,30",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Curso completo",
+     "valor": "R$ 78,30",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Encontro 1 | Fundamentos da corporeidade e psicossomática",
+     "valor": "R$ 33,30",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Encontro 2 | Adoecimento crônico e expressão subjetiva",
+     "valor": "R$ 33,30",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Encontro 3 | Clínica da corporeidade e intervenções",
+     "valor": "R$ 33,30",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "Google Meet, Even3 (área do participante)",
+   "certificado": {
+    "trecho": "Certificação: certificado de 20 horas complementares, conforme as atividades previstas na formação",
+    "horas": 20
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-810601",
+   "nome": "Paternidade Adotiva 08/12/26",
+   "resumo": "Você, homem, que por vezes sente que não tem com quem conversar sobre os desafios, dúvidas e emoções que envolvem a adoção...",
+   "url": "https://www.even3.com.br/paternidade-adotiva-081226-810601/",
+   "urlFinal": null,
+   "data": "2026-12-08",
+   "dataFim": null,
+   "inicio": "20:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Incrições",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "Zoom",
+   "certificado": {
+    "trecho": "🧡 Para receber o certificado, é preciso:",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-815296",
+   "nome": "Programa de Difusão Científica",
+   "resumo": "O Programa Institucional de Difusão Científica da Logos University International convida a comunidade acadêmica e o público interessado para mais uma programação especial dedicada ao diálogo interdisciplinar, à produção científica e ao compartilhamento de conhecimentos.",
+   "url": "https://www.even3.com.br/programa-de-difusao-cientifica-815296/",
+   "urlFinal": null,
+   "data": "2026-12-08",
+   "dataFim": "2026-12-10",
+   "inicio": "20:30",
+   "fim": "21:30",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Estudantes UniLogos",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Professores UniLogos",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Público Geral",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "🎓 Participação gratuita e com certificação.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 83,
+  "inscrições fechadas": 10,
+  "sem certificado para o participante": 6
+ },
+ "foraLista": [
+  {
+   "nome": "Simpósio Acadêmico de Otorrinolaringologia",
+   "url": "https://www.even3.com.br/simposio-academico-de-otorrinolaringologia-807035/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Izar't",
+   "url": "https://www.even3.com.br/izart-806985/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Your Geek Squad subscription Auto Payment of $499. 99 has been successfully processed. Invoice: NL-46184582 Payment Stat",
+   "url": "https://www.even3.com.br/your-geek-squad-subscription-807038/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Oficina de Avaliação do 5º Ciclo do Projeto Cuidar em Redes Potiguar/PlanificaSUS – 6ª e 7ª Regiões de Saúde",
+   "url": "https://www.even3.com.br/oficina-de-avaliacao-do-5-ciclo-do-projeto-cuidar-em-redes-potiguarplanificasus-6-e-7-regioes-de-saude-812987/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Formação continuada",
+   "url": "https://www.even3.com.br/formacao-continuada-807021/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "veterinaria palestra",
+   "url": "https://www.even3.com.br/veterinaria-palestra-807082/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "A Profecia Autônoma no Antigo Testamento",
+   "url": "https://www.even3.com.br/a-profecia-autonoma-no-antigo-testamento-807071/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Como Preparar os Líderes e Colaboradores para a Acreditação em Saúde",
+   "url": "https://www.even3.com.br/forum-dezembro-804007/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "O Estudo de caso e os Planos de Atendimento Especializados de acordo com o PNEEI",
+   "url": "https://www.even3.com.br/o-estudo-de-caso-e-os-planos-de-atendimento-especializados-de-acordo-com-o-pneei-814767/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Francisco maquenga Antonio",
+   "url": "https://www.even3.com.br/francisco-maquenga-antonio-807084/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "I Escola Nacional dos Direitos Humanos",
+   "url": "https://www.even3.com.br/i-escola-nacional-dos-direitos-humanos-788382/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Conecta CREA",
+   "url": "https://www.even3.com.br/conecta-crea-814314/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Curso limpeza de pele",
+   "url": "https://www.even3.com.br/curso-limpeza-de-pele-656846/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Minicurso de Integração de Dados Geoquímicos e Geofísicos para Análise de Reservatórios Atípicos.",
+   "url": "https://www.even3.com.br/minicurso-de-integracao-de-dados-geoquimicos-e-geofisicos-para-analise-de-reservatorios-atipicos-815448/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Feridas e Curativos: Fundamentos da Avaliação e do Cuidado",
+   "url": "https://www.even3.com.br/feridas-e-curativos-fundamentos-da-avaliacao-e-do-cuidado-807005/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "IX Seminário Práticas Socioculturais e Discurso: Estudos do Discurso na América Latina: (re)configuração teórico-metodol",
+   "url": "https://www.even3.com.br/ix-seminario-praticas-socioculturais-e-discurso-801275/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  }
+ ],
+ "totalDia": 104,
+ "modos": {
+  "off": 83,
+  "on": 21
+ },
+ "odontologia": 0,
+ "duracaoS": 47
+}

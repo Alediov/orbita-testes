@@ -1,0 +1,663 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-15",
+ "geradoEm": "2026-12-15T00:56:09+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 37,
+ "analisados": 37,
+ "eventos": [
+  {
+   "id": "e3-809302",
+   "nome": "SAPE UERJ - 2º edição da Semana Acadêmica de Petróleo e Energia UERJ",
+   "resumo": "A SAPE - UERJ é um evento sem fins lucrativos organizado por estudantes de engenharia da UERJ.",
+   "url": "https://www.even3.com.br/sape-uerj-segunda-semana-academica-de-petroleo-e-energia-uerj-809302/",
+   "urlFinal": null,
+   "data": "2026-12-15",
+   "dataFim": "2026-12-17",
+   "inicio": "00:01",
+   "fim": "23:59",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Entrada Geral",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Certificação e Horas Complementares 📜 O evento é 100% gratuito e contará com a emissão de certificados oficiais pelo Even3, que poderão ser utilizados para abater suas horas complementares (ACs).",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-750643",
+   "nome": "I Congresso Nacional de Produção Pecuária e Zootecnia Online (I APROZOOTEC)",
+   "resumo": "O I Congresso Nacional de Produção Pecuária e Zootecnia Online (I APROZOOTEC) foi idealizado visando fortalecer a formação técnica, científica e profissional de estudantes, pesquisadores, docentes, produtores rurais, zootecnistas, médicos-veterinários e profissionais das Ciências Agrárias envolvido…",
+   "url": "https://www.even3.com.br/aprozootec-750643/",
+   "urlFinal": null,
+   "data": "2026-12-15",
+   "dataFim": "2026-12-18",
+   "inicio": "08:00",
+   "fim": null,
+   "formato": "online",
+   "preco": "R$ 35,91 a R$ 89,91",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Palestrantes, ministrantes, avaliadores, organização",
+     "valor": "Gratuito",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Lote promocional de inscrições",
+     "valor": "R$ 24,30",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Técnico e Graduando",
+     "valor": "R$ 27,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Técnico e Graduando",
+     "valor": "R$ 31,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Técnico e Graduando",
+     "valor": "R$ 35,91",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Pós-graduando",
+     "valor": "R$ 45,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Pós-graduando",
+     "valor": "R$ 54,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Pós-graduando",
+     "valor": "R$ 71,91",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "YouTube, Google Meet, Zoom, Even3 (área do participante), WhatsApp",
+   "certificado": {
+    "trecho": "O I APROZOOTEC acontecerá entre os dias 15 a 18 de dezembro de 2026, em formato 100% on-line, com certificação total de 40 horas, além de certificados específicos para minicursos e demais atividades do evento.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-816675",
+   "nome": "I Workshop Farmácia Viva – Hortos Terapêuticos do Maranhão",
+   "resumo": "Workshop online sobre cannabis medicinal, óleos essenciais e práticas integrativas e complementares em saúde (PICS).",
+   "url": "https://www.even3.com.br/i-workshop-farmacia-viva-hortos-terapeuticos-do-maranhao-816675/",
+   "urlFinal": null,
+   "data": "2026-12-15",
+   "dataFim": null,
+   "inicio": "08:00",
+   "fim": "17:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Inscrição gratuita",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Profissionais de saúde, gestores estaduais e municipais ,estudantes e comunidad…",
+     "valor": "Gratuito",
+     "situacao": "encerrado"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Inscrição gratuita e certificado de participação gratuito, com liberação após o evento.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-688812",
+   "nome": "I Congresso Científico: Imigração Haitiana no Brasil: História, Sociedade e Desafios Contemporâneos (2010–2024)",
+   "resumo": "I Congresso Científico: Imigração Haitiana no Brasil: História, Sociedade e Desafios Contemporâneos (2010–2024)",
+   "url": "https://www.even3.com.br/congresso-cientifico-imigracao-haitiana-no-brasil-historia-sociedade-e-desafios-contemporaneos-20102024-688812/",
+   "urlFinal": null,
+   "data": "2026-12-15",
+   "dataFim": "2026-12-17",
+   "inicio": "10:00",
+   "fim": "19:00",
+   "formato": "online",
+   "preco": "R$ 33,00 a R$ 110,00",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Estudantes de graduação",
+     "valor": "R$ 33,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Estudantes de Pós-graduação sem submissão de trabalho",
+     "valor": "R$ 55,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Professores e Pesquisadores",
+     "valor": "R$ 110,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Outros participantes",
+     "valor": "R$ 110,00",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Trabalhos aprovados, mas não apresentados, não receberão certificado nem serão publicados nos anais.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-813458",
+   "nome": "Webinar DRG Brasil: Gestão Médica e Remuneração Baseada em Valor",
+   "resumo": "O Grupo IAG Saúde promove, em 15 de dezembro de 2026 (terça-feira), das 10h às 12h (horário de Brasília), o Webinar DRG Brasil: Gestão Médica e Remuneração Baseada em Valor, com transmissão on-line.",
+   "url": "https://www.even3.com.br/gestaomedicaeremuneracaobaseadaemvalor-813458/",
+   "urlFinal": null,
+   "data": "2026-12-15",
+   "dataFim": null,
+   "inicio": "10:00",
+   "fim": "12:30",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Gratuita",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "O evento é gratuito, on-line e ao vivo, com emissão de certificado.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-789623",
+   "nome": "III Simpósio Acadêmico de Engenharia: Ciência e Tecnologia construindo soluções para o futuro",
+   "resumo": "III Simpósio Acadêmico de Engenharia: Ciência e Tecnologia construindo soluções para o futuro",
+   "url": "https://www.even3.com.br/iii-simposio-academico-de-engenharia-ciencia-e-tecnologia-construindo-solucoes-para-o-futuro-789623/",
+   "urlFinal": null,
+   "data": "2026-12-15",
+   "dataFim": "2026-12-16",
+   "inicio": "13:00",
+   "fim": "18:00",
+   "formato": "online",
+   "preco": "R$ 12,50",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Estudante",
+     "valor": "R$ 12,50",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Professor(a)",
+     "valor": "R$ 12,50",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Pesquisador(a)",
+     "valor": "R$ 12,50",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Os certificados de participação, apresentação de trabalhos, avaliação, palestras, minicursos e demais atividades do evento serão emitidos e enviados aos participantes em até 90 dias úteis após a realização do III Simpós…",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-814046",
+   "nome": "Minicurso em Clínica de Equinos",
+   "resumo": "🐴 Clínica de Equinos: Diagnóstico, Manejo e Principais Afecções da Rotina Clínica 🩺✨",
+   "url": "https://www.even3.com.br/minicurso-em-clinica-de-equinos-814046/",
+   "urlFinal": null,
+   "data": "2026-12-15",
+   "dataFim": "2026-12-16",
+   "inicio": "18:30",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 28,49 a R$ 43,89",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Estudante de Graduação",
+     "valor": "R$ 29,59",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante de Graduação",
+     "valor": "R$ 36,19",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Estudante de Graduação",
+     "valor": "R$ 39,49",
+     "situacao": "em breve"
+    },
+    {
+     "nome": "Estudante de Graduação",
+     "valor": "R$ 43,89",
+     "situacao": "em breve"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 38,39",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 43,89",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 51,59",
+     "situacao": "em breve"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 62,59",
+     "situacao": "em breve"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "✔ Certificado de 12 horas para valorizar sua formação e enriquecer seu currículo",
+    "horas": 12
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-817209",
+   "nome": "2º Simpósio Brasileiro de Atualizações em Fisioterapia em Terapia Intensiva no Cuidado do Adulto - II SIBAFITI - 2026",
+   "resumo": "2º Simpósio Brasileiro de Atualizações em Fisioterapia em Terapia Intensiva no Cuidado do Adulto - II SIBAFITI - 2026",
+   "url": "https://www.even3.com.br/2SIBAFITI-817209/",
+   "urlFinal": "https://www.even3.com.br/2sibafiti-817209/",
+   "data": "2026-12-15",
+   "dataFim": null,
+   "inicio": "19:00",
+   "fim": "23:30",
+   "formato": "online",
+   "preco": "R$ 218,90",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Profissional",
+     "valor": "R$ 53,90",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 108,90",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 218,90",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "O II SIBAFITI oferecerá CERTIFICAÇÃO DE 15 HORAS, válida para fins acadêmicos e profissionais (E PARA PROVA DE TÍTULO DE ESPECILISTA DO COFFITO NA CATEGORIA B).",
+    "horas": 15
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-817212",
+   "nome": "2º Simpósio Nacional de Atualizações em Fisioterapia em Terapia Intensiva Neonatal e Pediátrica - II SINAFITI - 2026",
+   "resumo": "2º Simpósio Nacional de Atualizações em Fisioterapia em Terapia Intensiva Neonatal e Pediátrica - II SINAFITI - 2026",
+   "url": "https://www.even3.com.br/2SINAFITI--817212/",
+   "urlFinal": "https://www.even3.com.br/2sinafiti--817212/",
+   "data": "2026-12-15",
+   "dataFim": null,
+   "inicio": "19:00",
+   "fim": "23:30",
+   "formato": "online",
+   "preco": "R$ 218,90",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Profissional",
+     "valor": "R$ 53,90",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 108,90",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 218,90",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "O II SINAFITI oferecerá CERTIFICAÇÃO DE 15 HORAS, válida para atividades acadêmicas e profissionais (E PARA PROVA DE TÍTULO DE ESPECILISTA DO COFFITO NA CATEGORIA B)",
+    "horas": 15
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-816337",
+   "nome": "Terapia Ocupacional no Contexto Hospitalar",
+   "resumo": "O Conselho Regional de Fisioterapia e Terapia Ocupacional da 14ª Região (CREFITO-14) realiza, no dia 15 de dezembro, às 19h, a live “Terapia Ocupacional no Contexto Hospitalar”, atividade integrante do ciclo de palestras promovidas pelo CREFITO-14 com temas relacionados à Terapia Ocupacional.",
+   "url": "https://www.even3.com.br/terapia-ocupacional-no-contexto-hospitalar-816337/",
+   "urlFinal": null,
+   "data": "2026-12-15",
+   "dataFim": null,
+   "inicio": "19:00",
+   "fim": null,
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Terapeuta Ocupacional",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Acadêmico de Terapia Ocupacional",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "Zoom",
+   "certificado": {
+    "trecho": "Utilize um e-mail ativo, pois todas as comunicações e o certificado de participação serão enviados para ele.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 122,
+  "inscrições fechadas": 12,
+  "sem certificado para o participante": 15
+ },
+ "foraLista": [
+  {
+   "nome": "Festa 18 anos Mirella",
+   "url": "https://www.even3.com.br/festa-18-anos-mirella-810528/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Chá revelação",
+   "url": "https://www.even3.com.br/cha-revelacao-810459/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Amigo secreto Natal 2026",
+   "url": "https://www.even3.com.br/amigo-secreto-natal-2026-810556/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "CONFERÊNCIA UM SALVADOR QUE NÃO MUDA",
+   "url": "https://www.even3.com.br/conferencia-um-salvador-que-nao-muda-810499/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "CEDN",
+   "url": "https://www.even3.com.br/cedn-810472/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Semana acadêmica",
+   "url": "https://www.even3.com.br/semana-academica-810420/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Além dos Conflitos: Um Novo Olhar para Seus Relacionamentos",
+   "url": "https://www.even3.com.br/alem-dos-conflitos-um-novo-olhar-para-seus-relacionamentos-816251/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "CONGRESSO NACIONAL DE PERITOS INDEPENDENTES",
+   "url": "https://www.even3.com.br/congresso-nacional-de-peritos-independentes-810519/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "1º ENCONTRO DE SECRETÁRIOS ESCOLARES",
+   "url": "https://www.even3.com.br/1-encontro-de-secretarios-escolares-816248/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "IV Congresso Interinstitucional de Contabilidade e Controladoria (IV CONGRESSO CINCO)",
+   "url": "https://www.even3.com.br/iv-cinco-777516/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "II Encontro de Experiências em Mentoria Escolar da UFES: práticas que fortalecem a gestão",
+   "url": "https://www.even3.com.br/ii-encontro-de-experiencias-em-mentoria-escolar-da-ufes-praticas-que-fortalecem-a-gestao-807820/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Nova Plataforma Athena: conheça as novidades e os recursos aprimorados!",
+   "url": "https://www.even3.com.br/nova-plataforma-athena-conheca-as-novidades-e-os-recursos-aprimorados-813854/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Suporte Avançado a Vida",
+   "url": "https://www.even3.com.br/suporte-avancado-a-vida-817117/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "CNPJ técnico e as mudanças de 2027: o que o fisioterapeuta precisa entender",
+   "url": "https://www.even3.com.br/cnpj-tecnico-e-as-mudancas-de-2027-o-que-o-fisioterapeuta-precisa-entender-816964/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Literatura e Sociedade: releituras de vozes plurais",
+   "url": "https://www.even3.com.br/literatura-e-sociedade-reflexoes-sobre-um-percurso-de-exclusao-814863/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "PITCH ON LINE",
+   "url": "https://www.even3.com.br/pitch-on-line-817154/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Trocas Clínicas - O psicanalista e seu tempo: os laços entre a clínica e a política",
+   "url": "https://www.even3.com.br/trocas-clinicas-o-psicanalista-e-seu-tempo-os-lacos-entre-a-clinica-e-a-politica-817371/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "I Simpósio de Audiologia da LAAU",
+   "url": "https://www.even3.com.br/i-simposio-de-audiologia-da-laau-811093/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Autismo em adultos e idosos",
+   "url": "https://www.even3.com.br/autismo-em-adultos-e-idosos-815718/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Diretiva EmpCo: como comunicar sustentabilidade sem cair no greenwashing",
+   "url": "https://www.even3.com.br/diretiva-empco-como-comunicar-sustentabilidade-sem-cair-no-greenwashing-811514/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Minicurso: Tartarugas Marinhas: Biologia, Manejo e Conservação",
+   "url": "https://www.even3.com.br/minicurso-tartarugas-marinhas-biologia-manejo-e-conservacao-812785/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Seminário Internacional de Educação, Tecnologia e Desenvolvimento Humano",
+   "url": "https://www.even3.com.br/seminario-internacional-de-educacao-tecnologia-e-desenvolvimento-humano-791548/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "III Congresso internacional de saúde publica",
+   "url": "https://www.even3.com.br/iii-congresso-internacional-de-saude-publica-807066/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "6º Webinar Segurança de Barragens de Santa Catarina",
+   "url": "https://www.even3.com.br/seguranca-de-barragens-SC-813642/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Curso Atuação em Tribunais Superiores a partir da Relevância",
+   "url": "https://www.even3.com.br/curso-atuacao-em-tribunais-superiores-a-partir-da-relevancia-810991/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Formação do Preço de Venda após a Reforma Tributária",
+   "url": "https://www.even3.com.br/formacao-do-preco-de-venda-apos-a-reforma-tributaria-816427/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "CHEGA DE PREJUÍZO NAS OBRAS ORÇAMENTO POSITIVO 2027",
+   "url": "https://www.even3.com.br/chega-de-prejuizo-nas-obras-orcamento-positivo-2027-815341/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  }
+ ],
+ "totalDia": 159,
+ "modos": {
+  "off": 122,
+  "on": 37
+ },
+ "odontologia": 0,
+ "duracaoS": 45
+}

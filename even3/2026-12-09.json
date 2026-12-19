@@ -1,0 +1,719 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-09",
+ "geradoEm": "2026-12-08T19:33:46+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 48,
+ "analisados": 48,
+ "eventos": [
+  {
+   "id": "e3-769285",
+   "nome": "I Congresso Nacional de Odontologia e Integração de Saberes",
+   "resumo": "O I Congresso Nacional de Odontologia e Integração de Saberes – Conectando conhecimentos para transformar a prática odontológica será realizado nos dias 9, 10 e 11 de dezembro de 2026, em formato 100% online 💻, proporcionando uma oportunidade de aprendizado, atualização e troca de experiências entr…",
+   "url": "https://www.even3.com.br/iconois2026-769285/",
+   "urlFinal": null,
+   "data": "2026-12-09",
+   "dataFim": "2026-12-11",
+   "inicio": "18:00",
+   "fim": "23:00",
+   "formato": "online",
+   "preco": "R$ 17,50 a R$ 45,00",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Estudante",
+     "valor": "R$ 17,50",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 27,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Estudante / Profissional - Autor",
+     "valor": "R$ 45,00",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Certificado de Participação de 30 horas + + Certificado de Membro da Comissão de Sustentabilidade e Apoio do Congresso",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": true,
+    "nivel": "forte",
+    "motivos": [
+     "título: “odontologia” (odontologia)",
+     "texto: “odontologia” (odontologia)",
+     "texto: “bucal” (bucal)",
+     "texto: “saude bucal” (saúde bucal)"
+    ],
+    "porque": "odontologia no título"
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-816392",
+   "nome": "Faturando com Agentes de IA",
+   "resumo": "Imagine criar agentes de IA capazes de atender clientes, executar tarefas, conectar sistemas e ajudar empresas a economizar tempo e dinheiro.",
+   "url": "https://www.even3.com.br/faturando-com-agentes-de-ia-816392/",
+   "urlFinal": null,
+   "data": "2026-12-09",
+   "dataFim": "2026-12-12",
+   "inicio": "08:00",
+   "fim": "17:00",
+   "formato": "online",
+   "preco": "R$ 1.529,00",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Especialista",
+     "valor": "R$ 1.529,00",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Certificado de conclusão.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-815256",
+   "nome": "I CICLO DE PALESTRAS EM FONOAUDIOLOGIA DA UNIFATECIE CIPFONOUNI",
+   "resumo": "O I Ciclo de Palestras em Fonoaudiologia da UniFatecie (CIPFONOUNI 2026) é um evento acadêmico-científico promovido pela Liga Acadêmica de Fonoaudiologia da UniFatecie (FONOUNI), em comemoração ao Dia do Fonoaudiólogo, celebrado em 9 de dezembro.",
+   "url": "https://www.even3.com.br/i-ciclo-de-palestras-em-fonoaudiologia-da-unifatecie-cipfonouni-815256/",
+   "urlFinal": null,
+   "data": "2026-12-09",
+   "dataFim": "2026-12-10",
+   "inicio": "08:00",
+   "fim": "23:59",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Estudantes",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Profissionais",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Público",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "Even3 (área do participante)",
+   "certificado": {
+    "trecho": "Haverá certificado de participação gratuito.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-814717",
+   "nome": "Seminário Neurodesign I",
+   "resumo": "O Neurodesign Seminar I — Between stimulus and perception nasce da necessidade de compartilhar experiências, aproximar conhecimentos e fomentar espaços de diálogo e discussão sobre as interfaces entre neurociência, design, arquitetura e engenharia.",
+   "url": "https://www.even3.com.br/seminario-neurodesign-26-814717/",
+   "urlFinal": null,
+   "data": "2026-12-09",
+   "dataFim": null,
+   "inicio": "08:45",
+   "fim": "15:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Inscrição gratuita",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "O evento é online, as inscrições são gratuitas e com emissão de certificado.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-809268",
+   "nome": "Introdução ao Materialismo Histórico-Dialético",
+   "resumo": "A Contramaré Editora promove o curso Introdução ao Materialismo Histórico-Dialético: Fundamentos e Aplicações na Pesquisa Científica, uma formação voltada a estudantes, docentes, pesquisadores e demais interessados em compreender os fundamentos do método e suas possibilidades de utilização na inves…",
+   "url": "https://www.even3.com.br/introducao-ao-materialismo-historico-dialetico-809268/",
+   "urlFinal": null,
+   "data": "2026-12-09",
+   "dataFim": "2027-02-11",
+   "inicio": "09:00",
+   "fim": "12:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Estudante Graduação",
+     "valor": "R$ 54,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Estudante Pós-Graduação",
+     "valor": "R$ 81,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Profissionais",
+     "valor": "R$ 108,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Entrada Gratuita",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "O curso contará com certificado de participação de 12 horas, emitido conforme os critérios de participação estabelecidos pela organização.",
+    "horas": 12
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-758540",
+   "nome": "IV Congresso Nacional de Citologia, Genética e Biologia Molecular On-line (IV CONACIGEN)",
+   "resumo": "IV Congresso Nacional de Citologia, Genética e Biologia Molecular On-line (IV CONACIGEN)",
+   "url": "https://www.even3.com.br/conacigen2026-758540/",
+   "urlFinal": null,
+   "data": "2026-12-09",
+   "dataFim": "2026-12-11",
+   "inicio": "14:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 45,00 a R$ 63,00",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Lote Promocional (Valido para todos as categorias)",
+     "valor": "R$ 31,41",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Graduando",
+     "valor": "R$ 31,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Graduando",
+     "valor": "R$ 36,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Graduando",
+     "valor": "R$ 40,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Graduando",
+     "valor": "R$ 45,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Pós-Graduando",
+     "valor": "R$ 40,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Pós-Graduando",
+     "valor": "R$ 45,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Pós-Graduando",
+     "valor": "R$ 49,50",
+     "situacao": "encerrado"
+    }
+   ],
+   "plataforma": "YouTube, Zoom, WhatsApp",
+   "certificado": {
+    "trecho": "Obs.: As gravações poderão ser disponibilizadas no YouTube e terão acesso livre, mas não garante o direito ao certificado de participação, apenas para os inscritos.",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-812474",
+   "nome": "Imersão — Do Prompt ao Agente de IA",
+   "resumo": "Aprenda a ir além das conversas com inteligência artificial: crie prompts estruturados, desenvolva skills reutilizáveis, conheça a criação de plugins e utilize agentes de IA para organizar e executar tarefas acadêmicas e profissionais.",
+   "url": "https://www.even3.com.br/imersao-do-prompt-ao-agente-de-ia-812474/",
+   "urlFinal": null,
+   "data": "2026-12-09",
+   "dataFim": "2026-12-16",
+   "inicio": "15:00",
+   "fim": "17:30",
+   "formato": "online",
+   "preco": "R$ 25,11 a R$ 89,01",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Inscrição Essencial",
+     "valor": "R$ 25,11",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Inscrição Premium",
+     "valor": "R$ 89,01",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "Zoom",
+   "certificado": {
+    "trecho": "Certificado de participação com carga horária de 4 horas, conforme os critérios de emissão do evento.",
+    "horas": 4
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-801606",
+   "nome": "3º Congresso Brasileiro Online das Especialidades de Fisioterapia em Terapia Intensiva Adulto, Pediátrica e Neonatal - I",
+   "resumo": "3º Congresso Brasileiro Online das Especialidades de Fisioterapia em Terapia Intensiva Adulto, Pediátrica e Neonatal - III COBEFITI 2026",
+   "url": "https://www.even3.com.br/3COBEFITI-801606/",
+   "urlFinal": "https://www.even3.com.br/3cobefiti-801606/",
+   "data": "2026-12-09",
+   "dataFim": "2026-12-10",
+   "inicio": "19:00",
+   "fim": "23:00",
+   "formato": "online",
+   "preco": "R$ 207,90 a R$ 328,90",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Acadêmico",
+     "valor": "R$ 49,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Acadêmico",
+     "valor": "R$ 99,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Acadêmico",
+     "valor": "R$ 207,90",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 99,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 209,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 328,90",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Os participantes contarão com certificação de 40 horas, além de certificados adicionais para minicursos, mesas temáticas e atividades complementares, conforme a programação.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-814978",
+   "nome": "Imersão Pré-Temporada no Futebol: da reapresentação à estreia",
+   "resumo": "Como montar uma pré-temporada que deixa o elenco pronto para a estreia, mesmo com pouco tempo, calendário apertado e atletas voltando das férias em condições diferentes?",
+   "url": "https://www.even3.com.br/imersao-pre-temporada-no-futebol-da-reapresentacao-a-estreia-814978/",
+   "urlFinal": null,
+   "data": "2026-12-09",
+   "dataFim": null,
+   "inicio": "19:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 69,30",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Inscrição",
+     "valor": "R$ 69,30",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Certificado de 3 horas com código de validação",
+    "horas": 3
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-744462",
+   "nome": "IV Simpósio Brasileiro de Águas Urbanas",
+   "resumo": "ANAP - Associação Amigos da Natureza da Alta Paulista convida estudantes, pesquisadores, professores, profissionais, dentre outros, a contribuírem com trabalhos no IV Simpósio Brasileiro de Águas Urbanas tem como objetivo promover a conscientização ambiental em todos os segmentos sociais.",
+   "url": "https://www.even3.com.br/iv-simposio-brasileiro-de-aguas-urbanas-744462/",
+   "urlFinal": null,
+   "data": "2026-12-09",
+   "dataFim": "2026-12-11",
+   "inicio": null,
+   "fim": null,
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Inscrição de ouvintes",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Inscrição de Apresentador de Resumo",
+     "valor": "R$ 180,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Inscrição de Apresentador de Artigo",
+     "valor": "R$ 405,00",
+     "situacao": "encerrado"
+    }
+   ],
+   "plataforma": "YouTube, Even3 (área do participante)",
+   "certificado": {
+    "trecho": "Inscrição de ouvintes: até 09 de dezembro de 2026 - Certificado de 30 horas",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 211,
+  "inscrições fechadas": 27,
+  "sem certificado para o participante": 11
+ },
+ "foraLista": [
+  {
+   "nome": "VIII Encontro das Secretarias e Auxiliares Institucionais do IFPA",
+   "url": "https://www.even3.com.br/viii-encontro-das-secretarias-e-auxiliares-institucionais-do-ifpa-807225/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "COOTAGRO – Programa de Capacitação e Desenvolvimento dos Cooperados.",
+   "url": "https://www.even3.com.br/cootagro-programa-de-capacitacao-e-desenvolvimento-dos-cooperados-807238/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Método canva lucrativo",
+   "url": "https://www.even3.com.br/metodo-canva-lucrativo-807482/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "fiscalizar é legal",
+   "url": "https://www.even3.com.br/fiscalizar-e-legal-807407/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Curso de violão",
+   "url": "https://www.even3.com.br/curso-de-violao-807485/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Palestra Hands of Justice: Comunicação Preventiva",
+   "url": "https://www.even3.com.br/palestra-hands-of-justice-comunicacao-preventiva-807309/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "IV Simpósio de Gestão e Avaliação de Políticas Públicas em Educação Profissional – SIGAEP",
+   "url": "https://www.even3.com.br/iv-simposio-sobre-gestao-e-avaliacao-de-politicas-publicas-em-educacao-profissional-sigaep-795109/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Reunião do Conselho Municipal da Pessoa Idosa",
+   "url": "https://www.even3.com.br/reuniao-do-conselho-municipal-da-pessoa-idosa-807320/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Teste",
+   "url": "https://www.even3.com.br/teste-807251/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "VII GEPPFOR - Mulheres na Ciência",
+   "url": "https://www.even3.com.br/vii-geppfor-mulheres-na-ciencia-813535/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Aula aberta NEXOS: Como criar o seu Currículo Lattes",
+   "url": "https://www.even3.com.br/aula-aberta-nexos-como-criaro-seu-curriculo-lattes-815275/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "TRATAMENTO DE FERIDAS",
+   "url": "https://www.even3.com.br/tratamento-de-feridas-807469/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Educação Inclusiva",
+   "url": "https://www.even3.com.br/educacao-inclusiva-807401/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Fármacogenética e Farmacogênomica",
+   "url": "https://www.even3.com.br/farmacogenetica-e-farmacogenomica-807095/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Webinários IFPE 2026 - Educação e Direitos Humanos",
+   "url": "https://www.even3.com.br/webinarios-ifpe-2026-educacao-e-direitos-humanos-web02-815668/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "A utilização da inteligência Artificial na Agricultura",
+   "url": "https://www.even3.com.br/a-utilizacao-da-inteligencia-artificial-na-agricultura-814079/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Cortes de suíno",
+   "url": "https://www.even3.com.br/cortes-de-suino-807492/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Elaboração de Inventário de Gases de Efeito Estufa (GEE)",
+   "url": "https://www.even3.com.br/elaboracao-de-inventario-de-gases-de-efeito-estufa-gee-807281/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Aprimoramento",
+   "url": "https://www.even3.com.br/aprimoramento-807215/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "IV Seminário Internacional de Educação, Empreendedorismo e Gestão de Projetos",
+   "url": "https://www.even3.com.br/iv-seminario-internacional-de-educacao-empreendedorismo-e-gestao-de-projetos-790055/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "III ExporPIBID e o Seminid 2026",
+   "url": "https://www.even3.com.br/expor-pibid-seminid-2026/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Programação de IHM da família NB",
+   "url": "https://www.even3.com.br/programacao-de-ihm-da-familia-nb-775806/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Reforma Tributária no Mercado de Arte: impactos nas operações de galerias e artistas e estratégias para a transição",
+   "url": "https://www.even3.com.br/reforma-tributaria-no-mercado-de-arte-impactos-nas-operacoes-de-galerias-e-artistas-e-estrategias-para-a-transicao-812757/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Infantário: Um portal para o fantástico universo da Literatura infantojuvenil",
+   "url": "https://www.even3.com.br/infantario-um-portal-para-o-fantastico-universo-da-literatura-infantojuvenil-807545/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Rede Samaúma - Roda de Conversa",
+   "url": "https://www.even3.com.br/rede-samauma-roda-de-conversa-815767/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Curso URÂNIA - Horários Escolares",
+   "url": "https://www.even3.com.br/curso-urania-horarios-escolares-807155/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "III SIMPÓSIO DE LINGUÍSTICA ANTROPOLÓGICA DO PPGA - Vozes da / na Amazônia Uma homenagem a Ropni Metyktire",
+   "url": "https://www.even3.com.br/iii-simposio-de-linguistica-antropologica-do-ppga-vozes-da-na-amazonia-uma-homenagem-a-ropni-metyktire-793926/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Thesis Pitch 2026",
+   "url": "https://www.even3.com.br/thesis-pitch-2026-801165/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Anatomia Humana",
+   "url": "https://www.even3.com.br/anatomia-humana-807490/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "VII Fórum de Escolas de Minas Gerais",
+   "url": "https://www.even3.com.br/vii-forum-de-escolas-de-minas-gerais-816283/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "PRÉ VENDA DE AGENDAS APP SINDICATO 2027",
+   "url": "https://www.even3.com.br/pre-venda-de-agendas-app-sindicato-2027-807236/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "IV Congresso Nacional de Microbiologia, Micologia e Parasitologia On-line (IV CONAMIPA)",
+   "url": "https://www.even3.com.br/conamipa2026-758503/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "INSCRIÇÃO PARA STAFF DO BAR DO CARLINHOS.",
+   "url": "https://www.even3.com.br/inscricao-para-staff-do-bar-do-carlinhos-807510/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "VI Encontro de Estágio Supervisionado do Curso de Licenciatura em Química da Uepa",
+   "url": "https://www.even3.com.br/vi-encontro-de-estagio-supervisionado-do-curso-de-licenciatura-em-quimica-da-uepa-780609/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Rede Samaúma - Roda de Conversa",
+   "url": "https://www.even3.com.br/rede-samauma-roda-de-conversa-815760/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "I ENCONTRO INTERNACIONAL DE FILOSOFIAS AFRICANAS EM REDE DA UNEB",
+   "url": "https://www.even3.com.br/i-encontro-internacional-de-filosofias-africanas-em-rede-da-uneb-781999/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Workshop Transformando Ciência em Negócios",
+   "url": "https://www.even3.com.br/workshop-transformando-ciencia-em-negocios-815456/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "XVI Seminário da Consciência Negra do NEABI-IFMA: Memória, Reparação e Protagonismo",
+   "url": "https://www.even3.com.br/xvi-seminario-da-consciencia-negra-do-neabi-ifma-memoria-reparacao-e-protagonismo-816495/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  }
+ ],
+ "totalDia": 259,
+ "modos": {
+  "off": 211,
+  "on": 48
+ },
+ "odontologia": 1,
+ "duracaoS": 109
+}

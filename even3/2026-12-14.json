@@ -1,0 +1,302 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-14",
+ "geradoEm": "2026-12-13T22:52:21+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 24,
+ "analisados": 24,
+ "eventos": [
+  {
+   "id": "e3-807391",
+   "nome": "V SEMANA DE ATUALIZAÇÃO EM PRIMEIROS SOCORROS 2026",
+   "resumo": "",
+   "url": "https://www.even3.com.br/semanadeatualizacaoemps-807391/",
+   "urlFinal": null,
+   "data": "2026-12-14",
+   "dataFim": "2026-12-18",
+   "inicio": "09:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Ouvinte - Sem Certificado - Gratuito",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Profissionais | Instrutores - Com Certificado",
+     "valor": "R$ 10,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Estudantes e Público Geral - Com Certificado",
+     "valor": "R$ 10,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "LIGAS ACADEMICAS E PARCEIROS",
+     "valor": "R$ 10,00",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "ASB/TSB - CRO RJ",
+     "valor": "R$ 4,00",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Estudantes e Público Geral - Com Certificado",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-811335",
+   "nome": "Desenvolvimento de software na era dos agentes de IA",
+   "resumo": "Aprenda a evoluir do desenvolvimento com um agente de codificação até a construção de workflows agênticos capazes de executar tarefas com níveis crescentes de autonomia.",
+   "url": "https://www.even3.com.br/desenvolvimento-de-software-na-era-dos-agentes-de-ia-811335/",
+   "urlFinal": null,
+   "data": "2026-12-14",
+   "dataFim": "2026-12-17",
+   "inicio": "19:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Inscrição Gratuita",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Inscrição VIP",
+     "valor": "R$ 35,01",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Inscrição Premium",
+     "valor": "R$ 89,01",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Inscrição Expert",
+     "valor": "R$ 161,01",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Certificado de participação de 6 horas.",
+    "horas": 6
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-805281",
+   "nome": "Ciclo de Palestras em Psiquiatria: O Efeito Inesperado dos Análogos de GLP-1 sobre a Saúde Mental",
+   "resumo": "Ciclo de Palestras em Psiquiatria: O Efeito Inesperado dos Análogos de GLP-1 sobre a Saúde Mental",
+   "url": "https://www.even3.com.br/psiquiatria-sobre-saude-mental-805281/",
+   "urlFinal": null,
+   "data": "2026-12-14",
+   "dataFim": null,
+   "inicio": "19:30",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Médicos",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Estudantes de medicina",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Autoridades de mesa e Palestrante",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Haverá emissão de certificado, desde que cumpridos os pré-requisitos.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 92,
+  "inscrições fechadas": 12,
+  "sem certificado para o participante": 9
+ },
+ "foraLista": [
+  {
+   "nome": "Chá revelação",
+   "url": "https://www.even3.com.br/cha-revelacao-810330/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "SAE de Férias - Design | UEMG, Ubá",
+   "url": "https://www.even3.com.br/sae-de-ferias-design-uemg-uba-810248/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Palestra saberes da enfermagem 3",
+   "url": "https://www.even3.com.br/palestra-saberes-da-enfermagem-3-810319/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Certificado Assinantes | 8° ENCONTRO DE PSICOLOGIA CLÍNICA DO GRANDE ABC",
+   "url": "https://www.even3.com.br/certificado-assinantes-8-encontro-de-psicologia-clinica-do-grande-abc-810314/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Aniversário",
+   "url": "https://www.even3.com.br/aniversario-810387/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "post nivelación área ciencias sociales clei#3",
+   "url": "https://www.even3.com.br/post-nivelacion-area-ciencias-sociales-clei3-810363/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "TecTalk - Nanotecnologia Farmacêutica: de onde viemos, onde estamos e para onde vamos?",
+   "url": "https://www.even3.com.br/tectalk-nanotecnologia-farmaceutica-de-onde-viemos-onde-estamos-e-para-onde-vamos-814984/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Certificado | 8° ENCONTRO DE PSICOLOGIA CLÍNICA DO GRANDE ABC",
+   "url": "https://www.even3.com.br/certificado-8-encontro-de-psicologia-clinica-do-grande-abc-810313/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "V CONGRESSO INTERNACIONAL DE CIRURGIA VETERINÁRIA",
+   "url": "https://www.even3.com.br/vcincivet-760554/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Palestra saberes da enfermagem 2",
+   "url": "https://www.even3.com.br/palestra-saberes-da-enfermagem-2-810316/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Palestra saberes da enfermagem 4",
+   "url": "https://www.even3.com.br/palestra-saberes-da-enfermagem-4-810320/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "IV CONGRESSO DE ABORDAGENS DA PSICOLOGIA",
+   "url": "https://www.even3.com.br/iv-congresso-de-abordagens-da-psicologia-761704/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "ASSEMBLEIA GERAL EXTRAORDINÁRIA Farmacêutico(as)",
+   "url": "https://www.even3.com.br/sinfar-817270/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Palestra saberes da enfermagem",
+   "url": "https://www.even3.com.br/palestra-saberes-da-enfermagem-810315/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Minicurso de Petrografia de Rochas Siliciclásticas e Carbonáticas do Pré-Sal",
+   "url": "https://www.even3.com.br/minicurso-de-petrografia-de-rochas-siliciclasticas-e-carbonaticas-do-pre-sal-815692/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "CURSO PREPARATÓRIO PSE IQ UFPA - ENTREVISTA",
+   "url": "https://www.even3.com.br/curso-preparatorio-pse-iq-ufpa-entrevista-810344/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "A importância do diagnóstico precoce através dos testes rápidos",
+   "url": "https://www.even3.com.br/a-importancia-do-diagnostico-precoce-atraves-dos-testes-rapidos-815892/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "\"Webinário: Inserção da CID-10 nos encaminhamentos realizados pelo enfermeiro na Atenção Primária á Saúde\"",
+   "url": "https://www.even3.com.br/web-palestra-insercao-da-cid-10-nos-encaminhamentos-realizados-pelo-enfermeiro-na-atencao-primaria-a-saude-810141/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Simpósio Online de Cirurgia e Anestesiologia de Equinos",
+   "url": "https://www.even3.com.br/simposio-online-de-cirurgia-e-anestesiologia-de-equinos-812742/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "V Semana Pedagógica Inclusiva - Inclusão Sob Diferentes Olhares: Da formação à transformação: trajetórias e protagonismo",
+   "url": "https://www.even3.com.br/v-semana-pedagogica-inclusiva-inclusao-sob-diferentes-olhares-da-formacao-a-transformacao-trajetorias-e-protagonismo-na-educacao-inclusiva-816878/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Curso de formação apoio escolar 180 horas",
+   "url": "https://www.even3.com.br/curso-de-formacao-apoio-escolar-180-horas-816344/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  }
+ ],
+ "totalDia": 116,
+ "modos": {
+  "off": 92,
+  "on": 24
+ },
+ "odontologia": 0,
+ "duracaoS": 37
+}

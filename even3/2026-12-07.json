@@ -1,0 +1,640 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-07",
+ "geradoEm": "2026-12-06T16:24:30+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 43,
+ "analisados": 43,
+ "eventos": [
+  {
+   "id": "e3-815179",
+   "nome": "Reforma Tributária no Protheus: o que muda em 01/01/2027 e o que precisa estar pronto",
+   "resumo": "Reforma Tributária no Protheus: o que muda em 01/01/2027 e o que precisa estar pronto",
+   "url": "https://www.even3.com.br/reforma-tributaria-protheus-2027-815179/",
+   "urlFinal": null,
+   "data": "2026-12-07",
+   "dataFim": null,
+   "inicio": "14:00",
+   "fim": "15:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Participante",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Vou receber certificado?",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-804571",
+   "nome": "Grupos de Estudo",
+   "resumo": "Os Grupos de Estudos da StartupPsi foram desenvolvidos para promover o aprofundamento teórico, a troca de conhecimentos e o fortalecimento da formação acadêmica e profissional.",
+   "url": "https://www.even3.com.br/grupos-de-estudo-804571/",
+   "urlFinal": null,
+   "data": "2026-12-07",
+   "dataFim": "2026-12-21",
+   "inicio": "18:00",
+   "fim": "20:00",
+   "formato": "online",
+   "preco": "R$ 13,40 a R$ 32,31",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "SOCIAL",
+     "valor": "R$ 13,40",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "VIP",
+     "valor": "R$ 32,31",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "APENAS PARA MODALIDADE ONLINE AO VIVO O Ingresso Social oferece participação no evento e Inclui certificado com 20h por grupo de estudos",
+    "horas": 20
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-807072",
+   "nome": "Workshop de Modelagem de Nicho Ecológico: Aplicações em Paleontologia",
+   "resumo": "O workshop tem como objetivo apresentar a base da modelagem de nicho ecológico e suas aplicações em estudos de distribuição das espécies ao longo do tempo, com ênfase em pesquisas paleontológicas.",
+   "url": "https://www.even3.com.br/workshop-de-modelagem-de-nicho-ecologico-aplicacoes-em-paleontologia-807072/",
+   "urlFinal": null,
+   "data": "2026-12-07",
+   "dataFim": "2026-12-11",
+   "inicio": "18:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "R$ 33,00 a R$ 38,50",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Inscrição Individual",
+     "valor": "R$ 38,50",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Inscrição em Dupla",
+     "valor": "R$ 33,00",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Participantes com mais de uma ausência não receberão certificado de participação.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-802418",
+   "nome": "1º Congresso Brasileiro Online das Especialidades de Fisioterapia Respiratória e Cardiovascular - I COBRAFIRC",
+   "resumo": "1º Congresso Brasileiro Online das Especialidades de Fisioterapia Respiratória e Cardiovascular - I COBRAFIRC",
+   "url": "https://www.even3.com.br/1COBRAFIRC-802418/",
+   "urlFinal": "https://www.even3.com.br/1cobrafirc-802418/",
+   "data": "2026-12-07",
+   "dataFim": "2026-12-08",
+   "inicio": "19:00",
+   "fim": "22:30",
+   "formato": "online",
+   "preco": "R$ 130,90 a R$ 218,90",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Acadêmico",
+     "valor": "R$ 33,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Acadêmico",
+     "valor": "R$ 66,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Acadêmico",
+     "valor": "R$ 130,90",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 66,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 132,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 218,90",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Além das palestras, o I COBRAFIRC reforça seu compromisso com a valorização profissional e científica, oferecendo CERTIFICAÇÃO DE 40 HORAS, com certificados adicionais para atividades específicas, minicursos e mesas tem…",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-804604",
+   "nome": "Curso de Elaboração de Projetos de Mestrado e Doutorado - TURMA DE DEZEMBRO",
+   "resumo": "Transforme sua ideia de pesquisa em um projeto consistente, estratégico e alinhado aos processos seletivos de mestrado e doutorado, com a Prof.ª Dr.ª Bárbara Carine",
+   "url": "https://www.even3.com.br/curso-de-elaboracao-de-projetos-de-mestrado-e-doutorado-turma-de-dezembro-804604/",
+   "urlFinal": null,
+   "data": "2026-12-07",
+   "dataFim": null,
+   "inicio": "19:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 132,00",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Investimento",
+     "valor": "R$ 132,00",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "Zoom",
+   "certificado": {
+    "trecho": "Você ainda recebe um certificado com carga horária de 3 horas, que será enviado até 09 de janeiro de 2026.",
+    "horas": 3
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-812838",
+   "nome": "I Simpósio de Zoologia: Explorando a Diversidade Animal",
+   "resumo": "Aqui você encontrará todas as informações sobre o I Simpósio de Zoologia: Explorando a Diversidade Animal, um evento online promovido pela Ambiens Jr. que busca aproximar estudantes, pesquisadores e profissionais interessados na Zoologia, na biodiversidade e na conservação da fauna.",
+   "url": "https://www.even3.com.br/i-simposio-de-zoologia-explorando-a-diversidade-animal-812838/",
+   "urlFinal": null,
+   "data": "2026-12-07",
+   "dataFim": "2026-12-11",
+   "inicio": "19:00",
+   "fim": null,
+   "formato": "online",
+   "preco": "R$ 22,50",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Geral",
+     "valor": "R$ 22,50",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "Google Meet",
+   "certificado": {
+    "trecho": "Os certificados serão enviados em até 15 dias após o término do simpósio.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-732053",
+   "nome": "II Congresso Nacional de Ciências Agrárias",
+   "resumo": "O II CONACIAG é um evento pensado especialmente para profissionais, pesquisadores, docentes, técnicos e estudantes das Ciências Agrárias que desejam se atualizar, trocar experiências e aprofundar conhecimentos nas mais diversas áreas do setor.",
+   "url": "https://www.even3.com.br/conaciag-732053/",
+   "urlFinal": null,
+   "data": "2026-12-07",
+   "dataFim": "2026-12-11",
+   "inicio": "19:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 40,50 a R$ 58,50",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Lote Promocional",
+     "valor": "R$ 17,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Ensino Básico, Técnico e Graduação",
+     "valor": "R$ 27,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Ensino Básico, Técnico e Graduação",
+     "valor": "R$ 31,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Ensino Básico, Técnico e Graduação",
+     "valor": "R$ 36,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Ensino Básico, Técnico e Graduação",
+     "valor": "R$ 40,50",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Pós-Graduação",
+     "valor": "R$ 36,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Pós-Graduação",
+     "valor": "R$ 40,50",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Pós-Graduação",
+     "valor": "R$ 45,00",
+     "situacao": "encerrado"
+    }
+   ],
+   "plataforma": "YouTube, Zoom, Even3 (área do participante), WhatsApp",
+   "certificado": {
+    "trecho": "Os participantes do II CONACIAG receberão certificados individuais de 30 horas referentes às palestras gravadas, enquanto minicursos e oficinas terão certificados específicos, proporcionando uma formação completa e alin…",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-802964",
+   "nome": "Python para Pesquisadores: Análise e Visualização de Dados Científicos",
+   "resumo": "Aprenda a usar Python para organizar, analisar e visualizar dados científicos, mesmo sem experiência prévia em programação.",
+   "url": "https://www.even3.com.br/python-para-pesquisadores-analise-e-visualizacao-de-dados-cientificos-802964/",
+   "urlFinal": null,
+   "data": "2026-12-07",
+   "dataFim": "2026-12-10",
+   "inicio": "19:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Inscrição Gratuita",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Inscrição VIP",
+     "valor": "R$ 35,01",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Inscrição Premium",
+     "valor": "R$ 89,01",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Inscrição Expert",
+     "valor": "R$ 161,01",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Certificado de participação de 6 horas.",
+    "horas": 6
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-803223",
+   "nome": "Ciclo de Palestras em Medicina do Tráfego: Interfaces entre a medicina do trabalho e medicina do trafego na avaliação do",
+   "resumo": "Ciclo de Palestras em Medicina do Tráfego: Interfaces entre a medicina do trabalho e medicina do trafego na avaliação do motorista profissional",
+   "url": "https://www.even3.com.br/medicina-do-trafego-803223/",
+   "urlFinal": null,
+   "data": "2026-12-07",
+   "dataFim": null,
+   "inicio": "19:30",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Médicos",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Estudantes de medicina",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Autoridades de mesa e Palestrante",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "Even3 (área do participante)",
+   "certificado": {
+    "trecho": "Haverá emissão de certificado, desde que cumpridos os pré-requisitos.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 95,
+  "sem certificado para o participante": 21,
+  "inscrições fechadas": 13
+ },
+ "foraLista": [
+  {
+   "nome": "I CONGRESSO NACIONAL DE DERMATOLOGIA E ALERGOLOGIA VETERINÁRIA",
+   "url": "https://www.even3.com.br/Icondavet-807851/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Educação",
+   "url": "https://www.even3.com.br/educacao-806974/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "O telefone que não toca: como construir uma empresa que funciona sem você",
+   "url": "https://www.even3.com.br/o-telefone-que-nao-toca-como-construir-uma-empresa-que-funciona-sem-voce-815198/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "África",
+   "url": "https://www.even3.com.br/africa-806876/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Teste",
+   "url": "https://www.even3.com.br/teste-806956/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "FILHOS DO SERTÃO 2027",
+   "url": "https://www.even3.com.br/filhos-do-sertao-2027-806872/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "ME ELIJO",
+   "url": "https://www.even3.com.br/me-elijo-806865/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Oficina de Avaliação do 5º Ciclo do Projeto Cuidar em Redes Potiguar/PlanificaSUS – 1ª, 2ª, 3ª e 5ª Regiões de Saúde",
+   "url": "https://www.even3.com.br/oficina-de-avaliacao-do-5-ciclo-do-projeto-cuidar-em-redes-potiguarplanificasus-1-2-3-e-5-regioes-de-saude-812979/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "WEBINAR | Venenos Neurotóxicos em Víboras",
+   "url": "https://www.even3.com.br/webinar-venenos-neurotoxicos-em-viboras-806859/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "VI CONEC - Congresso Nacional de Educação na Contemporaneidade",
+   "url": "https://www.even3.com.br/vi-conec-congresso-nacional-de-educacao-na-contemporaneidade-797967/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Oficina de Avaliação do 5º Ciclo do Projeto Cuidar em Redes Potiguar/PlanificaSUS - 4ª Região",
+   "url": "https://www.even3.com.br/oficina-de-avaliacao-do-5-ciclo-do-projeto-cuidar-em-redes-potiguarplanificasus-4-regiao-812976/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Webinar: Doenças Transmitidas pela Água",
+   "url": "https://www.even3.com.br/webinar-doencas-transmitidas-pela-agua-815882/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Oficina Enfermagem Forense na Prática: reconhecer a violência, acolher e documentar",
+   "url": "https://www.even3.com.br/oficina-enfermagem-forense-na-pratica-reconhecer-a-violencia-acolher-e-documentar-797200/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Papo de quarta 4a. edição. Quem tem direito à cidade?",
+   "url": "https://www.even3.com.br/papo-de-quarta-4a-edicao-809543/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Reunião dezembro 2026",
+   "url": "https://www.even3.com.br/reuniao-dezembro-2026-811443/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Férias com Histórias em Inglês",
+   "url": "https://www.even3.com.br/ferias-com-historias-em-ingles-813190/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Curso Assistente Técnico Judicial",
+   "url": "https://www.even3.com.br/curso-assistente-tecnico-judicial-810647/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Certificado Assinantes | Psicologia, Educação e Marxismo",
+   "url": "https://www.even3.com.br/certificado-assinantes-psicologia-educacao-e-marxismo-806907/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Programação de CLP em Simulação com IHM – Plataforma CX-One",
+   "url": "https://www.even3.com.br/programacao-de-clp-em-simulacao-com-ihm-plataforma-cx-one-775744/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Redes Sociais e a construção do Self na adolescência",
+   "url": "https://www.even3.com.br/redes-sociais-e-a-construcao-do-self-na-adolescencia-806921/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Grupo de Apoio Segunda 19h - Dezembro",
+   "url": "https://www.even3.com.br/grupo-de-apoio-segunda-19h-dezembro-813859/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Semana de Direitos Humanos – ICIS",
+   "url": "https://www.even3.com.br/semana-de-direitos-humanos-815736/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "DESTRAVE E SEJA PROTAGONISTA DO SEU NEGÓCIO",
+   "url": "https://www.even3.com.br/protagonize-online-800846/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Congresso de urgência e emergência",
+   "url": "https://www.even3.com.br/congresso-de-urgencia-e-emergencia-806863/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "DEZEMBRO ACADÊMICO",
+   "url": "https://www.even3.com.br/dezembro-academico-814722/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "TECNOCIÊNCIA SITUADA | REALIZAÇÕES nos ENCONTROS DO TATÁ",
+   "url": "https://www.even3.com.br/tecnociencia-situada-realizacoes-nos-encontros-do-tata-814804/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "O Mapa da Assessoria Completa",
+   "url": "https://www.even3.com.br/o-mapa-da-assessoria-completa-806851/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Como elaborar Plano de Classificação e Tabela de Temporalidade e Destinação de Documentos",
+   "url": "https://www.even3.com.br/como-elaborar-pcd-e-ttdd-811999/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "O JOGO POR TRAS DO JOGO - DA INICIAÇÃO A FORMAÇÃO",
+   "url": "https://www.even3.com.br/o-jogo-por-tras-do-jogo-da-iniciacao-a-formacao-810427/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Webnário sobre Estudos Metodológicos",
+   "url": "https://www.even3.com.br/webnario-sobre-estudos-metodologicos-812978/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "XV SEMINÁRIO DE ATUALIZAÇÃO EM HIV/AIDS",
+   "url": "https://www.even3.com.br/xv-seminario-de-atualizacao-em-hivaids-799299/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Semana dos Profissionais Auxiliares e Técnicos em Saúde Bucal do CRO-MG 2026",
+   "url": "https://www.even3.com.br/semanaasbtsb-cromg2026-809293/",
+   "motivo": "sem certificado para o participante",
+   "odonto": true
+  },
+  {
+   "nome": "II Semana de Nefrointensivismo em Pequenos Animais",
+   "url": "https://www.even3.com.br/nefro/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "II Semana de Nefrointensivismo em Pequenos Animais",
+   "url": "https://www.even3.com.br/NefroII/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  }
+ ],
+ "totalDia": 138,
+ "modos": {
+  "off": 95,
+  "on": 43
+ },
+ "odontologia": 0,
+ "duracaoS": 58
+}
