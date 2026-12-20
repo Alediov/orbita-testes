@@ -1,0 +1,94 @@
+{
+ "versao": 1,
+ "data": "2026-12-20",
+ "video": {
+  "id": "1ixtZEKKqyA",
+  "publicado": "2026-12-19T21:00:16+00:00"
+ },
+ "palpites": [
+  {
+   "id": "1ixtZEKKqyA-1",
+   "mandante": "Brighton & Hove Albion",
+   "visitante": "Ipswich Town",
+   "competicao": "Premier League",
+   "inicio": "2026-12-20T11:00:00-03:00",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "1ixtZEKKqyA-2",
+   "mandante": "Celta Vigo",
+   "visitante": "Atlético de Madrid",
+   "competicao": "La Liga",
+   "inicio": "2026-12-20",
+   "mercado": "dnb",
+   "linha": null,
+   "selecao": "visitante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "1ixtZEKKqyA-3",
+   "mandante": "Arsenal",
+   "visitante": "Manchester United",
+   "competicao": "Premier League",
+   "inicio": "2026-12-20",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "baixa"
+  },
+  {
+   "id": "1ixtZEKKqyA-4",
+   "mandante": "Arsenal",
+   "visitante": "Manchester United",
+   "competicao": "Premier League",
+   "inicio": "2026-12-20",
+   "mercado": "ou",
+   "linha": 1.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  },
+  {
+   "id": "1ixtZEKKqyA-5",
+   "mandante": "Deportivo La Coruña",
+   "visitante": "Real Madrid",
+   "competicao": "La Liga",
+   "inicio": "2026-12-20",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "visitante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "1ixtZEKKqyA-6",
+   "mandante": "Deportivo La Coruña",
+   "visitante": "Real Madrid",
+   "competicao": "La Liga",
+   "inicio": "2026-12-20",
+   "mercado": "ou",
+   "linha": 1.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  }
+ ]
+}
