@@ -13,8 +13,11 @@ RAMO=dados
 CAMINHOS="app/dados/sia tools/odontoscan/dados/sia-estado.json tools/odontoscan/dados/sia-log.txt tools/odontoscan/dados/osm-enderecos.json.gz tools/odontoscan/dados/osm-enderecos-log.txt app/dados/xadrez/problemas.json tools/xadrez/problemas-log.txt android-extra/jniLibs"
 case "$1" in
   abrir)
+    # Trava de 20/12/2026 (reset dos Testes): falha de rede no fetch NÃO é "ramo ainda não existe".
     if git fetch -q --depth=1 origin "$RAMO"; then git archive FETCH_HEAD | tar -x -C espelho; echo "ramo $RAMO aberto em espelho/"
-    else echo "o ramo $RAMO ainda não existe"; fi
+    elif git ls-remote --exit-code origin "refs/heads/$RAMO" >/dev/null 2>&1; then echo "fetch do ramo $RAMO falhou mas ele existe; parando sem gravar nada" >&2; exit 1
+    elif [ "$?" -eq 2 ]; then echo "o ramo $RAMO ainda não existe (confirmado)"
+    else echo "não deu para confirmar se o ramo $RAMO existe; parando sem gravar nada" >&2; exit 1; fi
     ;;
   guardar)
     rm -rf /tmp/ramo-dados && mkdir -p /tmp/ramo-dados

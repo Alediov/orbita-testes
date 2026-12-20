@@ -1,0 +1,192 @@
+diff --git a/.github/workflows/app.yml b/.github/workflows/app.yml
+index b3dafbf..93ecb7e 100644
+--- a/.github/workflows/app.yml
++++ b/.github/workflows/app.yml
+@@ -32,10 +32,9 @@ jobs:
+           sparse-checkout: tools
+       - name: Ramos papel e mercado
+         run: |
+-          mkdir -p papel mercado
+-          git fetch -q --depth=1 origin papel && git archive FETCH_HEAD | tar -x -C papel || { echo "sem o ramo papel"; exit 1; }
++          sh tools/ramo.sh abrir papel papel
+           rm -f papel/estado.json
+-          if git fetch -q --depth=1 origin mercado; then git archive FETCH_HEAD resumo.json | tar -x -C mercado || true; fi
++          sh tools/ramo.sh abrir mercado mercado
+           ls -la papel mercado
+       - name: Resumo
+         run: |
+diff --git a/.github/workflows/even3.yml b/.github/workflows/even3.yml
+index 9d76141..9403109 100644
+--- a/.github/workflows/even3.yml
++++ b/.github/workflows/even3.yml
+@@ -34,11 +34,12 @@ jobs:
+       - uses: actions/checkout@v4
+         with:
+           fetch-depth: 1
+-          sparse-checkout: espelho/tools/eventos
++          sparse-checkout: |
++            espelho/tools/eventos
++            tools/ramo.sh
+       - name: Dias anteriores (ramo eventos)
+         run: |
+-          mkdir -p dados
+-          if git fetch -q --depth=1 origin eventos; then git archive FETCH_HEAD | tar -x -C dados; else echo "ramo eventos ainda não existe"; fi
++          sh tools/ramo.sh abrir eventos dados
+           rm -rf dados/depuracao
+           ls -la dados dados/even3 2>/dev/null || true
+       - name: Chromium
+@@ -55,6 +56,7 @@ jobs:
+         env:
+           TOKEN: ${{ secrets.GITHUB_TOKEN }}
+         run: |
++          sh tools/ramo.sh conferir eventos dados
+           cd dados
+           [ -f even3/ultimo.json ] || { echo "sem resultado"; exit 0; }
+           git init -q
+diff --git a/.github/workflows/evolucao.yml b/.github/workflows/evolucao.yml
+index fef3e0b..2d5f0fe 100644
+--- a/.github/workflows/evolucao.yml
++++ b/.github/workflows/evolucao.yml
+@@ -27,8 +27,7 @@ jobs:
+             config
+       - name: Estado anterior (ramo papel)
+         run: |
+-          mkdir -p dados
+-          if git fetch -q --depth=1 origin papel; then git archive FETCH_HEAD | tar -x -C dados; else echo "ramo papel ainda não existe"; fi
++          sh tools/ramo.sh abrir papel dados
+           ls -la dados
+       - name: Rodada
+         run: python3 -I tools/papel/papel.py --dados dados --prazo 38 --formas evolucao
+@@ -37,6 +36,7 @@ jobs:
+         env:
+           TOKEN: ${{ secrets.GITHUB_TOKEN }}
+         run: |
++          sh tools/ramo.sh conferir papel dados
+           cd dados
+           [ -f indice.json ] || { echo "sem índice"; exit 0; }
+           git init -q
+diff --git a/.github/workflows/ideias.yml b/.github/workflows/ideias.yml
+index b3a98fa..201a88d 100644
+--- a/.github/workflows/ideias.yml
++++ b/.github/workflows/ideias.yml
+@@ -45,10 +45,7 @@ jobs:
+           yt-dlp --version
+       - name: Estado anterior (ramo ideias)
+         run: |
+-          mkdir -p dados
+-          if [ "${{ inputs.recomecar }}" = "sim" ]; then echo "recomeçando do zero"
+-          elif git fetch -q --depth=1 origin ideias; then git archive FETCH_HEAD | tar -x -C dados
+-          else echo "ramo ideias ainda não existe"; fi
++          sh tools/ramo.sh abrir ideias dados "${{ inputs.recomecar }}"
+           ls dados
+       - name: Rodada
+         run: python -I tools/ideias/ideias.py --dados dados --max "${{ inputs.maximo || '40' }}"
+@@ -67,6 +64,7 @@ jobs:
+         env:
+           TOKEN: ${{ secrets.GITHUB_TOKEN }}
+         run: |
++          sh tools/ramo.sh conferir ideias dados "${{ inputs.recomecar }}"
+           cd dados
+           [ -f indice.json ] || { echo "sem índice"; exit 0; }
+           git init -q
+diff --git a/.github/workflows/intervalo.yml b/.github/workflows/intervalo.yml
+index 4c07be6..5e52cd7 100644
+--- a/.github/workflows/intervalo.yml
++++ b/.github/workflows/intervalo.yml
+@@ -25,8 +25,7 @@ jobs:
+       - uses: actions/checkout@v4
+       - name: Estado anterior (ramo intervalo)
+         run: |
+-          mkdir -p dados
+-          if git fetch -q --depth=1 origin intervalo; then git archive FETCH_HEAD | tar -x -C dados; else echo "ramo intervalo ainda não existe"; fi
++          sh tools/ramo.sh abrir intervalo dados
+       - name: Laço (uma volta a cada 5 min)
+         env:
+           # APIFOOTBALL_KEY desligada em 26/11/2026: a API-Football suspendeu a conta grátis (endereços compartilhados do
+@@ -38,12 +37,14 @@ jobs:
+         run: |
+           guardar() {
+             [ -f dados/intervalo.json ] || return 0
++            sh tools/ramo.sh conferir intervalo dados || { echo "trava do ramo intervalo: não guardou"; return 0; }
+             rm -rf /tmp/ramo && mkdir -p /tmp/ramo && cp dados/*.json dados/log.txt /tmp/ramo/ 2>/dev/null
+             ( cd /tmp/ramo && git init -q && git checkout -q -b intervalo \
+               && git config user.name "Órbita (robô do intervalo)" \
+               && git config user.email "actions@users.noreply.github.com" \
+               && git add -A && git commit -q -m "Intervalo: $(date -u +%Y-%m-%dT%H:%MZ)" \
+-              && git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" intervalo ) || echo "não deu para guardar"
++              && git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" intervalo ) \
++              && sh tools/ramo.sh registrar intervalo dados || echo "não deu para guardar"
+           }
+           fim=$(( $(date +%s) + 340 * 60 ))
+           ult=""
+diff --git a/.github/workflows/memes.yml b/.github/workflows/memes.yml
+index 423fea1..0d38c2f 100644
+--- a/.github/workflows/memes.yml
++++ b/.github/workflows/memes.yml
+@@ -28,8 +28,7 @@ jobs:
+             config
+       - name: Estado anterior (ramo papel)
+         run: |
+-          mkdir -p dados
+-          if git fetch -q --depth=1 origin papel; then git archive FETCH_HEAD | tar -x -C dados; else echo "ramo papel ainda não existe"; fi
++          sh tools/ramo.sh abrir papel dados
+           ls -la dados
+       - name: Rodada
+         run: python3 -I tools/papel/papel.py --dados dados --prazo 25 --formas memes
+@@ -38,6 +37,7 @@ jobs:
+         env:
+           TOKEN: ${{ secrets.GITHUB_TOKEN }}
+         run: |
++          sh tools/ramo.sh conferir papel dados
+           cd dados
+           [ -f indice.json ] || { echo "sem índice"; exit 0; }
+           git init -q
+diff --git a/.github/workflows/mercado.yml b/.github/workflows/mercado.yml
+index 4f6ac41..d641edc 100644
+--- a/.github/workflows/mercado.yml
++++ b/.github/workflows/mercado.yml
+@@ -40,11 +40,10 @@ jobs:
+           sparse-checkout: |
+             tools/mercado
+             tools/papel
++            tools/ramo.sh
+       - name: Estado anterior (ramo mercado)
+         run: |
+-          mkdir -p dados
+-          if [ "${{ inputs.recomecar }}" = "sim" ]; then echo "recomeçando do zero"
+-          elif git fetch -q --depth=1 origin mercado; then git archive FETCH_HEAD | tar -x -C dados; else echo "ramo mercado ainda não existe"; fi
++          sh tools/ramo.sh abrir mercado dados "${{ inputs.recomecar }}"
+           ls -la dados
+       - name: Rodada
+         run: python3 -I tools/mercado/mercado.py --dados dados --prazo 14 ${{ inputs.escolher == 'sim' && '--escolher' || '' }}
+@@ -53,6 +52,7 @@ jobs:
+         env:
+           TOKEN: ${{ secrets.GITHUB_TOKEN }}
+         run: |
++          sh tools/ramo.sh conferir mercado dados "${{ inputs.recomecar }}"
+           cd dados
+           [ -f resumo.json ] || { echo "sem resumo"; exit 0; }
+           git init -q
+diff --git a/.github/workflows/papel.yml b/.github/workflows/papel.yml
+index 2191c68..92404b0 100644
+--- a/.github/workflows/papel.yml
++++ b/.github/workflows/papel.yml
+@@ -48,9 +48,7 @@ jobs:
+             config
+       - name: Estado anterior (ramo papel)
+         run: |
+-          mkdir -p dados
+-          if [ "${{ inputs.recomecar }}" = "sim" ]; then echo "recomeçando do zero"
+-          elif git fetch -q --depth=1 origin papel; then git archive FETCH_HEAD | tar -x -C dados; else echo "ramo papel ainda não existe"; fi
++          sh tools/ramo.sh abrir papel dados "${{ inputs.recomecar }}"
+           ls -la dados
+       - name: Rodada
+         env:
+@@ -66,6 +64,7 @@ jobs:
+         env:
+           TOKEN: ${{ secrets.GITHUB_TOKEN }}
+         run: |
++          sh tools/ramo.sh conferir papel dados "${{ inputs.recomecar }}"
+           cd dados
+           [ -f indice.json ] || { echo "sem índice"; exit 0; }
+           git init -q
