@@ -47,10 +47,11 @@ jobs:
             tools
             config
       - name: Estado anterior (ramo papel)
+        id: estado
         run: |
           mkdir -p dados
           if [ "${{ inputs.recomecar }}" = "sim" ]; then echo "recomeçando do zero"
-          elif git fetch -q --depth=1 origin papel; then git archive FETCH_HEAD | tar -x -C dados; else echo "ramo papel ainda não existe"; fi
+          elif true; then veio=nao; for i in 1 2 3 4; do if git fetch -q --depth=1 origin papel; then veio=sim; break; fi; sleep $((i*15)); done; if [ "$veio" = sim ]; then git archive FETCH_HEAD | tar -x -C dados; else rc=0; git ls-remote --exit-code --heads origin papel >/dev/null || rc=$?; if [ "$rc" = 2 ]; then echo "ramo papel ainda não existe"; else echo "::error::não consegui baixar o ramo papel (rede?): paro aqui para não apagar o estado"; exit 1; fi; fi; fi
           ls -la dados
       - name: Rodada
         env:
@@ -62,7 +63,7 @@ jobs:
           # GitHub Actions). Sem a chave, as apostas, os cartões e o robô do intervalo pulam a API-Football; o vigia segue.
         run: python3 -I tools/papel/papel.py --dados dados --prazo 24 ${{ (github.event_name == 'push' || github.event.schedule == '53 * * * *') && '--formas apostas' || (inputs.formas && format('--formas {0}', inputs.formas) || '') }}
       - name: Guardar no ramo papel
-        if: always()
+        if: always() && steps.estado.outcome == 'success'
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

@@ -41,15 +41,16 @@ jobs:
             tools/mercado
             tools/papel
       - name: Estado anterior (ramo mercado)
+        id: estado
         run: |
           mkdir -p dados
           if [ "${{ inputs.recomecar }}" = "sim" ]; then echo "recomeçando do zero"
-          elif git fetch -q --depth=1 origin mercado; then git archive FETCH_HEAD | tar -x -C dados; else echo "ramo mercado ainda não existe"; fi
+          elif true; then veio=nao; for i in 1 2 3 4; do if git fetch -q --depth=1 origin mercado; then veio=sim; break; fi; sleep $((i*15)); done; if [ "$veio" = sim ]; then git archive FETCH_HEAD | tar -x -C dados; else rc=0; git ls-remote --exit-code --heads origin mercado >/dev/null || rc=$?; if [ "$rc" = 2 ]; then echo "ramo mercado ainda não existe"; else echo "::error::não consegui baixar o ramo mercado (rede?): paro aqui para não apagar o estado"; exit 1; fi; fi; fi
           ls -la dados
       - name: Rodada
         run: python3 -I tools/mercado/mercado.py --dados dados --prazo 14 ${{ inputs.escolher == 'sim' && '--escolher' || '' }}
       - name: Guardar no ramo mercado
-        if: always()
+        if: always() && steps.estado.outcome == 'success'
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

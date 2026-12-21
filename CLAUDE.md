@@ -315,6 +315,11 @@ acabavam; aqui os executores padrão não têm limite.
   dos Testes? Mudar aqui também.
 - Os exemplos que o app usa sem rede ficam no repositório do app (`tools/mercado/exemplos/`); refazer aqui
   (`python3 tools/papel/falso.py`) e copiar para lá (`tools/mercado/exemplos/papel/`) quando o formato mudar.
+- **O estado nunca recomeça por falta de rede** (21/12/2026): em 18/12 às 20h03 (UTC) o `git fetch` do ramo `papel`
+  falhou ("Could not connect to server"), o passo achou que o ramo não existia, a rodada começou do zero e o
+  `push -f` apagou ~45 dias ao vivo (cópia guardada no ramo `papel-backup-18-12`). Agora o passo do estado tenta 4
+  vezes e só começa vazio se o `ls-remote` disser que o ramo não existe (código 2); senão o job para e o passo
+  "Guardar" não roda (`steps.estado.outcome`). Vale para todos os workflows com ramo de estado.
 - Os workflows (`mercado.yml`, `papel.yml`, `memes.yml`, `ideias.yml`, `dados.yml`, `even3.yml`; o `papel.yml` também religa o `app.yml`) religam os agendamentos pela API a cada rodada (num
   repositório público o GitHub os desliga depois de 60 dias sem atividade).
 

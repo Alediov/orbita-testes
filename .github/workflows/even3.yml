@@ -36,9 +36,10 @@ jobs:
           fetch-depth: 1
           sparse-checkout: espelho/tools/eventos
       - name: Dias anteriores (ramo eventos)
+        id: estado
         run: |
           mkdir -p dados
-          if git fetch -q --depth=1 origin eventos; then git archive FETCH_HEAD | tar -x -C dados; else echo "ramo eventos ainda não existe"; fi
+          if true; then veio=nao; for i in 1 2 3 4; do if git fetch -q --depth=1 origin eventos; then veio=sim; break; fi; sleep $((i*15)); done; if [ "$veio" = sim ]; then git archive FETCH_HEAD | tar -x -C dados; else rc=0; git ls-remote --exit-code --heads origin eventos >/dev/null || rc=$?; if [ "$rc" = 2 ]; then echo "ramo eventos ainda não existe"; else echo "::error::não consegui baixar o ramo eventos (rede?): paro aqui para não apagar o estado"; exit 1; fi; fi; fi
           rm -rf dados/depuracao
           ls -la dados dados/even3 2>/dev/null || true
       - name: Chromium
@@ -51,7 +52,7 @@ jobs:
           if [ "$DEPURAR" = "sim" ]; then EXTRA="--depurar"; else EXTRA=""; fi
           python3 espelho/tools/eventos/even3.py --dados dados --data "$DATA" $EXTRA
       - name: Guardar no ramo eventos
-        if: always()
+        if: always() && steps.estado.outcome == 'success'
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
