@@ -24,9 +24,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Estado anterior (ramo intervalo)
+        id: estado
         run: |
           mkdir -p dados
-          if git fetch -q --depth=1 origin intervalo; then git archive FETCH_HEAD | tar -x -C dados; else echo "ramo intervalo ainda não existe"; fi
+          if true; then veio=nao; for i in 1 2 3 4; do if git fetch -q --depth=1 origin intervalo; then veio=sim; break; fi; sleep $((i*15)); done; if [ "$veio" = sim ]; then git archive FETCH_HEAD | tar -x -C dados; else rc=0; git ls-remote --exit-code --heads origin intervalo >/dev/null || rc=$?; if [ "$rc" = 2 ]; then echo "ramo intervalo ainda não existe"; else echo "::error::não consegui baixar o ramo intervalo (rede?): paro aqui para não apagar o estado"; exit 1; fi; fi; fi
       - name: Laço (uma volta a cada 5 min)
         env:
           # APIFOOTBALL_KEY desligada em 26/11/2026: a API-Football suspendeu a conta grátis (endereços compartilhados do
