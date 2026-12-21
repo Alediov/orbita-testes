@@ -1,0 +1,400 @@
+  HTTP 429 em GeckoTerminal /networks/solana/pools/BZwC3kmr7FgMHpjrXvhNh2Yxcb39kESJVBhRq; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/648XCKSNiHNg1iLyC7rmQWXqDTag2z1jPQMi; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/F1fWYf67mxWokYRCdaRAjCZJ2hBbgwT7bokdd; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/9d76pwKUoiPRb8tVNfBiZ2xCczAPXf7c4737M; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/6J5BLRiVshyTrmimovQtgmdhsEdt89rgwuwc; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/7Laqk4PTJAbJ11j1A1Dbj2Hm2vjB5Y9QSnRjB; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/5Fdjz7djnULXrCvDzXxzSdENdMMWAHpqBZT7j; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/DBzVQ1hNNQyPaRnSEr4xXKUcY2SWMDsyxuYXR; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/9LjaXgRn7pU7umvoXpTXXKpQ8NTC3SWuT3NGK; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/3f5ZnjGwcE9KJ8J7whdkvpgFtvnTmnDqPMA4T; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/C8GsqvWfk4QkctCry4mPCPQXovsbigxMHH3G9; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/CpFdEGEVagJkRfrJrCj4DjpDBVserhTrYYTS6; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/HTN789bDPxNjgdbw3oYYL5jEYLZgg6TNpCjsp; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/26ovbiJ9VJdqsYx4zj3mb1odSCsoUV3ytFwA; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/3QBAfEouqi2yyJbbsq1rurfeTNfUH9nwiDFN; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/7dFCRisj5Fduss4e3MTPNySzHhVy7WDGggEK; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/2gPsL7rWJvFukGPVyeuLSmKwrAZoUG4htV11B; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/3senZpgdCi6pxgeZaj3ghjVksJBHJgBKqi1fz; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/4gAGGwuCk4ke8JnPX1jAQutx29xLrNzSpaDT; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/3SDxmubYqyStkEkYoXEDdkERqhnGVebh8Yxza; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/4rkoAzWAhznVqLbZgNiGKuUMmRyKt9zzm2Hhk; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/72z7eLj6YeuTm4vJR3pRDDi9vCHYDqyZWGzxT; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/9JwiMHDDA5Go3KfLwKg6wn6k8hTrjFvrKX3YY; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/DR42zEcigQUCramdmdg8DPpxjjF5Zaj1NoWFE; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/6HPestxypzaw4fD7HLdZgSKUUnQ8Yb95Wiqs; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/2vv29wY794PjLRDdJkhcam4oopRdeezcMFjZ1; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/BNJbAEuX29XmRFvjq1GD48UFkJ9eXCQ2wcBaP; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/GbRdRzZsmMQviosBKgtJTsuN9L2uZc36i5XX; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/8Nk2AZ1Zfr5vwni9aUNJUNLvPXJmLt5VnC3f9; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/GHeNeWB4kwZ4aHnaXePiNNm7FRkFSN5WSzvzK; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/D4oXzAb72eqdqobMs3f15hdnLdg7fJh4pdp47; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/CWEVbCsWY2W52TuzC5qTYNCsRw9LVHqyGEmP; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/732oc5eSz213hMATVXNyDqpM7PXu1pADmtzpa; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/GUwc81PdSuik8sG43jGNzhERydRDM9qwcGhMR; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/3CCM9xWTSBR1YCzGy8TWGKxD3894XdUZ5CuY7; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/9rantwXu6oVSL1ZLScMHneho161zdGLsuuMD; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/3hAaAFSeAi64ZarRNZHJLGwS9mBcW3GEjr585; espera 30s
+  memes: amostra de 2026-12-19 analisada (80 tokens)
+  memes: ok (8 versões, 153 pedidos, 1459.1 s)
+fim: 154 pedidos, 1461 s
+rodada 2026-12-20 23:18Z
+  cartões: football-data.org 2026-12-19–2026-12-28: 0 árbitros
+  apostas: ok (17 versões, 2 pedidos, 2.2 s)
+fim: 3 pedidos, 3 s
+rodada 2026-12-21 00:40Z
+  cartões: football-data.org 2026-12-19–2026-12-28: 17 árbitros
+  cartões: 12 listas de jogos e 17 resumos; 354 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 31 pedidos, 5.8 s)
+fim: 32 pedidos, 8 s
+rodada 2026-12-21 01:37Z
+  cartões: 12 listas de jogos e 0 resumos; 354 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 13 pedidos, 2.1 s)
+fim: 14 pedidos, 4 s
+rodada 2026-12-21 03:29Z
+  evolução (apostas): laboratório na geração 40, melhor -0.0013
+  cartões: 12 listas de jogos e 0 resumos; 354 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 13 pedidos, 2.4 s)
+fim: 14 pedidos, 4 s
+rodada 2026-12-21 04:20Z
+  apostas: ok (17 versões, 1 pedidos, 1.2 s)
+fim: 2 pedidos, 3 s
+rodada 2026-12-21 04:51Z
+  escolha: 9482 cofres na lista, 21 no pré-filtro, 22 detalhados, 10 passaram; saíram 0, entraram 1
+  cofre × líder: 5 de 5 cofres em dia
+  evolução (cofres): banco com 72 cofres; 71 andaram até hoje
+  evolução (cofres): laboratório na geração 40, melhor 0.08786
+  escolha: 10 seguidos; melhor da semana: Edge & Hedge
+  cofres: ok (10 versões, 104 pedidos, 58.6 s)
+  evolução (funding): laboratório na geração 40, melhor 0.00521
+  funding: ok (13 versões, 30 pedidos, 43.1 s)
+  robos: gbtc10 424 velas de 1m, patrimônio 1.002,98
+  robos: gbtc20r 424 velas de 1m, patrimônio 1.000,19
+  robos: dca 424 velas de 1m, patrimônio 999,92
+  robos: dcaqueda 424 velas de 1m, patrimônio 999,97
+  robos: dcam1 424 velas de 1m, patrimônio 1.000,64
+  robos: gvol2 424 velas de 1m, patrimônio 1.004,55
+  robos: gvol4 424 velas de 1m, patrimônio 1.002,27
+  robos: dcaC 424 velas de 1m, patrimônio 998,70
+  robos: tcruz 424 velas de 1m, patrimônio 975,88
+  robos: trompe 424 velas de 1m, patrimônio 1.000,00
+  robos: tmovel 424 velas de 1m, patrimônio 1.000,00
+  robos: rfaixa 424 velas de 1m, patrimônio 1.000,00
+  robos: rfaixavol 424 velas de 1m, patrimônio 1.000,00
+  robos: rbandas 424 velas de 1m, patrimônio 992,88
+  robos: rbandastend 424 velas de 1m, patrimônio 992,88
+  robos: rrsi 424 velas de 1m, patrimônio 1.000,00
+  robos: indichi 424 velas de 1m, patrimônio 992,39
+  robos: inddmi 424 velas de 1m, patrimônio 990,15
+  robos: indvwap 424 velas de 1m, patrimônio 997,94
+  robos: indkst 424 velas de 1m, patrimônio 1.023,00
+  robos: indck 424 velas de 1m, patrimônio 1.019,47
+  robos: indpivo 424 velas de 1m, patrimônio 992,88
+  robos: indmm 424 velas de 1m, patrimônio 984,54
+  robos: segbtc 424 velas de 1m, patrimônio 998,45
+  robos: geth10 424 velas de 1m, patrimônio 1.007,99
+  robos: tcruzeth 424 velas de 1m, patrimônio 1.005,59
+  robos: segeth 424 velas de 1m, patrimônio 1.005,47
+  robos: gneutra1 424 velas de 1m, patrimônio 1.009,81
+  robos: gneutra3 424 velas de 1m, patrimônio 1.029,43
+  robos: dcam3 424 velas de 1m, patrimônio 998,11
+  robos: gsaida1 424 velas de 1m, patrimônio 1.009,81
+  robos: gsaida3 424 velas de 1m, patrimônio 1.029,43
+  robos: tcruzls 424 velas de 1m, patrimônio 949,49
+  robos: rbandasls 424 velas de 1m, patrimônio 1.005,00
+  robos: irbandas 424 velas de 1m, patrimônio 989,17
+  robos: irsi 424 velas de 1m, patrimônio 970,09
+  robos: icruzls 424 velas de 1m, patrimônio 1.045,95
+  robos: gsol1 424 velas de 1m, patrimônio 1.012,03
+  robos: ghype1 424 velas de 1m, patrimônio 1.008,83
+  robos: ok (39 versões, 10 pedidos, 11.2 s)
+  apostas: ok (17 versões, 1 pedidos, 1.3 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC na Base do projeto moonwell
+  evolução (looping, laço): laboratório na geração 40, melhor 0.0019
+  evolução (looping, ether alavancado): laboratório na geração 40, melhor 0.00658
+  looping: ok (16 versões, 5 pedidos, 8.7 s)
+  evolução (opções): laboratório na geração 40, melhor 0.02405
+  opcoes: ok (18 versões, 16 pedidos, 7.0 s)
+  pools: brz não andou nesta rodada: BRZ/USDC: nenhum candidato com trocas na última hora (3 conferidos)
+  HTTP 429 em GeckoTerminal /networks/base/pools/0xc85d5cb72d1aad6f152a8decad228ae4a59ac; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/pools; espera 30s
+  pools arrojadas: formato do GeckoTerminal (pool): {'data': {'id': 'str', 'type': 'str', 'attributes': {'base_token_price_usd': 'str', 'base_token_price_native_currency': 'str', 'quote_token_price_usd': 'str', 'quote_token_price_native_currency': 'str', 'base_token_price_quote_token': 'str', 'quote_token_price_base_token': 'str', 'address': 'str', 'name': 'str', 'pool_name': 'str', 'pool_fee_percentage': 'NoneType'}, 'relationships': {'base_token': {'data': '…'}, 'quote_token': {'data': '…'}, 'dex': {'data': '…'}}}, 'included': [{'id': 'str', 'type': 'str', 'attributes': {'address': '…', 'name': '…', 'symbol': '…', 'decimals': '…', 'image_url': '…', 'coingecko_coin_id': '…'}}]}
+  HTTP 429 em GeckoTerminal /networks/base/tokens/0xb2000000000000000000008bc8786b856e61; espera 30s
+  pools arrojadas: formato do GeckoTerminal (info): {'data': {'id': 'str', 'type': 'str', 'attributes': {'address': 'str', 'name': 'str', 'symbol': 'str', 'decimals': 'int', 'image_url': 'str', 'image': {'thumb': '…', 'small': '…', 'large': '…'}, 'banner_image_url': 'NoneType', 'coingecko_coin_id': 'str', 'websites': ['…'], 'discord_url': 'NoneType'}}}
+  HTTP 429 em GeckoTerminal /networks/base/pools/0x532e0f46d1e528507fc9454d5847c231f23bd; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/pools/0xf668e21993f0acd7ab00bb1cfbaed0df28a3c; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/pools/0xce56168c09f4b7fca30523822c48008705c01; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/tokens/0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/pools/0x138cb591c4a7d854d796e1906af8228d84cb7; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/pools/0x0faae4ff5f4180b90a4234cc7877c01dbabb5; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/pools/0x988b949de9d3a3d2172f22c19694c7a5148c9; espera 30s
+  pools arrojadas: 40 na lista, 13 no pré-filtro, 0 no filtro; do dia: nenhum (controle: ANTc / USDC 0.05%)
+  evolução (pools): laboratório na geração 40, melhor -0.00684
+  pools: ok (73 versões, 113 pedidos, 396.6 s)
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsao: ok (8 versões, 68 pedidos, 27.5 s)
+fim: 348 pedidos, 556 s
+rodada 2026-12-21 05:55Z
+  cofre × líder: 5 de 5 cofres em dia
+  cofres: ok (10 versões, 90 pedidos, 43.1 s)
+  funding: ok (13 versões, 30 pedidos, 43.2 s)
+  robos: gbtc10 64 velas de 1m, patrimônio 1.003,89
+  robos: gbtc20r 64 velas de 1m, patrimônio 1.001,13
+  robos: dca 64 velas de 1m, patrimônio 1.000,01
+  robos: dcaqueda 64 velas de 1m, patrimônio 1.000,05
+  robos: dcam1 64 velas de 1m, patrimônio 1.001,04
+  robos: gvol2 64 velas de 1m, patrimônio 1.005,46
+  robos: gvol4 64 velas de 1m, patrimônio 1.003,19
+  robos: dcaC 64 velas de 1m, patrimônio 998,80
+  robos: tcruz 64 velas de 1m, patrimônio 977,60
+  robos: trompe 64 velas de 1m, patrimônio 1.000,00
+  robos: tmovel 64 velas de 1m, patrimônio 1.000,00
+  robos: rfaixa 64 velas de 1m, patrimônio 1.000,00
+  robos: rfaixavol 64 velas de 1m, patrimônio 1.000,00
+  robos: rbandas 64 velas de 1m, patrimônio 994,64
+  robos: rbandastend 64 velas de 1m, patrimônio 994,64
+  robos: rrsi 64 velas de 1m, patrimônio 1.000,00
+  robos: indichi 64 velas de 1m, patrimônio 992,39
+  robos: inddmi 64 velas de 1m, patrimônio 990,15
+  robos: indvwap 64 velas de 1m, patrimônio 997,94
+  robos: indkst 64 velas de 1m, patrimônio 1.023,00
+  robos: indck 64 velas de 1m, patrimônio 1.019,47
+  robos: indpivo 64 velas de 1m, patrimônio 994,64
+  robos: indmm 64 velas de 1m, patrimônio 984,54
+  robos: segbtc 64 velas de 1m, patrimônio 1.000,22
+  robos: geth10 64 velas de 1m, patrimônio 1.009,80
+  robos: tcruzeth 64 velas de 1m, patrimônio 1.009,18
+  robos: segeth 64 velas de 1m, patrimônio 1.009,06
+  robos: gneutra1 64 velas de 1m, patrimônio 1.009,81
+  robos: gneutra3 64 velas de 1m, patrimônio 1.029,43
+  robos: dcam3 64 velas de 1m, patrimônio 998,77
+  robos: gsaida1 64 velas de 1m, patrimônio 1.009,81
+  robos: gsaida3 64 velas de 1m, patrimônio 1.029,43
+  robos: tcruzls 64 velas de 1m, patrimônio 951,26
+  robos: rbandasls 64 velas de 1m, patrimônio 1.006,87
+  robos: irbandas 64 velas de 1m, patrimônio 987,35
+  robos: irsi 64 velas de 1m, patrimônio 971,90
+  robos: icruzls 64 velas de 1m, patrimônio 1.044,09
+  robos: gsol1 64 velas de 1m, patrimônio 1.011,77
+  robos: ghype1 64 velas de 1m, patrimônio 1.010,65
+  robos: ok (39 versões, 10 pedidos, 9.6 s)
+  apostas: ok (17 versões, 1 pedidos, 1.3 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC na Base do projeto moonwell
+  looping: ok (16 versões, 5 pedidos, 2.6 s)
+  opcoes: ok (18 versões, 16 pedidos, 3.6 s)
+  pools: brz não andou nesta rodada: BRZ/USDC: nenhum candidato com trocas na última hora (3 conferidos)
+  pools: ok (73 versões, 57 pedidos, 8.4 s)
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsao: ok (8 versões, 65 pedidos, 19.3 s)
+fim: 275 pedidos, 132 s
+rodada 2026-12-21 07:19Z
+  apostas: ok (17 versões, 1 pedidos, 0.9 s)
+fim: 2 pedidos, 2 s
+rodada 2026-12-21 07:57Z
+  CDI do Banco Central: Expecting value: line 1 column 1 (char 0); ficam os 618 dias já guardados e, depois deles, 13.65% ao ano
+  apostas: ok (17 versões, 1 pedidos, 1.0 s)
+fim: 2 pedidos, 16 s
+rodada 2026-12-21 08:46Z
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  HTTP 429 em RPC getTokenAccountsByOwner; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10s
+  memes: amostra nova: 80 de 99 lançamentos em 596 s
+  memes: ok (8 versões, 317 pedidos, 1457.3 s)
+fim: 318 pedidos, 1460 s
+rodada 2026-12-21 09:22Z
+  apostas: ok (17 versões, 1 pedidos, 1.0 s)
+fim: 2 pedidos, 3 s
+rodada 2026-12-21 10:44Z
+  apostas: ok (17 versões, 1 pedidos, 1.4 s)
+fim: 2 pedidos, 2 s
+rodada 2026-12-21 11:08Z
+  memes: ok (8 versões, 0 pedidos, 0.1 s)
+fim: 1 pedidos, 1 s
+rodada 2026-12-21 12:05Z
+  apostas: ok (17 versões, 1 pedidos, 1.1 s)
+fim: 2 pedidos, 3 s
+rodada 2026-12-21 12:56Z
+  cofre × líder: 5 de 5 cofres em dia
+  cofres: ok (10 versões, 94 pedidos, 47.3 s)
+  funding: ok (13 versões, 30 pedidos, 43.4 s)
+  robos: gbtc10 421 velas de 1m, patrimônio 995,74
+  robos: gbtc20r 421 velas de 1m, patrimônio 992,98
+  robos: dca 421 velas de 1m, patrimônio 999,24
+  robos: dcaqueda 421 velas de 1m, patrimônio 999,28
+  robos: dcam1 421 velas de 1m, patrimônio 997,55
+  robos: gvol2 421 velas de 1m, patrimônio 997,61
+  robos: gvol4 421 velas de 1m, patrimônio 995,21
+  robos: dcaC 421 velas de 1m, patrimônio 998,05
+  robos: tcruz 421 velas de 1m, patrimônio 978,05
+  robos: trompe 421 velas de 1m, patrimônio 1.000,00
+  robos: tmovel 421 velas de 1m, patrimônio 1.000,00
+  robos: rfaixa 421 velas de 1m, patrimônio 1.000,00
+  robos: rfaixavol 421 velas de 1m, patrimônio 1.000,00
+  robos: rbandas 421 velas de 1m, patrimônio 979,34
+  robos: rbandastend 421 velas de 1m, patrimônio 979,34
+  robos: rrsi 421 velas de 1m, patrimônio 1.000,00
+  robos: indichi 421 velas de 1m, patrimônio 992,39
+  robos: inddmi 421 velas de 1m, patrimônio 990,15
+  robos: indvwap 421 velas de 1m, patrimônio 997,94
+  robos: indkst 421 velas de 1m, patrimônio 1.023,00
+  robos: indck 421 velas de 1m, patrimônio 1.019,47
+  robos: indpivo 421 velas de 1m, patrimônio 979,34
+  robos: indmm 421 velas de 1m, patrimônio 984,54
+  robos: segbtc 421 velas de 1m, patrimônio 984,81
+  robos: geth10 421 velas de 1m, patrimônio 1.001,58
+  robos: tcruzeth 421 velas de 1m, patrimônio 992,22
+  robos: segeth 421 velas de 1m, patrimônio 992,07
+  robos: gneutra1 421 velas de 1m, patrimônio 1.009,39
+  robos: gneutra3 421 velas de 1m, patrimônio 1.028,18
+  robos: dcam3 421 velas de 1m, patrimônio 993,03
+  robos: gsaida1 421 velas de 1m, patrimônio 1.009,39
+  robos: gsaida3 421 velas de 1m, patrimônio 1.028,18
+  robos: tcruzls 421 velas de 1m, patrimônio 966,95
+  robos: rbandasls 421 velas de 1m, patrimônio 991,61
+  robos: irbandas 421 velas de 1m, patrimônio 1.002,19
+  robos: irsi 421 velas de 1m, patrimônio 957,17
+  robos: icruzls 421 velas de 1m, patrimônio 1.023,07
+  robos: gsol1 421 velas de 1m, patrimônio 1.017,62
+  robos: ghype1 421 velas de 1m, patrimônio 1.016,37
+  robos: ok (39 versões, 10 pedidos, 11.2 s)
+  apostas: ok (17 versões, 1 pedidos, 1.1 s)
+  looping: Morpho (blue-api): HTTP 400 em Morpho GraphQL; tentando a DefiLlama
+  looping: moonwell: DefiLlama: nenhum pool de USDC na Base do projeto moonwell
+  looping: ok (16 versões, 15 pedidos, 5.3 s)
+  opcoes: ok (18 versões, 16 pedidos, 3.1 s)
+  pools: brz não andou nesta rodada: BRZ/USDC: nenhum candidato com trocas na última hora (3 conferidos)
+  pools: ok (73 versões, 74 pedidos, 16.8 s)
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsao: ok (8 versões, 68 pedidos, 22.8 s)
+fim: 309 pedidos, 152 s
+rodada 2026-12-21 14:18Z
+  apostas: ok (17 versões, 1 pedidos, 1.2 s)
+fim: 2 pedidos, 3 s
+rodada 2026-12-21 15:40Z
+  apostas: ok (17 versões, 1 pedidos, 1.4 s)
+fim: 2 pedidos, 4 s
+rodada 2026-12-21 15:50Z
+  cofre × líder: 5 de 5 cofres em dia
+  cofres: ok (10 versões, 88 pedidos, 40.2 s)
+  funding: ok (13 versões, 30 pedidos, 43.3 s)
+  robos: gbtc10 174 velas de 1m, patrimônio 998,36
+  robos: gbtc20r 174 velas de 1m, patrimônio 995,49
+  robos: dca 174 velas de 1m, patrimônio 999,43
+  robos: dcaqueda 174 velas de 1m, patrimônio 999,47
+  robos: dcam1 174 velas de 1m, patrimônio 998,41
+  robos: gvol2 174 velas de 1m, patrimônio 1.000,56
+  robos: gvol4 174 velas de 1m, patrimônio 997,39
+  robos: dcaC 174 velas de 1m, patrimônio 998,25
+  robos: tcruz 174 velas de 1m, patrimônio 978,05
+  robos: trompe 174 velas de 1m, patrimônio 1.000,00
+  robos: tmovel 174 velas de 1m, patrimônio 1.000,00
+  robos: rfaixa 174 velas de 1m, patrimônio 1.000,00
+  robos: rfaixavol 174 velas de 1m, patrimônio 1.000,00
+  robos: rbandas 174 velas de 1m, patrimônio 983,11
+  robos: rbandastend 174 velas de 1m, patrimônio 983,11
+  robos: rrsi 174 velas de 1m, patrimônio 1.000,00
+  robos: indichi 174 velas de 1m, patrimônio 992,39
+  robos: inddmi 174 velas de 1m, patrimônio 990,15
+  robos: indvwap 174 velas de 1m, patrimônio 997,94
+  robos: indkst 174 velas de 1m, patrimônio 1.023,00
+  robos: indck 174 velas de 1m, patrimônio 1.019,47
+  robos: indpivo 174 velas de 1m, patrimônio 983,11
+  robos: indmm 174 velas de 1m, patrimônio 984,54
+  robos: segbtc 174 velas de 1m, patrimônio 988,61
+  robos: geth10 174 velas de 1m, patrimônio 998,30
+  robos: tcruzeth 174 velas de 1m, patrimônio 986,16
+  robos: segeth 174 velas de 1m, patrimônio 986,01
+  robos: gneutra1 174 velas de 1m, patrimônio 1.010,75
+  robos: gneutra3 174 velas de 1m, patrimônio 1.032,26
+  robos: dcam3 174 velas de 1m, patrimônio 995,72
+  robos: gsaida1 174 velas de 1m, patrimônio 1.010,75
+  robos: gsaida3 174 velas de 1m, patrimônio 1.032,26
+  robos: tcruzls 174 velas de 1m, patrimônio 963,24
+  robos: rbandasls 174 velas de 1m, patrimônio 995,55
+  robos: irbandas 174 velas de 1m, patrimônio 998,35
+  robos: irsi 174 velas de 1m, patrimônio 960,98
+  robos: icruzls 174 velas de 1m, patrimônio 1.027,13
+  robos: gsol1 174 velas de 1m, patrimônio 1.017,62
+  robos: ghype1 174 velas de 1m, patrimônio 1.015,53
+  robos: ok (39 versões, 10 pedidos, 9.8 s)
+  apostas: ok (17 versões, 1 pedidos, 1.4 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC na Base do projeto moonwell
+  looping: ok (16 versões, 5 pedidos, 2.5 s)
+  opcoes: ok (18 versões, 16 pedidos, 3.8 s)
+  pools: brz não andou nesta rodada: BRZ/USDC: nenhum candidato com trocas na última hora (3 conferidos)
+  pools: ok (73 versões, 62 pedidos, 13.6 s)
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsao: ok (8 versões, 58 pedidos, 20.6 s)
+fim: 271 pedidos, 137 s
