@@ -13,9 +13,10 @@ corrigindo os problemas do código antigo. O Python continua rodando os testes a
    `sorte.rs`, conferidas contra valores dele.
 3. **No mercado de mentira**: `python3 tools/papel/gravar_fitas.py <pasta> <forma>` (centenas de rodadas:
    seguidas, com fixados, com buracos de dias, com falhas de rede, com preços e taxas extremos, com pouco tempo, sem
-   tempo, com a Evolução inteira).
+   tempo, com a Evolução inteira). O copy trading: `python3 tools/mercado/gravar_fitas.py <pasta>`.
 4. **Com dados reais**: `rust.yml` (2 vezes por dia) roda o Python numa cópia dos dados do ramo `papel` e confere, em 3
-   variantes: a rodada de agora, a de uma segunda-feira (escolha e testes no passado refeitos) e do zero. Só lê.
+   variantes: a rodada de agora, a de uma segunda-feira (escolha e testes no passado refeitos) e do zero. Só lê. O copy
+   trading tem o job dele, com os dados do ramo `mercado` (`tools/mercado/gravar_reais.py`).
 5. **O cliente da corretora** (`rust/src/hl.rs`): no mesmo `rust.yml`, os dois clientes fazem os mesmos pedidos
    (`conferir_cliente.py`) e o Rust faz uma rodada inteira com a rede dele, que não é guardada.
 6. **A volta** (`conferir_volta.py`): o Python continua do estado que o Rust deixou e a rodada seguinte tem de dar o
@@ -32,6 +33,7 @@ não passam para ele.
 
 **Ainda desligado no `papel.yml`.** Um bloco só passa a rodar em Rust de verdade depois de dias seguidos iguais nos dados
 reais. Para ligar: compilar no `papel.yml` (como no `rust.yml`, com a pasta `rust` no `sparse-checkout`) e pôr o `--rust`.
+O copy trading é igual, no `mercado.yml` (`mercado.py --rust`).
 Para desligar: tirar o `--rust`. O `papel.py` vai para o Rust no fim, quando todas as formas estiverem nele.
 
 ## Os blocos
@@ -41,7 +43,7 @@ Para desligar: tirar o `--rust`. O `papel.py` vai para o Rust no fim, quando tod
 | 1 | A base e os **Cofres** (escolha, versões, testes no passado, cofre × líder, Evolução) | pronto, conferindo todo dia (PR 11) |
 | 2 | O cliente da corretora, a ligação com o `papel.py` e a troca dos Cofres | pronto (PR 12); falta ligar |
 | 3 | **Funding** (PR 13), **Robôs** (PR 14) e a **Evolução** deles (PR 15) | pronto; falta ligar (a Evolução, no `evolucao.yml`) |
-| 4 | Copy trading (`tools/mercado`) | |
+| 4 | **Copy trading** (`tools/mercado`: a cópia, as escolhas, ao contrário, agregadas, fora da amostra e a Evolução) | pronto; falta ligar (no `mercado.yml`) |
 | 5 | Looping, Opções e Pools | |
 | 6 | Apostas, intervalo e cartões | |
 | 7 | Previsão e Memecoins | |
@@ -82,6 +84,19 @@ Bloco 3, Robôs e a Evolução deles (22/12/2026), nos dois códigos:
 - **Evolução sem velas**: num dia em que a corretora não respondia por uma moeda, o laboratório apagava as notas de quem a
   usa e podia aprovar versões sem controle para comparar. Agora valem as notas de ontem.
 - **A semana de entrada** de uma versão na liga saía errada quando a virada atrasava mais de uma semana.
+
+Bloco 4, Copy trading (22/12/2026), nos dois códigos:
+
+- **Operação perdida**: se os preços de uma moeda falhassem ou o tempo acabasse antes deles, as operações novas daquela
+  carteira eram dadas como copiadas e sumiam. Agora a carteira espera a próxima rodada (`adiar`).
+- **A volta parecia um tombo**: uma carteira que saiu e voltou recomeça com US$ 1.000, e nas carteiras de carteiras (As
+  5 melhores, Evolução) esse recomeço contava como perda ou ganho. Agora a série é emendada (`emendar`).
+- **Grade perfeita não era grade**: no perfil, ordens com espaço exatamente igual davam variação 0, lida como "sem dado".
+- **Perfil perdido**: um erro de índice ao imitar os sinais derrubava o perfil de algumas carteiras.
+- **CDI fixo**: depois do último dia do Banco Central, a comparação usava 14,9% ao ano em vez da taxa de agora.
+- **Teste no passado com os preços de outra carteira**: o de uma conta nova reaproveitava a janela de velas de quem veio
+  antes, às vezes mais curta.
+- **Estado ilegível recomeçava tudo**, como nos Cofres. Agora a rodada para.
 
 Visto e **não** mudado: a Constância olha 90 dias, mas dos cofres mais velhos só os últimos 30 têm pontos finos; os
 outros 60 vêm de pontos espaçados, que escondem parte da oscilação e favorecem esses cofres. Mudar isso muda a regra.

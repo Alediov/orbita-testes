@@ -6,6 +6,9 @@ Carteiras de carteiras (`atualizar`, refeitas do zero a cada rodada, então nada
 - uma conta começa com US$ 1.000 e, toda semana (a cada 7 dias desde a 1ª troca), divide o dinheiro em partes iguais
   entre as carteiras da regra; entre as trocas, cada parte anda como a cópia daquela carteira. Carteira que entra no
   meio da semana espera a troca seguinte; a que sai do teste no meio da semana vira dinheiro parado até a troca;
+- carteira que saiu do teste e voltou (22/12/2026): a cópia nova começa de novo em US$ 1.000, então a série dela é
+  emendada no último valor da anterior (`emendar`; sem isso, a volta parecia uma queda). Os dias em que ela ficou fora
+  não têm ponto: neles ela não conta como ativa;
 - cada troca paga `CUSTO_LADO` (0,15%) de cada dólar que sai de uma carteira e de cada dólar que entra noutra (taxa de
   0,045% e a diferença de preço ao fechar e abrir as cópias; uma aproximação, porque a cópia de 3× pode ter mais de 1×
   de exposição).
@@ -63,15 +66,28 @@ def curto(e):
 
 
 # ---------------------------------------------------------------------------------------------- o banco
+def emendar(banco, serie, desde):
+    """Põe no `banco` {dia: valor} a `serie` da cópia que começou em `desde`. Se já havia pontos de uma cópia anterior da
+    mesma carteira, a nova (que começa em US$ 1.000) continua do último valor dela."""
+    dia0 = dia_de(desde) if desde else ""
+    base = banco.get(max((d for d in banco if d < dia0), default=None))
+    for d, v in serie or []:
+        banco[d] = round(v * base / CAPITAL, 2) if base else v
+
+
+def dentro_da_copia(dias, dia):
+    """Se `dia` não cai num buraco dos `dias` (em ordem) com ponto: a carteira esteve fora do teste e voltou depois."""
+    i = bisect.bisect_right(dias, dia)
+    return i in (0, len(dias)) or dias[i - 1] == dia
+
+
 def atualizar_banco(est, agora, selo_de):
     """A série 3× · 1 min de cada carteira seguida entra no banco; as que saíram ganham `ate`."""
     banco = est.setdefault("banco", {})
     for e, c in est["carteiras"].items():
         b = banco.setdefault(e, {"desde": c["desde"], "serie": {}, "selo": None, "ate": None})
         b["desde"] = min(b.get("desde") or c["desde"], c["desde"])
-        serie = ((c.get("resumo") or {}).get(PADRAO) or {}).get("serie") or []
-        for d, v in serie:
-            b["serie"][d] = v
+        emendar(b["serie"], ((c.get("resumo") or {}).get(PADRAO) or {}).get("serie"), c["desde"])
         b["selo"] = selo_de(c)
         b["ate"] = None
     for e, b in banco.items():
@@ -96,7 +112,7 @@ class _Serie:
         return self.v[i] if i >= 0 else CAPITAL
 
     def ativa(self, dia):
-        return dia >= self.ini and (self.fim is None or dia < self.fim)
+        return dia >= self.ini and (self.fim is None or dia < self.fim) and dentro_da_copia(self.d, dia)
 
 
 def _sel_top(series, dia):
@@ -140,7 +156,7 @@ def agregada(banco, hoje, regra):
             alvo = escolher(dia)
             novos = {e: total / len(alvo) for e in alvo} if alvo else {}
             atuais = {e: f["v0"] * (series[e].valor(dia) or f["base"]) / f["base"] for e, f in fatias.items()}
-            mexe = sum(abs(novos.get(e, 0.0) - atuais.get(e, 0.0)) for e in set(novos) | set(atuais))
+            mexe = sum(abs(novos.get(e, 0.0) - atuais.get(e, 0.0)) for e in sorted(set(novos) | set(atuais)))
             custo = max(0.0, mexe) * CUSTO_LADO
             custos += custo
             total -= custo

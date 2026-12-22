@@ -149,7 +149,8 @@ def sinais(fills, ops, entradas):
             janelas.setdefault((f["coin"], int(f["time"]) // HORA), set()).add(float(f["px"]))
         boas = [sorted(v) for v in janelas.values() if len(v) >= 4]
         if len(boas) >= 3:
-            grade = sum(1 for v in boas if (_cv([b - a for a, b in zip(v, v[1:])]) or 9) < 0.25) / len(boas)
+            espacos = [_cv([b - a for a, b in zip(v, v[1:])]) for v in boas]  # 0 = todos iguais, a grade perfeita
+            grade = sum(1 for x in espacos if x is not None and x < 0.25) / len(boas)
             s = 1.0 if grade >= 0.5 else 0.5 if grade >= 0.25 else 0.0
             out.append({"id": "grade", "s": s, "peso": 1.0, "valor": round(grade, 3),
                         "frase": "Ordens limite em grade, com o mesmo espaço entre os preços" if s > 0 else "Sem ordens em grade"})

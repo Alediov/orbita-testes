@@ -1,5 +1,5 @@
 # A conferência da reescrita em Rust com o mercado de verdade (docs/plano-rust.md): cada variante faz uma rodada do
-# Python numa CÓPIA dos dados do ramo `papel`, gravando tudo o que ele recebeu, e o Rust repete a mesma rodada sem rede.
+# Python numa CÓPIA dos dados dos ramos `papel` e `mercado`, gravando tudo o que ele recebeu, e o Rust repete a mesma rodada sem rede.
 # Os dois resultados são comparados campo a campo. Depois, o cliente da corretora em Rust faz os mesmos pedidos que o do
 # Python e uma rodada inteira. Só lê: não grava ramo nenhum e não tem segredo. Roda no Actions
 # porque é daqui que se alcança a API da corretora. Sai quando todas as formas estiverem em Rust.
@@ -9,7 +9,7 @@ on:
     - cron: "41 4,16 * * *"
   push:
     branches: ["claude/rust-**"]
-    paths: ["rust/**", "tools/papel/**", ".github/workflows/rust.yml"]
+    paths: ["rust/**", "tools/papel/**", "tools/mercado/**", ".github/workflows/rust.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -62,5 +62,46 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: fitas-${{ matrix.variante }}
+          path: ${{ runner.temp }}/fitas
+          retention-days: 7
+  copy-trading:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        variante: [normal, semana, zero]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            rust/target
+          key: rust-${{ hashFiles('rust/Cargo.lock') }}
+      - name: Compilar
+        run: rustup update stable --no-self-update && cargo build --release --locked --manifest-path rust/Cargo.toml
+      - name: Cópia dos dados do ramo mercado
+        run: |
+          mkdir -p "$RUNNER_TEMP/dados"
+          git fetch -q --depth=1 origin mercado
+          git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/dados"
+          cp -r "$RUNNER_TEMP/dados" "$RUNNER_TEMP/dados-rust"
+      - name: Rodada do Python (gravada)
+        run: python3 tools/mercado/gravar_reais.py "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fitas" ${{ matrix.variante }}
+      - name: A mesma rodada no Rust
+        run: rust/target/release/conferir $(find "$RUNNER_TEMP/fitas" -name '*.json.gz' | sort) | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: A volta (o Python continua do estado do Rust)
+        run: python3 tools/papel/conferir_volta.py rust/target/release/forma $(find "$RUNNER_TEMP/fitas" -name '*.json.gz' | sort) | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Uma rodada inteira no Rust, com a rede dele
+        if: matrix.variante == 'normal'
+        run: |
+          python3 -I tools/mercado/mercado.py --dados "$RUNNER_TEMP/dados-rust" --prazo 14 --rust rust/target/release/forma
+          jq -e '(.rodada.erros | length) == 0 and (.carteiras | length) > 0' "$RUNNER_TEMP/dados-rust/resumo.json"
+      - name: Guardar as fitas que deram diferença
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fitas-copy-trading-${{ matrix.variante }}
           path: ${{ runner.temp }}/fitas
           retention-days: 7

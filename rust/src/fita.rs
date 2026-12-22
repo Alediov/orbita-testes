@@ -1,7 +1,7 @@
 //! A fita de uma rodada do Python (tools/papel/fita.py): as respostas da rede e as leituras do relógio, na ordem em que
 //! ele as recebeu, e o que ele devolveu. Repetir a rodada por ela não usa rede.
 
-use crate::fonte::{Erro, Fonte, Relogio, Resposta};
+use crate::fonte::{EXECUCOES_MAX, Erro, Fonte, Relogio, Resposta};
 use crate::formas::Pedido;
 use flate2::read::GzDecoder;
 use serde::Deserialize;
@@ -120,7 +120,9 @@ impl Fonte for Toca {
         self.pedir("cofre", json!([endereco]))
     }
     fn execucoes_entre(&mut self, conta: &str, ini: i64, fim: i64, maximo: usize) -> Resposta<Vec<Value>> {
-        self.pedir_lista("execucoes_entre", json!([conta, ini, fim, maximo]))
+        // o `maximo` padrão do hl.py não aparece na fita
+        let args = if maximo == EXECUCOES_MAX { json!([conta, ini, fim]) } else { json!([conta, ini, fim, maximo]) };
+        self.pedir_lista("execucoes_entre", args)
     }
     fn velas(&mut self, moeda: &str, intervalo: &str, ini: i64, fim: i64) -> Resposta<Vec<Value>> {
         self.pedir_lista("velas", json!([moeda, intervalo, ini, fim]))
@@ -136,6 +138,21 @@ impl Fonte for Toca {
     }
     fn funding_previsto(&mut self) -> Resposta<Value> {
         self.pedir("funding_previsto", json!([]))
+    }
+    fn ranking(&mut self) -> Resposta<Vec<Value>> {
+        self.pedir_lista("ranking", json!([]))
+    }
+    fn meta(&mut self) -> Resposta<Value> {
+        self.pedir("meta", json!([]))
+    }
+    fn papel(&mut self, conta: &str) -> Resposta<Option<String>> {
+        Ok(self.pedir("papel", json!([conta]))?.as_str().map(Into::into))
+    }
+    fn estado(&mut self, conta: &str) -> Resposta<Value> {
+        self.pedir("estado", json!([conta]))
+    }
+    fn portfolio(&mut self, conta: &str) -> Resposta<Value> {
+        self.pedir("portfolio", json!([conta]))
     }
     fn aave(&mut self, consulta: &str) -> Resposta<Value> {
         self.pedir("aave", json!([consulta]))

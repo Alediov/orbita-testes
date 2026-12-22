@@ -17,6 +17,7 @@ pub mod genetica;
 pub mod hl;
 pub mod liga;
 pub mod linhagem;
+pub mod mercado;
 pub mod num;
 pub mod robos;
 pub mod sim;

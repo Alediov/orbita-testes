@@ -226,8 +226,7 @@ def atualizar_banco(ct, agora):
         banco = ct["banco"].setdefault(k, {})
         for e, c in ct["carteiras"].items():
             b = banco.setdefault(e, {"desde": c["desde"], "serie": {}, "selo": None, "ate": None})
-            for d, v in ((c.get("resumo") or {}).get(k) or {}).get("serie") or []:
-                b["serie"][d] = v
+            AG.emendar(b["serie"], ((c.get("resumo") or {}).get(k) or {}).get("serie"), c["desde"])
             b["ate"] = None
             b["selo"] = K.selo(c.get("medidas")) or b.get("selo")  # o palpite de agora (a Evolução filtra por ele)
         for e, b in banco.items():

@@ -25,6 +25,8 @@ import fita  # noqa: E402
 import hl  # noqa: E402
 
 COMUNS = ("v", "forma", "nome", "agora", "rodada", "exemplo")
+# o que o mercado.py põe no estado do copy trading fora da rodada
+DE_FORA = {"mercado": ("rodadas", "cdi")}
 
 
 class Toca:
@@ -104,10 +106,11 @@ def main():
     for caminho in caminhos:
         f = abrir(caminho)
         antes = ultima.get(f["forma"])
-        if antes and antes[1]["estadoDepois"] == f["estado"]:   # é a rodada seguinte
+        de_fora = {k: f["estado"][k] for k in DE_FORA.get(f["forma"], ()) if f["estado"]}
+        if antes and {**antes[1]["estadoDepois"], **de_fora} == f["estado"]:   # é a rodada seguinte
             r = subprocess.run([programa, "fita", antes[0]], stdout=subprocess.PIPE, check=True)
             try:
-                saida = rodar(f, json.loads(r.stdout)["estado"])
+                saida = rodar(f, {**json.loads(r.stdout)["estado"], **de_fora})
                 erros = f["saida"]["rodada"]["erros"]
                 esperada = {**{k: v for k, v in f["saida"].items() if k not in COMUNS}, "erros": erros}
                 problema = diferenca(sem_metricas(esperada), sem_metricas({"erros": [], **saida}))

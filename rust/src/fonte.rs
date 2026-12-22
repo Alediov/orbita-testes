@@ -2,6 +2,9 @@
 
 use serde_json::Value;
 
+/// Quantas execuções uma busca traz, se quem pede não diz outro limite (a API guarda as 10.000 mais recentes).
+pub const EXECUCOES_MAX: usize = 10_000;
+
 /// Um pedido que falhou, com o texto que vai para o log e para os `erros` da rodada.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Erro(pub String);
@@ -32,6 +35,16 @@ pub trait Fonte {
     fn spot_meta_e_contextos(&mut self) -> Resposta<Value>;
     /// `predictedFundings`: [[moeda, [[corretora, {fundingRate, fundingIntervalHours}]…]]…]
     fn funding_previsto(&mut self) -> Resposta<Value>;
+    /// O ranking público (o arquivo do site): uma linha por carteira.
+    fn ranking(&mut self) -> Resposta<Vec<Value>>;
+    /// `meta`: {universe: [{name, maxLeverage, isDelisted}…]}
+    fn meta(&mut self) -> Resposta<Value>;
+    /// O papel de uma conta (`userRole`): "user", "vault", "agent"…
+    fn papel(&mut self, conta: &str) -> Resposta<Option<String>>;
+    /// `clearinghouseState`: as posições e a margem de uma conta
+    fn estado(&mut self, conta: &str) -> Resposta<Value>;
+    /// `portfolio`: [[janela, {accountValueHistory, pnlHistory, vlm}]…]
+    fn portfolio(&mut self, conta: &str) -> Resposta<Value>;
     /// O `data` de uma consulta à API GraphQL do Aave.
     fn aave(&mut self, consulta: &str) -> Resposta<Value>;
 }

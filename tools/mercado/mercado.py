@@ -15,7 +15,11 @@ Uma rodada:
    com o tempo que sobrar, o teste no passado fora da amostra (passado.py, em várias rodadas);
 4. as referências: comprar e segurar bitcoin (velas diárias) e o CDI (série 12 do Banco Central; sem ela, a taxa fixa).
 
+A rodada em si é `rodar(ctx)`, no mesmo formato das outras formas (tools/papel/papel.py), para a conferência e a troca
+pelo Rust (docs/plano-rust.md); `rodada` cuida dos arquivos, do CDI e do log.
+
 Uso: python3 tools/mercado/mercado.py --dados <pasta do ramo> [--escolher] [--exemplos] [--agora <ms>]
+     [--fita <pasta>] [--rust rust/target/release/forma]
 """
 from __future__ import annotations
 
@@ -28,6 +32,7 @@ import sys
 import time
 import traceback
 import urllib.request
+from types import SimpleNamespace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -69,7 +74,9 @@ ANALISAR = 80      # candidatas novas analisadas por escolha (as melhores do pr�
 FICA_SEMANAS = 4
 JANELA_HIST = 30   # dias do teste no histórico
 CDI_ANO = 0.149
+NOME = "Copy trading"
 VERSAO = 1
+PASSADO_MIN = 7.0  # minutos por rodada para o teste no passado fora da amostra
 HIST_VERSAO = 3  # o teste no período da escolha com as versões de 09/11/2026 (parar ao cair 20/25/30%)
 CONTROLE_ATRASO = "3x5"  # o único com 5 min de atraso, para ver se o atraso pesa
 PERFIS_POR_RODADA = 3  # perfis (com o imitador) refeitos por rodada; cada carteira no máximo 1× por dia
@@ -179,6 +186,7 @@ class Precos:
     def __init__(self, cli, log, agora):
         self.cli, self.log, self.agora = cli, log, agora
         self.velas, self.funding, self.erros = {}, {}, []
+        self.sem = set()  # as moedas que não deu para buscar
 
     def garantir(self, moeda, ini, fim, intervalo=None, financiamento=True):
         iv = intervalo or hl.intervalo_para(ini, fim, self.agora)
@@ -191,6 +199,7 @@ class Precos:
             self.funding[moeda] = sorted(set(self.funding.get(moeda, [])) | {(int(x["time"]), float(x["fundingRate"])) for x in f})
         except hl.Erro as e:
             self.erros.append(f"{moeda}: {e}")
+            self.sem.add(moeda)
             self.log(f"  sem preços de {moeda}: {e}")
 
     def mercado(self, max_lev):
@@ -236,18 +245,39 @@ def estado_novo():
 
 
 def carregar(pasta):
-    try:
-        with open(os.path.join(pasta, "estado.json")) as f:
-            e = json.load(f)
-        return {**estado_novo(), **e} if e.get("v") == VERSAO else estado_novo()
-    except (OSError, ValueError):
+    """O estado da rodada anterior (novo se ainda não existe). Um arquivo que existe mas não abre PARA a rodada: seguir
+    vazio recomeçaria todas as cópias do zero e apagaria o histórico."""
+    caminho = os.path.join(pasta, "estado.json")
+    if not os.path.exists(caminho):
         return estado_novo()
+    with open(caminho) as f:
+        e = json.load(f)
+    if not isinstance(e, dict) or not e:
+        raise ValueError(f"{caminho}: estado vazio ou inválido")
+    return {**estado_novo(), **e} if e.get("v") == VERSAO else estado_novo()
+
+
+def gravar_json(caminho, dados):
+    """Num arquivo ao lado e depois no lugar: uma rodada interrompida não deixa o arquivo pela metade."""
+    with open(caminho + ".tmp", "w") as f:
+        json.dump(dados, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(caminho + ".tmp", caminho)
 
 
 # ---------------------------------------------------------------------------------------------- ao vivo
+def adiar(novas, carteiras, sem, agora):
+    """Tira de `novas` as carteiras que têm operação ou posição numa moeda sem preço (`sem`): o cursor delas não anda e a
+    rodada seguinte refaz o trecho. Sem isso a operação se perdia. Depois de 1 dia parada, segue assim mesmo."""
+    fora = [e for e, ops in novas.items() if agora - carteiras[e]["cursor"] < DIA and sem & (
+        {op["moeda"] for op in ops} | {m for x in carteiras[e]["contas"].values() for m in x.get("pos") or {}})]
+    for e in fora:
+        del novas[e]
+    return len(fora)
+
+
 def ao_vivo(cli, est, fim_ops, ate, agora, log, prazo):
     """Execuções novas de cada carteira (até `fim_ops`) e as contas levadas até `ate`."""
-    novas, precisa, cache_hist = {}, {}, None
+    novas, precisa = {}, {}
     for e, c in est["carteiras"].items():
         if time.monotonic() > prazo:
             log("  tempo da rodada esgotado nas execuções")
@@ -256,9 +286,8 @@ def ao_vivo(cli, est, fim_ops, ate, agora, log, prazo):
             continue
         falta_hist = c.get("histVersao") != HIST_VERSAO and any(k not in (c.get("historico") or {}) for k in combos() if not k.endswith("m"))
         if len(c["contas"]) < len(combos()) or (falta_hist and time.monotonic() < prazo - 4 * 60):
-            if cache_hist is None:
-                cache_hist = Precos(cli, log, agora)
-            garantir_contas(cli, c, log, cache_hist, est["maxLev"], prazo - 4 * 60)
+            # preços próprios: a janela é a de antes do começo da cópia DESTA carteira
+            garantir_contas(cli, c, log, Precos(cli, log, agora), est["maxLev"], prazo - 4 * 60)
         try:
             fills = cli.execucoes_entre(e, c["cursor"] + 1, fim_ops)
         except hl.Erro as er:
@@ -291,10 +320,15 @@ def ao_vivo(cli, est, fim_ops, ate, agora, log, prazo):
     for m, ts in precisa_ct.items():
         precisa.setdefault(m, set()).update(ts)
     pr = Precos(cli, log, agora)
-    for m, ts in sorted(precisa.items()):
+    lista = sorted(precisa.items())
+    for k, (m, ts) in enumerate(lista):
         if time.monotonic() > prazo:
+            pr.sem.update(x for x, _ in lista[k:])
             break
         pr.garantir(m, min(ts) - 2 * MIN, ate)
+    if pr.sem:
+        n = adiar(novas, est["carteiras"], pr.sem, agora) + adiar(novas_ct, CT.estado(est)["carteiras"], pr.sem, agora)
+        log(f"  sem preços de {', '.join(sorted(pr.sem))}: {n} carteiras ficam para a próxima rodada")
     merc = pr.mercado(est["maxLev"])
     n = 0
     for e, ops in novas.items():
@@ -549,50 +583,47 @@ def escolher(cli, est, agora, inicio_vivo, log, prazo):
 
 
 # ---------------------------------------------------------------------------------------------- referências
-def referencias(cli, est, agora, log, cdi_ano, buscar_cdi=True):
-    ini = (est["inicio"] or agora) - (JANELA_HIST + 5) * DIA
+def ler_cdi(cdi, inicio, agora, log, cdi_ano):
+    """A série 12 do Banco Central entra no `cdi` guardado {dia: taxa}. Devolve a fonte: "bcb" ou "fixa"."""
+    de, ate = (dt.date.fromisoformat(dia_de(t)).strftime("%d/%m/%Y") for t in ((inicio or agora) - (JANELA_HIST + 5) * DIA, agora))
+    url = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial={de}&dataFinal={ate}"
+    for tentativa in range(3):  # o BC às vezes responde 304 sem corpo ou cai por segundos
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "orbita-testes/1", "Cache-Control": "no-cache",
+                                                       "Pragma": "no-cache"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                for x in json.loads(r.read().decode()):
+                    d, m, y = x["data"].split("/")
+                    cdi[f"{y}-{m}-{d}"] = float(x["valor"]) / 100
+            return "bcb"
+        except Exception as e:  # noqa: BLE001
+            erro = e
+            time.sleep(2 * (tentativa + 1))
+    log(f"  CDI do Banco Central: {erro}; ficam os dias já guardados e, depois deles, "
+        f"{cdi_ano_da_serie(cdi, cdi_ano) * 100:.2f}% ao ano")
+    return "fixa"
+
+
+def ler_btc(cli, est, agora, log):
     try:
-        for c in cli.velas("BTC", "1d", ini, agora):
+        for c in cli.velas("BTC", "1d", (est["inicio"] or agora) - (JANELA_HIST + 5) * DIA, agora):
             est["btc"][dia_de(int(c["T"]))] = float(c["c"])
     except hl.Erro as e:
         log(f"  bitcoin: {e}")
-    fonte = "fixa"
-    if buscar_cdi:
-        a = dt.datetime.fromtimestamp(ini / 1000).strftime("%d/%m/%Y")
-        b = dt.datetime.fromtimestamp(agora / 1000).strftime("%d/%m/%Y")
-        url = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial={a}&dataFinal={b}"
-        erro = None
-        for tentativa in range(3):  # o BC às vezes responde 304 sem corpo ou cai por segundos
-            try:
-                req = urllib.request.Request(url, headers={"User-Agent": "orbita-testes/1", "Cache-Control": "no-cache",
-                                                           "Pragma": "no-cache"})
-                with urllib.request.urlopen(req, timeout=20) as r:
-                    for x in json.loads(r.read().decode()):
-                        d, m, y = x["data"].split("/")
-                        est["cdi"][f"{y}-{m}-{d}"] = float(x["valor"]) / 100
-                fonte, erro = "bcb", None
-                break
-            except Exception as e:  # noqa: BLE001
-                erro = e
-                time.sleep(2 * (tentativa + 1))
-        if erro is not None:
-            log(f"  CDI do Banco Central: {erro}; ficam os dias já guardados e, depois deles, "
-                f"{cdi_ano_da_serie(est['cdi'], cdi_ano) * 100:.2f}% ao ano")
-    return fonte
 
 
-def indice_cdi(est, de, ate, cdi_ano):
+def indice_cdi(cdi, de, ate, cdi_ano):
     """Índice diário do CDI (1 no 1º dia): a série do BC quando há; nos dias úteis sem ela, a taxa fixa."""
     out, v = [], 1.0
     d = dt.date.fromisoformat(de)
     fim = dt.date.fromisoformat(ate)
     diaria = (1 + cdi_ano) ** (1 / 252) - 1
-    ultimo_bc = max(est["cdi"]) if est["cdi"] else ""
+    ultimo_bc = max(cdi) if cdi else ""
     while d <= fim:
         k = d.isoformat()
         out.append([k, round(v, 6)])
-        if k in est["cdi"]:
-            v *= 1 + est["cdi"][k]
+        if k in cdi:
+            v *= 1 + cdi[k]
         elif d.weekday() < 5 and k > ultimo_bc:
             v *= 1 + diaria
         d += dt.timedelta(days=1)
@@ -612,14 +643,15 @@ def selo_de(c):
     return PF.selo(c["perfil"]["robo"]["nota"]) if c.get("perfil") else K.selo(c.get("medidas"))
 
 
-def montar_resumo(est, agora, fonte_cdi, cdi_ano, exemplo=False, rodada=None, evolucao=None):
-    taxa_cdi = cdi_ano_da_serie(est["cdi"], cdi_ano)
+def montar_resumo(est, agora, cdi, evolucao=None):
+    """O resumo.json sem os campos que a `rodada` põe (a versão, a hora, a fonte do CDI e os números da rodada)."""
+    taxa_cdi = cdi_ano_da_serie(cdi, CDI_ANO)
 
     def metricas_de(conta):
         if not metricas or not conta or not conta.get("serie"):
             return None
         try:
-            return metricas(conta, est["cdi"], taxa_cdi)
+            return metricas(conta, cdi, taxa_cdi)
         except (TypeError, ValueError, ZeroDivisionError, OverflowError):
             return None
     cart = []
@@ -627,8 +659,7 @@ def montar_resumo(est, agora, fonte_cdi, cdi_ano, exemplo=False, rodada=None, ev
         l, md = c.get("ranking") or {}, c.get("medidas") or {}
         res = c.get("resumo") or {k: Conta.de_json(x).resumo(None, c["desde"]) for k, x in c["contas"].items()}
         if metricas:
-            taxa = cdi_ano_da_serie(est["cdi"], cdi_ano)
-            res = {k: ({**x, "metricas": metricas({**x, "inicio": c["desde"]}, est["cdi"], taxa)}
+            res = {k: ({**x, "metricas": metricas({**x, "inicio": c["desde"]}, cdi, taxa_cdi)}
                        if isinstance(x, dict) and x.get("serie") else x) for k, x in res.items()}
         cart.append({
             "endereco": e, "curto": curto(e), "desde": c["desde"], "situacao": "seguindo", "motivos": c.get("motivos") or [],
@@ -644,7 +675,7 @@ def montar_resumo(est, agora, fonte_cdi, cdi_ano, exemplo=False, rodada=None, ev
     cart.sort(key=chave, reverse=True)
     de = dia_de((est["inicio"] or agora) - (JANELA_HIST + 2) * DIA)
     return {
-        "v": VERSAO, "exemplo": exemplo, "geradoEm": iso(agora), "agora": agora, "inicio": est["inicio"],
+        "inicio": est["inicio"],
         "proximaEscolha": (est["ultimaEscolha"] or agora) + 7 * DIA,
         "config": {"capital": CAPITAL, "alavancagens": list(ALAVANCAGENS), "atrasos": list(ATRASOS_MIN),
                    "combos": combos(), "controleAtraso": CONTROLE_ATRASO,
@@ -655,10 +686,10 @@ def montar_resumo(est, agora, fonte_cdi, cdi_ano, exemplo=False, rodada=None, ev
                    "padrao": PADRAO, "taxa": 0.00045, "deslize": {"BTC": 0.0005, "ETH": 0.0005, "outras": 0.001},
                    "criterios": K.CRITERIOS, "frequencia": "a cada 2 h", "janelaHistorico": JANELA_HIST},
         "referencias": {"btc": sorted([d, round(v, 2)] for d, v in est["btc"].items() if d >= de),
-                        "cdi": indice_cdi(est, de, dia_de(agora), cdi_ano), "cdiAno": cdi_ano, "cdiFonte": fonte_cdi},
+                        "cdi": indice_cdi(cdi, de, dia_de(agora), taxa_cdi), "cdiAno": taxa_cdi},
         "ranking": [c["endereco"] for c in cart],
         "carteiras": cart, "encerradas": [{**x, "curto": curto(x["endereco"])} for x in est["encerradas"][-20:]],
-        "quarentena": quarentena(est), "funil": est.get("funil"), "rodada": rodada,
+        "quarentena": quarentena(est), "funil": est.get("funil"),
         "agregadas": AG.resumo_agregadas(est, agora, metricas_de),
         "passado": PS.resumo(est, metricas_de),
         "contrario": CT.resumo(est, agora, metricas_de),
@@ -668,76 +699,86 @@ def montar_resumo(est, agora, fonte_cdi, cdi_ano, exemplo=False, rodada=None, ev
 
 
 # ---------------------------------------------------------------------------------------------- rodada
-def rodada(cli, pasta, agora=None, forcar_escolha=False, exemplo=False, prazo_min=13.0, cdi_ano=CDI_ANO,
-           buscar_cdi=True, log=None, passado_min=7.0):
-    log = log or Log()
-    t0 = time.monotonic()
-    prazo = t0 + prazo_min * 60
-    agora = int(agora or time.time() * 1000)
+def rodar(ctx):
+    """Uma rodada: devolve o resumo.json (sem os campos da `rodada`) com `erros`, `operacoes` e `escolha`."""
+    cli, est, agora, log = ctx.cli, ctx.est, ctx.agora, ctx.log
+    prazo = time.monotonic() + ctx.restante()
     ate = agora - 3 * MIN                 # velas de 1 min já fechadas
     fim_ops = ate - max(ATRASOS_MIN) * MIN  # operação + o maior atraso cabe na janela
-    est = carregar(pasta)
-    log(f"rodada {iso(agora)} · {len(est['carteiras'])} carteiras seguidas")
     tirou = enxugar(est)
     if tirou:
         log(f"  contas que saíram (10×, 5 min fora do controle): {tirou}")
     erros = []
-    if not est["maxLev"] or forcar_escolha or not est["ultimaEscolha"] or agora - est["ultimaEscolha"] >= 7 * DIA:
+
+    def tentar(o_que, f):
+        """Uma parte que falha vira um erro da rodada; as outras seguem."""
         try:
-            est["maxLev"] = max_lev_da_meta(cli.meta()) or est["maxLev"]
-        except hl.Erro as e:
-            erros.append(f"meta: {e}")
+            return f()
+        except Exception as e:  # noqa: BLE001
+            erros.append(f"{o_que}: {e}")
+            if not isinstance(e, hl.Erro):
+                log(traceback.format_exc())
+
+    vencida = not est["ultimaEscolha"] or agora - est["ultimaEscolha"] >= 7 * DIA
+    if not est["maxLev"] or vencida:
+        est["maxLev"] = tentar("meta", lambda: max_lev_da_meta(cli.meta())) or est["maxLev"]
     n, er = ao_vivo(cli, est, fim_ops, ate, agora, log, prazo)
     erros += er
     log(f"  ao vivo: {n} operações novas copiadas")
-    precisa = (forcar_escolha or not est["ultimaEscolha"] or agora - est["ultimaEscolha"] >= 7 * DIA
-               or (len(est["carteiras"]) < MINIMO and agora - (est["tentouEscolha"] or 0) >= DIA))
+    precisa = vencida or (len(est["carteiras"]) < MINIMO and agora - (est["tentouEscolha"] or 0) >= DIA)
     if precisa:
-        try:
-            escolher(cli, est, agora, fim_ops, log, prazo)
-        except Exception as e:  # noqa: BLE001
-            erros.append(f"escolha: {e}")
-            log(traceback.format_exc())
+        tentar("escolha", lambda: escolher(cli, est, agora, fim_ops, log, prazo))
     if CT.precisa_escolher(est, agora) and time.monotonic() < prazo - 4 * 60:
-        try:
-            CT.escolher(cli, est, agora, fim_ops, log, prazo - 3 * 60, eq_do_portfolio)
-        except Exception as e:  # noqa: BLE001
-            erros.append(f"ao contrário: {e}")
-            log(traceback.format_exc())
+        tentar("ao contrário", lambda: CT.escolher(cli, est, agora, fim_ops, log, prazo - 3 * 60, eq_do_portfolio))
     if time.monotonic() < prazo - 3 * 60:
-        try:
-            atualizar_perfis(cli, est, agora, log, prazo - 3 * 60)
-        except Exception as e:  # noqa: BLE001
-            erros.append(f"perfis: {e}")
-            log(traceback.format_exc())
-    try:
-        AG.atualizar(est, agora, selo_de)
-    except Exception as e:  # noqa: BLE001
-        erros.append(f"agregadas: {e}")
-        log(traceback.format_exc())
-    evolucao = None
-    try:  # depois das agregadas: usa o banco delas (o começo, a saída e o selo de cada carteira)
-        evolucao = EV.rodar(est, agora, combos(), PADRAO, nome_do_jeito, exemplo, log)
-    except Exception as e:  # noqa: BLE001
-        erros.append(f"evolução: {e}")
-        log(traceback.format_exc())
+        tentar("perfis", lambda: atualizar_perfis(cli, est, agora, log, prazo - 3 * 60))
+    tentar("agregadas", lambda: AG.atualizar(est, agora, selo_de))
+    # depois das agregadas: usa o banco delas (o começo, a saída e o selo de cada carteira)
+    evolucao = tentar("evolução", lambda: EV.rodar(est, agora, combos(), PADRAO, nome_do_jeito, ctx.exemplo, log))
     if time.monotonic() < prazo - 3 * 60:
-        try:
-            PS.avancar(cli, est, agora, log, min(prazo - 3 * 60, time.monotonic() + passado_min * 60), sys.modules[__name__])
-        except Exception as e:  # noqa: BLE001
-            erros.append(f"passado: {e}")
-            log(traceback.format_exc())
-    fonte = referencias(cli, est, agora, log, cdi_ano, buscar_cdi)
-    info = {"em": agora, "pedidos": cli.pedidos, "peso": cli.peso, "segundos": round(time.monotonic() - t0, 1),
-            "operacoes": n, "escolha": bool(precisa), "erros": erros[:10]}
+        ate_quando = min(prazo - 3 * 60, time.monotonic() + PASSADO_MIN * 60)
+        tentar("passado", lambda: PS.avancar(cli, est, agora, log, ate_quando, sys.modules[__name__]))
+    ler_btc(cli, est, agora, log)
+    return {**montar_resumo(est, agora, ctx.ref["cdi"], evolucao), "erros": erros, "operacoes": n, "escolha": bool(precisa)}
+
+
+def rodada(cli, pasta, agora=None, forcar_escolha=False, exemplo=False, prazo_min=13.0, buscar_cdi=True, log=None,
+           fita=None, rust=None):
+    """`rodar` com o estado, o CDI e os arquivos em volta. `fita`: a pasta em que grava o que recebeu e devolveu;
+    `rust`: o comando que roda no lugar do `rodar` (como no papel.py)."""
+    log = log or Log()
+    relogio = time.monotonic
+    t0 = relogio()
+    agora = int(agora or time.time() * 1000)
+    est = carregar(pasta)
+    log(f"rodada {iso(agora)} · {len(est['carteiras'])} carteiras seguidas")
+    fonte = ler_cdi(est["cdi"], est["inicio"], agora, log, CDI_ANO) if buscar_cdi else "fixa"
+    if forcar_escolha:
+        est["ultimaEscolha"] = None
+    ctx = SimpleNamespace(cli=cli, agora=agora, est=est, antigo=None, log=log, exemplo=exemplo, ref={"cdi": est["cdi"]},
+                          restante=lambda: prazo_min * 60 - (relogio() - t0))
+    este = sys.modules[__name__]
+    if rust:
+        import papel
+        resumo, est = papel.rodar_no_rust(rust, "mercado", este, ctx), ctx.est
+    elif fita:
+        import fita as FITA
+        with FITA.Gravador(fita, "mercado", este, ctx) as g:
+            resumo = rodar(ctx)
+        g.guardar({**resumo, "rodada": {"erros": resumo["erros"]}})
+    else:
+        resumo = rodar(ctx)
+    erros = resumo.pop("erros")
+    info = {"em": agora, "pedidos": cli.pedidos, "peso": cli.peso, "segundos": round(relogio() - t0, 1),
+            "operacoes": resumo.pop("operacoes"), "escolha": resumo.pop("escolha"), "erros": erros[:10]}
     est["rodadas"] = (est["rodadas"] + [info])[-60:]
-    resumo = montar_resumo(est, agora, fonte, cdi_ano, exemplo, info, evolucao)
+    resumo.update({"v": VERSAO, "exemplo": exemplo, "geradoEm": iso(agora), "agora": agora, "rodada": info})
+    resumo["referencias"]["cdiFonte"] = fonte
     os.makedirs(pasta, exist_ok=True)
-    with open(os.path.join(pasta, "estado.json"), "w") as f:
-        json.dump(est, f, separators=(",", ":"))
     publicar.emagrecer_resumo(resumo)        # sem o teste no passado enquanto o app guarda isto no localStorage
-    with open(os.path.join(pasta, "resumo.json"), "w") as f:
-        json.dump(resumo, f, ensure_ascii=False, separators=(",", ":"))
+    gravar_json(os.path.join(pasta, "estado.json"), est)
+    gravar_json(os.path.join(pasta, "resumo.json"), resumo)
+    log(f"  fim: {cli.pedidos} pedidos, peso {cli.peso}, {info['segundos']} s, {len(erros)} erros")
     antigo = []
     try:
         with open(os.path.join(pasta, "log.txt")) as f:
@@ -746,7 +787,6 @@ def rodada(cli, pasta, agora=None, forcar_escolha=False, exemplo=False, prazo_mi
         pass
     with open(os.path.join(pasta, "log.txt"), "w") as f:
         f.write("\n".join(antigo + log.linhas) + "\n")
-    log(f"  fim: {cli.pedidos} pedidos, peso {cli.peso}, {info['segundos']} s, {len(erros)} erros")
     return resumo, est
 
 
@@ -757,7 +797,8 @@ def main():
     ap.add_argument("--exemplos", action="store_true", help="usa o mercado de mentira (falso.py), sem rede")
     ap.add_argument("--agora", type=int, help="instante da rodada em ms (testes)")
     ap.add_argument("--prazo", type=float, default=13.0, help="minutos no máximo")
-    ap.add_argument("--cdi", type=float, default=CDI_ANO * 100, help="CDI ao ano (%%) quando a série do BC falhar")
+    ap.add_argument("--fita", help="pasta em que a rodada grava a fita (conferência do Rust)")
+    ap.add_argument("--rust", help="o programa `forma`: a rodada anda nele")
     a = ap.parse_args()
     if a.exemplos:
         import falso
@@ -765,7 +806,8 @@ def main():
         a.agora = cli.agora
     else:
         cli = hl.Cliente()
-    resumo, _ = rodada(cli, a.dados, a.agora, a.escolher, a.exemplos, a.prazo, a.cdi / 100, buscar_cdi=not a.exemplos)
+    resumo, _ = rodada(cli, a.dados, a.agora, a.escolher, a.exemplos, a.prazo, buscar_cdi=not a.exemplos, fita=a.fita,
+                       rust=a.rust and [a.rust, "rodar"])
     n = len(resumo["carteiras"])
     ac = sum(1 for c in resumo["carteiras"] if (c["aoVivo"].get(PADRAO) or {}).get("retorno", 0) > 0)
     print(f"::notice title=Testes de mercado::{n} carteiras seguidas; {ac} positivas ao vivo (3× e 1 min); "
