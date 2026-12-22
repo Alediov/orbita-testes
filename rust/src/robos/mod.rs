@@ -3,6 +3,7 @@
 
 mod conta;
 mod dca;
+pub mod evolucao;
 mod grade;
 mod horas;
 mod indicadores;

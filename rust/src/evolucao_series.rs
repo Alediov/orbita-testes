@@ -4,11 +4,12 @@
 //! A forma entrega a `Definicao` da espécie e os `Dados` (que refazem a conta de uma versão do zero).
 
 use crate::conta::{CAPITAL, Resumo};
-use crate::genetica::{Especie, Genes, NOMES, Origem, SOBRENOMES, chave, por_periodo, romano};
-use crate::num::{arred, crescente, decrescente, desvio_pop, maior, media, mediana, primeiro_maior, repr};
+use crate::genetica::{Especie, Genes, Origem, chave, por_periodo};
+use crate::liga::{Campea, Nota, Notas, ProvaDoLab, cortar, n, pior_queda};
+use crate::linhagem::{Linhagem, Nascida};
+use crate::num::{arred, crescente, decrescente, desvio_pop, media, mediana, primeiro_maior, repr};
 use crate::sorte::Sorte;
 use crate::tempo::{Dia, dia_num, iso, ordinal, segunda_da_semana, semana_num};
-use indexmap::IndexMap;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 use std::collections::{HashMap, HashSet};
@@ -19,7 +20,6 @@ const HIST_SAIDA: usize = 150;
 const SERIE_SAIDA: usize = 120;
 const COM_SERIE: usize = 6;
 const MAX_SEMANAS: usize = 52;
-const ARVORE_NIVEIS: usize = 4;
 const MAX_EVENTOS: usize = 40;
 const MAX_COROADAS: usize = 12;
 
@@ -136,24 +136,14 @@ pub trait Dados {
 #[serde(default)]
 pub struct Estado {
     pub v: i64,
-    contador: i64,
-    arvore: IndexMap<String, No>,
+    #[serde(flatten)]
+    linhagem: Linhagem,
     lab: Option<Laboratorio>,
     liga: Option<Liga>,
     eventos: Vec<crate::conta::Evento>,
     semente: u64,
     #[serde(rename = "labEspera", skip_serializing_if = "Option::is_none")]
     lab_espera: Option<Value>,
-}
-
-/// Um antepassado (ou uma versão viva) na árvore.
-#[derive(Clone, Debug, Serialize, Deserialize)]
-struct No {
-    n: String,
-    s: Vec<String>,
-    t: String,
-    p: Vec<String>,
-    g: Option<i64>,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -199,23 +189,6 @@ struct Liga {
     controle: Versao,
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
-struct Campea {
-    id: String,
-    nome: String,
-    desde: i64,
-    genes: Genes,
-    semana: i64,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    ate: Option<i64>,
-}
-
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
-struct ProvaDoLab {
-    nota: f64,
-    val: f64,
-}
-
 /// Uma versão, no laboratório ou na liga.
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(default)]
@@ -248,8 +221,7 @@ struct Versao {
     dia0: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     semana: Option<i64>,
-    /// semana → (nota, retorno, queda)
-    notas: IndexMap<String, (f64, f64, f64)>,
+    notas: Notas,
     #[serde(skip_serializing_if = "Option::is_none")]
     lab: Option<ProvaDoLab>,
 }
@@ -259,40 +231,17 @@ impl Versao {
         n(self.prova.nota)
     }
 
-    /// As notas em ordem de semana.
-    fn notas_em_ordem(&self) -> Vec<(i64, (f64, f64, f64))> {
-        let mut v: Vec<_> = self.notas.iter().filter_map(|(w, x)| Some((w.parse().ok()?, *x))).collect();
-        v.sort_by_key(|x| x.0);
-        v
-    }
-
     /// A média das últimas `quantas` notas da semana.
     fn media(&self, quantas: usize) -> Option<f64> {
-        let ns: Vec<f64> = self.notas_em_ordem().iter().map(|x| x.1.0).collect();
-        let ult = &ns[ns.len().saturating_sub(quantas)..];
-        (!ult.is_empty()).then(|| arred(media(ult), 5))
+        self.notas.media(quantas)
     }
 
     fn nota_da_semana(&self, w: i64) -> Option<f64> {
-        self.notas.get(&w.to_string()).map(|x| x.0)
+        self.notas.da_semana(w)
     }
-}
-
-/// Sem nota = a pior de todas.
-fn n(x: Option<f64>) -> f64 {
-    x.unwrap_or(f64::NEG_INFINITY)
 }
 
 // ---------------------------------------------------------------------------------------------- notas
-fn pior_queda(vals: &[f64]) -> f64 {
-    let (mut pico, mut q) = (vals[0], 0.0);
-    for &v in vals {
-        pico = maior(pico, v);
-        q = maior(q, if pico > 0.0 { 1.0 - v / pico } else { 0.0 });
-    }
-    q
-}
-
 /// Retorno ao mês − ½ pior queda de um trecho da série.
 fn nota_janela(vals: &[f64], dias: usize) -> Option<f64> {
     if vals.len() < 2 || vals[0] <= 0.0 || dias == 0 {
@@ -321,7 +270,7 @@ fn nota_lab(c: &ContaRefeita) -> Option<NotaLab> {
 }
 
 /// (nota, retorno, queda) da semana `w` pelos pontos diários.
-fn nota_semana(serie: &[(Dia, f64)], w: i64, min_dias: usize) -> Option<(f64, f64, f64)> {
+fn nota_semana(serie: &[(Dia, f64)], w: i64, min_dias: usize) -> Option<Nota> {
     let antes = serie.iter().rev().find(|x| semana_num(x.0) < w).map_or(CAPITAL, |x| x.1);
     let mut vals = vec![antes];
     vals.extend(serie.iter().filter(|x| semana_num(x.0) == w).map(|x| x.1));
@@ -332,11 +281,6 @@ fn nota_semana(serie: &[(Dia, f64)], w: i64, min_dias: usize) -> Option<(f64, f6
     Some((arred(r - 0.5 * q, 5), arred(r, 5), arred(q, 4)))
 }
 
-fn cortar<T>(v: &mut Vec<T>, max: usize) {
-    let sobra = v.len().saturating_sub(max);
-    v.drain(..sobra);
-}
-
 // ---------------------------------------------------------------------------------------------- o motor
 pub struct Evolucao<'a> {
     df: &'a Definicao<'a>,
@@ -345,9 +289,6 @@ pub struct Evolucao<'a> {
     hoje: Dia,
     e: Estado,
     sorte: Sorte,
-    nomes: HashSet<String>,
-    prenomes: Vec<&'static str>,
-    sobrenomes: Vec<&'static str>,
 }
 
 impl<'a> Evolucao<'a> {
@@ -360,14 +301,12 @@ impl<'a> Evolucao<'a> {
         let hoje = dia_num(agora);
         let data: u64 = iso(hoje).replace('-', "").parse().unwrap_or(0);
         let sorte = Sorte::nova(e.semente * 1000 + semana_num(hoje).unsigned_abs() * 31 + data);
-        let nomes = e.arvore.values().map(|a| a.n.clone()).collect();
         // os genes podem ter mudado de domínio desde a última rodada
         let lab = e.lab.iter_mut().flat_map(|l| &mut l.pop);
         for v in lab.chain(e.liga.iter_mut().flat_map(|l| l.pop.iter_mut().chain([&mut l.controle]))) {
             v.genes = df.especie.reparar(&v.genes);
         }
-        let (prenomes, sobrenomes) = (NOMES.split(' ').collect(), SOBRENOMES.split(' ').collect());
-        Evolucao { df, p, agora, hoje, e, sorte, nomes, prenomes, sobrenomes }
+        Evolucao { df, p, agora, hoje, e, sorte }
     }
 
     pub fn estado(self) -> Estado {
@@ -386,31 +325,6 @@ impl<'a> Evolucao<'a> {
     }
 
     // ------------------------------------------------------------------ nascer
-    /// A filha leva o último sobrenome da mãe e o do pai; a mutante, os de quem veio; as outras fundam uma família.
-    fn batizar(&mut self, tipo: &str, pais: &[String]) -> (String, Vec<String>) {
-        let sob_de = |k: usize| pais.get(k).and_then(|i| self.e.arvore.get(i)).map_or(&[][..], |a| &a.s);
-        let sob: Vec<String> = match (tipo, sob_de(0), sob_de(1)) {
-            ("filha", [.., pai], [.., mae]) if pai != mae => vec![mae.clone(), pai.clone()],
-            ("filha", [.., pai], [.., _]) => vec![pai.clone()],
-            ("mutante", s @ [_, ..], _) => s.to_vec(),
-            _ => {
-                let usados: HashSet<&str> = self.e.arvore.values().flat_map(|a| &a.s).map(String::as_str).collect();
-                let livres: Vec<&str> = self.sobrenomes.iter().copied().filter(|s| !usados.contains(s)).collect();
-                vec![(*self.sorte.escolher(if livres.is_empty() { &self.sobrenomes } else { &livres })).to_string()]
-            }
-        };
-        let familia = sob.join(" ");
-        let mut nome = String::new();
-        for _ in 0..12 {
-            nome = format!("{} {familia}", self.sorte.escolher(&self.prenomes));
-            if !self.nomes.contains(&nome) {
-                return (nome, sob);
-            }
-        }
-        let livre = (2..).map(|k| format!("{nome} {}", romano(k))).find(|x| !self.nomes.contains(x));
-        (livre.unwrap_or(nome), sob)
-    }
-
     fn nascer(
         &mut self,
         genes: Genes,
@@ -420,24 +334,21 @@ impl<'a> Evolucao<'a> {
         g: Option<i64>,
         de: Option<&str>,
     ) -> Versao {
-        self.e.contador += 1;
-        let (nome, sob) = self.batizar(tipo, &pais);
+        let Nascida { id, nome, sobrenomes } =
+            self.e.linhagem.nascer(&mut self.sorte, &self.df.especie.prefixo, tipo, &pais, g);
         let base = if tipo == "semente" { "base" } else { "novo" };
-        let v = Versao {
-            id: format!("{}{}", self.df.especie.prefixo, self.e.contador),
-            nome: nome.clone(),
-            sob: sob.clone(),
+        Versao {
+            id,
+            nome,
+            sob: sobrenomes,
             origem: origem.unwrap_or_else(|| genes.keys().map(|k| (k.clone(), base.into())).collect()),
             genes,
             tipo: tipo.into(),
-            pais: pais.clone(),
+            pais,
             g,
             de: de.map(Into::into),
             ..Default::default()
-        };
-        self.e.arvore.insert(v.id.clone(), No { n: nome.clone(), s: sob, t: tipo.into(), p: pais, g });
-        self.nomes.insert(nome);
-        v
+        }
     }
 
     /// Uma versão sorteada que ainda não existe na população.
@@ -621,7 +532,7 @@ impl<'a> Evolucao<'a> {
     // ------------------------------------------------------------------ liga
     /// Uma versão entra na liga: começa hoje, com US$ 1.000.
     fn entrar(&self, v: Versao, fonte: &str, semana: i64) -> Versao {
-        let lab = v.prova.nota.zip(v.prova.val).map(|(nota, val)| ProvaDoLab { nota, val });
+        let lab = v.prova.nota.zip(v.prova.val).map(|(nota, val)| ProvaDoLab { nota: Some(nota), val: Some(val) });
         Versao {
             prova: NotaLab::default(),
             sem_nota: None,
@@ -630,7 +541,7 @@ impl<'a> Evolucao<'a> {
             desde: Some(self.agora),
             dia0: Some(iso(self.hoje)),
             semana: Some(semana),
-            notas: IndexMap::new(),
+            notas: Notas::default(),
             lab,
             ..v
         }
@@ -686,32 +597,13 @@ impl<'a> Evolucao<'a> {
         d.simular(&v.genes, v.dia0.as_deref().map_or(self.hoje, ordinal), self.hoje)
     }
 
-    /// 1 = venceu o controle em todas as semanas; −1 = perdeu em todas; 0 = nem uma coisa nem outra; None = falta nota.
-    fn venceu(v: &Versao, controle: &Versao, semanas: &[i64]) -> Option<i8> {
-        let pares: Vec<(f64, f64)> =
-            semanas.iter().map(|w| v.nota_da_semana(*w).zip(controle.nota_da_semana(*w))).collect::<Option<_>>()?;
-        if pares.is_empty() {
-            None
-        } else if pares.iter().all(|(a, b)| a > b) {
-            Some(1)
-        } else if pares.iter().all(|(a, b)| a < b) {
-            Some(-1)
-        } else {
-            Some(0)
-        }
-    }
-
     /// A semana `liga.semana` acabou: as notas, a coroa, quem sai e quem entra.
     fn fechar_semana(&mut self, d: &dyn Dados, liga: &mut Liga) {
         let w = liga.semana;
         for i in liga.pop.iter_mut().chain([&mut liga.controle]) {
             if let Some(nota) = nota_semana(&self.conta(d, i).serie, w, self.p.min_dias_semana) {
-                i.notas.insert(w.to_string(), nota);
-                let velhas = i.notas_em_ordem();
-                i.notas = velhas[velhas.len().saturating_sub(MAX_SEMANAS)..]
-                    .iter()
-                    .map(|(w, x)| (w.to_string(), *x))
-                    .collect();
+                i.notas.por(w, nota);
+                i.notas.cortar(MAX_SEMANAS);
             }
         }
         let nc = liga.controle.nota_da_semana(w);
@@ -752,7 +644,7 @@ impl<'a> Evolucao<'a> {
         let ultimas: Vec<i64> = (0..quantas as i64).map(|k| w - k).collect();
         if let Some(c) = &liga.campea {
             let atual = liga.pop.iter().find(|i| i.id == c.id);
-            if atual.is_none_or(|a| Self::venceu(a, &liga.controle, &ultimas) == Some(-1)) {
+            if atual.is_none_or(|a| a.notas.venceu(&liga.controle.notas, &ultimas) == Some(-1)) {
                 let nome = atual.map_or("A campeã".to_string(), |a| a.nome.clone());
                 liga.coroadas.push(Campea { ate: Some(self.agora), ..c.clone() });
                 cortar(&mut liga.coroadas, MAX_COROADAS);
@@ -761,7 +653,7 @@ impl<'a> Evolucao<'a> {
             }
         }
         if liga.campea.is_none() {
-            let venceram = liga.pop.iter().filter(|i| Self::venceu(i, &liga.controle, &ultimas) == Some(1));
+            let venceram = liga.pop.iter().filter(|i| i.notas.venceu(&liga.controle.notas, &ultimas) == Some(1));
             if let Some(c) = primeiro_maior(venceram, |i| n(i.media(self.p.semanas_nota))) {
                 let (nome, genes) = (c.nome.clone(), c.genes.clone());
                 liga.campea = Some(Campea {
@@ -845,13 +737,7 @@ impl<'a> Evolucao<'a> {
             manter.extend(l.pop.iter().map(|i| i.id.clone()));
             manter.extend(l.coroadas.iter().chain(&l.campea).map(|c| c.id.clone()));
         }
-        let mut borda = manter.clone();
-        for _ in 0..ARVORE_NIVEIS {
-            let pais = borda.iter().filter_map(|i| self.e.arvore.get(i)).flat_map(|a| a.p.clone());
-            borda = pais.filter(|p| !manter.contains(p)).collect();
-            manter.extend(borda.iter().cloned());
-        }
-        self.e.arvore.retain(|k, _| manter.contains(k));
+        self.e.linhagem.podar(manter);
     }
 
     // ------------------------------------------------------------------ saída
@@ -918,8 +804,7 @@ impl<'a> Evolucao<'a> {
         });
         let viva = |i: &Versao, c: &ContaRefeita, com_serie: bool| {
             let mut x = self.versao_json(i);
-            let notas: Vec<Value> = i.notas_em_ordem().iter().map(|(w, (a, b, c))| json!([w, a, b, c])).collect();
-            x.insert("notas".into(), notas.into());
+            x.insert("notas".into(), i.notas.json());
             x.insert("media".into(), json!(i.media(sn)));
             let mut ao_vivo = json!({"retorno": c.retorno, "piorQueda": c.pior_queda, "ops": c.ops, "nLiq": 0, "morta": false, "inicio": i.desde});
             for (k, v) in &c.extras {
@@ -947,11 +832,7 @@ impl<'a> Evolucao<'a> {
             let mut x = json!(c);
             x["descricao"] = json!((self.df.descrever)(&c.genes));
             if let Some(atual) = liga.pop.iter().find(|i| i.id == c.id) {
-                x["vsControle"] = atual
-                    .notas_em_ordem()
-                    .iter()
-                    .map(|(w, v)| json!([w, v.0, liga.controle.nota_da_semana(*w)]))
-                    .collect();
+                x["vsControle"] = atual.notas.contra(&liga.controle.notas);
             }
             x
         });
@@ -975,7 +856,7 @@ impl<'a> Evolucao<'a> {
         if let Some(liga) = &self.e.liga {
             out["liga"] = self.liga_json(liga, d, metricas);
         }
-        out["arvore"] = json!(self.e.arvore);
+        out["arvore"] = self.e.linhagem.arvore();
         out
     }
 

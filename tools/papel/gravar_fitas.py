@@ -128,7 +128,7 @@ def gravar(pasta, nome, forma):
                          log=log, fita=os.path.join(pasta, nome, f"{k:03}"))
         with open(os.path.join(dados, f"{forma}.json")) as f:
             d = json.load(f)
-        print(f"{forma} {nome}: {len(tempos)} rodadas; {len(d['itens'])} itens e {len(d['eventos'])} eventos no fim")
+        print(f"{forma} {nome}: {len(tempos)} rodadas; {len(d.get('itens') or [])} itens e {len(d['eventos'])} eventos no fim")
     finally:
         shutil.rmtree(dados, ignore_errors=True)
 

@@ -109,6 +109,11 @@ def teste_controles_e_sementes():
     assert E.descrever(ESP["grade"], g) == "±10%, 20 degraus, perpétuo 3×, sai com −15%", E.descrever(ESP["grade"], g)
 
 
+def teste_chave_pelo_valor():
+    a, b = {"alav": 3, "saida": True, "moeda": "BTC"}, {"alav": 3.0, "saida": True, "moeda": "BTC"}
+    assert E.chave(a) == E.chave(b) == "alav=3.0|moeda=BTC|saida=True"
+
+
 def teste_cruzar_e_mutar():
     rng = random.Random(2)
     iguais = 0

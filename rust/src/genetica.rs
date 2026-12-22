@@ -1,7 +1,7 @@
 //! A genética das versões que evoluem (tools/papel/genetica.py). Uma espécie é uma lista de genes; uma versão é um valor
 //! para cada gene. Pura: sem rede e sem as formas.
 //!
-//! As regras próprias das espécies dos Robôs e das Pools (média lenta, faixa cheia) entram nos blocos delas.
+//! A regra própria da espécie das Pools (a faixa cheia) entra no bloco delas.
 
 use crate::num::{limitar, pot};
 use crate::sorte::Sorte;
@@ -13,7 +13,8 @@ pub type Genes = IndexMap<String, Value>;
 /// gene → de onde veio ("pai", "mae", "mut", "base", "novo")
 pub type Origem = IndexMap<String, String>;
 
-const MUT_FILHA: f64 = 0.15;
+/// A chance de um gene mudar numa filha.
+pub const MUT_FILHA: f64 = 0.15;
 
 #[derive(Clone, Debug, Deserialize)]
 #[serde(tag = "tipo", rename_all = "lowercase")]
@@ -126,7 +127,37 @@ impl Especie {
                 out.insert(g.k.clone(), g.neutro.clone());
             }
         }
+        match self.id.as_str() {
+            "tendencia" => self.afastar_a_lenta(&mut out),
+            "indicadores" if out["regra"] == "mmalvo" => self.medias_com_alvo(&mut out),
+            _ => {}
+        }
         out
+    }
+
+    fn gene(&self, k: &str) -> &Gene {
+        self.genes.iter().find(|g| g.k == k).unwrap_or_else(|| unreachable!("a espécie {} tem o gene {k}", self.id))
+    }
+
+    /// A média lenta sobe até o 1º valor da grade com pelo menos o dobro da rápida.
+    fn afastar_a_lenta(&self, genes: &mut Genes) {
+        let Tipo::Int { min, max, passo } = self.gene("lenta").tipo else { return };
+        let dobro = 2.0 * genes["rapida"].as_f64().unwrap_or(0.0);
+        if genes["lenta"].as_f64() < Some(dobro) {
+            let x = min + ((dobro - min) / passo).ceil() * passo;
+            genes.insert("lenta".into(), Value::from(crate::num::menor(max, x) as i64));
+        }
+    }
+
+    /// A média lenta fica pelo menos 4 h acima da rápida, e a média com alvo sempre tem stop.
+    fn medias_com_alvo(&self, genes: &mut Genes) {
+        let minimo = genes["rapida"].as_f64().unwrap_or(0.0) + 4.0;
+        if genes["lenta"].as_f64() < Some(minimo) {
+            genes.insert("lenta".into(), self.gene("lenta").encaixar(minimo));
+        }
+        if genes["stop"].as_f64() == Some(0.0) {
+            genes.insert("stop".into(), Value::from(0.01));
+        }
     }
 
     /// Os genes neutros com as `mudancas` por cima.
@@ -191,9 +222,12 @@ impl Especie {
     }
 }
 
-/// O texto que identifica uma versão pelos genes.
+/// O texto que identifica uma versão pelos genes (3 e 3.0 são o mesmo valor).
 pub fn chave(genes: &Genes) -> String {
-    let texto = |v: &Value| v.as_str().map_or_else(|| v.to_string(), Into::into);
+    let texto = |v: &Value| match v {
+        Value::String(s) => s.clone(),
+        _ => v.as_f64().map_or_else(|| v.to_string(), |x| x.to_string()),
+    };
     let mut ks: Vec<_> = genes.iter().map(|(k, v)| format!("{k}={}", texto(v))).collect();
     ks.sort();
     ks.join("|")

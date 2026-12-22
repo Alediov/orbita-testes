@@ -1080,7 +1080,7 @@ def rodar(ctx):
                     rodando.remove(sp)
         for sp in especies:
             lab = sp.e.get("lab") or {}
-            log(f"  evolucao: {sp.esp['id']} geração {lab.get('g')} ({lab.get('hoje')} hoje)")
+            log(f"  evolucao: {sp.esp['id']} geração {lab.get('g', 0)} ({lab.get('hoje', 0)} hoje)")
     elif precisa:
         log("  evolucao: sem velas de 1 h; o laboratório fica para a próxima rodada")
 

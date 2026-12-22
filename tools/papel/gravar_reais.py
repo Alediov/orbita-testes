@@ -17,7 +17,9 @@ import papel  # noqa: E402  (põe tools/mercado no caminho)
 import hl  # noqa: E402
 
 DIA = 86_400_000
-FORMAS = papel.EM_RUST
+# a Evolução tem as rodadas dela: o laboratório usa todo o tempo que sobrar (6 min do prazo ficam para a liga)
+EVOLUCAO = ["evolucao"]
+FORMAS = [f for f in papel.EM_RUST if f not in EVOLUCAO]
 # no mínimo 2, para conferir a volta (conferir_volta.py); o teste fora da amostra dos Cofres termina em ~4
 RODADAS = {"normal": 2, "semana": 4, "zero": 4}
 
@@ -39,17 +41,28 @@ def preparar(dados, variante):
             x["histEm"] = 0
         for f in ("funding", "robos"):
             (est["formas"][f].get("hist") or {})["em"] = 0
+        for e in est["formas"]["evolucao"]["esp"].values():
+            if e.get("liga"):
+                e["liga"]["semana"] -= 1
+                for i in e["liga"]["pop"] + [e["liga"]["controle"]]:
+                    i["marco"]["em"] -= 7 * DIA
         papel.gravar_json(arq, est)
+
+
+def rodada(dados, formas, prazo, fita):
+    ind = papel.rodada(hl.Cliente(), dados, formas=formas, prazo_min=prazo, fita=fita)
+    ruins = [f for f in formas if not (ind["formas"].get(f) or {}).get("ok")]
+    if ruins:
+        sys.exit(f"a rodada falhou em {ruins}")
 
 
 def main():
     dados, fitas, variante = sys.argv[1:4]
     preparar(dados, variante)
+    for k in range(2):
+        rodada(dados, EVOLUCAO, 9.0, os.path.join(fitas, f"{variante}-evolucao-{k}"))
     for k in range(RODADAS[variante]):
-        ind = papel.rodada(hl.Cliente(), dados, formas=FORMAS, prazo_min=18.0, fita=os.path.join(fitas, f"{variante}-{k}"))
-        ruins = [f for f in FORMAS if not (ind["formas"].get(f) or {}).get("ok")]
-        if ruins:
-            sys.exit(f"a rodada falhou em {ruins}")
+        rodada(dados, FORMAS, 18.0, os.path.join(fitas, f"{variante}-{k}"))
         if k and papel.ler_estado(os.path.join(dados, "estado.json"))["formas"]["cofres"]["passado"]["fase"] == "pronto":
             break
 

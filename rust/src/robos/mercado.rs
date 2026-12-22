@@ -148,9 +148,18 @@ pub fn alavancagens(
 }
 
 /// A alavancagem máxima conhecida de uma moeda.
-#[allow(dead_code)] // a Evolução dos Robôs, que vem no próximo passo, usa
 pub fn alavancagem_conhecida(moeda: &str) -> i64 {
     MOEDAS.iter().find(|x| x.0 == moeda).map_or(10, |x| x.3)
+}
+
+/// O nome de uma das moedas dos Robôs; o bitcoin, se for outra.
+pub fn moeda_conhecida(moeda: &str) -> &'static str {
+    MOEDAS.iter().find(|x| x.0 == moeda).map_or(MOEDAS[0].0, |x| x.0)
+}
+
+/// Cada mercado em que os Robôs operam: as moedas, no à vista e no perpétuo.
+pub fn todos() -> impl Iterator<Item = (Mercado, &'static str)> {
+    MOEDAS.iter().flat_map(|x| [(Mercado::Vista, x.0), (Mercado::Perpetuo, x.0)])
 }
 
 /// O nome da moeda na corretora neste mercado.

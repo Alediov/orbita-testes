@@ -64,6 +64,19 @@ def sem_metricas(x):
     return [sem_metricas(v) for v in x] if isinstance(x, list) else x
 
 
+def diferenca(a, b, onde="saida"):
+    """Onde está a 1ª diferença entre a saída esperada (`a`) e a que veio (`b`), ou None."""
+    if a == b:
+        return None
+    if isinstance(a, dict) and isinstance(b, dict):
+        pares = [(f"{onde}.{k}", a.get(k, "(não tem)"), b.get(k, "(não tem)")) for k in {**a, **b}]
+    elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        pares = [(f"{onde}[{i}]", x, y) for i, (x, y) in enumerate(zip(a, b))]
+    else:
+        return f"{onde}: esperava {str(a)[:200]}, veio {str(b)[:200]}"
+    return next(d for d in (diferenca(x, y, o) for o, x, y in pares) if d)
+
+
 def rodar(f, estado):
     """A rodada da fita no Python, a partir de `estado`. Devolve a saída."""
     mod, toca = importlib.import_module(f["forma"]), Toca(f)
@@ -97,7 +110,7 @@ def main():
                 saida = rodar(f, json.loads(r.stdout)["estado"])
                 erros = f["saida"]["rodada"]["erros"]
                 esperada = {**{k: v for k, v in f["saida"].items() if k not in COMUNS}, "erros": erros}
-                problema = None if sem_metricas(esperada) == sem_metricas({"erros": [], **saida}) else "saída diferente"
+                problema = diferenca(sem_metricas(esperada), sem_metricas({"erros": [], **saida}))
             except Exception as e:  # noqa: BLE001
                 problema = f"{type(e).__name__}: {e}"
             iguais, ruins = iguais + (not problema), ruins + bool(problema)
