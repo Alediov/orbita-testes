@@ -4,11 +4,11 @@
 //! As variantes de uma conta (`Conta::variante`): "s" saídas de segurança, "l" ordem limite, "m" só as moedas boas,
 //! "a2"/"a3" amplificada, "f" entrada fixa, "p20"/"p25"/"p30" parar de copiar quem afunda; vazia, a cópia proporcional.
 
-use crate::fonte::{inteiro, numero, texto};
+use crate::fonte::{inteiro, numero, presente, texto};
 use crate::num::{arred, crescente, limitar, maior, menor, ou};
 use crate::tempo::{DIA, FUSO, HORA, dia_de};
 use indexmap::IndexMap;
-use serde::{Deserialize, Deserializer, Serialize};
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::BTreeMap;
 
@@ -416,11 +416,6 @@ pub struct ResumoCopia {
     pub parou: Option<Option<Parada>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub limite: Option<f64>,
-}
-
-/// Um campo que existe, mesmo null.
-fn presente<'de, D: Deserializer<'de>, T: Deserialize<'de>>(d: D) -> Result<Option<Option<T>>, D::Error> {
-    Option::deserialize(d).map(Some)
 }
 
 /// Uma posição aberta, como o app lê.

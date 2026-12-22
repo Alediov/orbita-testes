@@ -23,10 +23,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import papel  # noqa: E402  (põe tools/mercado no caminho)
 import fita  # noqa: E402
 import hl  # noqa: E402
+import rede  # noqa: E402
 
 COMUNS = ("v", "forma", "nome", "agora", "rodada", "exemplo")
 # o que o mercado.py põe no estado do copy trading fora da rodada
 DE_FORA = {"mercado": ("rodadas", "cdi")}
+
+
+class Falha(hl.Erro, rede.Erro):
+    """A fita não diz de qual cliente veio o erro: vale para quem espera um ou outro."""
 
 
 class Toca:
@@ -49,7 +54,7 @@ class Toca:
                 raise RuntimeError(f"pedido fora da fita: {metodo}{args}")
             r = fila.popleft()
             if "erro" in r:
-                raise hl.Erro(r["erro"])
+                raise Falha(r["erro"])
             return r["ok"]
         return pedir
 

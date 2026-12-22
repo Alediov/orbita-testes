@@ -74,7 +74,7 @@ def teste_evento():
     b = FP.B0 + 9 * 1000
     log = cli._evento(b)
     t, bloco, _i, s, liq, vol = PL.ler_evento(log, FP.B0, 1_000_000)
-    assert bloco == b and t == 1_000_000 + 9 * 1000 * 2000 and liq == FP.LIQ and vol > 0
+    assert bloco == b and t == 1_000_000 + 9 * 1000 * PL.BLOCO_MS and liq == FP.LIQ and vol > 0
     assert perto(PL.preco_de(s), cli._px(b), 1e-6)
     assert PL.ler_evento({"data": "0x12", "blockNumber": "0x1"}, 0, 0) is None
     # amount1 negativo (o ether foi comprado): o volume é o valor absoluto
@@ -175,16 +175,16 @@ def teste_ler_trocas():
     cli.agora = cli._t_de(topo)
     ref = (topo, cli._t_de(topo))
     cli.max_eventos = 1000
-    ped = {"n": 40_000}
+    ped = {"n": 320_000}
     vistos, total = [], 0
     logs = []
     for b, trocas in PL.ler_trocas(cli.rpc, topo - PL.BLOCOS_DIA, topo, ref, ped, lambda: True, logs.append):
         vistos.append(b)
         total += len(trocas)
         assert all(trocas[i][1] <= trocas[i + 1][1] for i in range(len(trocas) - 1))
-    assert vistos[-1] == topo and ped["n"] < 40_000 and any("recusado" in x for x in logs)
-    # ~uma troca a cada 9 blocos × 0,9
-    assert 0.8 * PL.BLOCOS_DIA / 9 < total < 1.0 * PL.BLOCOS_DIA / 9
+    assert vistos[-1] == topo and ped["n"] < 320_000 and any("recusado" in x for x in logs)
+    # ~uma troca a cada 90 blocos × 0,9
+    assert 0.8 * PL.BLOCOS_DIA / 90 < total < 1.0 * PL.BLOCOS_DIA / 90
     # blocos antigos demais: Arquivo
     try:
         list(PL.ler_trocas(cli.rpc, topo - 40 * PL.BLOCOS_DIA, topo, ref, {"n": 1000}, lambda: True, logs.append))
@@ -454,6 +454,107 @@ def teste_gauge():
     assert g.curva.extra["aeroGanho"] > 0 and "aeroVendido" in g.curva.extra
 
 
+def teste_defeitos_de_22_12():
+    """Os defeitos achados ao reescrever em Rust (docs/plano-rust.md, bloco 5, Pools)."""
+    # uma versão que entra depois começa no dia dela, e não no das outras (o CDI contra ela saía do período errado)
+    c = PL.Conta(cfg("krystal10"), T0)
+    c.troca(T0 + 5 * DIA, None, sq(2500), 0)
+    assert c.curva.inicio == T0 + 5 * DIA
+    velha = c.para_json()
+    velha["curva"]["inicio"] = T0
+    assert PL.dia_de(PL.Conta(cfg("krystal10"), T0, velha).curva.inicio) == PL.dia_de(T0 + 5 * DIA)
+    # um pulo de blocos não conta como tempo dentro da faixa
+    c.troca(T0 + 25 * DIA, None, sq(2500), 0)
+    assert c.acc["total"] == c.acc["dentro"] == 0
+    # um pool com uma troca a cada 4 h: a mesma variação é metade da oscilação
+    v, s = PL.Volatilidade(0.03), 50.0
+    for h in range(24 * 60):
+        s *= math.sqrt(1.005 if h % 2 else 1 / 1.005)
+        v.ver(T0 + 4 * h * HORA, s)
+    assert 0.011 < v.dia() < 0.0135, v.dia()
+    # 24 h são 24 h: da hora em que elas começam, só a parte que entra
+    agora = T0 // HORA * HORA + HORA // 4
+    assert perto(PL.ultimas_24h({str(agora // HORA * HORA - k * HORA): 1.0 for k in range(48)}, agora), 24.75)
+    # a parte da taxa que vai ao gauge, quando o pool não respondeu
+    par = {"endereco": "0x1", "dex": "aero", "fee": 500, "espaco": 100, "gauge": "0x2"}
+    assert PL.Par(par).unstaked == PL.UNSTAKED_PADRAO and PL.Par({**par, "unstakedFee": 0}).unstaked == 0
+    assert PL.Par({**par, "gauge": None}).unstaked == 0
+    # uma queda da rede numa rodada não deixa as seguintes lendo de pouquinho em pouquinho
+    st = {"pedaco": {"n": 2500, "teto": 5000}}
+    cor = PL.Corrida(next(p for p in PL.POOLS if p["id"] == "weth_usdc"), st, PL.LEGADO, T0, 10 ** 7)
+    assert cor.pedaco == {"n": 2500}
+
+
+def teste_ritmo_dos_blocos():
+    """A Base passou de 2 s para 0,2 s por bloco em 05/11/2026 e o código não viu: a rodada confere o ritmo e para se ele
+    mudar; as contas com o relógio errado recomeçam, menos as arrojadas."""
+    cli = falso.ClientePapelFalso()
+    assert PL.referencia(cli.rpc)[0] == cli._bloco_de(cli.agora) - PL.CONFIRMACOES
+
+    def dez_vezes(metodo, params):
+        b = cli.rpc(metodo, params)
+        dias = 10 if params[0] != "latest" else 0
+        return {**b, "timestamp": hex(int(b["timestamp"], 16) - dias * 86400)}
+    try:
+        PL.referencia(dez_vezes)
+        assert False, "devia parar"
+    except PL.rede.Erro as e:
+        assert "ritmo dos blocos (2200 ms" in str(e), e
+    est = {"pools": {"brz": {"escolha": {"endereco": "0x1"}, "vivo": {}, "volume": {"1": 2}}}, "arrojadas": {"dia": "x"},
+           "evolucoes": {"faixa": {}}, "eventos": [{"versao": "r1"}, {"versao": "arrEscada"}], "vez": 3}
+    logs = []
+    PL.relogio_certo(est, logs.append)
+    PL.relogio_certo(est, logs.append)
+    assert len(logs) == 1 and est == {"pools": {"brz": {"escolha": {"endereco": "0x1"}}}, "arrojadas": {"dia": "x"},
+                                      "eventos": [{"versao": "arrEscada"}], "vez": 3, "blocoMs": PL.BLOCO_MS}
+
+
+def teste_ao_vivo_recusado():
+    """O RPC guarda menos do que a falta do ao vivo: pula de dia em dia, em vez de falhar para sempre."""
+    cli = falso.ClientePapelFalso()
+    ref = PL.referencia(cli.rpc)
+    spec, st = next(p for p in PL.POOLS if p["id"] == "weth_usdc"), {}
+    cor = PL.Corrida(spec, st, PL.LEGADO, cli.agora, ref[0])
+    cor.vivo.bloco = ref[0] - 3 * PL.BLOCOS_DIA
+
+    def rpc(metodo, params):
+        if int(params[0]["fromBlock"], 16) < ref[0] - PL.BLOCOS_DIA * 3 // 2:
+            raise PL.rede.Erro("RPC eth_getLogs: Archive requests require a personal token")
+        return cli.rpc(metodo, params)
+    logs, erros = [], []
+    PL.ao_vivo(cor, rpc, ref[0], ref, 0, None, lambda: True, logs.append, erros)
+    assert len(erros) == 2 and cor.vivo.bloco == ref[0] and cor.vivo.trocas > 3000
+
+
+def teste_arrojadas_presas():
+    """O pool que para sai no 7º dia, e um endereço com "404" num erro qualquer não vale por "sumiu"."""
+    import arrojadas as AR
+    pos = {"endereco": "0x4040", "cot": "USDC", "desde": "2026-12-01", "ultimo": "2026-12-01", "dias": 0, "pb0": 1.0,
+           "pq0": 1.0, "v0": 100.0, "valor": 100.0, "segurar": 100.0, "taxas": 0.0, "taxa": 0.01, "liquidez": 1e5}
+
+    class Gecko:
+        erro = None
+
+        def gecko(self, caminho):
+            if self.erro:
+                raise AR.rede.Erro(self.erro)
+            return {"data": {"attributes": {"ohlcv_list": []}}}
+    g = Gecko()
+    a = AR.Arrojadas({}, g, T0, lambda *_: None, [], None, lambda: True)
+    p = dict(pos)
+    a.andar(p, "2026-12-08")
+    assert p["dias"] == 7 and not p.get("sumiu")
+    for erro, sumiu in (("HTTP 429 em GeckoTerminal /networks/base/pools/0x4040/ohlcv", False),
+                        ("HTTP 404 em GeckoTerminal /networks/base/pools/0x4040/ohlcv", True)):
+        g.erro, p = erro, dict(pos)
+        a = AR.Arrojadas({}, g, T0, lambda *_: None, [], None, lambda: True)
+        try:
+            a.andar(p, "2026-12-08")
+        except AR.rede.Erro:
+            assert not sumiu
+        assert bool(p.get("sumiu")) == sumiu
+
+
 def teste_arrojadas():
     import arrojadas as AR
     # contas puras
@@ -691,6 +792,10 @@ if __name__ == "__main__":
     teste_ler_trocas()
     teste_marinho()
     teste_taxas_orcamento()
+    teste_defeitos_de_22_12()
+    teste_ritmo_dos_blocos()
+    teste_ao_vivo_recusado()
+    teste_arrojadas_presas()
     teste_arrojadas()
     teste_rodadas()
     teste_migracao()

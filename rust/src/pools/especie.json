@@ -1,0 +1,134 @@
+{
+ "id": "faixa",
+ "nome": "Faixa",
+ "icone": "📏",
+ "prefixo": "f",
+ "controle": "r3h",
+ "frase": "Põe as duas moedas num pool, numa faixa em volta do preço: a largura, quando remontar e quando pôr as taxas de volta evoluem.",
+ "genes": [
+  {
+   "k": "pool",
+   "nome": "Pool",
+   "tipo": "op",
+   "opcoes": [
+    "weth_usdc",
+    "cbbtc_usdc"
+   ],
+   "rotulos": {
+    "weth_usdc": "WETH/USDC",
+    "cbbtc_usdc": "cbBTC/USDC"
+   },
+   "neutro": "weth_usdc"
+  },
+  {
+   "k": "largura",
+   "nome": "Largura para cada lado",
+   "tipo": "op",
+   "opcoes": [
+    0.005,
+    0.01,
+    0.02,
+    0.03,
+    0.05,
+    0.08,
+    0.1,
+    0.15,
+    0
+   ],
+   "un": "%",
+   "rotulos": {
+    "0": "Cheia"
+   },
+   "neutro": 0.03
+  },
+  {
+   "k": "regra",
+   "nome": "Quando remonta",
+   "tipo": "op",
+   "opcoes": [
+    "sai",
+    "hora",
+    "dia",
+    "espera",
+    "sobra",
+    "krystal",
+    "nunca"
+   ],
+   "rotulos": {
+    "sai": "Ao sair",
+    "hora": "Depois de um tempo fora",
+    "dia": "Olha 1×/dia",
+    "espera": "Espera dias fora",
+    "sobra": "Com o que sobrou",
+    "krystal": "Krystal",
+    "nunca": "Nunca"
+   },
+   "neutro": "hora"
+  },
+  {
+   "k": "fora",
+   "nome": "Horas fora",
+   "tipo": "op",
+   "opcoes": [
+    1,
+    2,
+    4,
+    8,
+    24
+   ],
+   "un": "h",
+   "neutro": 1,
+   "so": {
+    "regra": [
+     "hora",
+     "krystal"
+    ]
+   }
+  },
+  {
+   "k": "espera",
+   "nome": "Dias fora antes de mexer",
+   "tipo": "op",
+   "opcoes": [
+    1,
+    2,
+    3,
+    5,
+    7
+   ],
+   "un": "d",
+   "neutro": 3,
+   "so": {
+    "regra": [
+     "espera",
+     "sobra"
+    ]
+   }
+  },
+  {
+   "k": "reinv",
+   "nome": "Põe as taxas de volta a cada",
+   "tipo": "op",
+   "opcoes": [
+    0,
+    1,
+    3,
+    7,
+    14
+   ],
+   "un": "d",
+   "rotulos": {
+    "0": "Não põe"
+   },
+   "neutro": 7,
+   "so": {
+    "regra": [
+     "dia",
+     "espera",
+     "sobra",
+     "krystal"
+    ]
+   }
+  }
+ ]
+}

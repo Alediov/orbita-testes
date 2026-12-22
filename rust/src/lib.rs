@@ -22,6 +22,7 @@ pub mod looping;
 pub mod mercado;
 pub mod num;
 pub mod opcoes;
+pub mod pools;
 pub mod robos;
 pub mod sim;
 pub mod sorte;

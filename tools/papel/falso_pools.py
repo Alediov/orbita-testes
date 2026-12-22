@@ -17,7 +17,7 @@ import pools as PL
 import rede
 
 B0 = 20_000_000          # o bloco no começo do mundo de mentira
-CADA = 9                 # WETH/USDC: em média uma troca a cada 9 blocos (18 s), ~4.800 por dia
+CADA = 90                # WETH/USDC: em média uma troca a cada 90 blocos (18 s), ~4.800 por dia
 LIQ = 3 * 10 ** 18       # liquidez ativa crua do WETH/USDC (mais ou menos a do pool de verdade)
 T = {k: v[0] for k, v in PL.TOKENS.items()}
 GAUGE_A, GAUGE_B, GAUGE_C = "0x" + "a1" * 20, "0x" + "a2" * 20, "0x" + "a3" * 20
@@ -26,15 +26,15 @@ AERO_PRECO = 0.95
 # endereço → (token0, token1, taxa, espaço, troca a cada N blocos, semente, ruído, gauge, liquidez crua, US$ guardados)
 POOLS = {
     PL.POOL: ("WETH", "USDC", 500, 10, CADA, 0, 1.0, None, LIQ, 30_000_000),
-    "0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef": ("USDC", "cbBTC", 500, 10, 31, 101, 0.8, None, 2 * 10 ** 9, 8_000_000),
-    "0xeC558e484cC9f2210714E345298fdc53B253c27D": ("USDC", "cbBTC", 3000, 60, 400, 102, 0.8, None, 10 ** 8, 900_000),
-    "0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1": ("WETH", "cbBTC", 500, 10, 37, 103, 0.5, None, 4 * 10 ** 14, 17_000_000),
-    "0xb2cc224c1c9feE385f8ad6a55b4d94E92359DC59": ("WETH", "USDC", 500, 100, 13, 104, 1.0, GAUGE_A, 3 * 10 ** 18, 3_000_000),
-    "0xdbc6998296caA1652A810dc8D3BaF4A8294330f1": ("WETH", "USDC", 100, 1, 60, 105, 1.0, GAUGE_B, 10 ** 17, 1_100_000),
-    "0xa41Bc0AFfbA7Fd420d186b84899d7ab2aC57fcD1": ("USDC", "USDT", 100, 1, 23, 106, 0.05, GAUGE_C, 5 * 10 ** 15, 450_000),
-    "0xC5e51044eB7318950B1aFb044FccFb25782C48c1": ("EURC", "USDC", 500, 50, 90, 107, 0.2, None, 10 ** 12, 150_000),
-    "0xd56da2b74bA826f19015E6B7Dd9Dae1903E85DA1": ("USDC", "USDT", 100, 1, 200, 108, 0.05, None, 10 ** 12, 80_000),
-    "0xd43DecD5Df4BdFfd5A4cF35ca1F9557E33B7246c": ("USDC", "BRZ", 500, 10, 1500, 109, 0.3, None, 10 ** 15, 500),
+    "0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef": ("USDC", "cbBTC", 500, 10, 310, 101, 0.8, None, 2 * 10 ** 9, 8_000_000),
+    "0xeC558e484cC9f2210714E345298fdc53B253c27D": ("USDC", "cbBTC", 3000, 60, 4000, 102, 0.8, None, 10 ** 8, 900_000),
+    "0x7AeA2E8A3843516afa07293a10Ac8E49906dabD1": ("WETH", "cbBTC", 500, 10, 370, 103, 0.5, None, 4 * 10 ** 14, 17_000_000),
+    "0xb2cc224c1c9feE385f8ad6a55b4d94E92359DC59": ("WETH", "USDC", 500, 100, 130, 104, 1.0, GAUGE_A, 3 * 10 ** 18, 3_000_000),
+    "0xdbc6998296caA1652A810dc8D3BaF4A8294330f1": ("WETH", "USDC", 100, 1, 600, 105, 1.0, GAUGE_B, 10 ** 17, 1_100_000),
+    "0xa41Bc0AFfbA7Fd420d186b84899d7ab2aC57fcD1": ("USDC", "USDT", 100, 1, 230, 106, 0.05, GAUGE_C, 5 * 10 ** 15, 450_000),
+    "0xC5e51044eB7318950B1aFb044FccFb25782C48c1": ("EURC", "USDC", 500, 50, 900, 107, 0.2, None, 10 ** 12, 150_000),
+    "0xd56da2b74bA826f19015E6B7Dd9Dae1903E85DA1": ("USDC", "USDT", 100, 1, 2000, 108, 0.05, None, 10 ** 12, 80_000),
+    "0xd43DecD5Df4BdFfd5A4cF35ca1F9557E33B7246c": ("USDC", "BRZ", 500, 10, 15000, 109, 0.3, None, 10 ** 15, 500),
 }
 FABRICA_UNI = {("cbBTC", "USDC", 500): "0xfBB6Eed8e7aa03B138556eeDaF5D271A5E1e43ef",
                ("cbBTC", "USDC", 3000): "0xeC558e484cC9f2210714E345298fdc53B253c27D",
@@ -87,11 +87,11 @@ class Falso:
         if sim == "cbBTC":
             return self.mundo.px("BTC", t)
         if sim == "USDT":
-            return 1.0 + 0.0003 * math.sin(b / 500.0)
+            return 1.0 + 0.0003 * math.sin(b / 5000.0)
         if sim == "EURC":
-            return 1.15 * (1 + 0.002 * math.sin(b / 4000.0))
+            return 1.15 * (1 + 0.002 * math.sin(b / 40_000.0))
         if sim == "BRZ":
-            return 0.185 * (1 + 0.003 * math.sin(b / 3000.0))
+            return 0.185 * (1 + 0.003 * math.sin(b / 30_000.0))
         if sim == "AERO":
             return AERO_PRECO
         return 1.0
@@ -105,8 +105,8 @@ class Falso:
         t0, t1, _f, _e, _c, sem, ruido, *_ = POOLS[end]
         p = self._usd(t0, b) / self._usd(t1, b)
         if end == PL.POOL:
-            return p * (1 + 0.0012 * math.sin(b / 37.0) + 0.0008 * (_h(b + 7) - 0.5))
-        return p * (1 + ruido * (0.0012 * math.sin((b + sem) / 37.0) + 0.0008 * (_h(b + 7 + sem) - 0.5)))
+            return p * (1 + 0.0012 * math.sin(b / 370.0) + 0.0008 * (_h(b + 7) - 0.5))
+        return p * (1 + ruido * (0.0012 * math.sin((b + sem) / 370.0) + 0.0008 * (_h(b + 7 + sem) - 0.5)))
 
     def _evento(self, b):
         return self._evento_pool(PL.POOL, b)
@@ -191,7 +191,8 @@ class Falso:
             raise rede.Erro(f"RPC {metodo}: falha de teste")
         topo = self._bloco_de(self.agora)
         if metodo == "eth_getBlockByNumber":
-            return {"number": hex(topo), "timestamp": hex(self._t_de(topo) // 1000)}
+            b = topo if params[0] == "latest" else int(params[0], 16)
+            return {"number": hex(b), "timestamp": hex(self._t_de(b) // 1000)}
         if metodo == "eth_blockNumber":
             return hex(topo)
         if metodo == "eth_gasPrice":

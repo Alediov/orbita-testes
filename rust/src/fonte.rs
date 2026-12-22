@@ -1,5 +1,6 @@
 //! De onde vêm os dados de uma rodada: a rede (ou a fita) e o relógio.
 
+use serde::{Deserialize, Deserializer};
 use serde_json::Value;
 
 /// Quantas execuções uma busca traz, se quem pede não diz outro limite (a API guarda as 10.000 mais recentes).
@@ -55,6 +56,8 @@ pub trait Fonte {
     fn deribit(&mut self, metodo: &str, params: Value) -> Resposta<Value>;
     /// O `result` de um pedido ao nó público da rede Base.
     fn rpc(&mut self, metodo: &str, params: Value) -> Resposta<Value>;
+    /// Um caminho da API pública do GeckoTerminal, ex.: "/networks/base/pools/0x…".
+    fn gecko(&mut self, caminho: &str) -> Resposta<Value>;
 }
 
 pub trait Relogio {
@@ -86,6 +89,11 @@ pub fn texto(x: &Value) -> Option<&str> {
 
 pub fn lista(x: &Value) -> &[Value] {
     x.as_array().map_or(&[], Vec::as_slice)
+}
+
+/// Um campo que existe, mesmo null.
+pub fn presente<'de, D: Deserializer<'de>, T: Deserialize<'de>>(d: D) -> Result<Option<Option<T>>, D::Error> {
+    Option::deserialize(d).map(Some)
 }
 
 /// As chaves de uma resposta sem os valores, como o Python as escreve: vai no log da 1ª rodada de uma fonte, para

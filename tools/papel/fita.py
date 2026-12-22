@@ -26,6 +26,7 @@ FORMAS = {
     "evolucao": ((), lambda mod: {}),
     "looping": ((), lambda mod: {}),
     "opcoes": ((), lambda mod: {}),
+    "pools": ((), lambda mod: {}),
     "mercado": (("mercado", "contrario", "passado"), lambda mod: {}),   # o copy trading (tools/mercado/mercado.py)
 }
 
