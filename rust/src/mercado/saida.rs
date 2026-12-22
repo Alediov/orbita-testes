@@ -8,10 +8,11 @@ use super::jeitos::{ALAVANCAGENS, ATRASOS_MIN, CONTROLE_ATRASO, PADRAO, todos, v
 use super::risco::{MIN_OPS_MOEDA, limites_json};
 use super::rodada::Regua;
 use super::{ANALISAR, JANELA_HIST, contrario, passado};
-use crate::conta::{CAPITAL, Cdi};
-use crate::num::{arred, arred_int, decrescente, pot};
+use crate::conta::CAPITAL;
+use crate::num::{arred, arred_int, decrescente};
+use crate::rodada::indice_cdi;
 use crate::sim::ResumoCopia;
-use crate::tempo::{DIA, dia_da_semana, dia_num, iso};
+use crate::tempo::{DIA, dia_num, iso};
 use crate::texto::curto;
 use serde_json::{Map, Value, json};
 
@@ -122,37 +123,4 @@ fn agregadas_json(est: &Estado, regua: Regua) -> Value {
         out.insert("consenso".into(), x);
     }
     out.into()
-}
-
-/// O índice diário do CDI (1 no 1º dia): a série do Banco Central e, nos dias úteis depois dela, a taxa de agora.
-fn indice_cdi(cdi: &Cdi, de: i64, ate: i64, ano: f64) -> Vec<(String, f64)> {
-    let diaria = pot(1.0 + ano, 1.0 / 252.0) - 1.0;
-    let ultimo = cdi.keys().next_back().map_or("", String::as_str);
-    let mut v = 1.0;
-    let ponto = |d: i64| {
-        let (k, x) = (iso(d), arred(v, 6));
-        match cdi.get(&k) {
-            Some(taxa) => v *= 1.0 + taxa,
-            None if dia_da_semana(d) < 5 && k.as_str() > ultimo => v *= 1.0 + diaria,
-            None => {}
-        }
-        (k, x)
-    };
-    (de..=ate).map(ponto).collect()
-}
-
-#[cfg(test)]
-mod testes {
-    use super::*;
-    use crate::tempo::ordinal;
-
-    #[test]
-    fn o_cdi_do_banco_central_e_depois_a_taxa() {
-        let cdi = Cdi::from([("2026-12-17".to_string(), 0.01)]);
-        let (de, ate) = (ordinal("2026-12-17"), ordinal("2026-12-21"));
-        let x: Vec<f64> = indice_cdi(&cdi, de, ate, 0.149).into_iter().map(|p| p.1).collect();
-        // quinta com a série, sexta com a taxa, sábado e domingo parados
-        assert_eq!((x[0], x[1], x[3], x[4]), (1.0, 1.01, x[2], x[3]));
-        assert!(x[2] > 1.01);
-    }
 }

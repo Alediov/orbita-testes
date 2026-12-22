@@ -13,7 +13,10 @@ Uso típico num módulo de forma:
 from __future__ import annotations
 
 import datetime as dt
+import json
 import math
+import time
+import urllib.request
 
 CAPITAL = 1000.0
 FUSO_MS = -3 * 3_600_000  # Brasília (sem horário de verão desde 2019)
@@ -120,6 +123,23 @@ class Curva:
         c.liq, c.n_liq = list(d.get("liq") or []), d.get("nLiq", 0)
         c.extra, c.ganhos = dict(d.get("extra") or {}), list(d.get("ganhos") or [])
         return c
+
+
+def serie_do_bc(de: str, ate: str) -> dict:
+    """O CDI de cada dia (a série 12 do Banco Central, em fração), de `de` até `ate` (dd/mm/aaaa). O BC às vezes responde
+    304 (sem corpo) ou cai por alguns segundos: tenta 3 vezes, pedindo sem cache, e levanta o último erro."""
+    url = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial={de}&dataFinal={ate}"
+    req = urllib.request.Request(url, headers={"User-Agent": "orbita-testes/1", "Cache-Control": "no-cache",
+                                               "Pragma": "no-cache"})
+    for vez in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                linhas = json.loads(r.read().decode())
+            return {"-".join(reversed(x["data"].split("/"))): float(x["valor"]) / 100 for x in linhas}
+        except Exception:  # noqa: BLE001
+            if vez == 2:
+                raise
+            time.sleep(2 * (vez + 1))
 
 
 def cdi_ano_da_serie(cdi: dict, padrao: float) -> float:

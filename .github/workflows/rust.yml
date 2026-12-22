@@ -6,7 +6,7 @@
 name: Conferir o Rust com o Python (dados reais)
 on:
   schedule:
-    - cron: "41 4,16 * * *"
+    - cron: "41 1,7,13,19 * * *"
   push:
     branches: ["claude/rust-**"]
     paths: ["rust/**", "tools/**", "config/**", ".github/workflows/rust.yml"]
@@ -58,8 +58,12 @@ jobs:
       - name: Uma rodada inteira no Rust, com a rede dele
         if: matrix.variante == 'normal'
         run: |
-          python3 -I tools/papel/papel.py --dados "$RUNNER_TEMP/dados-rust" --prazo 18 --formas cofres,funding,robos,looping,opcoes,pools,apostas,previsao,evolucao --rust rust/target/release/forma
+          rust/target/release/papel --dados "$RUNNER_TEMP/dados-rust" --prazo 18 --formas cofres,funding,robos,looping,opcoes,pools,apostas,previsao,evolucao
           jq -e '.formas | .cofres.ok and .funding.ok and .robos.ok and .looping.ok and .opcoes.ok and .pools.ok and .apostas.ok and .previsao.ok and .evolucao.ok' "$RUNNER_TEMP/dados-rust/indice.json"
+          jq -e '.ref.cdiFonte == "bcb"' "$RUNNER_TEMP/dados-rust/indice.json" || echo "::warning::o Banco Central não respondeu"
+          cp -r "$RUNNER_TEMP/intervalo" "$RUNNER_TEMP/intervalo-rust"
+          ODDSAPI_KEY=nenhuma rust/target/release/intervalo --dados "$RUNNER_TEMP/intervalo-rust"
+          jq -e '.agora > (now - 600) * 1000' "$RUNNER_TEMP/intervalo-rust/intervalo.json"
       - name: Guardar as fitas que deram diferença
         if: failure()
         uses: actions/upload-artifact@v4
@@ -96,7 +100,7 @@ jobs:
         run: python3 tools/papel/conferir_volta.py rust/target/release/forma $(find "$RUNNER_TEMP/fitas" -name '*.json.gz' | sort) | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Uma rodada inteira no Rust, com a rede dele
         run: |
-          python3 -I tools/papel/papel.py --dados "$RUNNER_TEMP/dados-rust" --prazo 25 --formas memes --rust rust/target/release/forma
+          rust/target/release/papel --dados "$RUNNER_TEMP/dados-rust" --prazo 25 --formas memes
           jq -e '.observatorio.esperando > 0' "$RUNNER_TEMP/dados-rust/memes.json"
   copy-trading:
     runs-on: ubuntu-latest
@@ -130,7 +134,7 @@ jobs:
       - name: Uma rodada inteira no Rust, com a rede dele
         if: matrix.variante == 'normal'
         run: |
-          python3 -I tools/mercado/mercado.py --dados "$RUNNER_TEMP/dados-rust" --prazo 14 --rust rust/target/release/forma
+          rust/target/release/mercado --dados "$RUNNER_TEMP/dados-rust" --prazo 14
           jq -e '(.rodada.erros | length) == 0 and (.carteiras | length) > 0' "$RUNNER_TEMP/dados-rust/resumo.json"
       - name: Guardar as fitas que deram diferença
         if: failure()

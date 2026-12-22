@@ -93,7 +93,7 @@ def rodada(dados, formas, prazo, fita, agora=None):
 
 def voltas_do_intervalo(dados, fitas, n=2):
     """Voltas seguidas do robô do intervalo a partir do estado de verdade."""
-    est = intervalo.ler(os.path.join(dados, "estado.json"), {})
+    est = papel.ler_estado(os.path.join(dados, "estado.json"))
     for k in range(n):
         ctx = SimpleNamespace(est=est, antigo=None, cli=SemGastar(), agora=int(time.time() * 1000), exemplo=False, ref={},
                               restante=lambda: 240.0, log=print)

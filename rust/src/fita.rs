@@ -46,11 +46,15 @@ struct Leituras {
     mono: VecDeque<f64>,
 }
 
+pub fn descomprimir(caminho: &str) -> std::io::Result<String> {
+    let mut texto = String::new();
+    GzDecoder::new(std::fs::File::open(caminho)?).read_to_string(&mut texto)?;
+    Ok(texto)
+}
+
 impl Fita {
     pub fn abrir(caminho: &str) -> Result<Self, Box<dyn std::error::Error>> {
-        let mut texto = String::new();
-        GzDecoder::new(std::fs::File::open(caminho)?).read_to_string(&mut texto)?;
-        Ok(serde_json::from_str(&texto)?)
+        Ok(serde_json::from_str(&descomprimir(caminho)?)?)
     }
 
     /// A entrada da rodada, tirada da fita.

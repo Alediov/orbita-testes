@@ -233,6 +233,8 @@ fn ms_de_agora() -> i64 {
 pub struct Cliente<T> {
     pub rede: T,
     pub pedidos: usize,
+    /// o peso gasto até agora no limite da corretora
+    pub peso: f64,
     /// o peso que ainda dá para gastar neste minuto, e desde quando
     tem: f64,
     t: f64,
@@ -252,6 +254,7 @@ impl<T: Transporte> Cliente<T> {
         Cliente {
             rede,
             pedidos: 0,
+            peso: 0.0,
             tem: livre.min(PESO_POR_MINUTO),
             t,
             ultimo_rpc: None,
@@ -279,6 +282,7 @@ impl<T: Transporte> Cliente<T> {
             self.t = self.rede.agora();
         }
         self.tem -= peso;
+        self.peso += peso;
     }
 
     /// Espera até `intervalo` segundos depois do último pedido a uma fonte e devolve a hora deste.
@@ -733,6 +737,11 @@ impl Prazo {
     pub fn novo(prazo: f64) -> Self {
         Prazo { inicio: Instant::now(), prazo }
     }
+
+    /// Segundos desde o começo da rodada.
+    pub fn passou(&self) -> f64 {
+        self.inicio.elapsed().as_secs_f64()
+    }
 }
 
 impl Relogio for Prazo {
@@ -741,7 +750,7 @@ impl Relogio for Prazo {
     }
 
     fn agora(&mut self) -> f64 {
-        self.inicio.elapsed().as_secs_f64()
+        self.passou()
     }
 }
 

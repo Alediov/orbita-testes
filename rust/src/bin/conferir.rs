@@ -7,6 +7,7 @@ use orbita_testes::comparar::{Diferencas, comparar};
 use orbita_testes::fita::Fita;
 use orbita_testes::formas;
 use orbita_testes::ideias;
+use orbita_testes::rodada;
 use serde_json::{Value, json};
 use std::error::Error;
 use std::time::Instant;
@@ -23,8 +24,12 @@ fn main() -> Result<(), Box<dyn Error>> {
         diferentes += dizer(rust, || Ok(comparar("", &ler_json(python)?, &ler_json(rust)?, false)))?;
     } else {
         for caminho in &args {
-            // a fita das ideias tem um formato próprio
-            let conferir = if caminho.ends_with("/ideias.json.gz") { ideias::fita::conferir } else { conferir };
+            // as das ideias e as de uma rodada inteira têm um formato próprio
+            let conferir = match caminho {
+                c if c.ends_with("/ideias.json.gz") => ideias::fita::conferir,
+                c if c.ends_with(rodada::fita::FIM_DO_NOME) => rodada::fita::conferir,
+                _ => conferir,
+            };
             diferentes += dizer(caminho, || conferir(caminho))?;
         }
     }

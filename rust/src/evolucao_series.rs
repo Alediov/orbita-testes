@@ -7,7 +7,7 @@ use crate::conta::{CAPITAL, Resumo};
 use crate::genetica::{Especie, Genes, Origem, chave, por_periodo};
 use crate::liga::{Campea, Nota, Notas, ProvaDoLab, cortar, n, pior_queda};
 use crate::linhagem::{Linhagem, Nascida};
-use crate::num::{arred, crescente, decrescente, desvio_pop, media, mediana, primeiro_maior, repr};
+use crate::num::{arred, crescente, decrescente, desvio_pop, media, mediana, menor, primeiro_maior, repr};
 use crate::sorte::Sorte;
 use crate::tempo::{Dia, dia_num, iso, ordinal, segunda_da_semana, semana_num};
 use serde::{Deserialize, Serialize};
@@ -242,12 +242,16 @@ impl Versao {
 }
 
 // ---------------------------------------------------------------------------------------------- notas
-/// Retorno ao mês − ½ pior queda de um trecho da série.
+/// +1.000% ao mês: numa janela de poucos dias, uma sorte só (um token × 370) viraria uma nota de trilhões.
+const MES_MAX: f64 = 10.0;
+
+/// Retorno ao mês (até `MES_MAX`) − ½ pior queda de um trecho da série.
 fn nota_janela(vals: &[f64], dias: usize) -> Option<f64> {
     if vals.len() < 2 || vals[0] <= 0.0 || dias == 0 {
         return None;
     }
-    Some(por_periodo(vals[vals.len() - 1] / vals[0], 30.0 / dias as f64) - 0.5 * pior_queda(vals))
+    let mes = menor(MES_MAX, por_periodo(vals[vals.len() - 1] / vals[0], 30.0 / dias as f64));
+    Some(mes - 0.5 * pior_queda(vals))
 }
 
 /// Três janelas de treino (média − ½ desvio) e uma de prova.
@@ -873,5 +877,16 @@ impl<'a> Evolucao<'a> {
         json!({"v": self.df.versao, "forma": "evolucao", "nome": "Evolução", "agora": self.agora, "frase": frase,
                "avisos": avisos, "eventos": eventos, "regras": self.p.regras(),
                "formas": [{"id": forma.0, "nome": forma.1, "especies": [self.especie_json(d, metricas)]}]})
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn uma_sorte_so_nao_vira_uma_nota_de_trilhoes() {
+        assert_eq!(nota_janela(&[1000.0, 370_000.0], 5), Some(MES_MAX));
+        assert_eq!(nota_janela(&[1000.0, 1100.0], 30).map(|x| arred(x, 6)), Some(0.1));
     }
 }

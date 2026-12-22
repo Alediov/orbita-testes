@@ -16,7 +16,7 @@ corrigindo os problemas do código antigo. O Python continua rodando os testes a
    tempo, com a Evolução inteira). O copy trading: `python3 tools/mercado/gravar_fitas.py <pasta>`. O robô do intervalo é a
    forma `intervalo` (voltas de 7 em 7 min com jogos rolando). As ideias: `python3 tools/ideias/gravar_fita.py
    <pasta>/ideias.json.gz --dados <pasta> --falso <semente>`, um YouTube de mentira sorteado pela semente.
-4. **Com dados reais**: `rust.yml` (2 vezes por dia) roda o Python numa cópia dos dados do ramo `papel` e confere, em 3
+4. **Com dados reais**: `rust.yml` (4 vezes por dia) roda o Python numa cópia dos dados do ramo `papel` e confere, em 3
    variantes: a rodada de agora, a de uma segunda-feira (escolha e testes no passado refeitos) e do zero. Só lê. O copy
    trading tem o job dele, com os dados do ramo `mercado` (`tools/mercado/gravar_reais.py`). As APIs com cota (a OddsPapi
    e a The Odds API) nunca são pedidas ali: recusam tudo, e o resto segue. As ideias, o resumo para o app
@@ -25,6 +25,11 @@ corrigindo os problemas do código antigo. O Python continua rodando os testes a
    (`conferir_cliente.py`) e o Rust faz uma rodada inteira com a rede dele, que não é guardada.
 6. **A volta** (`conferir_volta.py`): o Python continua do estado que o Rust deixou e a rodada seguinte tem de dar o
    mesmo. É o que permite desligar o Rust a qualquer momento.
+
+7. **A rodada inteira** (bloco 9): com `--fita`, o `papel.py` e o `mercado.py` gravam também `<tipo>-rodada.json.gz`: os
+   arquivos da pasta antes e depois, o bitcoin, o CDI e as formas que falharam. O `conferir` repete a rodada numa pasta à
+   parte, com as fitas das formas ao lado, e compara todos os arquivos (`rust/src/rodada/fita.rs`). Só ficam de fora o
+   tempo e a contagem de pedidos.
 
 Um defeito do código antigo é corrigido **nos dois**, para a comparação continuar exata, e entra na lista abaixo.
 
@@ -35,8 +40,10 @@ formas da lista `EM_RUST` rodam no programa em Rust (`rust/src/bin/forma.rs`), q
 ele falhar, vale a regra de sempre: a forma fica `ok: false` e o que estava guardado não muda. As chaves das outras formas
 não passam para ele.
 
-**Ainda desligado no `papel.yml`.** Um bloco só passa a rodar em Rust de verdade depois de dias seguidos iguais nos dados
-reais. Para ligar: compilar no `papel.yml` (como no `rust.yml`, com a pasta `rust` no `sparse-checkout`) e pôr o `--rust`.
+**Ainda desligado no `papel.yml`.** Calendário (pedido do Alediov, 22/12/2026: tudo em Rust até 25/12), se todas as
+conferências com dados reais de cada forma derem igual até o dia dela: 23/12, Cofres, Funding, Robôs, Evolução, Looping e
+Opções; 24/12, copy trading, Pools, Apostas, robô do intervalo, Previsão, Memecoins, Ideias e o resumo para o app; 25/12,
+os programas que comandam as rodadas (`papel`, `mercado` e `intervalo`, no lugar dos `.py`). Para ligar: compilar no `papel.yml` (como no `rust.yml`, com a pasta `rust` no `sparse-checkout`) e pôr o `--rust`.
 O copy trading é igual, no `mercado.yml` (`mercado.py --rust`).
 Para desligar: tirar o `--rust`. O `papel.py` vai para o Rust no fim, quando todas as formas estiverem nele.
 
@@ -52,11 +59,21 @@ Para desligar: tirar o `--rust`. O `papel.py` vai para o Rust no fim, quando tod
 | 6 | **Apostas** (as contas, o Theo, o ranking e a Evolução), **cartões** e o **robô do intervalo** | pronto, falta ligar (o robô, no `intervalo.yml`: `intervalo.py --rust`) |
 | 7 | **Previsão** e **Memecoins** | pronto, falta ligar (as Memecoins, no `memes.yml`) |
 | 8 | **Ideias** (a antena, os canais parecidos e os perfis), o **resumo para o app** e o **vigia** dos agendamentos | pronto, falta ligar (no `ideias.yml`, no `app.yml` e no `intervalo.yml`) |
-| 9 | O que segura as formas: `papel.py`, `mercado.py` e `intervalo.py` (o estado, o CDI, os arquivos e o índice) | por último, com todas as formas ligadas |
+| 9 | O que segura as formas: `papel.py`, `mercado.py` e `intervalo.py` (o estado, o CDI, os arquivos e o índice) | pronto (`rust/src/rodada`, programas `papel`, `mercado` e `intervalo`); liga por último |
 
 `espelho/` não entra: são cópias, e a fonte é o repositório do app.
 
 ## Defeitos achados e corrigidos
+
+Bloco 9 (22/12/2026):
+
+- **O robô do intervalo com estado ilegível recomeçava** (nos dois): um `estado.json` corrompido virava vazio, e a volta
+  apagaria os créditos gastos e as odds guardadas. Agora a volta para, como nas formas. Os arquivos dele passaram a ser
+  gravados ao lado e trocados, para uma volta interrompida não deixar um pela metade.
+- **Estado de outra versão recomeçava tudo** (só no Rust): a forma falha e diz a versão, em vez de começar do zero.
+- **Uma sorte só mandava no laboratório das Memecoins** (nos dois): o retorno de poucos dias levado ao mês dava uma nota
+  de trilhões, e nenhuma outra versão contava. Agora o mês vai até +1.000% (vale para todas as Evoluções por séries).
+- **O CDI pela metade** (nos dois): uma linha ilegível no meio da série deixava a primeira parte dela guardada.
 
 Bloco 1 (22/12/2026), nos dois códigos:
 

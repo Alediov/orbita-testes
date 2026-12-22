@@ -97,12 +97,17 @@ def _queda(vals):
     return q
 
 
+# +1.000% ao mês: numa janela de poucos dias, uma sorte só (um token × 370) virava uma nota de trilhões, e o laboratório
+# das memecoins não comparava mais nada (22/12/2026)
+MES_MAX = 10.0
+
+
 def nota_janela(vals, dias):
-    """Retorno ao mês − ½ pior queda de um trecho da série."""
+    """Retorno ao mês (até MES_MAX) − ½ pior queda de um trecho da série."""
     if len(vals) < 2 or vals[0] <= 0 or dias <= 0:
         return None
     r = vals[-1] / vals[0]
-    return (r ** (30 / dias) - 1 if r > 0 else -1.0) - 0.5 * _queda(vals)
+    return (min(MES_MAX, r ** (30 / dias) - 1) if r > 0 else -1.0) - 0.5 * _queda(vals)
 
 
 def nota_lab(conta):

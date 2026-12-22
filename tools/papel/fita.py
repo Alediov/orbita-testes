@@ -18,6 +18,7 @@ import time
 import rede
 
 V = 1
+DA_RODADA = "-rodada.json.gz"   # o fim do nome da fita do que cuida das formas
 
 
 def das_apostas(mod, ctx):
@@ -144,3 +145,54 @@ class Gravador:
                "estadoDepois": self.ctx.est}
         with gzip.open(self.caminho, "wt", encoding="utf-8", compresslevel=5) as f:
             f.write(self.antes[:-1] + ',"chamadas":[' + ",".join(self.chamadas) + "]," + _json(fim)[1:])
+
+
+class DaRodada:
+    """A fita do que cuida das formas (papel.py e mercado.py): os arquivos de antes e de depois, o bitcoin, o CDI e as
+    formas que falharam. A de cada forma fica ao lado; `conferir` repete a rodada inteira com todas (rust/src/rodada)."""
+
+    def __init__(self, pasta, tipo, dados, **entrada):
+        self.caminho, self.dados = os.path.join(pasta, f"{tipo}{DA_RODADA}"), dados
+        self.antes = self._arquivos()
+        self.fita = {"v": V, "tipo": tipo, **entrada, "btc": None, "cdi": None, "formas": {}}
+
+    def _arquivos(self):
+        out = {}
+        for nome in sorted(os.listdir(self.dados)) if os.path.isdir(self.dados) else ():
+            if nome.endswith((".json", ".txt")):
+                with open(os.path.join(self.dados, nome), encoding="utf-8") as f:
+                    out[nome] = f.read()
+        return out
+
+    def pedir(self, nome, f, *args):
+        """`f(*args)`, anotando os argumentos e o que ela devolveu (ou o erro)."""
+        try:
+            r = f(*args)
+        except Exception as e:
+            self.fita[nome] = {"args": args, "erro": str(e)}
+            raise
+        self.fita[nome] = {"args": args, "ok": json.loads(_json(r))}
+        return r
+
+    def forma(self, nome, pedidos, erro=None, log=()):
+        """`log`: o que uma forma que falhou já tinha escrito (no Rust só fica o erro)."""
+        self.fita["formas"][nome] = {"pedidos": pedidos, "erro": erro, "log": list(log)}
+
+    def guardar(self):
+        os.makedirs(os.path.dirname(self.caminho), exist_ok=True)
+        depois = {n: t for n, t in self._arquivos().items() if self.antes.get(n) != t}
+        with gzip.open(self.caminho, "wt", encoding="utf-8", compresslevel=5) as f:
+            f.write(_json({**self.fita, "antes": self.antes, "depois": depois}))
+
+
+class SemFita:
+    """No lugar da `DaRodada` quando a rodada não é gravada."""
+
+    def pedir(self, nome, f, *args):
+        return f(*args)
+
+    def forma(self, *_):
+        pass
+
+    def guardar(self):
+        pass
