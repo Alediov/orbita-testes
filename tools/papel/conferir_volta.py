@@ -87,9 +87,10 @@ def rodar(f, estado):
 def main():
     programa, caminhos = sys.argv[1], sys.argv[2:]
     iguais = ruins = 0
-    antes = None
+    ultima = {}   # forma → (o caminho, a fita) da rodada anterior dela
     for caminho in caminhos:
         f = abrir(caminho)
+        antes = ultima.get(f["forma"])
         if antes and antes[1]["estadoDepois"] == f["estado"]:   # é a rodada seguinte
             r = subprocess.run([programa, "fita", antes[0]], stdout=subprocess.PIPE, check=True)
             try:
@@ -102,8 +103,10 @@ def main():
             iguais, ruins = iguais + (not problema), ruins + bool(problema)
             if problema:
                 print(f"DIFERENTE {caminho}: {problema}")
-        antes = (caminho, f)
+        ultima[f["forma"]] = (caminho, f)
     print(f"a volta ao Python: {iguais} rodadas iguais, {ruins} diferentes")
+    if not iguais + ruins:
+        sys.exit("nenhum par de rodadas seguidas: não provou nada")
     sys.exit(bool(ruins))
 
 
