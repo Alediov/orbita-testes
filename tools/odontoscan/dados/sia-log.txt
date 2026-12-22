@@ -1,0 +1,83 @@
+52 arquivos PA do Paraná entre 2023-01 e 2099-12
+  PAPR2511.dbc: falha no download ([Errno 104] Connection reset by peer), tentativa 1
+  PAPR2511.dbc: falha no download ([Errno 104] Connection reset by peer), tentativa 2
+  PAPR2511.dbc: falha no download ([Errno 104] Connection reset by peer), tentativa 3
+  PAPR2511.dbc: ERRO mmap length is greater than file size
+Traceback (most recent call last):
+  File "/home/runner/work/orbita-testes/orbita-testes/espelho/tools/odontoscan/sia.py", line 167, in main
+    d, todos, n = ler_dbf(dbf, "PA_CODUNI", list(CNES), campos)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/orbita-testes/orbita-testes/espelho/tools/odontoscan/sia.py", line 77, in ler_dbf
+    arr = np.memmap(caminho, dtype=np.uint8, mode="r", offset=tam_cab, shape=(n, tam_reg))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+
+  PAPR2512.dbc: falha no download ([Errno 104] Connection reset by peer), tentativa 1
+  PAPR2512.dbc: falha no download ([Errno 104] Connection reset by peer), tentativa 2
+  PAPR2512.dbc: falha no download ([Errno 104] Connection reset by peer), tentativa 3
+  PAPR2512.dbc: ERRO mmap length is greater than file size
+Traceback (most recent call last):
+  File "/home/runner/work/orbita-testes/orbita-testes/espelho/tools/odontoscan/sia.py", line 167, in main
+    d, todos, n = ler_dbf(dbf, "PA_CODUNI", list(CNES), campos)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/orbita-testes/orbita-testes/espelho/tools/odontoscan/sia.py", line 77, in ler_dbf
+    arr = np.memmap(caminho, dtype=np.uint8, mode="r", offset=tam_cab, shape=(n, tam_reg))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+
+  PAPR2601.dbc: falha no download ([Errno 104] Connection reset by peer), tentativa 1
+  PAPR2601.dbc: falha no download ([Errno 104] Connection reset by peer), tentativa 2
+  PAPR2601.dbc: falha no download ([Errno 104] Connection reset by peer), tentativa 3
+  PAPR2601.dbc: ERRO mmap length is greater than file size
+Traceback (most recent call last):
+  File "/home/runner/work/orbita-testes/orbita-testes/espelho/tools/odontoscan/sia.py", line 167, in main
+    d, todos, n = ler_dbf(dbf, "PA_CODUNI", list(CNES), campos)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/orbita-testes/orbita-testes/espelho/tools/odontoscan/sia.py", line 77, in ler_dbf
+    arr = np.memmap(caminho, dtype=np.uint8, mode="r", offset=tam_cab, shape=(n, tam_reg))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+
+  campos do PA: PA_CODUNI, PA_GESTAO, PA_CONDIC, PA_UFMUN, PA_REGCT, PA_INCOUT, PA_INCURG, PA_TPUPS, PA_TIPPRE, PA_MN_IND, PA_CNPJCPF, PA_CNPJMNT, PA_CNPJ_CC, PA_MVM, PA_CMP, PA_PROC_ID, PA_TPFIN, PA_SUBFIN, PA_NIVCPL, PA_DOCORIG, PA_AUTORIZ, PA_CNSMED, PA_CBOCOD, PA_MOTSAI, PA_OBITO, PA_ENCERR, PA_PERMAN, PA_ALTA, PA_TRANSF, PA_CIDPRI, PA_CIDSEC, PA_CIDCAS, PA_CATEND, PA_IDADE, IDADEMIN, IDADEMAX, PA_FLIDADE, PA_SEXO, PA_RACACOR, PA_MUNPCN, PA_QTDPRO, PA_QTDAPR, PA_VALPRO, PA_VALAPR, PA_UFDIF, PA_MNDIF, PA_DIF_VAL, NU_VPA_TOT, NU_PA_TOT, PA_INDICA, PA_CODOCO, PA_FLQT, PA_FLER, PA_ETNIA, PA_VL_CF, PA_VL_CL, PA_VL_INC, PA_SRV_C, PA_INE, PA_NAT_JUR, PA_FNTORC, PA_VL_CRD
+  PAPR2602.dbc: 4213289 registros no PR, 335 da UNIOESTE (921 s)
+  PAPR2603a.dbc: falha no download ([Errno 104] Connection reset by peer), tentativa 1
+  PAPR2603a.dbc: falha no download ([Errno 104] Connection reset by peer), tentativa 2
+  PAPR2603a.dbc: 4799558 registros no PR, 317 da UNIOESTE (2795 s)
+  PAPR2603b.dbc: 233374 registros no PR, 0 da UNIOESTE (11 s)
+  PAPR2604a.dbc: falha no download ([Errno 104] Connection reset by peer), tentativa 1
+  PAPR2604a.dbc: falha no download ([Errno 104] Connection reset by peer), tentativa 2
+  PAPR2604a.dbc: falha no download ([Errno 104] Connection reset by peer), tentativa 3
+  PAPR2604a.dbc: ERRO mmap length is greater than file size
+Traceback (most recent call last):
+  File "/home/runner/work/orbita-testes/orbita-testes/espelho/tools/odontoscan/sia.py", line 167, in main
+    d, todos, n = ler_dbf(dbf, "PA_CODUNI", list(CNES), campos)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/orbita-testes/orbita-testes/espelho/tools/odontoscan/sia.py", line 77, in ler_dbf
+    arr = np.memmap(caminho, dtype=np.uint8, mode="r", offset=tam_cab, shape=(n, tam_reg))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/_core/memmap.py", line 290, in __new__
+    mm = mmap.mmap(fid.fileno(), bytes, access=acc, offset=start)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mmap length is greater than file size
+
+  PAPR2604b.dbc: 33684 registros no PR, 0 da UNIOESTE (6 s)
+  PAPR2605a.dbc: falha no download ([Errno 104] Connection reset by peer), tentativa 1
+  PAPR2605a.dbc: 4799273 registros no PR, 380 da UNIOESTE (1722 s)
+  PAPR2605b.dbc: 103999 registros no PR, 0 da UNIOESTE (17 s)
+  PAPR2606a.dbc: 4799853 registros no PR, 370 da UNIOESTE (323 s)
+  PAPR2606b.dbc: 6258 registros no PR, 0 da UNIOESTE (2 s)
+  PAPR2607a.dbc: 4799730 registros no PR, 387 da UNIOESTE (415 s)
+  PAPR2607b.dbc: 168345 registros no PR, 0 da UNIOESTE (18 s)
+  PAPR2608a.dbc: 4798943 registros no PR, 343 da UNIOESTE (491 s)
+  PAPR2608b.dbc: 129334 registros no PR, 0 da UNIOESTE (19 s)
+  PAPR2609.dbc: 4797800 registros no PR, 340 da UNIOESTE (728 s)
+  PAPR2610.dbc: 4529156 registros no PR, 339 da UNIOESTE (441 s)
