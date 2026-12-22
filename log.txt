@@ -1,0 +1,400 @@
+  apostas: ok (17 versões, 1 pedidos, 1.4 s)
+fim: 2 pedidos, 22 s
+rodada 2026-12-21 18:16Z
+  apostas: ok (17 versões, 1 pedidos, 0.9 s)
+fim: 2 pedidos, 3 s
+rodada 2026-12-21 18:46Z
+  evolucao: 4319 velas de 1 h de @142 (2026-06-24 a 2026-12-21)
+  evolucao: 4319 velas de 1 h de BTC (2026-06-24 a 2026-12-21)
+  evolucao: 4319 velas de 1 h de @151 (2026-06-24 a 2026-12-21)
+  evolucao: 4319 velas de 1 h de ETH (2026-06-24 a 2026-12-21)
+  evolucao: 4319 velas de 1 h de @156 (2026-06-24 a 2026-12-21)
+  evolucao: 4319 velas de 1 h de SOL (2026-06-24 a 2026-12-21)
+  evolucao: 4319 velas de 1 h de @107 (2026-06-24 a 2026-12-21)
+  evolucao: 4319 velas de 1 h de HYPE (2026-06-24 a 2026-12-21)
+  evolucao: grade geração 320 (10 hoje)
+  evolucao: bandas geração 320 (10 hoje)
+  evolucao: tendencia geração 320 (10 hoje)
+  evolucao: indicadores geração 230 (10 hoje)
+  evolucao: dca geração 230 (10 hoje)
+  evolucao: 21 contas ao vivo no perpétuo de BTC (4506 velas de 1m)
+  evolucao: 16 contas ao vivo no perpétuo de HYPE (4506 velas de 1m)
+  evolucao: 18 contas ao vivo no à vista de SOL (4506 velas de 1m)
+  evolucao: 4 contas ao vivo no perpétuo de ETH (4506 velas de 1m)
+  evolucao: 47 contas ao vivo no à vista de BTC (4506 velas de 1m)
+  evolucao: 7 contas ao vivo no perpétuo de SOL (4506 velas de 1m)
+  evolucao: 2 contas ao vivo no à vista de ETH (4506 velas de 1m)
+  evolucao: 10 contas ao vivo no à vista de HYPE (4506 velas de 1m)
+  evolucao: grade fechou a semana 2972 (6 saíram, 6 entraram)
+  evolucao: bandas fechou a semana 2972 (6 saíram, 6 entraram)
+  evolucao: tendencia fechou a semana 2972 (6 saíram, 6 entraram)
+  evolucao: indicadores fechou a semana 2972 (6 saíram, 6 entraram)
+  evolucao: dca fechou a semana 2972 (6 saíram, 6 entraram)
+  evolucao: ok (0 versões, 59 pedidos, 252.4 s)
+fim: 60 pedidos, 256 s
+rodada 2026-12-21 19:41Z
+  apostas: ok (17 versões, 1 pedidos, 1.0 s)
+fim: 2 pedidos, 4 s
+rodada 2026-12-21 20:25Z
+  HTTP 429 em GeckoTerminal /networks/solana/pools/C9aoEsyLnW8KBJHAuMPJo7ewWH2mJPfN4UMmK; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/DrkDn8g2tPTBKS8qAde239PtShjJKyeWmBwX; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/GtnST6Jz55vJmAY7ZTfHa3jXBrTw8ddPFHrWz; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/3FXkSSsfCA3ziVfR4tvBfk17iCQdBhA5sx55; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/AQxXDfPk69926RzyjBVrSGKoCXQFUE6vbJxCZ; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/4hmF6f3NHbNQgwj3nQFRTGYywCmwDD5BJjnX; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/9oy15tPhhKD7Syk4JhNeNErHnT8gDkw8AiZJ; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/8WrXUi1NUoWXN4TEcNSCHdHqQWvF2mhvssmZG; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/CH5iiPSMb7adub7FWgQyGM8zxDd6YtEXr1FE; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/5ap7L6FWCmWBrQB3YBRYFnP9j6B8uAkCKF4QT; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/Gi8V8dEMqtXLZqsr2SHz4chvusVUR3VYhquT; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/12Rrm6vhDbJFkDccH6L7YQK51iqBtCK6JSz5; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/3SqMKz7m9Bod586cbrtk3rYes8dtxS3YeZfsF; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/8FzUApX1ugKcZBdkTAa1VZMHciGh6K1wvfiS; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/3hh1HrdHYvanx5zr6FLyfzGF9cepD7pDVQ6ey; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/Hdg5eGkuwZJwiom8FrcKBYNfdfP5uDDWwGPm; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/3cE1WZHe8t6xNncRV9idwr7NkfzkiaK9SJ3T; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/GnXnkaDAVmHje5L2XBiww8RLga3jo9FqSezrN; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/6c2A1fuiLxhB6tHTWVbktDtbwe6oTKwDu5Fg; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/PWV65TUVVSYpRv3yQRzXQVuKSY5TvjCwRAbnn; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/2hYbCX5xSe2vMeb6RqRb31NCFRc4th92dGVA; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/DTG96o27EYRSYEkTkeavPicoruVoFEFrfziM; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/riks2HW1vQdjwLuegXmnTsGQm4JH7u2E61Zzy; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/7xgcCpXezztGaVvnP6dvCU6MFWFeetYePU4F; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/98WFTPxf3JD5Cb8JrkJ5nKfSp19r7ChXicid; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/5JPqtrJEfq6Yaqi8f9ZP9nuRHtiYYnJA4dHmM; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/BRd3qCirrQvaGb4V3xesyAvEJUVaXjj2z4fsN; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/8UwuPnc2ruYAHs1XnBei6T866VosKkpNnUamm; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/4sz1KMeL3i3dz9zzoKAkxjKSaPaoPspgkgC3; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/BWCotRXbgtP7Xz5fSHMJdVtJgCyp3ij3s4KN; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/E1Lv9MjkVA1nbdFQoYowmaH2MmjYAXe5ArEWY; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/DprnpSHy5kmQnSp5Y7EP4YwLjh7do6xePcSn9; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/538Sjc2grYspHkpCZpYsGSaKGYJuhWzoXPKa; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/Asd7ysMfxbuJ3YDmfacwytWQUX7vRWVLg9Zyf; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/FbghMLsMLvcaBXKMJSvCqbg7Yht9zzhw19wj; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/6gopT7N5uUPp69xnEmspatdQmRFBcggKAaM6; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/5vaYjG7NgEATqRJ1fhRsEAPMcBpwYwnHkVws; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/7Prht3GWd6bgjWKN3VzE9JvLxigwzygdCLdX5; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/7TkLfJugVXcaNrKkugRVuTUSbppfnnmnkER1; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/38MCARaJojyxXTsPPhjPRCGaRymPMjYcmr2gu; espera 30s
+  memes: amostra de 2026-12-17 analisada (80 tokens)
+  evolução (memecoins): laboratório na geração 120, melhor 6176248948950.674
+  memes: ok (8 versões, 153 pedidos, 1456.4 s)
+fim: 154 pedidos, 1458 s
+rodada 2026-12-21 21:03Z
+  CDI do Banco Central: Expecting value: line 1 column 1 (char 0); ficam os 619 dias já guardados e, depois deles, 13.65% ao ano
+  apostas: ok (17 versões, 1 pedidos, 0.9 s)
+fim: 2 pedidos, 14 s
+rodada 2026-12-21 22:25Z
+  apostas: ok (17 versões, 1 pedidos, 1.3 s)
+fim: 2 pedidos, 3 s
+rodada 2026-12-21 23:16Z
+  cofre × líder: 5 de 5 cofres em dia
+  cofres: ok (10 versões, 101 pedidos, 55.2 s)
+  funding: ok (13 versões, 30 pedidos, 43.4 s)
+  robos: gbtc10 422 velas de 1m, patrimônio 603,98
+  robos: gbtc20r 422 velas de 1m, patrimônio 722,82
+  robos: dca 422 velas de 1m, patrimônio 918,47
+  robos: dcaqueda 422 velas de 1m, patrimônio 917,04
+  robos: dcam1 422 velas de 1m, patrimônio 605,85
+  robos: gvol2 422 velas de 1m, patrimônio 692,23
+  robos: gvol4 422 velas de 1m, patrimônio 708,82
+  robos: dcaC 422 velas de 1m, patrimônio 937,46
+  robos: tcruz 422 velas de 1m, patrimônio 809,86
+  robos: trompe 422 velas de 1m, patrimônio 1.000,00
+  robos: tmovel 422 velas de 1m, patrimônio 1.000,00
+  robos: rfaixa 422 velas de 1m, patrimônio 781,01
+  robos: rfaixavol 422 velas de 1m, patrimônio 934,04
+  robos: rbandas 422 velas de 1m, patrimônio 837,57
+  robos: rbandastend 422 velas de 1m, patrimônio 978,45
+  robos: rrsi 422 velas de 1m, patrimônio 816,42
+  robos: indichi 422 velas de 1m, patrimônio 850,86
+  robos: inddmi 422 velas de 1m, patrimônio 966,18
+  robos: indvwap 422 velas de 1m, patrimônio 938,70
+  robos: indkst 422 velas de 1m, patrimônio 985,03
+  robos: indck 422 velas de 1m, patrimônio 1.090,67
+  robos: indpivo 422 velas de 1m, patrimônio 1.028,77
+  robos: indmm 422 velas de 1m, patrimônio 1.049,30
+  robos: segbtc 422 velas de 1m, patrimônio 598,32
+  robos: geth10 422 velas de 1m, patrimônio 672,20
+  robos: tcruzeth 422 velas de 1m, patrimônio 807,76
+  robos: segeth 422 velas de 1m, patrimônio 693,49
+  robos: gneutra1 422 velas de 1m, patrimônio 648,73
+  robos: gneutra3 422 velas de 1m, patrimônio 0,00
+  robos: dcam3 422 velas de 1m, patrimônio 0,00
+  robos: gsaida1 422 velas de 1m, patrimônio 926,90
+  robos: gsaida3 422 velas de 1m, patrimônio 784,92
+  robos: tcruzls 422 velas de 1m, patrimônio 936,09
+  robos: rbandasls 422 velas de 1m, patrimônio 923,01
+  robos: irbandas 422 velas de 1m, patrimônio 1.052,07
+  robos: irsi 422 velas de 1m, patrimônio 843,61
+  robos: icruzls 422 velas de 1m, patrimônio 986,04
+  robos: gsol1 422 velas de 1m, patrimônio 739,04
+  robos: ghype1 422 velas de 1m, patrimônio 985,54
+  robos: ok (39 versões, 10 pedidos, 11.2 s)
+  apostas: ok (17 versões, 7 pedidos, 12.4 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC na Base do projeto moonwell
+  looping: ok (16 versões, 5 pedidos, 1.2 s)
+  opcoes: ok (18 versões, 16 pedidos, 2.2 s)
+  pools: gauge: RPC eth_call: execution reverted
+  pools: ok (73 versões, 52 pedidos, 15.5 s)
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsao: ok (8 versões, 115 pedidos, 31.5 s)
+fim: 337 pedidos, 176 s
+rodada 2026-12-22 00:38Z
+  cartões: football-data.org 2026-12-21–2026-12-30: 0 árbitros
+  cartões: 12 listas de jogos e 2 resumos; 628 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 16 pedidos, 3.9 s)
+fim: 17 pedidos, 6 s
+rodada 2026-12-22 00:50Z
+  cofre × líder: 5 de 5 cofres em dia
+  cofres: ok (10 versões, 99 pedidos, 52.9 s)
+  funding: ok (13 versões, 30 pedidos, 43.2 s)
+  robos: gbtc10 94 velas de 1m, patrimônio 604,36
+  robos: gbtc20r 94 velas de 1m, patrimônio 723,16
+  robos: dca 94 velas de 1m, patrimônio 918,64
+  robos: dcaqueda 94 velas de 1m, patrimônio 917,22
+  robos: dcam1 94 velas de 1m, patrimônio 606,24
+  robos: gvol2 94 velas de 1m, patrimônio 692,50
+  robos: gvol4 94 velas de 1m, patrimônio 709,08
+  robos: dcaC 94 velas de 1m, patrimônio 937,49
+  robos: tcruz 94 velas de 1m, patrimônio 809,86
+  robos: trompe 94 velas de 1m, patrimônio 1.000,00
+  robos: tmovel 94 velas de 1m, patrimônio 1.000,00
+  robos: rfaixa 94 velas de 1m, patrimônio 781,52
+  robos: rfaixavol 94 velas de 1m, patrimônio 934,64
+  robos: rbandas 94 velas de 1m, patrimônio 838,11
+  robos: rbandastend 94 velas de 1m, patrimônio 979,08
+  robos: rrsi 94 velas de 1m, patrimônio 816,42
+  robos: indichi 94 velas de 1m, patrimônio 850,86
+  robos: inddmi 94 velas de 1m, patrimônio 966,18
+  robos: indvwap 94 velas de 1m, patrimônio 938,70
+  robos: indkst 94 velas de 1m, patrimônio 985,66
+  robos: indck 94 velas de 1m, patrimônio 1.090,67
+  robos: indpivo 94 velas de 1m, patrimônio 1.029,43
+  robos: indmm 94 velas de 1m, patrimônio 1.049,30
+  robos: segbtc 94 velas de 1m, patrimônio 598,70
+  robos: geth10 94 velas de 1m, patrimônio 675,55
+  robos: tcruzeth 94 velas de 1m, patrimônio 807,76
+  robos: segeth 94 velas de 1m, patrimônio 697,01
+  robos: gneutra1 94 velas de 1m, patrimônio 649,15
+  robos: gneutra3 94 velas de 1m, patrimônio 0,00
+  robos: dcam3 94 velas de 1m, patrimônio 0,00
+  robos: gsaida1 94 velas de 1m, patrimônio 927,20
+  robos: gsaida3 94 velas de 1m, patrimônio 785,63
+  robos: tcruzls 94 velas de 1m, patrimônio 935,43
+  robos: rbandasls 94 velas de 1m, patrimônio 923,68
+  robos: irbandas 94 velas de 1m, patrimônio 1.051,33
+  robos: irsi 94 velas de 1m, patrimônio 844,23
+  robos: icruzls 94 velas de 1m, patrimônio 986,76
+  robos: gsol1 94 velas de 1m, patrimônio 739,12
+  robos: ghype1 94 velas de 1m, patrimônio 980,32
+  robos: ok (39 versões, 10 pedidos, 9.5 s)
+  cartões: football-data.org 2026-12-21–2026-12-30: 2 árbitros
+  cartões: 12 listas de jogos e 0 resumos; 628 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 14 pedidos, 3.6 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC na Base do projeto moonwell
+  looping: ok (16 versões, 5 pedidos, 1.1 s)
+  opcoes: ok (18 versões, 16 pedidos, 3.0 s)
+  pools: gauge: RPC eth_call: execution reverted
+  HTTP 429 em GeckoTerminal /networks/base/pools/0x599c4225fe90214795a0be228d20d7680f8ce; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/pools; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/tokens/0xb2000000000000000000008bc8786b856e61; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/tokens/0xb200000000000000000000d9192b6b456483; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/tokens/0xb200000000000000000000397293cb8cda9a; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/tokens/0xb20000000000000000000078ee7ce2fe4908; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/pools/0x138cb591c4a7d854d796e1906af8228d84cb7; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/pools/0x988b949de9d3a3d2172f22c19694c7a5148c9; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/tokens/0xb2000000000000000000004884b426556b92; espera 30s
+  HTTP 429 em GeckoTerminal /networks/base/tokens/0xb200000000000000000000347afba223d7b6; espera 30s
+  pools arrojadas: 40 na lista, 13 no pré-filtro, 0 no filtro; do dia: nenhum (controle: MSTRc / cbBTC 0.057%)
+  pools: ok (73 versões, 68 pedidos, 376.3 s)
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsão: clob /prices-history: HTTP 410 em Polymarket CLOB /prices-history: {"error":"CLOB price history has been retired","migration":"https://data-api.polymarket.com/v2/prices-history","docs":"https://docs.polymarket.com/market-data/p
+  previsao: ok (8 versões, 53 pedidos, 17.6 s)
+fim: 296 pedidos, 509 s
+rodada 2026-12-22 01:02Z
+  cartões: 12 listas de jogos e 0 resumos; 628 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 13 pedidos, 1.9 s)
+fim: 14 pedidos, 5 s
+rodada 2026-12-22 02:25Z
+  cartões: 12 listas de jogos e 0 resumos; 628 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 13 pedidos, 3.3 s)
+fim: 14 pedidos, 6 s
+rodada 2026-12-22 03:47Z
+  evolução (apostas): laboratório na geração 260, melhor 0.00468
+  apostas: Libertadores: nenhum jogo nos próximos dias
+  cartões: 12 listas de jogos e 0 resumos; 628 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 14 pedidos, 3.9 s)
+fim: 15 pedidos, 7 s
+rodada 2026-12-22 05:08Z
+  apostas: ok (17 versões, 1 pedidos, 0.8 s)
+fim: 2 pedidos, 2 s
+rodada 2026-12-22 06:30Z
+  HTTP 429 em GeckoTerminal /networks/solana/pools/CHRX4LRqFunPx6pYtqEVD63WBEdYceg9xQK6B; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/H81LW7DgbyoL29hrnU18sATfNmRvfrmagAoQt; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/5MzaP4cvCXkTPscBBhoYESgK4DJMrBxeyDyS; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/7Ntw1ZPxQVeN6g3su5e54shfnjS2XayZH9Cn; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/7YewkXA85J6uMgf8tW8wiTF7FpoJZMfSYZZH; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/BW95XXwXMr1jLsvL81B5c6x5fdJ5g5a7cVmJ6; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/EKuswttaJ9kqNt86MqDQix6aRqPBAQMx9yKt3; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/9SMQFPwZccK1QMyFbzRBSkgP8oSmx3c5CnHhk; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/4U4D1cfDPPpHejeKJmGLaF8bcVANWyqntETJz; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/EEi5L6XegSW1xW7BwJVhtsmv6wUL2juqScxf; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/6XVwSXDDdNFL1rb2RsrhUyV15eQTy1cveug2; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/7uTLfBkw1LbGdFpHfawPYicjs4eUcHW73s1YR; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/qct8tKmAhV6PzMAFv1ojuksNNQBjxBTX2W8q; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/9WfPzQrtCVm12RENkKwZmGEfubWJtn7WuF5s; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/783jpkMUeEengUBP4AzgY8gpf8DCWXEfzFBR; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/5K9ksiwDc7fnVg6qaLkmmGopVMKjni7i1xngq; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/GMx8nyxELxHA1rp5gvGrQK5kmjSw7FfuyjNR; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/HXKhrJGiKBTY8i6XUuhyBzXZGUuUPhJoEHqSc; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/Ai1CSv7HyExM2nsEqHMmSqCoh4zVhRU6voPP9; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/A2mEijDnZTeBoCE4TU4vaQu7Cj1jC8mJwokgv; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/3jqX9HkCBEMVaiJKH3BVVhE5KrhK75eJ4BPi; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/3AsSqzwmdX53ZAGBnEJcgRTWfoJ9C5wshhm8; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/3bNMdXMwMtgXN2N8CHedEQF15dJMGR5DEBG1; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/CJC5jKMvEhwhp77uFD4RTTXJ5Wno1DRq71RAX; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/9MabXHe8HuUs7RnHt6DKFDde1kXY8wmiT39k; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/7p2YC2Hi6LDeSFyWsQiq8JmTPdad1tNPDzB9z; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/GEd7nfyj1A2Rje8gYML2o7twXKGsC1VUutH9; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/7kQRYkXLZut6DTyii2VUgtPXAwJQkwpRNE2x; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/Cgdp8YFZoY1Cnbs5RK6jkEc7ypGyqCSoTRfiH; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/4vHfa9CtMjSKbwW3nMPViJxwFb43tXCKMfLn; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/5Co3Y74tSr3dz63ELoL33KRWCd53JxWCv84nC; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/FouVNL2fJWNQ6VfEbjCY6YTfUysXQSKVNspm; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/HM6JTdm8WnBoU8znQqpXdKtxXzyA2FDvR38N; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/DqG2DvuLKKVnfvFDm5WXMiDpX6LUfHJBw1J2y; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/DQEjC9UGUFzpCL1nqrKDXUKByD8AqebyfxGG; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/4JQkkfmC8NP9wBVYopJjd4CzdnEQ6tVxKupqE; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/5esoAXYmN6iQXvpp5RaaedSn1YDot9r3crJb; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/8teHq1BcbroU2MXawBzaDEh8jmv2dRBuvpJp; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/CMbmiqtZL75MFpiijjqJ189s3bggwCqojnPmN; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/tokens/7TpjTnpWbB5YUo2ieuDRr8eqYfuckFTnX2Sz; espera 30s
+  memes: amostra de 2026-12-18 analisada (80 tokens)
+  evolução (memecoins): laboratório na geração 130, melhor 6176248948950.674
+  memes: ok (8 versões, 158 pedidos, 1469.6 s)
+fim: 159 pedidos, 1472 s
+rodada 2026-12-22 06:55Z
+  apostas: ok (17 versões, 1 pedidos, 1.0 s)
+fim: 2 pedidos, 3 s
+rodada 2026-12-22 07:51Z
+  cofre × líder: 5 de 5 cofres em dia
+  evolução (cofres): banco com 82 cofres; 79 andaram até hoje
+  evolução (cofres): laboratório na geração 340, melhor 0.03858
+  cofres: ok (10 versões, 102 pedidos, 57.3 s)
+  evolução (funding): laboratório na geração 340, melhor 0.00459
+  funding: ok (13 versões, 30 pedidos, 42.8 s)
+  robos: gbtc10 421 velas de 1m, patrimônio 602,29
+  robos: gbtc20r 421 velas de 1m, patrimônio 722,06
+  robos: dca 421 velas de 1m, patrimônio 917,71
+  robos: dcaqueda 421 velas de 1m, patrimônio 916,28
+  robos: dcam1 421 velas de 1m, patrimônio 604,13
+  robos: gvol2 421 velas de 1m, patrimônio 691,60
+  robos: gvol4 421 velas de 1m, patrimônio 708,15
+  robos: dcaC 421 velas de 1m, patrimônio 936,51
+  robos: tcruz 421 velas de 1m, patrimônio 809,86
+  robos: trompe 421 velas de 1m, patrimônio 1.000,00
+  robos: tmovel 421 velas de 1m, patrimônio 1.000,00
+  robos: rfaixa 421 velas de 1m, patrimônio 778,80
+  robos: rfaixavol 421 velas de 1m, patrimônio 931,38
+  robos: rbandas 421 velas de 1m, patrimônio 835,19
+  robos: rbandastend 421 velas de 1m, patrimônio 975,67
+  robos: rrsi 421 velas de 1m, patrimônio 816,42
+  robos: indichi 421 velas de 1m, patrimônio 850,86
+  robos: inddmi 421 velas de 1m, patrimônio 942,27
+  robos: indvwap 421 velas de 1m, patrimônio 922,85
+  robos: indkst 421 velas de 1m, patrimônio 982,23
+  robos: indck 421 velas de 1m, patrimônio 1.076,17
+  robos: indpivo 421 velas de 1m, patrimônio 1.025,85
+  robos: indmm 421 velas de 1m, patrimônio 1.049,30
+  robos: segbtc 421 velas de 1m, patrimônio 596,62
+  robos: geth10 421 velas de 1m, patrimônio 659,68
+  robos: tcruzeth 421 velas de 1m, patrimônio 807,76
+  robos: segeth 421 velas de 1m, patrimônio 680,37
+  robos: gneutra1 421 velas de 1m, patrimônio 647,12
+  robos: gneutra3 421 velas de 1m, patrimônio 0,00
+  robos: dcam3 421 velas de 1m, patrimônio 0,00
+  robos: gsaida1 421 velas de 1m, patrimônio 926,95
+  robos: gsaida3 421 velas de 1m, patrimônio 785,05
+  robos: tcruzls 421 velas de 1m, patrimônio 938,60
+  robos: rbandasls 421 velas de 1m, patrimônio 938,71
+  robos: irbandas 421 velas de 1m, patrimônio 1.032,93
+  robos: irsi 421 velas de 1m, patrimônio 841,27
+  robos: icruzls 421 velas de 1m, patrimônio 983,30
+  robos: gsol1 421 velas de 1m, patrimônio 728,03
+  robos: ghype1 421 velas de 1m, patrimônio 967,08
+  robos: teste no passado refeito (39 versões)
+  robos: ok (39 versões, 42 pedidos, 115.0 s)
+  apostas: ok (17 versões, 1 pedidos, 1.4 s)
+  looping: Morpho (blue-api): HTTP 400 em Morpho GraphQL; tentando a DefiLlama
+  looping: moonwell: DefiLlama: nenhum pool de USDC na Base do projeto moonwell
+  evolução (looping, laço): laboratório na geração 260, melhor 0.0019
+  evolução (looping, ether alavancado): laboratório na geração 260, melhor 0.00723
+  looping: ok (16 versões, 15 pedidos, 10.2 s)
+  evolução (opções): laboratório na geração 320, melhor 0.0279
+  opcoes: ok (18 versões, 16 pedidos, 7.3 s)
+  pools: pedaço de 30000 blocos recusado (RPC eth_getLogs: internal filter error); tentando com 15000
+  pools: gauge: RPC eth_call: execution reverted
+  evolução (pools): laboratório na geração 260, melhor 0.00077
+  pools: ok (73 versões, 55 pedidos, 30.5 s)
+  previsão: estrutura de pmdata /prices-history: {"data": [{"timestamp": "…", "price": "…", "resolution_seconds": "…"}], "pagination": {"limit": "int", "offset": "int", "has_more": "bool", "next_cursor": "NoneType"}}
+  previsão: prices-history respondeu do jeito 0 (start=1797915801…)
+  evolução (previsão): laboratório na geração 320, melhor 63.31331
+  previsao: ok (8 versões, 695 pedidos, 208.2 s)
+fim: 957 pedidos, 475 s
+rodada 2026-12-22 08:01Z
+  apostas: ok (17 versões, 1 pedidos, 0.8 s)
+fim: 2 pedidos, 2 s
+rodada 2026-12-22 09:24Z
+  apostas: ok (17 versões, 1 pedidos, 1.1 s)
+fim: 2 pedidos, 4 s
+rodada 2026-12-22 10:43Z
+  HTTP 429 em GeckoTerminal /networks/solana/pools/Fixc51tkrg81vMrnhcikKD43Qn4VFMLvdMCWs; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/cyzn8avmkTs4ieNEQ8RL5xWAjMUytuk3oL6yP; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/AFW5NQfn1SBQynk4MhqpFVeULbo6o4DDKcXrC; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/8QuLRSrpZunBAhmA3Ns7dT48arnd8nN5h5unx; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/6UXgtanJfePRtp2n1qrE5ps4qPAskCFj7ZHdB; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/9gCgjiN22xEBtHU5vskNqq3VsD1Jz3G9LTZbv; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/2xHJkJgMaVPen9qRAj11bmJG3ettoLv4oy9wN; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/8qjb3Ywpup9n5xEWFcytDpozKsdPrZB3SbMMk; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/AGASWp4dN1aeqpMXedaKXwKxb6jn8BCnhJr3H; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/3wy9kgVzijKddyS9KzB5RxEWNwxCWetEAzM7n; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/5SLwn6QzDojWxPWHwJpr9qeg1KvDUtN2zh6zd; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/7FeQePmEvVx3f4ky5vWNnkNiUZAjFoXcxw9Ne; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/HWMJyggevvZbsQCiVtzWDhiCn8EAnZPDPqCBQ; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/21k3LVg4cTa6q15cJeUJJbbq6hwgJGWoTjKZd; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/MSmC9w4B9bvxUDJYYP8vem2g9dcw1C9s83qtg; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/H9VDtbsJGhragTwsd3HeHJZosqtwspXQkyEzV; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/HyhnhaLYuHnbUwbDpcdMySmC29P4FGjMS44MT; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/6rtb6y5WJBFbU68vAzRNdzREzHHN6rW8FDdVC; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/7SM4QVEy9e9YRFb91RHE5bznfd9xmvXfMQ43p; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/5iA2sBeyNjk8AapEmXmxpKW5JFeaurnGZFxfv; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/Fc2Jo5cgqVRLayHtTQfWW5VvdmkgfgZVVYoLs; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/DZBfn7VUaC1vP6Ny1EBV1X1bKxE54yEhNoJuy; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/GBXVNvWY6BXAHek6zMwRBzHc5kuNSkwnCvQV8; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/Hq998AA26XqrF8fhynVkDmUdU4XEjDHSpoAFc; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/DgWZd8J7rxS99CN6F3wXaQ3vwzycHFwuWohrW; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/Cuej3GU6FJbMGKtKGQaMaENysVkuyHUeWA5Ac; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/EMEf44niY4131f5cqTnosi8NSE18jxrE78QuY; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/8re7bfgrows9iYzEvqMxqfTnnozUais2io5DU; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/FPedPagypQ9yzn8xy6mtVrDKyxRCV36AZ7doS; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/A9yfrzAeVwUekPiZH1geeeHvMMo5wLXUoWShG; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/AD4NyrFSnTVigf1pBHagcQJk5Pb3jyks5G9kT; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/GVaveNatk2aAa8vgsFVz1A1Yg6KRZqdgGUrFt; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/6PaNQzosbooNrNwDeukLXas78LCYiwkyiDMWD; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/6UkWdkBdDUuUUJoy6uNTXDS7gB5e2kXqByNA3; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/6UnqRcREKXrrn1yr6bicgGVnosBBrkpM1856S; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/28PekhiRy3S54RfTB3S2t6UnKgbLkFTPnhZLB; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/8BKf7x1y8c4PE7QLGUvAGvWh3bupBPMe9u6mM; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/Gfu1CiSry6eBMyhUyJYNBuaRCMNuYVVTqgwNW; espera 30s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/2JHW5qfijvuGmVspuaHk7SD9m1xYBz2n44y32; espera 30s
+  memes: 108 tokens vistos de novo depois de 7 dias
+  memes: ok (8 versões, 147 pedidos, 1438.7 s)
+fim: 148 pedidos, 1440 s
+rodada 2026-12-22 11:07Z
+  apostas: ok (17 versões, 1 pedidos, 1.2 s)
+fim: 2 pedidos, 3 s
+rodada 2026-12-22 11:32Z
+  apostas: ok (17 versões, 1 pedidos, 0.8 s)
+fim: 2 pedidos, 2 s
