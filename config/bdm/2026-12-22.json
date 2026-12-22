@@ -1,0 +1,108 @@
+{
+ "versao": 1,
+ "data": "2026-12-22",
+ "video": {
+  "id": "HC5Mk6Y5DAA",
+  "publicado": "2026-12-21T22:00:14+00:00"
+ },
+ "palpites": [
+  {
+   "id": "HC5Mk6Y5DAA-1",
+   "mandante": "Braga",
+   "visitante": "Académico de Viseu",
+   "competicao": "Liga Portugal",
+   "inicio": "2026-12-22",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "mandante",
+   "oddCitada": 1.42,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "baixa"
+  },
+  {
+   "id": "HC5Mk6Y5DAA-2",
+   "mandante": "Braga",
+   "visitante": "Académico de Viseu",
+   "competicao": "Liga Portugal",
+   "inicio": "2026-12-22",
+   "mercado": "ou",
+   "linha": 2.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "baixa"
+  },
+  {
+   "id": "HC5Mk6Y5DAA-3",
+   "mandante": "Sporting",
+   "visitante": "Estoril",
+   "competicao": "Liga Portugal",
+   "inicio": "2026-12-22",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "HC5Mk6Y5DAA-4",
+   "mandante": "Sporting",
+   "visitante": "Estoril",
+   "competicao": "Liga Portugal",
+   "inicio": "2026-12-22",
+   "mercado": "ah",
+   "linha": -1.5,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "HC5Mk6Y5DAA-5",
+   "mandante": "Inter",
+   "visitante": "Lazio",
+   "competicao": "Supercoppa Italiana",
+   "inicio": "2026-12-22",
+   "mercado": "ou",
+   "linha": 1.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "HC5Mk6Y5DAA-6",
+   "mandante": "Inter",
+   "visitante": "Lazio",
+   "competicao": "Supercoppa Italiana",
+   "inicio": "2026-12-22",
+   "mercado": "ou",
+   "linha": 2.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  },
+  {
+   "id": "HC5Mk6Y5DAA-7",
+   "mandante": "Inter",
+   "visitante": "Lazio",
+   "competicao": "Supercoppa Italiana",
+   "inicio": "2026-12-22",
+   "mercado": "ah",
+   "linha": 1.25,
+   "selecao": "visitante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "baixa"
+  }
+ ]
+}

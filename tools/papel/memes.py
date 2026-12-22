@@ -7,21 +7,24 @@ dobraram, quantos morreram, quantos foram golpe, e quanto cada regra simples ter
 (para o Placar), mas o aviso é que o real tende a ser pior.
 
 Como funciona ("amostra de 24 h atrás"; job próprio, `memes.yml`, 3 vezes por dia desde 09/11/2026):
-1. **Ouvir**: o websocket do PumpPortal (`subscribeNewToken`, grátis) por até `OUVIR_S` s (10 min; ~6,8 lançamentos do
-   pump.fun por minuto em 11/2026 → ~68 por rodada, ~200 por dia). A amostra é TODO lançamento do pump.fun ouvido na
+1. **Ouvir**: o websocket do PumpPortal (`subscribeNewToken`, grátis) por até `OUVIR_S` s (6 min; ~7 lançamentos do
+   pump.fun por minuto → ~40 por rodada, ~120 por dia; eram 10 min até 22/12/2026, mais do que o GeckoTerminal deixa ver). A amostra é TODO lançamento do pump.fun ouvido na
    janela; se passar de `AMOSTRA`, um sorteio simples sem reposição (`random.Random(agora).sample`): todos com a mesma
    chance, inclusive os que vão morrer (o destino não é conhecido na hora). O viés que sobra é o do horário: 3 janelas
    fixas por dia (00h41, 08h41 e 16h41 de Brasília), anotado no `config.amostragem`.
-2. **Logo depois de ouvir** (os sinais da hora do lançamento; tokens com 0 a ~12 min de vida): RugCheck (riscos
+2. **Logo depois de ouvir** (os sinais da hora do lançamento; tokens com 0 a ~14 min de vida): RugCheck (riscos
    "danger"); os metadados do token no IPFS (só SIM/NÃO para site ou redes: o link e o nome nunca são guardados); pelo RPC
    público da Solana, as assinaturas da curva do token (`getSignaturesForAddress`: quantas compras no MESMO slot da
    criação, o "bundle", e as do 1º minuto), as primeiras `TX_POR_TOKEN` compras (`getTransaction`: quem comprou cedo e
    quanto SOL o bundle pôs), os maiores donos (`getTokenLargestAccounts`, tirando a própria curva: a concentração dos 10
    maiores), quantas transações a carteira do criador já tinha (`getSignaturesForAddress`, carteira nova = menos de
    `NOVA_TX`) e se o criador já vendeu tudo (`getTokenAccountsByOwner`). O histórico do criador são contagens por
-   endereço do que o próprio observatório viu (lançamentos ouvidos, analisados, mortos, que dobraram), com limite.
+   endereço do que o próprio observatório viu (lançamentos ouvidos, analisados, mortos, que dobraram), com limite. Só
+   depois disso a rodada olha as amostras antigas, com o tempo que sobra (no mínimo `RESERVA_ANALISE_S`); o que não couber
+   fica para a próxima.
 3. **24 h depois**: a DexScreener (até 30 tokens por pedido) diz quais tiveram negociações, os pares (a curva do pump.fun
-   e, se graduou, a PumpSwap) e o preço de agora; quem falta nela é procurado no GeckoTerminal; para os que negociaram,
+   e, se graduou, a PumpSwap) e o preço de agora; quem falta nela é procurado no GeckoTerminal (só contam a curva
+   em SOL e o pool da PumpSwap em SOL: um pool qualquer não é a graduação); para os que negociaram,
    as velas de minuto do GeckoTerminal (`currency=token`: o preço em SOL; as primeiras `VELAS` minutos da curva e, se
    graduou, `VELAS` minutos do pool a partir da graduação). Com elas, a curva de cada token (5 min, 1 h, 6 h e 24 h), as
    regras, os sinais de golpe e as carteiras que chegaram cedo (contadas pela semana). E o criador de novo (vendeu tudo
@@ -78,11 +81,12 @@ NOME = "Memecoins"
 VERSAO = 2
 
 MIN = 60_000
-OUVIR_S = 600                     # 10 min ouvindo (~68 lançamentos do pump.fun)
+OUVIR_S = 360                     # 6 min ouvindo (~41 lançamentos do pump.fun)
 OUVIR_MIN_S = 120
 OUVIR_MAX = 3000                  # mensagens (lançamentos de todas as plataformas e migrações)
-RESERVA_SINAIS_S = 420            # o tempo guardado depois de ouvir para os sinais da hora do lançamento
-AMOSTRA = 80                      # no máximo por rodada (acima disso, sorteio simples)
+RESERVA_SINAIS_S = 300            # o tempo guardado depois de ouvir para os sinais da hora do lançamento
+RESERVA_ANALISE_S = 660           # e o que sobra sempre para as amostras de 24 h e de 7 dias atrás
+AMOSTRA = 40                      # no máximo por rodada (acima disso, sorteio simples)
 CADA_AMOSTRA = 7 * HORA           # uma amostra nova se a última tem 7 h ou mais (o job roda 3 vezes por dia)
 ESPERA = 24 * HORA                # a análise de uma amostra, 24 h depois
 ESPERA7 = 7 * DIA                 # a 2ª olhada, 7 dias depois
@@ -92,7 +96,8 @@ DESISTIR = 72 * HORA              # sem a DexScreener por 3 dias, a amostra é d
 VELAS = 1000                      # minutos de velas por par (~16,7 h; o máximo de um pedido do GeckoTerminal)
 VELAS_H = 200                     # velas de 1 h na olhada de 7 dias
 APOSTA = 10.0                     # US$ por token
-K_CURVA = 30.0 * 1_073_000_000    # reservas virtuais iniciais do pump.fun: 30 SOL × 1,073 bi de tokens
+TOKENS_VIRTUAIS = 1_073_000_000
+K_CURVA = 30.0 * TOKENS_VIRTUAIS    # reservas virtuais iniciais do pump.fun: 30 SOL × 1,073 bi de tokens
 CURVA_EXTRA = 279_900_000         # tokens virtuais da curva (vTokens − este = os tokens que a curva tem de verdade)
 OFERTA = 1_000_000_000            # tokens de cada memecoin do pump.fun
 P_GRAD = 115.0 ** 2 / K_CURVA     # SOL por token quando a curva junta ~85 SOL de verdade (vSol ≈ 115): a graduação
@@ -109,7 +114,6 @@ REDE_BASE_SOL = 0.000005          # a taxa base da Solana (5.000 lamports por as
 CU_OPERACAO = 100_000             # unidades de computação de uma compra ou venda (estimativa)
 GORJETA_PADRAO = 0.001            # SOL de gorjeta da Jito quando a medida falha (o padrão dos robôs de compra)
 REDE_SOL = REDE_BASE_SOL + GORJETA_PADRAO  # o custo de rede por operação sem medida nenhuma
-DESLIZE_AMM = 0.0                 # (antigo: o deslize do pool agora vem da conta x·y = k)
 CUSTOS = {
     "taxaCurva": [TAXA_CURVA, "pump.fun: 1% por compra ou venda na curva (a tabela muda com o valor de mercado: conferir)"],
     "taxaAmm": [TAXA_AMM, "PumpSwap: 0,25% para o pool + 0,05% para o criador, por lado"],
@@ -130,7 +134,8 @@ CEDO_S = 60                       # "cedo" = no 1º minuto
 CRIADOR_SAIU = 0.01               # o criador com menos de 1% do que comprou = vendeu tudo
 LIQ_SAIDA = 0.5                   # a saída de 24 h leva no máximo metade da liquidez (US$) do par
 LIQ_RETIRADA = 0.05               # graduado com menos de 5% da liquidez da graduação = liquidez retirada
-FALHAS_RPC = 8                    # falhas seguidas do RPC da Solana: os sinais por ele param nesta rodada
+FALHAS_RPC = 8                    # falhas seguidas de um nó da Solana: os sinais por ele param nesta rodada
+FALHAS_META = 4                   # o mesmo, de um gateway dos metadados
 MIN_SINAL = 20                    # a comparação com/sem um sinal só aparece com 20 tokens de cada lado
 N_COPIAR = 10                     # as carteiras mais certeiras da semana anterior
 MIN_COMPRAS_CEDO = 3              # compras cedo na semana para entrar no ranking
@@ -142,8 +147,10 @@ MAX_CRIADORES = 4000
 MAX_SEMANA7 = 1500
 SOL_PADRAO = 150.0
 SOL_MINT = "So11111111111111111111111111111111111111112"
+SEM_DADOS = {"x24": None, "mo": False, "sv": False, "x": 1.0, "xs": 1.0, "c": None, "s1h": None}
 X_ABSURDO = 1e5                   # máxima ÷ lançamento acima disso = erro de unidade (outra moeda de cotação): fora
-DEX_GECKO = {"pump-fun": "pumpfun", "pumpfun": "pumpfun"}
+DEX_GECKO = {"pump-fun": "pumpfun"}
+DEX_GRADUACAO = "pumpswap"        # só o pool da PumpSwap em SOL é a graduação; outro pool qualquer um abre
 PONTOS = [("5m", "5 min", 5 * MIN), ("1h", "1 h", HORA), ("6h", "6 h", 6 * HORA), ("24h", "24 h", ESPERA), ("7d", "7 dias", ESPERA7)]
 PONTOS_GRAD = [("0", "Na graduação", 0), ("5m", "5 min", 5 * MIN), ("1h", "1 h", HORA), ("6h", "6 h", 6 * HORA), ("24h", "24 h", ESPERA)]
 
@@ -174,7 +181,7 @@ COMO_FUNCIONA = [
     "Qualquer pessoa cria uma memecoin no pump.fun em segundos; são uns 10 mil lançamentos por dia na Solana. O preço "
     "segue uma curva: cada compra deixa o próximo mais caro. Se a curva enche, o token se forma e passa a ser negociado "
     "numa corretora (a graduação).",
-    "Três vezes por dia o papel ouve os lançamentos por 10 minutos e fica com todos (uns 70; se passar de 80, sorteia), "
+    "Três vezes por dia o papel ouve os lançamentos por 6 minutos e fica com uns 40 (se vierem mais, sorteia), "
     "inclusive os que vão morrer. Logo depois, anota os sinais da hora: quanto o criador comprou, se houve compras no "
     "mesmo bloco (bundle), quanto os 10 maiores donos têm, se tem site ou redes e o que o criador já fez.",
     "24 horas depois olha o que aconteceu com cada um (o preço com 5 min, 1 h, 6 h e 24 h) e simula as regras com US$ 10 "
@@ -585,7 +592,7 @@ def medidor_golpe(lista, regras):
             if not isinstance(g, dict):
                 g = {"q": x.get("gp"), "rc": None if x.get("rc") is None else x.get("rc") == "alto"}
             v = f(g)
-            if v is None:
+            if v is None or (id_.startswith("criador") and not x.get("cr")):  # quem não comprou não tem o que vender
                 continue
             n += 1
             k += 1 if v else 0
@@ -625,8 +632,7 @@ def ler_lancamento(m, agora):
     if t < 1e11:  # em segundos
         t *= 1000
     tok = {"mint": str(m["mint"]), "curva": m.get("bondingCurveKey"), "t": int(t),
-           "p0": vS / vT, "mc": _f(m.get("marketCapSol")), "cr": (_f(m.get("initialBuy"), 0.0) or 0.0) / OFERTA,
-           "pool": m.get("pool")}
+           "p0": vS / vT, "cr": (_f(m.get("initialBuy"), 0.0) or 0.0) / OFERTA}
     if m.get("traderPublicKey"):
         tok["criador"] = str(m["traderPublicKey"])
     if isinstance(m.get("uri"), str):
@@ -634,19 +640,26 @@ def ler_lancamento(m, agora):
     return tok
 
 
+def _formato(est, log, de_que, descrever):
+    """Registra no log o formato da 1ª resposta de cada fonte (sem os valores)."""
+    vistos = est.setdefault("formatos", [])
+    if de_que not in vistos:
+        log(f"  memes: formato {de_que}: {descrever()}")
+        vistos.append(de_que)
+
+
 def ouvir(fonte, agora, est, log, erros, segundos=OUVIR_S):
-    """(lançamentos, migrações, segundos ouvidos)."""
+    """(lançamentos, segundos ouvidos). Um que já se formou enquanto ouvíamos leva a hora (`tGrad`)."""
     try:
         msgs = fonte.pumpportal_ouvir(segundos, OUVIR_MAX)
     except ERROS as e:
         erros.append(f"PumpPortal: {e}")
         log(f"  memes: PumpPortal: {e}")
-        return [], [], 0
-    if msgs and not est.get("formatoPP2"):
-        amostra = next((m for m in msgs if m.get("txType") == "create"), msgs[0])
-        log(f"  memes: formato do PumpPortal: {sorted(rede.estrutura(amostra, 1)) if isinstance(amostra, dict) else '?'}")
-        est["formatoVisto"] = est["formatoPP2"] = True
-    lanc, migr = [], []
+        return [], 0
+    amostra = next((m for m in msgs if m.get("txType") == "create"), None)
+    if amostra:
+        _formato(est, log, "do PumpPortal", lambda: sorted(amostra))
+    lanc, migr = [], {}
     outras = sum(1 for m in msgs if isinstance(m, dict) and m.get("txType") == "create" and m.get("mint")
                  and not eh_pumpfun(m))
     if outras:
@@ -656,12 +669,15 @@ def ouvir(fonte, agora, est, log, erros, segundos=OUVIR_S):
     for m in msgs:
         if m.get("txType") == "migrate" or "migrat" in str(m.get("txType") or "").lower():
             if m.get("mint"):
-                migr.append(str(m["mint"]))
+                migr[str(m["mint"])] = int(_f(m.get("_t")) or agora)
             continue
         tok = ler_lancamento(m, agora)
         if tok:
             lanc.append(tok)
-    return lanc, migr, max(1, seg)
+    for tok in lanc:
+        if tok["mint"] in migr:
+            tok["tGrad"] = migr[tok["mint"]]
+    return lanc, max(1, seg)
 
 
 def rugcheck(fonte, tok, erros):
@@ -678,24 +694,18 @@ def rugcheck(fonte, tok, erros):
     return "alto" if any(str((x or {}).get("level", "")).lower() == "danger" for x in riscos) else "ok"
 
 
+GATEWAYS = ("pinata", "ipfs")
 RE_CID = re.compile(r"/ipfs/([A-Za-z0-9]{40,100})(?:[/?#]|$)")
 
 
-def url_metadados(uri):
-    """O endereço seguro dos metadados: um CID do IPFS (sempre pelo ipfs.io: o conteúdo é o mesmo em qualquer gateway)
-    ou o arweave.net; outro endereço = None (não é aberto)."""
+def urls_metadados(uri):
+    """Os endereços seguros dos metadados, na ordem em que são tentados: um CID do IPFS (o conteúdo é o mesmo em
+    qualquer gateway) ou o arweave.net; outro endereço = nenhum (não é aberto)."""
     u = str(uri or "").strip()
-    m = RE_CID.search(u)
+    m = RE_CID.search(u) or re.match(r"^ipfs://([A-Za-z0-9]{40,100})(?:/|$)", u)
     if m:
-        return rede.URL["ipfs"] + m.group(1)
-    if u.startswith("ipfs://"):
-        cid = u[7:].split("/")[0]
-        if re.fullmatch(r"[A-Za-z0-9]{40,100}", cid):
-            return rede.URL["ipfs"] + cid
-    m = re.match(r"^https://arweave\.net/([A-Za-z0-9_-]{30,64})$", u)
-    if m:
-        return u
-    return None
+        return [rede.URL[g] + m.group(1) for g in GATEWAYS]
+    return [u] if re.fullmatch(r"https://arweave\.net/[A-Za-z0-9_-]{30,64}", u) else []
 
 
 def tem_redes(j):
@@ -710,6 +720,21 @@ def tem_redes(j):
             if isinstance(v, str) and len(v.strip()) > 3:
                 return True
     return False
+
+
+class Contada:
+    """A fonte da rodada, contando os pedidos de cada serviço (sem as novas tentativas)."""
+    NOMES = {"dexscreener": "dex", "metadados": "ipfs", "pumpportal_ouvir": "pumpportal"}
+
+    def __init__(self, fonte):
+        self.fonte, self.pedidos = fonte, {}
+
+    def __getattr__(self, metodo):
+        def pedir(*args):
+            nome = self.NOMES.get(metodo, metodo)
+            self.pedidos[nome] = self.pedidos.get(nome, 0) + 1
+            return getattr(self.fonte, metodo)(*args)
+        return pedir
 
 
 class Freio:
@@ -731,8 +756,18 @@ class Freio:
         self.motivo = str(e)[:120]
 
 
-def _rpc(fonte, freio, metodo, params, est, log, erros):
-    """Uma chamada ao RPC da Solana com o freio; registra a estrutura da 1ª resposta de cada método."""
+def freios_rpc():
+    """Um freio para cada nó da Solana: {precisa de índice (o oficial)?: Freio}."""
+    return {False: Freio(FALHAS_RPC), True: Freio(FALHAS_RPC)}
+
+
+def motivo_dos_freios(freios):
+    return next((f.motivo for f in freios if f.motivo), None)
+
+
+def _rpc(fonte, freios, metodo, params, est, log, erros):
+    """Uma chamada ao RPC da Solana com o freio do nó; registra a estrutura da 1ª resposta de cada método."""
+    freio = freios[metodo in rede.SOLANA_COM_INDICE]
     if freio.parado:
         return None
     try:
@@ -743,10 +778,8 @@ def _rpc(fonte, freio, metodo, params, est, log, erros):
             erros.append(f"RPC {metodo}: {str(e)[:80]}")
         return None
     freio.ok()
-    vistos = est.setdefault("formatosRpc", [])
-    if metodo not in vistos and r:
-        log(f"  memes: formato do RPC {metodo}: {rede.estrutura(r, 4)}")
-        vistos.append(metodo)
+    if r:
+        _formato(est, log, f"do RPC {metodo}", lambda: rede.estrutura(r, 4))
     return r
 
 
@@ -775,7 +808,7 @@ def ler_tx(r, mint):
     return quem, comprou, gasto
 
 
-def sinais_do_lancamento(tok, fonte, freio, est, log, erros, agora_chk):
+def sinais_do_lancamento(tok, fonte, freios, est, log, erros, agora_chk):
     """Os sinais pelo RPC da Solana (bundle, quem comprou cedo, os 10 maiores, a carteira do criador, se ele já vendeu).
     Cada um fica None se a fonte falhar."""
     mint, curva_k = tok["mint"], tok.get("curva")
@@ -788,7 +821,7 @@ def sinais_do_lancamento(tok, fonte, freio, est, log, erros, agora_chk):
             op = {"limit": 1000}
             if antes:
                 op["before"] = antes
-            r = _rpc(fonte, freio, "getSignaturesForAddress", [curva_k, op], est, log, erros)
+            r = _rpc(fonte, freios, "getSignaturesForAddress", [curva_k, op], est, log, erros)
             if not isinstance(r, list):
                 break
             sigs += [x for x in r if isinstance(x, dict)]
@@ -805,7 +838,7 @@ def sinais_do_lancamento(tok, fonte, freio, est, log, erros, agora_chk):
             sg["c1m"] = len(cedo_sigs)
             cedo, bundle, sol_bd = [], [], 0.0
             for x in cedo_sigs[:TX_POR_TOKEN]:
-                tx = _rpc(fonte, freio, "getTransaction",
+                tx = _rpc(fonte, freios, "getTransaction",
                           [x.get("signature"), {"encoding": "json", "maxSupportedTransactionVersion": 0, "commitment": "confirmed"}],
                           est, log, erros)
                 lido = ler_tx(tx, mint)
@@ -821,7 +854,7 @@ def sinais_do_lancamento(tok, fonte, freio, est, log, erros, agora_chk):
             if sol_bd > 0:
                 tok["pB"] = preco_depois(tok["p0"], sol_bd * (1 - TAXA_CURVA))
     # os 10 maiores donos, fora a própria curva (a maior conta enquanto o token não se forma)
-    r = _rpc(fonte, freio, "getTokenLargestAccounts", [mint], est, log, erros)
+    r = _rpc(fonte, freios, "getTokenLargestAccounts", [mint], est, log, erros)
     lst = (r or {}).get("value") if isinstance(r, dict) else None
     if isinstance(lst, list) and lst:
         qs = sorted((_f(x.get("uiAmount"), 0.0) or 0.0 for x in lst if isinstance(x, dict)), reverse=True)
@@ -830,21 +863,21 @@ def sinais_do_lancamento(tok, fonte, freio, est, log, erros, agora_chk):
         sg["con"] = round(sum(qs[:10]) / OFERTA, 4)
     criador = tok.get("criador")
     if criador:
-        r = _rpc(fonte, freio, "getSignaturesForAddress", [criador, {"limit": NOVA_TX}], est, log, erros)
+        r = _rpc(fonte, freios, "getSignaturesForAddress", [criador, {"limit": NOVA_TX}], est, log, erros)
         if isinstance(r, list):
             sg["nv"] = len(r) < NOVA_TX
         if tok.get("cr", 0) > 0:
-            saiu = criador_vendeu(fonte, freio, tok, est, log, erros)
+            saiu = criador_vendeu(fonte, freios, tok, est, log, erros)
             if saiu is not None:
                 idade = round(max(0, agora_chk - tok["t"]) / MIN, 1)
                 tok["cs"] = idade if saiu else False
                 tok["chk"] = idade
 
 
-def criador_vendeu(fonte, freio, tok, est, log, erros):
+def criador_vendeu(fonte, freios, tok, est, log, erros):
     """True se o criador tem menos de 1% do que comprou na criação (a conta pode até ter sido fechada), None sem
     resposta."""
-    r = _rpc(fonte, freio, "getTokenAccountsByOwner", [tok["criador"], {"mint": tok["mint"]}, {"encoding": "jsonParsed"}],
+    r = _rpc(fonte, freios, "getTokenAccountsByOwner", [tok["criador"], {"mint": tok["mint"]}, {"encoding": "jsonParsed"}],
              est, log, erros)
     if not isinstance(r, dict) or not isinstance(r.get("value"), list):
         return None
@@ -855,20 +888,21 @@ def criador_vendeu(fonte, freio, tok, est, log, erros):
     return saldo < CRIADOR_SAIU * (tok.get("cr") or 0) * OFERTA
 
 
-def ler_metadados(fonte, tok, est, log, erros, freio):
-    url = url_metadados(tok.get("uri"))
-    if not url or freio.parado:
-        return None
-    try:
-        j = fonte.metadados(url)
-    except ERROS as e:
-        freio.falhou(e)
-        return None
-    freio.ok()
-    if j and not est.get("formatoMeta"):
-        log(f"  memes: formato dos metadados: {sorted(j) if isinstance(j, dict) else type(j).__name__}")
-        est["formatoMeta"] = True
-    return tem_redes(j)
+def ler_metadados(fonte, tok, est, log, freios):
+    """`freios`: um por gateway, na ordem de `GATEWAYS`."""
+    for url, freio in zip(urls_metadados(tok.get("uri")), freios):
+        if freio.parado:
+            continue
+        try:
+            j = fonte.metadados(url)
+        except ERROS as e:
+            freio.falhou(e)
+            continue
+        freio.ok()
+        if isinstance(j, dict) and j:
+            _formato(est, log, "dos metadados", lambda: sorted(j))
+        return tem_redes(j)
+    return None
 
 
 def gorjeta_jito(fonte, est, log, erros):
@@ -881,84 +915,91 @@ def gorjeta_jito(fonte, est, log, erros):
     x = r[0] if isinstance(r, list) and r else r
     if not isinstance(x, dict):
         return None, None
-    if not est.get("formatoJito"):
-        log(f"  memes: formato da Jito: {sorted(x)}")
-        est["formatoJito"] = True
+    _formato(est, log, "da Jito", lambda: sorted(x))
     return _f(x.get("landed_tips_50th_percentile")), _f(x.get("landed_tips_75th_percentile"))
 
 
-def ler_pares(fonte, mints, log, est, erros):
-    """{mint: {"pares": [(dex, endereço, criado ms)], "preco": SOL por token ou None, "liq": US$}} pela DexScreener."""
+def _par(o, dex, end, criado, em_sol, preco, liq):
+    """Anota um par em `o`. Só contam a curva do pump.fun e a graduação (o 1º pool da PumpSwap em SOL): qualquer um abre
+    um pool do token contra outra moeda, e o preço dele vem nela. `outraMoeda`: a própria curva não é em SOL."""
+    if dex == "pumpfun" and not em_sol:
+        o["outraMoeda"] = True
+        return
+    if not em_sol or dex not in ("pumpfun", DEX_GRADUACAO) or not end:
+        o["outros"] = True
+        return
+    k = "curva" if dex == "pumpfun" else "amm"
+    if k in o and (not criado or 0 < o[k][1] <= criado):
+        return
+    o[k] = (end, criado, preco, liq)
+
+
+def _novo_par():
+    return {"outros": False, "outraMoeda": False}
+
+
+def ler_pares(fonte, mints, log, est):
+    """{mint: {"curva" | "amm": (endereço, criado ms, SOL por token, liquidez US$)…}} pela DexScreener. Um erro aqui deixa
+    a amostra para a próxima rodada."""
     out = {}
     for i in range(0, len(mints), 30):
         grupo = mints[i:i + 30]
-        r = fonte.dexscreener(f"/tokens/v1/solana/{','.join(grupo)}")  # um erro aqui deixa a amostra para a próxima
+        r = fonte.dexscreener(f"/tokens/v1/solana/{','.join(grupo)}")
         lista = r if isinstance(r, list) else (r or {}).get("pairs") or []
-        if lista and not est.get("formatoDex"):
-            log(f"  memes: formato da DexScreener: {rede.estrutura(lista[0], 2)}")
-            est["formatoDex"] = True
+        if lista:
+            _formato(est, log, "da DexScreener", lambda: rede.estrutura(lista[0], 2))  # noqa: B023
         for p in lista:
             if not isinstance(p, dict):
                 continue
             mint = ((p.get("baseToken") or {}).get("address"))
             if mint not in grupo:
                 continue
-            o = out.setdefault(mint, {"pares": [], "preco": None, "liq": 0.0, "liqAmm": None})
-            dex = str(p.get("dexId") or "")
-            o["pares"].append((dex, p.get("pairAddress"), int(_f(p.get("pairCreatedAt"), 0) or 0)))
-            # 24/11/2026: o «priceNative» vem na moeda do par; num par cotado em outra moeda (USDC, outra memecoin) ele
-            # não é SOL por token, e uma aposta de US$ 10 da referência virou US$ 157 mil. Fora de SOL: o «priceUsd»
             qt = p.get("quoteToken") or {}
-            em_sol = qt.get("address") == SOL_MINT or str(qt.get("symbol") or "").upper() in ("SOL", "WSOL")
-            preco = _f(p.get("priceNative")) if em_sol else None
-            usd = None if em_sol else _f(p.get("priceUsd"))
-            liq = _f(((p.get("liquidity") or {}).get("usd")), 0.0) or 0.0
-            if dex and dex != "pumpfun":
-                o["liqAmm"] = max(o["liqAmm"] or 0.0, liq)
-            if (preco is not None or usd is not None) and (o["preco"] is None and o.get("precoUsd") is None or liq >= o["liq"]):
-                o["preco"], o["precoUsd"], o["liq"] = preco, usd, liq
+            _par(out.setdefault(mint, _novo_par()), str(p.get("dexId") or ""), p.get("pairAddress"),
+                 int(_f(p.get("pairCreatedAt"), 0) or 0),
+                 qt.get("address") == SOL_MINT or str(qt.get("symbol") or "").upper() in ("SOL", "WSOL"),
+                 _f(p.get("priceNative")), _f(((p.get("liquidity") or {}).get("usd")), 0.0) or 0.0)
     return out
 
 
-def pares_gecko(fonte, mint, log, est, erros):
-    """Os pares de um token pelo GeckoTerminal (quando a DexScreener não o conhece): {"pares": [...], "preco": SOL por
-    token ou None} ou {"pares": []} se o GeckoTerminal também não conhece (404 ou lista vazia: ninguém negociou), ou None
-    se ele falhou (o token fica "sem dados": fora das apostas)."""
-    try:
-        r = fonte.gecko(f"/networks/solana/tokens/{mint}/pools?page=1")
-    except ERROS as e:
-        if getattr(e, "status", None) == 404:
-            return {"pares": [], "preco": None}
-        if len(erros) < 30:
-            erros.append(f"GeckoTerminal (pares): {str(e)[:80]}")
-        return None
-    lst = (r or {}).get("data") or []
-    if lst and not est.get("formatoGeckoPares"):
-        log(f"  memes: formato dos pares do GeckoTerminal: {rede.estrutura(lst[0], 3)}")
-        est["formatoGeckoPares"] = True
-    out = {"pares": [], "preco": None, "liq": 0.0, "liqAmm": None}
-    for x in lst:
-        if not isinstance(x, dict):
-            continue
-        at = x.get("attributes") or {}
-        dex = (((x.get("relationships") or {}).get("dex") or {}).get("data") or {}).get("id") or ""
-        end = at.get("address")
-        if not end:
-            continue
-        criado = at.get("pool_created_at")
+def pares_gecko(fonte, mints, log, est):
+    """O mesmo pelo GeckoTerminal, dos que a DexScreener não conhece (30 por pedido). Quem não vem na resposta não tem
+    par nenhum: ninguém negociou."""
+    out = {}
+    for i in range(0, len(mints), 30):
+        grupo = mints[i:i + 30]
         try:
-            criado = int(dt.datetime.fromisoformat(str(criado).replace("Z", "+00:00")).timestamp() * 1000) if criado else 0
-        except ValueError:
-            criado = 0
-        d = DEX_GECKO.get(dex, dex or "?")
-        out["pares"].append((d, end, criado))
-        preco = _f(at.get("base_token_price_native_currency"))
-        liq = _f(at.get("reserve_in_usd"), 0.0) or 0.0
-        if d != "pumpfun":
-            out["liqAmm"] = max(out["liqAmm"] or 0.0, liq)
-        if preco is not None and (out["preco"] is None or liq >= out["liq"]):
-            out["preco"], out["liq"] = preco, liq
+            r = fonte.gecko(f"/networks/solana/tokens/multi/{','.join(grupo)}?include=top_pools") or {}
+        except ERROS as e:
+            if getattr(e, "status", None) != 404:
+                raise
+            continue
+        pools = {x.get("id"): x for x in r.get("included") or [] if isinstance(x, dict)}
+        if pools:
+            _formato(est, log, "dos pares do GeckoTerminal", lambda: rede.estrutura(r["included"][0], 3))  # noqa: B023
+        for t in r.get("data") or []:
+            mint = (t.get("attributes") or {}).get("address")
+            if mint not in grupo:
+                continue
+            o = out.setdefault(mint, _novo_par())
+            for ref in (((t.get("relationships") or {}).get("top_pools") or {}).get("data")) or []:
+                x = pools.get(ref.get("id"))
+                if not x:
+                    continue
+                at, rel = x.get("attributes") or {}, x.get("relationships") or {}
+                lado = lambda k: str(((rel.get(k) or {}).get("data") or {}).get("id") or "")  # noqa: B023, E731
+                dex = lado("dex")
+                _par(o, DEX_GECKO.get(dex, dex), at.get("address"), _ms(at.get("pool_created_at")),
+                     lado("base_token") == f"solana_{mint}" and lado("quote_token") == f"solana_{SOL_MINT}",
+                     _f(at.get("base_token_price_native_currency")), _f(at.get("reserve_in_usd"), 0.0) or 0.0)
     return out
+
+
+def _ms(iso):
+    try:
+        return int(dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00")).timestamp() * 1000) if iso else 0
+    except ValueError:
+        return 0
 
 
 def ler_velas(fonte, par, mint, t0, log, est, erros, antes_ms=None, escala="minute", limite=VELAS):
@@ -976,10 +1017,8 @@ def ler_velas(fonte, par, mint, t0, log, est, erros, antes_ms=None, escala="minu
             erros.append(f"GeckoTerminal: {str(e)[:80]}")
         return None
     lst = ((((r or {}).get("data") or {}).get("attributes") or {}).get("ohlcv_list")) or []
-    chave = "formatoGecko" if escala == "minute" else "formatoGeckoHora"
-    if lst and not est.get(chave):
-        log(f"  memes: formato das velas ({escala}) do GeckoTerminal: {rede.estrutura(r, 4)}")
-        est[chave] = True
+    if lst:
+        _formato(est, log, f"das velas ({escala}) do GeckoTerminal", lambda: rede.estrutura(r, 4))
     out = []
     for x in lst:
         if isinstance(x, list) and len(x) >= 5:
@@ -1094,55 +1133,50 @@ def resumo_carteiras(est, agora):
 
 
 # ---------------------------------------------------------------------------------------------------- rodada
-def analisar(amostra, fonte, cli, est, contas, ev, log, erros, restante, agora=None, sol_fonte=None):
+def analisar(amostra, fonte, cli, est, contas, ev, log, erros, restante, agora):
     """Os tokens de uma amostra 24 h depois: pares, velas, classificação, a curva, os sinais de golpe, as carteiras e as
-    apostas de cada versão."""
+    apostas de cada versão. Os que o tempo da rodada não alcançar ficam na amostra, para a próxima."""
     toks = amostra["tokens"]
-    agora = agora or (amostra["t"] + ESPERA)
-    pares = ler_pares(fonte, [t["mint"] for t in toks], log, est, erros)
+    pares = ler_pares(fonte, [t["mint"] for t in toks], log, est)
+    # a DexScreener não lista boa parte dos tokens pequenos: o GeckoTerminal confirma se ninguém negociou
+    pares.update(pares_gecko(fonte, [t["mint"] for t in toks if t["mint"] not in pares], log, est))
     sol_usd = amostra.get("sol") or preco_sol(cli, amostra["t"], erros) or SOL_PADRAO
     custo = custo_operacao(amostra.get("prio"), amostra.get("gorjeta"))
-    migr = set(amostra.get("migr") or [])
-    sol_fonte = sol_fonte or (fonte if hasattr(fonte, "solana") else None)
-    freio = Freio(FALHAS_RPC)
+    freios = freios_rpc()
     cri = est.setdefault("criadores", {})
     resumos, por_versao = [], {v[0]: [] for v in VERSOES}
     sete = est.setdefault("semana7", [])
+    feitos = 0
     for tok in toks:
-        info = pares.get(tok["mint"])
-        sem_dados = False
-        if info is None:
-            # a DexScreener não lista boa parte dos tokens pequenos: o GeckoTerminal confirma se ninguém negociou
-            info = pares_gecko(fonte, tok["mint"], log, est, erros) if restante() > 60 else None
-            if info is None:
-                info, sem_dados = {"pares": [], "preco": None}, True
-        velas_lst = []
-        amm = [p for p in info["pares"] if p[0] and p[0] != "pumpfun" and p[1]]
-        curva = [p for p in info["pares"] if p[0] == "pumpfun" and p[1]]
+        if restante() <= 60:
+            break
+        feitos += 1
+        info = pares.get(tok["mint"]) or _novo_par()
+        curva, amm = info.get("curva"), info.get("amm")
+        # a curva em outra moeda (o preço do lançamento não é em SOL) ou só pools de fora: não se sabe o que aconteceu
+        sem_dados = info["outraMoeda"] or (info["outros"] and not curva and not amm)
+        if sem_dados:
+            curva = amm = None
         if amm:
-            tok["tGrad"] = min((p[2] for p in amm if p[2]), default=None) or tok.get("tGrad")
-        if tok["mint"] in migr and not tok.get("tGrad"):
-            tok["tGrad"] = tok["t"] + HORA  # migrou enquanto ouvíamos (raro): a hora exata não vem
-        faltou = False
-        if curva or amm:
-            for dex, end, criado in (curva[:1] + amm[:1]):
-                antes = None
-                if dex != "pumpfun" and tok.get("tGrad"):
-                    antes = min(agora, max(tok["t"], tok["tGrad"]) + VELAS * MIN)
-                vs = ler_velas(fonte, end, tok["mint"], tok["t"], log, est, erros, antes) if restante() > 60 else None
-                if vs is None:
-                    faltou = True
-                else:
-                    velas_lst.append(vs)
+            tok["tGrad"] = amm[1] or tok.get("tGrad")
+        velas_lst, faltou = [], False
+        for par in (curva, amm):
+            if not par:
+                continue
+            antes = None
+            if par is amm and tok.get("tGrad"):
+                antes = min(agora, max(tok["t"], tok["tGrad"]) + VELAS * MIN)
+            vs = ler_velas(fonte, par[0], tok["mint"], tok["t"], log, est, erros, antes)
+            if vs is None:
+                faltou = True
+            else:
+                velas_lst.append(vs)
         velas = juntar_velas(velas_lst)
         if not tok.get("tGrad"):
             tok["tGrad"] = next((v[0] for v in velas if v[2] >= P_GRAD), None)
-        tok["p24"] = info.get("preco")
-        if tok["p24"] is None and info.get("precoUsd") and sol_usd:
-            tok["p24"] = info["precoUsd"] / sol_usd
-        tok["liq24"] = info.get("liq") or None
-        if tok["p24"] is None and not info["pares"]:
-            tok["p24"] = 0.0 if velas else None
+        par = amm or curva
+        tok["p24"] = par[2] if par else None
+        tok["liq24"] = (par[3] if par else None) or None
         if velas and max(v[2] for v in velas) / tok["p0"] > X_ABSURDO:
             faltou, velas = True, []  # erro de unidade (cotado em outra moeda): fica fora, sem contar como 10×
             if len(erros) < 30:
@@ -1150,7 +1184,7 @@ def analisar(amostra, fonte, cli, est, contas, ev, log, erros, restante, agora=N
         res = classificar(tok, velas, faltou or sem_dados)
         res["sd"] = sem_dados
         if sem_dados:  # não se sabe o que aconteceu: nem morto, nem vivo, nem sem negócios
-            res.update({"x24": None, "mo": False, "sv": False, "x": 1.0, "xs": 1.0, "c": None, "s1h": None})
+            res.update(SEM_DADOS)
         # os sinais da hora do lançamento (só nas amostras ouvidas depois de 09/11/2026)
         sg = tok.get("sg")
         if isinstance(sg, dict):
@@ -1164,12 +1198,12 @@ def analisar(amostra, fonte, cli, est, contas, ev, log, erros, restante, agora=N
                   "cs": tok.get("cs") if comprou else False, "chk": tok.get("chk")}
             if not comprou:
                 gl["cs24"] = False  # não comprou nada: não tem o que vender
-            elif tok.get("cs") not in (None, False):
+            elif tok.get("cs") is not None and tok["cs"] is not False:  # (0.0: vendeu antes de a checagem fazer 3 s)
                 gl["cs24"] = True
-            elif tok.get("criador") and sol_fonte is not None and restante() > 60:
-                gl["cs24"] = criador_vendeu(sol_fonte, freio, tok, est, log, erros)
+            elif tok.get("criador"):
+                gl["cs24"] = criador_vendeu(fonte, freios, tok, est, log, erros)
             if res["g"]:
-                liq = info.get("liqAmm")
+                liq = amm[3] if amm else None
                 gl["lq"] = None if liq is None else liq < LIQ_RETIRADA * 2 * AMM_SOL * sol_usd
             else:
                 gl["lq"] = False
@@ -1193,9 +1227,8 @@ def analisar(amostra, fonte, cli, est, contas, ev, log, erros, restante, agora=N
             anotar_carteiras(tok, res, est)
         # a 2ª olhada, 7 dias depois (só quem negociava em 24 h ou graduou; os mortos ficam mortos)
         if not sem_dados and not faltou and res["c"] is not None:
-            par = (amm or curva or [None])[0]
             if (not res["mo"] or res["g"]) and par:
-                sete.append({"mint": tok["mint"], "t": tok["t"], "p0": tok["p0"], "par": par[1],
+                sete.append({"mint": tok["mint"], "t": tok["t"], "p0": tok["p0"], "par": par[0],
                              "tg": tg if res.get("gr") else None, "pg": preco_em(velas, tg, P_GRAD) if res.get("gr") else None})
             else:
                 res["c"][4] = 0.0  # morto em 24 h conta como morto em 7 dias
@@ -1211,7 +1244,12 @@ def analisar(amostra, fonte, cli, est, contas, ev, log, erros, restante, agora=N
             r = simular(tok, velas, v, sol_usd, custo, partes)
             if r:
                 por_versao[v[0]].append((r[1], r[0], r[2], tok["mint"], r[3], golpe, partes))
+    amostra["tokens"] = toks[feitos:]
     del sete[:-MAX_SEMANA7]
+    if motivo_dos_freios(freios.values()):
+        est.setdefault("semDadosRodada", {})["rpc24h"] = motivo_dos_freios(freios.values())
+    if not feitos:
+        return resumos
     # a conta de cada versão: as apostas fecham ao longo das 24 h; a curva é marcada no fim da análise da amostra
     fim = amostra["t"] + ESPERA
     for v in VERSOES:
@@ -1247,15 +1285,13 @@ def analisar(amostra, fonte, cli, est, contas, ev, log, erros, restante, agora=N
         x["custoPct"] = round(sum(cu.values()) / x["apostado"], 4) if x["apostado"] else None
         if v[0] == "min1" and res:
             ev.add(fim, "resumo", f"Amostra de {dia_de(amostra['t'])[8:10]}/{dia_de(amostra['t'])[5:7]} "
-                                   f"({len(toks)} lançamentos): {len(res)} apostas, {sum(1 for r in res if r[1] > 0)} com lucro, "
+                                   f"({feitos} lançamentos): {len(res)} apostas, {sum(1 for r in res if r[1] > 0)} com lucro, "
                                    f"resultado {moeda_br(total)}.", v[0])
     c = contagens(resumos)
     ev.add(fim, "resumo", f"Dos {c['tokens']} lançamentos sorteados há 24 h: {c.get('dobraram', 0)} dobraram, "
                           f"{c.get('graduaram', 0)} se formaram, {c.get('golpes', 0)} caíram mais de 90% em minutos e "
                           f"{c.get('morreram', 0)} morreram.", None)
-    if freio.motivo:
-        est.setdefault("semDadosRodada", {})["rpc24h"] = freio.motivo
-    return resumos, sol_usd
+    return resumos
 
 
 def olhar_7_dias(est, tokens, fonte, agora, log, erros, restante):
@@ -1295,28 +1331,24 @@ def olhar_7_dias(est, tokens, fonte, agora, log, erros, restante):
     return feitos
 
 
-def sinais_da_amostra(escolha, ctx, est, log, erros, agora_chk_fn):
+def sinais_da_amostra(escolha, fonte, ctx, est, log, erros, agora_chk_fn):
     """Logo depois de ouvir: RugCheck, os metadados (site ou redes) e os sinais pelo RPC. O que falhar fica None e o
     motivo vai para `semDados` da saída."""
-    rc_fonte = rede.fonte_de(ctx, "rugcheck")
-    meta_fonte = rede.fonte_de(ctx, "metadados")
-    sol_fonte = rede.fonte_de(ctx, "solana")
-    fr_rpc, fr_meta = Freio(FALHAS_RPC), Freio(FALHAS_RPC)
+    fr_rpc, fr_meta = freios_rpc(), [Freio(FALHAS_META) for _ in GATEWAYS]
     sem = {}
     for tok in sorted(escolha, key=lambda x: x["t"]):
         tok.setdefault("sg", {})
-        if ctx.restante() < 60:
+        if ctx.restante() < RESERVA_ANALISE_S:
             sem["tempo"] = "o tempo da rodada acabou antes dos sinais de todos"
             break
-        tok["rc"] = rugcheck(rc_fonte, tok, erros)
-        tok["sg"]["rd"] = ler_metadados(meta_fonte, tok, est, log, erros, fr_meta)
-        sinais_do_lancamento(tok, sol_fonte, fr_rpc, est, log, erros, agora_chk_fn())
+        tok["rc"] = rugcheck(fonte, tok, erros)
+        tok["sg"]["rd"] = ler_metadados(fonte, tok, est, log, fr_meta)
+        sinais_do_lancamento(tok, fonte, fr_rpc, est, log, erros, agora_chk_fn())
     for tok in escolha:
         tok.pop("uri", None)  # o link dos metadados nunca é guardado
-    if fr_rpc.motivo:
-        sem["rpc"] = fr_rpc.motivo
-    if fr_meta.motivo:
-        sem["metadados"] = fr_meta.motivo
+    for nome, freios in (("rpc", fr_rpc.values()), ("metadados", fr_meta)):
+        if motivo_dos_freios(freios):
+            sem[nome] = motivo_dos_freios(freios)
     if any(t.get("rc") is None for t in escolha):
         sem["rugcheck"] = next((e for e in erros if e.startswith("RugCheck")), "sem resposta")
     return sem
@@ -1355,46 +1387,50 @@ def custos_saida(est):
             "fontes": {k: v[1] for k, v in CUSTOS.items()}}
 
 
-def corrigir_segura_2411(est, log):
-    """24/11/2026: em 13/11 uma aposta de US$ 10 da referência «1º minuto e segura» virou +US$ 157.795 (o preço de 24 h de
-    um par cotado em outra moeda, lido como SOL; corrigido em `ler_pares`). Uma vez: tira essa aposta da série, do
-    resultado e dos ganhos; o deslize dela fica de fora dos custos (aproximado: a parte acima de 99% do deslize total)."""
-    if est.get("corrigido2411"):
+def corrigir_2212(est, log):
+    """22/12/2026, uma vez: até aqui, as velas vinham do par que aparecesse, também dos cotados em outra moeda (um token
+    "subia" 47 mil vezes), e qualquer pool contava como a graduação. Tira das contagens os tokens fora de escala (mais de
+    100× na máxima e menos de 1/30 disso em 24 h) e desfaz a graduação de quem nunca chegou ao preço dela."""
+    if est.get("corrigido2212"):
         return
-    est["corrigido2411"] = True
-    c = (est.get("vivo") or {}).get("segura")
-    if not isinstance(c, dict):
-        return
-    ex = c.get("extra") or {}
-    melhor = ex.get("melhor")
-    if not melhor or melhor < 10000:
-        return
-    serie = c.get("serie") or {}
-    for d in sorted(serie):
-        if d >= "2026-11-13":
-            serie[d] = round(serie[d] - melhor, 4)
-    c["ultimo"] = (c.get("ultimo") or 0) - melhor
-    c["pico"] = max([c.get("capital") or 1000.0] + list(serie.values()))
-    vals, pico, queda = [serie[d] for d in sorted(serie)], 0.0, 0.0
-    for v in vals:
-        pico = max(pico, v)
-        queda = max(queda, 1 - v / pico if pico > 0 else 0.0)
-    c["queda"] = queda
-    ex["resultado"] = round((ex.get("resultado") or 0) - melhor, 4)
-    ex["ganhas"] = max(0, (ex.get("ganhas") or 1) - 1)
-    g = c.get("ganhos") or []
-    if g and max(g) >= melhor * 0.99:
-        g.remove(max(g))
-    ex["melhor"] = round(max(g), 2) if g else None
-    cu = ex.get("custos") or {}
-    if (cu.get("deslize") or 0) > melhor:
-        cu["deslize"] = round(max(0.0, cu["deslize"] - melhor * 1.008), 4)
-        c["taxas"] = round(cu.get("taxa", 0) + cu.get("rede", 0) + cu["deslize"], 4)
-    if ex.get("apostado"):
-        ex["roi"] = round(ex["resultado"] / ex["apostado"], 4)
-        tot = cu.get("taxa", 0) + cu.get("rede", 0) + cu.get("deslize", 0)
-        ex["custoPct"] = round(tot / ex["apostado"], 4)
-    log(f"  memes: a referência sem a aposta de +US$ {melhor:,.0f} de 13/11 (preço de outra moeda lido como SOL)")
+    est["corrigido2212"] = True
+    for k in [k for k in est if k.startswith("formato") and k != "formatos"] + ["corrigido2411"]:
+        est.pop(k, None)
+    for am in est.get("pendentes") or []:
+        am.pop("migr", None)
+        for tok in am["tokens"]:
+            tok.pop("mc", None)
+            tok.pop("pool", None)
+    escala = falsas = 0
+    for x in est.get("tokens") or []:
+        if x.get("sd") or x.get("vf"):
+            continue
+        if x["x24"] is not None and fora_de_escala(x["x"], x["x24"]):
+            for k in ("gr", "gl"):
+                x.pop(k, None)
+            x.update({**SEM_DADOS, "sd": True, "g": False, "gp": False})
+            escala += 1
+            continue
+        p0 = K_CURVA / (TOKENS_VIRTUAIS - x["cr"] * OFERTA) ** 2
+        if x["g"] and x["x"] * p0 < 0.8 * P_GRAD:
+            x["g"] = False
+            x.pop("gr", None)
+            x["mo"] = x["sv"] or (x["x24"] or 0) < 0.1
+            if x.get("c"):
+                x["s1h"] = x["sv"] or x["c"][1] < 0.1
+            if isinstance(x.get("gl"), dict):
+                x["gl"]["lq"] = False
+            falsas += 1
+    banco = est.get("bancoEv") or []
+    bons = [r for r in banco if not (r[14] and r[6] >= 0 and fora_de_escala(max(r[14][2::5]), r[6]))]
+    if banco:
+        est["bancoEv"] = bons
+    log(f"  memes: {escala} tokens fora de escala saíram das contagens ({len(banco) - len(bons)} do banco da Evolução) e "
+        f"{falsas} graduações falsas foram desfeitas")
+
+
+def fora_de_escala(maxima, x24):
+    return maxima > 100 and maxima > 30 * x24
 
 
 def rodar(ctx):
@@ -1403,17 +1439,14 @@ def rodar(ctx):
     agora, log, cli = int(ctx.agora), ctx.log, ctx.cli
     t_inicio = time.monotonic()
     agora_real = lambda: agora + int((time.monotonic() - t_inicio) * 1000)  # noqa: E731
-    fonte = rede.fonte_de(ctx, "pumpportal_ouvir")
-    fontes = {id(f): (f, getattr(f, "pedidos", 0)) for f in
-              (fonte, rede.fonte_de(ctx, "dexscreener"), rede.fonte_de(ctx, "gecko"), rede.fonte_de(ctx, "rugcheck"),
-               rede.fonte_de(ctx, "solana"), rede.fonte_de(ctx, "jito"), rede.fonte_de(ctx, "metadados"))}
-    contagem0 = {k: v for f, _p in fontes.values() for k, v in dict(getattr(f, "contagem", {}) or {}).items()}
+    cliente = rede.fonte_de(ctx, "pumpportal_ouvir")
+    pedidos0, fonte = getattr(cliente, "pedidos", 0), Contada(cliente)
     try:
         ev = Eventos(est.get("eventos"))
         vivo = est.setdefault("vivo", {})
         inicio = int(est.get("inicio") or agora)
         est["inicio"] = inicio
-        corrigir_segura_2411(est, log)
+        corrigir_2212(est, log)
         contas = {}
         for v in VERSOES:
             c = Curva.de_json(vivo.get(v[0]))
@@ -1426,55 +1459,26 @@ def rodar(ctx):
         pend = est.setdefault("pendentes", [])
         est["semDadosRodada"] = {}
 
-        # ---------------------------------------------------------------- 1. as amostras de 24 h atrás
-        feitas = 0
-        for am in sorted(pend, key=lambda a: a["t"]):
-            if am["t"] + ESPERA > agora or feitas >= ANALISES_POR_RODADA or ctx.restante() < 120:
-                continue
-            try:
-                resumos, sol = analisar(am, rede.fonte_de(ctx, "dexscreener"), cli, est, contas, ev, log, erros,
-                                        ctx.restante, agora, rede.fonte_de(ctx, "solana"))
-            except ERROS as e:
-                erros.append(f"análise da amostra de {dia_de(am['t'])}: {e}")
-                log(f"  memes: a amostra de {dia_de(am['t'])} fica para a próxima rodada ({e})")
-                if agora - am["t"] > DESISTIR:
-                    pend.remove(am)
-                    ev.add(agora, "aviso", f"A amostra de {dia_de(am['t'])[8:10]}/{dia_de(am['t'])[5:7]} foi descartada: "
-                                           "a DexScreener não respondeu por 3 dias.", None)
-                break
-            tokens.extend(resumos)
-            est["nAmostras"] = int(est.get("nAmostras") or 0) + 1
-            pend.remove(am)
-            feitas += 1
-            log(f"  memes: amostra de {dia_de(am['t'])} analisada ({len(resumos)} tokens)")
-        del tokens[:-MAX_TOKENS]
-
-        # ---------------------------------------------------------------- 1b. a olhada de 7 dias
-        if est.get("semana7"):
-            n7 = olhar_7_dias(est, tokens, rede.fonte_de(ctx, "gecko"), agora, log, erros, ctx.restante)
-            if n7:
-                log(f"  memes: {n7} tokens vistos de novo depois de 7 dias")
-
-        # ---------------------------------------------------------------- 2. uma amostra nova
+        # ---------------------------------------------------------------- 1. uma amostra nova (primeiro: a hora do lançamento não volta)
         ultima = max([a["t"] for a in pend] + [int(est.get("ultimaAmostra") or 0)])
-        seg_ouvir = min(OUVIR_S, int(ctx.restante() - RESERVA_SINAIS_S))
+        seg_ouvir = min(OUVIR_S, int(ctx.restante() - RESERVA_ANALISE_S - RESERVA_SINAIS_S))
         if agora - ultima >= CADA_AMOSTRA and seg_ouvir >= OUVIR_MIN_S:
-            lanc, migr, seg = ouvir(fonte, agora, est, log, erros, seg_ouvir)
+            lanc, seg = ouvir(fonte, agora, est, log, erros, seg_ouvir)
             if lanc:
                 anotar_criadores(lanc, est)
                 rnd = random.Random(agora)
                 escolha = rnd.sample(lanc, min(AMOSTRA, len(lanc)))
-                sem = sinais_da_amostra(escolha, ctx, est, log, erros, agora_real)
+                sem = sinais_da_amostra(escolha, fonte, ctx, est, log, erros, agora_real)
                 if sem:
                     est["semDadosRodada"].update(sem)
-                prio = taxa_prioridade(rede.fonte_de(ctx, "solana"), erros)
-                g50, g75 = gorjeta_jito(rede.fonte_de(ctx, "jito"), est, log, erros)
+                prio = taxa_prioridade(fonte, erros)
+                g50, g75 = gorjeta_jito(fonte, est, log, erros)
                 if g50 is None:
                     est["semDadosRodada"]["jito"] = next((e for e in erros if e.startswith("Jito")), "sem resposta")
                 sol = preco_sol(cli, agora, erros)
                 for tok in escolha:
                     tok.pop("uri", None)
-                am = {"t": agora, "tokens": escolha, "migr": migr, "lancamentos": len(lanc), "seg": seg,
+                am = {"t": agora, "tokens": escolha, "lancamentos": len(lanc), "seg": seg,
                       "sol": sol, "prio": prio, "gorjeta": g50}
                 pend.append(am)
                 est["ultimaAmostra"] = agora
@@ -1491,6 +1495,38 @@ def rodar(ctx):
             else:
                 erros.append("nenhum lançamento ouvido")
 
+        # ---------------------------------------------------------------- 2. as amostras de 24 h atrás
+        feitas = 0
+        for am in sorted(pend, key=lambda a: a["t"]):
+            if am["t"] + ESPERA > agora or feitas >= ANALISES_POR_RODADA or ctx.restante() < 120:
+                continue
+            dia = f"{dia_de(am['t'])[8:10]}/{dia_de(am['t'])[5:7]}"
+            try:
+                resumos = analisar(am, fonte, cli, est, contas, ev, log, erros, ctx.restante, agora)
+                tokens.extend(resumos)
+                feitas += 1
+                log(f"  memes: amostra de {dia_de(am['t'])}: {len(resumos)} tokens analisados"
+                    + (f", {len(am['tokens'])} ficam para a próxima rodada" if am["tokens"] else ""))
+            except ERROS as e:
+                erros.append(f"análise da amostra de {dia_de(am['t'])}: {e}")
+                log(f"  memes: a amostra de {dia_de(am['t'])} fica para a próxima rodada ({e})")
+            if not am["tokens"]:
+                est["nAmostras"] = int(est.get("nAmostras") or 0) + 1
+                pend.remove(am)
+                continue
+            if agora - am["t"] > DESISTIR:
+                pend.remove(am)
+                ev.add(agora, "aviso", f"{len(am['tokens'])} lançamentos da amostra de {dia} foram descartados: não deu "
+                                       "para ver o que aconteceu com eles em 3 dias.", None)
+            break
+        del tokens[:-MAX_TOKENS]
+
+        # ---------------------------------------------------------------- 3. a olhada de 7 dias
+        if est.get("semana7"):
+            n7 = olhar_7_dias(est, tokens, fonte, agora, log, erros, ctx.restante)
+            if n7:
+                log(f"  memes: {n7} tokens vistos de novo depois de 7 dias")
+
         # ---------------------------------------------------------------- saída
         for k, c in contas.items():
             vivo[k] = c.para_json()
@@ -1500,11 +1536,6 @@ def rodar(ctx):
         ritmo = [r for _, r in est.get("ritmo") or []]
         prios = [p for _, p in est.get("prio") or []]
         por_rod = [n for t_r, n, _l in (est.get("porRodada") or []) if t_r >= agora - 7 * DIA]
-        contagem = {}
-        for f, _p in fontes.values():
-            for k, v in dict(getattr(f, "contagem", {}) or {}).items():
-                contagem[k] = contagem.get(k, 0) + v
-        pedidos = {k: v - contagem0.get(k, 0) for k, v in contagem.items() if v - contagem0.get(k, 0) > 0}
         obs = {"tudo": contagens(tokens), "semana": contagens(semana), "desde": tokens[0]["t"] if tokens else None,
                "amostras": int(est.get("nAmostras") or 0), "esperando": sum(len(a["tokens"]) for a in pend),
                "proxima": min((a["t"] + ESPERA for a in pend), default=None), "regras": regras,
@@ -1518,9 +1549,9 @@ def rodar(ctx):
                "esperando7d": len(est.get("semana7") or []),
                "amostra": {"porRodada": AMOSTRA, "ouvirSegundos": OUVIR_S, "rodadasPorDia": 3,
                            "porDia": round(sum(por_rod) / 7) if por_rod else None,
-                           "metodo": ("todos os lançamentos do pump.fun ouvidos em 10 min, 3 vezes por dia; acima de "
+                           "metodo": ("todos os lançamentos do pump.fun ouvidos em 6 min, 3 vezes por dia; acima de "
                                       f"{AMOSTRA}, sorteio simples sem reposição"),
-                           "pedidos": pedidos},
+                           "pedidos": fonte.pedidos},
                "semDados": [{"fonte": k, "motivo": v} for k, v in (est.get("semDadosRodada") or {}).items()]}
         itens = [{"mint": x["m"], "lancado": x["t"], "maxX": x["x"], "x24": x["x24"], "graduou": x["g"], "golpe": x["gp"],
                   "morreu": x["mo"], "rugcheck": x["rc"], "criadorGrande": x["cr"] >= CRIADOR_GRANDE,
@@ -1540,10 +1571,10 @@ def rodar(ctx):
         cfg = {"frequencia": "3 vezes por dia (cada amostra é analisada 24 h depois e os vivos de novo em 7 dias)",
                "rede": "Solana", "plataforma": "pump.fun",
                "aposta": APOSTA, "amostra": AMOSTRA, "ouvirSegundos": OUVIR_S,
-               "taxas": {"curva": TAXA_CURVA, "amm": TAXA_AMM, "deslizeAmm": DESLIZE_AMM, "redeSol": REDE_SOL},
+               "taxas": {"curva": TAXA_CURVA, "amm": TAXA_AMM, "deslizeAmm": 0.0, "redeSol": REDE_SOL},
                "prioridade": sorted(prios)[len(prios) // 2] if prios else None,
                "saida": {"alta": SAIDA_ALTA, "baixa": SAIDA_BAIXA, "minutos": SAIDA_MIN}, "observatorio": True,
-               "amostragem": "todos os lançamentos do pump.fun numa janela de 10 min às 00h41, 08h41 e 16h41 de Brasília",
+               "amostragem": "todos os lançamentos do pump.fun numa janela de 6 min às 00h41, 08h41 e 16h41 de Brasília",
                "sinais": {"criadorGrande": CRIADOR_GRANDE, "concentrado": CONCENTRADO, "bundle": BUNDLE_MIN,
                           "carteiraNova": NOVA_TX, "minimo": MIN_SINAL},
                "copia": {"carteiras": N_COPIAR, "minCompras": MIN_COMPRAS_CEDO, "atrasoMin": COPIA_ATRASO}}
@@ -1553,5 +1584,4 @@ def rodar(ctx):
                 "eventos": est["eventos"], "itens": itens, "observatorio": obs, "avisos": AVISOS, "config": cfg,
                 "erros": erros, "evolucao": evolucao}
     finally:
-        for f, p0 in fontes.values():
-            rede.somar_pedidos(ctx, f, p0)
+        rede.somar_pedidos(ctx, cliente, pedidos0)
