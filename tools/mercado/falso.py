@@ -26,7 +26,8 @@ def endereco(n):
 
 
 class Mundo:
-    def __init__(self, semente=7):
+    def __init__(self, semente=7, copias=1):
+        """`copias`: quantas vezes as 13 carteiras se repetem, com outras contas e outro sorteio."""
         r = random.Random(semente)
         self.n = DIAS * 1440
         self.p = {}
@@ -40,14 +41,15 @@ class Mundo:
             self.p[m] = xs
         self.funding = {m: [(T0 + h * HORA, round(r.gauss(0.00001, 0.00002), 8)) for h in range(DIAS * 24)] for m in INICIAL}
         self.carteiras = {}
-        self._criar(r)
+        for k in range(copias):
+            self._criar(k)
 
     def px(self, m, t):
         i = max(0, min(self.n, (t - T0) // MIN))
         return self.p[m][i]
 
     # ------------------------------------------------------------------ carteiras
-    def _criar(self, r):
+    def _criar(self, k):
         perfis = [
             # (n, estilo, moedas, conta, papel, ranking: mês pnl, roi, total pnl, vlm mês)
             (1, "tendencia", ["BTC", "ETH"], 250_000, "user", 31_000, 0.14, 410_000, 9e6),
@@ -65,11 +67,11 @@ class Mundo:
             (13, "tendencia", ["SOL", "HYPE"], 150_000, "user", -25_000, -0.17, -210_000, 6e6),  # perde sempre
         ]
         for n, estilo, moedas, conta, papel, pm, roi, pt, vlm in perfis:
-            e = endereco(n)
+            e, conta, vlm = endereco(n + k * len(perfis)), conta * (1 + k), vlm * (1 + k)
             if estilo == "robo":
                 fills, eq = self._robo(moedas, conta)
             else:  # 1 e 4: gente (dorme, preço redondo nas ordens limite); 3 e 5: ambíguas
-                fills, eq = self._operar(random.Random(n * 101), estilo, moedas, conta, passivo=0.7 if n in (1, 4) else 0.15,
+                fills, eq = self._operar(random.Random((n + k * len(perfis)) * 101), estilo, moedas, conta, passivo=0.7 if n in (1, 4) else 0.15,
                                          horas=(9, 23) if n in (1, 4) else None, redondo=n in (1, 4))
             self.carteiras[e] = {"fills": fills, "eq": eq, "conta": conta, "papel": papel,
                                  "ranking": {"ethAddress": e, "accountValue": str(conta), "displayName": "HLP Vault" if papel == "vault" else None, "prize": 0,

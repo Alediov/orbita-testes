@@ -39,7 +39,7 @@ def _sinais(cl, ts, regra, i0, i1):
         if not c:
             continue
         i = max(i0, w)
-        while i < i1:
+        while i < min(i1, len(c) - 1):  # na última vela não dá mais para sair
             if c[i] is None or c[i - w] is None:
                 i += 1
                 continue

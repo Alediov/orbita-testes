@@ -341,6 +341,21 @@ ok(top["trocas"][0]["dia"] == dias[7] and top["n"] == 2, f"As 5 melhores começa
 banco["b"]["ate"] = d0 + 10 * DIA
 hum = AG.agregada(banco, dias[-1], "humanos")
 ok(hum["serie"][-1][1] == hum["serie"][10][1] or hum["n"] == 0, "a carteira que saiu vira dinheiro parado até a troca")
+# a carteira que sai e volta (22/12/2026): a cópia nova continua de onde a anterior parou, e fora do teste não é ativa
+bv = {"desde": d0, "serie": {}, "selo": "robo", "ate": None}
+AG.emendar(bv["serie"], [[dias[0], 1000.0], [dias[1], 1500.0]], d0)
+AG.emendar(bv["serie"], [[dias[6], 1000.0], [dias[7], 900.0]], d0 + 6 * DIA)
+ok(list(bv["serie"].values()) == [1000.0, 1500.0, 1500.0, 1350.0], f"a volta emenda no último valor: {bv['serie']}")
+sv = AG._Serie(bv)
+ok([sv.ativa(dias[i]) for i in (0, 1, 2, 5, 6, 9)] == [True, True, False, False, True, True], "fora do teste, não é ativa")
+# sem preço, a carteira espera a próxima rodada (por até 1 dia)
+nv = {"a": [{"moeda": "BTC"}], "b": [], "c": [{"moeda": "SOL"}], "d": [{"moeda": "BTC"}]}
+cts = {e: {"cursor": T - (2 * DIA if e == "d" else HORA), "contas": {"3x1": {"pos": {"BTC": {}} if e == "b" else {}}}} for e in nv}
+ok(mercado.adiar(nv, cts, {"BTC"}, T) == 2 and set(nv) == {"c", "d"}, f"sem preços, o cursor espera: {sorted(nv)}")
+# o imitador não olha depois da última vela
+import imitador as IM  # noqa: E402
+ok(IM._sinais({"BTC": [100.0, 100.0, 97.0]}, [0, 1, 2], {"moedas": ["BTC"], "janela": 1, "limiar": 0.02, "modo": "contra",
+   "lados": [1, -1], "alvo": 0.01, "stop": 0.01, "tempoMax": 4}, 0, 3) == [], "um sinal na última vela não vira entrada")
 # o "ranking de T0" pelo histórico desde o começo
 pnl = [(d0, 0.0), (d0 + 10 * DIA, 500.0), (d0 + 30 * DIA, 2000.0)]
 ok(PS.lucro_em(pnl, d0 - DIA) == 0 and PS.lucro_em(pnl, d0 + 30 * DIA) == 2000 and PS.perto(pnl, d0 + 20 * DIA) is None,
@@ -486,6 +501,13 @@ try:
     with open(os.path.join(pasta, "resumo.json")) as f:
         txt = f.read()
     ok("token" not in txt.lower() and "secret" not in txt.lower(), "nada de segredo no resumo")
+    with open(os.path.join(pasta, "estado.json"), "w") as f:
+        f.write(json.dumps(e5)[:1000])
+    try:
+        mercado.carregar(pasta)
+        ok(False, "um estado cortado no meio tem de parar a rodada")
+    except ValueError:
+        pass
 finally:
     shutil.rmtree(pasta, ignore_errors=True)
 

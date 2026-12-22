@@ -177,7 +177,7 @@ def escolher(p):
 
 def _copiar(cli, p, e, cache, max_lev, M):
     t0, fim = p["t0"], p["fim"]
-    fills = cli.execucoes_entre(e, t0, fim, maximo=10_000)
+    fills = cli.execucoes_entre(e, t0, fim)
     ops = operacoes_da_carteira(fills)
     pf = cli.portfolio(e)
     eq = [(t, v) for t, v in M.eq_do_portfolio(pf) + _hist(pf, "accountValueHistory") if t0 - 2 * DIA <= t <= fim]
@@ -246,7 +246,7 @@ def fechar(p, agora):
            "previsto": previsto, "contas": contas,
            "carteiras": sorted(({"curto": curto(e), "nota": p["fino"][e]["nota"], "previsto": p["fino"][e].get("hist3"),
                                  "retorno": (p["copia"][e].get("3x1") or {}).get("retorno")} for e in esc),
-                               key=lambda x: -(x["retorno"] or -9))}
+                               key=lambda x: 9 if x["retorno"] is None else -x["retorno"])}
     p["resultado"] = res
     r3 = (contas.get("3x1") or {}).get("retorno")
     p["rodadas"] = (p["rodadas"] + [{"de": p["t0"], "ate": p["fim"], "n": len(esc), "retorno": r3, "previsto": previsto}])[-MAX_RODADAS:]

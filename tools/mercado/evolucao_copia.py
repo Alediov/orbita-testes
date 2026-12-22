@@ -49,6 +49,7 @@ from __future__ import annotations
 import bisect
 
 import evolucao_series as ES
+from agregadas import dentro_da_copia, emendar
 from evolucao_series import (COM_SERIE, JANELAS, Evolucao, dias_entre, mais_dias, nota_janela, nota_lab,  # noqa: F401
                              nota_semana, segunda_de, semana_de, semana_do_dia)
 from genetica import ativo, chave, reparar  # noqa: F401
@@ -135,9 +136,7 @@ def atualizar_banco(est):
     for e, c in (est.get("carteiras") or {}).items():
         b = bv.setdefault(e, {})
         for k, r in (c.get("resumo") or {}).items():
-            s = b.setdefault(k, {})
-            for d, v in (r or {}).get("serie") or []:
-                s[d] = v
+            emendar(b.setdefault(k, {}), (r or {}).get("serie"), c.get("desde"))
     return bv
 
 
@@ -173,8 +172,9 @@ class Lado:
         i = bisect.bisect_right(d, dia) - 1
         return v[i] if i >= 0 else CAPITAL
 
-    def ativa(self, e, dia):
-        return dia >= self.ini[e] and (self.fim[e] is None or dia < self.fim[e])
+    def ativa(self, e, jeito, dia):
+        return (dia >= self.ini[e] and (self.fim[e] is None or dia < self.fim[e])
+                and dentro_da_copia(self._serie(e, jeito)[0], dia))
 
 
 def contrarias(est):
@@ -216,7 +216,7 @@ class Dados:
         return self.lados["normal"].valor(e, jeito, dia)
 
     def ativa(self, e, dia):
-        return self.lados["normal"].ativa(e, dia)
+        return self.lados["normal"].ativa(e, self.padrao, dia)
 
     # o que o motor comum pede
     @property
@@ -240,7 +240,7 @@ def jeito_de(genes):
 def escolher(D, genes, dia):
     """As carteiras da regra num dia (só as que estão no teste e têm série naquele jeito), do lado da versão."""
     j, L = jeito_de(genes), D.lado(genes)
-    ativas = [e for e in L.carteiras if L.ativa(e, dia) and L.tem(e, j)]
+    ativas = [e for e in L.carteiras if L.ativa(e, j, dia) and L.tem(e, j)]
     q = genes["quem"]
     if q in ("robos", "humanos"):
         alvo = "robo" if q == "robos" else "humano"
@@ -283,7 +283,7 @@ def simular(D, genes, inicio, hoje):
                 custos += v * CUSTO_LADO
                 f["fora"] = v * (1 - CUSTO_LADO)
                 largadas += 1
-            elif not L.ativa(e, dia):  # a carteira saiu do teste: dinheiro parado até a troca
+            elif not L.ativa(e, j, dia):  # a carteira saiu do teste: dinheiro parado até a troca
                 f["fora"] = v
         total = caixa + sum(vale(e, f) for e, f in fatias.items())
         if not montou or dia >= proxima:
@@ -291,7 +291,7 @@ def simular(D, genes, inicio, hoje):
             if alvo or montou:
                 novos = {e: total / len(alvo) for e in alvo}
                 atuais = {e: vale(e, f) for e, f in fatias.items() if f["fora"] is None}
-                custo = sum(abs(novos.get(e, 0.0) - atuais.get(e, 0.0)) for e in set(novos) | set(atuais)) * CUSTO_LADO
+                custo = sum(abs(novos.get(e, 0.0) - atuais.get(e, 0.0)) for e in sorted(set(novos) | set(atuais))) * CUSTO_LADO
                 custos += custo
                 total -= custo
                 if not montou or set(novos) != set(atuais):

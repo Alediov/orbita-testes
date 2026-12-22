@@ -24,6 +24,7 @@ FORMAS = {
     "funding": ((), lambda mod: {}),
     "robos": ((), lambda mod: {}),
     "evolucao": ((), lambda mod: {}),
+    "mercado": (("mercado", "contrario", "passado"), lambda mod: {}),   # o copy trading (tools/mercado/mercado.py)
 }
 
 
@@ -79,7 +80,7 @@ class Gravador:
     def __init__(self, pasta, nome, mod, ctx):
         self.caminho, self.nome, self.ctx = os.path.join(pasta, f"{nome}.json.gz"), nome, ctx
         modulos, extra = FORMAS[nome]
-        self.modulos = [importlib.import_module(m) for m in modulos]
+        self.modulos = [mod if m == nome else importlib.import_module(m) for m in modulos]
         self.chamadas, self.mono, self.restante, self.log = [], [], [], []
         self.antes = _json({"v": V, "forma": nome, "versao": mod.VERSAO, "agora": ctx.agora, "exemplo": bool(ctx.exemplo),
                             "ref": ctx.ref, "estado": ctx.est, "antigo": ctx.antigo, **extra(mod)})
