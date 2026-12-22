@@ -1,10 +1,12 @@
 //! Repete no Rust as rodadas gravadas pelo Python e compara tudo: a saída, o estado, o log, os pedidos e o relógio.
 //!
 //! Uso: conferir <fita.json.gz>…   (sai com 1 se alguma rodada for diferente)
+//!      conferir --json <do Python> <do Rust>   (dois arquivos, sem fita)
 
 use orbita_testes::comparar::{Diferencas, comparar};
 use orbita_testes::fita::Fita;
 use orbita_testes::formas;
+use orbita_testes::ideias;
 use serde_json::{Value, json};
 use std::error::Error;
 use std::time::Instant;
@@ -13,23 +15,41 @@ use std::time::Instant;
 const COMUNS: [&str; 6] = ["v", "forma", "nome", "agora", "rodada", "exemplo"];
 
 fn main() -> Result<(), Box<dyn Error>> {
+    let args: Vec<String> = std::env::args().skip(1).collect();
     let mut diferentes = 0;
-    for caminho in std::env::args().skip(1) {
-        let t = Instant::now();
-        let d = conferir(&caminho).map_err(|e| format!("{caminho}: {e}"))?;
-        let ms = t.elapsed().as_millis();
-        let quando = if d.total == 0 { "IGUAL" } else { "DIFERENTE" };
-        println!(
-            "{quando} {caminho}: {} campos iguais, {} no arredondamento, {} diferentes ({ms} ms)",
-            d.iguais, d.quase, d.total
-        );
-        d.linhas.iter().for_each(|l| println!("  {l}"));
-        diferentes += usize::from(d.total > 0);
+    if let [opcao, python, rust] = &args[..]
+        && opcao == "--json"
+    {
+        diferentes += dizer(rust, || Ok(comparar("", &ler_json(python)?, &ler_json(rust)?, false)))?;
+    } else {
+        for caminho in &args {
+            // a fita das ideias tem um formato próprio
+            let conferir = if caminho.ends_with("/ideias.json.gz") { ideias::fita::conferir } else { conferir };
+            diferentes += dizer(caminho, || conferir(caminho))?;
+        }
     }
     if diferentes > 0 {
-        return Err(format!("{diferentes} rodada(s) diferente(s)").into());
+        return Err(format!("{diferentes} diferente(s)").into());
     }
     Ok(())
+}
+
+fn ler_json(caminho: &str) -> Result<Value, Box<dyn Error>> {
+    Ok(serde_json::from_str(&std::fs::read_to_string(caminho)?)?)
+}
+
+/// Compara e escreve o resultado: 1 se deu diferença.
+fn dizer(nome: &str, comparar: impl FnOnce() -> Result<Diferencas, Box<dyn Error>>) -> Result<usize, Box<dyn Error>> {
+    let t = Instant::now();
+    let d = comparar().map_err(|e| format!("{nome}: {e}"))?;
+    let ms = t.elapsed().as_millis();
+    let quando = if d.total == 0 { "IGUAL" } else { "DIFERENTE" };
+    println!(
+        "{quando} {nome}: {} campos iguais, {} no arredondamento, {} diferentes ({ms} ms)",
+        d.iguais, d.quase, d.total
+    );
+    d.linhas.iter().for_each(|l| println!("  {l}"));
+    Ok(usize::from(d.total > 0))
 }
 
 fn conferir(caminho: &str) -> Result<Diferencas, Box<dyn Error>> {

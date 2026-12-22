@@ -4,7 +4,7 @@ use super::conta::por_tamanho;
 use super::fontes::{Pontos, Rodada, itens, mercados};
 use super::leitura::{Mercado, curta};
 use crate::fonte::Casa;
-use crate::num::{arred, arred_int, media};
+use crate::num::{arred, arred_int, media, wilson_4};
 use crate::tempo::{DIA, HORA, iso_utc};
 use indexmap::IndexMap;
 use serde::{Deserialize, Serialize};
@@ -71,16 +71,6 @@ pub struct Observatorio {
     velho_pular: Option<usize>,
     /// mercado → vezes sem o histórico
     falhas: IndexMap<String, i64>,
-}
-
-/// O intervalo de 95% de `k` em `n`.
-fn wilson(k: i64, n: i64) -> Option<[f64; 2]> {
-    const Z: f64 = 1.96;
-    let (p, m) = (k as f64 / n as f64, n as f64);
-    let den = 1.0 + Z * Z / m;
-    let c = (p + Z * Z / (2.0 * m)) / den;
-    let vao = Z * (p * (1.0 - p) / m + Z * Z / (4.0 * m * m)).sqrt() / den;
-    (n > 0).then(|| [arred((c - vao).max(0.0), 4), arred((c + vao).min(1.0), 4)])
 }
 
 /// O preço de 0 a 30 dias antes do fim.
@@ -314,7 +304,7 @@ fn horizonte<'a>((id, nome, dias): &(&str, &str, usize), unicos: impl Iterator<I
     let faixa = |(i, (n, soma, sim)): (usize, (i64, f64, i64))| {
         let por = |x: f64| (n > 0).then(|| arred(x / n as f64, 4));
         json!({"de": i as f64 / 10.0, "ate": (i + 1) as f64 / 10.0, "n": n, "previsto": por(soma),
-               "real": por(sim as f64), "sim": sim, "ic": wilson(sim, n)})
+               "real": por(sim as f64), "sim": sim, "ic": wilson_4(sim as usize, n as usize)})
     };
     let categoria = |(c, (n, e)): (&str, (i64, f64))| json!({"cat": c, "n": n, "brier": arred(e / n as f64, 4)});
     json!({"id": id, "nome": nome, "dias": dias, "n": erros.len(),
@@ -343,7 +333,7 @@ pub mod testes {
         assert!(f["ic"][0].as_f64() < Some(0.8) && f["ic"][1].as_f64() > Some(0.8));
         assert_eq!(h["brier"], json!(arred(0.8 * 0.0225 + 0.2 * 0.7225, 4)));
         assert_eq!(h["porCategoria"].as_array().unwrap().len(), 2);
-        assert_eq!(wilson(0, 0), None);
+        assert_eq!(wilson_4(0, 0), None);
     }
 
     #[test]

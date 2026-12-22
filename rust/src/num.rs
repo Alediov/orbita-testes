@@ -86,6 +86,24 @@ pub fn mediana(xs: &[f64]) -> Option<f64> {
     }
 }
 
+/// A faixa de Wilson (95%) da fração `k` em `n`.
+pub fn wilson(k: usize, n: usize) -> Option<(f64, f64)> {
+    if n == 0 {
+        return None;
+    }
+    let (z, n) = (1.96, n as f64);
+    let p = k as f64 / n;
+    let den = 1.0 + z * z / n;
+    let centro = (p + z * z / (2.0 * n)) / den;
+    let meia = z * (p * (1.0 - p) / n + z * z / (4.0 * n * n)).sqrt() / den;
+    Some((maior(0.0, centro - meia), menor(1.0, centro + meia)))
+}
+
+/// A mesma, com 4 casas.
+pub fn wilson_4(k: usize, n: usize) -> Option<[f64; 2]> {
+    wilson(k, n).map(|(lo, hi)| [arred(lo, 4), arred(hi, 4)])
+}
+
 /// O primeiro item com a maior nota (o `max(xs, key=…)` do Python).
 pub fn primeiro_maior<T>(xs: impl IntoIterator<Item = T>, nota: impl Fn(&T) -> f64) -> Option<T> {
     let mut melhor: Option<(f64, T)> = None;

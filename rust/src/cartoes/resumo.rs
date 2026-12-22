@@ -5,7 +5,7 @@ use super::arbitros::LINHAS_ESCANTEIOS;
 use super::intervalo::Robo;
 use super::lances::{JANELA_PRESSAO, Narracao, TARDE, chave_arbitro};
 use super::{Estado, Jogo, LIGAS, nome_da_liga};
-use crate::num::{arred, decrescente, maior, menor};
+use crate::num::{arred, decrescente, wilson};
 use crate::tempo::{DIA, HORA};
 use crate::texto::num_br;
 use indexmap::IndexMap;
@@ -27,19 +27,6 @@ const MIN_MEDIA: usize = 3;
 /// "1º tempo com poucos escanteios" e "com muitas faltas" (os dois times).
 const POUCOS_ESCANTEIOS: i64 = 3;
 const MUITAS_FALTAS: i64 = 12;
-
-/// O intervalo de Wilson (95%) de `k` acertos em `n`.
-pub fn wilson(k: usize, n: usize) -> Option<(f64, f64)> {
-    if n == 0 {
-        return None;
-    }
-    let (z, n) = (1.96, n as f64);
-    let p = k as f64 / n;
-    let den = 1.0 + z * z / n;
-    let c = (p + z * z / (2.0 * n)) / den;
-    let m = z * (p * (1.0 - p) / n + z * z / (4.0 * n * n)).sqrt() / den;
-    Some((maior(0.0, c - m), menor(1.0, c + m)))
-}
 
 /// Em quantos dos números passou da linha: a taxa, o intervalo e a odd justa.
 fn taxa(xs: impl IntoIterator<Item = i64>, linha: f64) -> Value {

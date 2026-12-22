@@ -37,17 +37,9 @@ def dias_entre(a: str, b: str) -> int:
     return (date.fromisoformat(b) - date.fromisoformat(a)).days
 
 
-def dia_semana_utc(dia: str) -> int:
-    """0 = domingo … 6 = sábado (o getUTCDay do JS)."""
-    return (date.fromisoformat(dia).isoweekday()) % 7
-
-
 # ------------------------------------------------------------------ séries e trechos (calculo.js)
-PISO_QUEDA = 0.05
-MIN_OPS = 5
 Z80 = 1.2816
 CDI_RESERVA = 0.149
-MIN_DIAS_MES, MIN_DIAS_ANO, MIN_DIAS_SHARPE, MIN_QUEDA_RPQ = 7, 30, 14, 0.005
 
 
 def curva(a: dict) -> list:
@@ -62,35 +54,23 @@ def curva(a: dict) -> list:
     return [[d0, 1000]] + [list(x) for x in s]
 
 
-def trecho(a: dict | None, hoje: str | None = None) -> dict | None:
+def trecho(a: dict | None) -> dict | None:
     """O trecho "desde o início" (o único que o resumo usa)."""
     if not a:
         return None
+    base = {"ops": a.get("ops") or 0, "nLiq": a.get("nLiq") or 0}
     c = curva(a)
     if not c:
-        gm, pm = a.get("gm"), a.get("pm")
-        return {"retorno": a.get("retorno") or 0, "queda": a.get("piorQueda") or 0, "pts": [], "de": None,
-                "ops": a.get("ops") or 0, "acerto": a.get("acerto"), "gp": gm / pm if gm and pm else None,
-                "diasPos": None, "nLiq": a.get("nLiq") or 0, "curto": True}
+        return {"retorno": a.get("retorno") or 0, "queda": a.get("piorQueda") or 0, "pts": [], **base}
     v0 = c[0][1]
     norm = [[d, 1000 * v / v0] for d, v in c]
     pico = dd = 0.0
-    sobe = mexe = 0
-    for i, (_, v) in enumerate(norm):
+    for _, v in norm:
         pico = max(pico, v)
         dd = max(dd, 1 - v / pico)
-        if i:
-            dv = v - norm[i - 1][1]
-            if abs(dv) > 0.005:
-                mexe += 1
-                if dv > 0:
-                    sobe += 1
     retorno = a["retorno"] if a.get("retorno") is not None else norm[-1][1] / 1000 - 1
     queda = max(a["piorQueda"], dd) if a.get("piorQueda") is not None else dd
-    gm, pm = a.get("gm"), a.get("pm")
-    return {"retorno": retorno, "queda": queda, "pts": norm, "de": norm[0][0], "ops": a.get("ops") or 0,
-            "acerto": a.get("acerto"), "gp": gm / pm if gm and pm else None,
-            "diasPos": sobe / mexe if mexe else None, "nLiq": a.get("nLiq") or 0, "curto": False}
+    return {"retorno": retorno, "queda": queda, "pts": norm, **base}
 
 
 def referencia(lista: list, de: str, ate: str | None = None) -> list:
@@ -115,9 +95,11 @@ def estimativa(t: dict | None) -> dict | None:
     pts = t["pts"]
     dias = dias_entre(pts[0][0], pts[-1][0]) if len(pts) > 1 else 0
     r = t["retorno"] if t.get("retorno") is not None else pts[-1][1] / pts[0][1] - 1
-    out = {"dias": dias, "periodo": r, "cedo": dias < 7, "extrapola": dias < 30}
-    if out["cedo"] or r <= -1:
+    out = {"dias": dias, "periodo": r, "cedo": dias < 7}
+    if out["cedo"]:
         return out
+    if r <= -1:  # perdeu tudo
+        return {**out, "mes": -1.0, "ano": -1.0, "faixaMes": [-1.0, -1.0]}
     lr = [math.log(pts[i][1] / pts[i - 1][1]) for i in range(1, len(pts)) if pts[i - 1][1] > 0 and pts[i][1] > 0]
     n = len(lr)
     mu = math.log(1 + r) / dias
@@ -131,8 +113,7 @@ def estimativa(t: dict | None) -> dict | None:
     def em(k, z):
         return math.exp(k * (mu + z * se)) - 1
 
-    out.update(mes=em(30, 0), ano=em(365, 0), faixaMes=[em(30, -Z80), em(30, Z80)],
-               faixaAno=[em(365, -Z80), em(365, Z80)])
+    out.update(mes=em(30, 0), ano=em(365, 0), faixaMes=[em(30, -Z80), em(30, Z80)])
     return out
 
 
@@ -156,79 +137,8 @@ def cdi_taxas(refs: dict) -> dict:
     return {"ano": ano, "mes": (1 + ano) ** (1 / 12) - 1}
 
 
-def calcular_metricas(a: dict, refs: dict | None) -> dict | None:
-    s = (a or {}).get("serie") or []
-    if not s:
-        return None
-    pontos = {x[0]: x[1] for x in s}
-    ini = s[0][0]
-    if a.get("inicio"):
-        di = dia_de(a["inicio"])
-        if di < ini:
-            ini = di
-    fim = max(x[0] for x in s)
-    vals = []
-    v = 1000
-    dia = ini
-    while dia <= fim and len(vals) < 4000:
-        if dia in pontos:
-            v = pontos[dia]
-        vals.append([dia, v])
-        dia = mais_dias(dia, 1)
-    dias = dias_entre(ini, fim)
-    retorno = vals[-1][1] / 1000 - 1
-    idx = ((refs or {}).get("referencias") or {}).get("cdi") or []
-    mapa = {x[0]: x[1] for x in idx}
-    primeiro = idx[0][0] if idx else ""
-    ultimo = idx[-1][0] if idx else ""
-    diaria = (1 + cdi_taxas(refs)["ano"]) ** (1 / 252) - 1
-
-    def cdi_do_dia(d):
-        ant = mais_dias(d, -1)
-        if d in mapa and ant in mapa and mapa[ant] > 0:
-            return mapa[d] / mapa[ant] - 1
-        sem = dia_semana_utc(d)
-        return diaria if (d > ultimo or d < primeiro) and 1 <= sem <= 5 else 0
-
-    rets, livres = [], []
-    acc = 1.0
-    for i in range(1, len(vals)):
-        rf = cdi_do_dia(vals[i - 1][0])
-        acc *= 1 + rf
-        if vals[i - 1][1] > 0:
-            rets.append(vals[i][1] / vals[i - 1][1] - 1)
-            livres.append(rf)
-    n = len(rets)
-    media = sum(rets) / n if n else 0
-    dp = math.sqrt(sum((r - media) ** 2 for r in rets) / (n - 1)) if n > 1 else 0
-    base = max(0, 1 + retorno)
-    ao_mes = base ** (30 / dias) - 1 if dias >= MIN_DIAS_MES else None
-    ao_ano = base ** (365 / dias) - 1 if dias >= MIN_DIAS_ANO else None
-    queda = float(a.get("piorQueda") or 0)
-    sharpe = None
-    if n >= 2 and dias >= MIN_DIAS_SHARPE and dp > 1e-9:
-        ex = [r - livres[i] for i, r in enumerate(rets)]
-        me = sum(ex) / n
-        sharpe = max(-10, min(10, (me / dp) * math.sqrt(365)))
-    return {"dias": dias, "retorno": retorno, "cdi": acc - 1, "excesso": (1 + retorno) / acc - 1,
-            "venceCdi": 1 + retorno > acc, "aoMes": ao_mes, "aoAno": ao_ano,
-            "volAno": dp * math.sqrt(365) if n >= 2 else None, "sharpe": sharpe,
-            "retornoPorQueda": ao_ano / queda if ao_ano is not None and queda >= MIN_QUEDA_RPQ else None,
-            "piorDia": min(rets) if n else None, "diasPositivos": sum(1 for x in rets if x > 0) / n if n else None,
-            "calculado": True}
-
-
-def metricas_de(a, refs):
-    if not a:
-        return None
-    m = a.get("metricas")
-    if isinstance(m, dict) and m.get("dias") is not None:
-        return m
-    return calcular_metricas(a, refs)
-
-
 def com_metricas(e, m):
-    if not e or not m or m.get("calculado"):
+    if not e or not m:
         return e
     out = dict(e)
     if m.get("aoMes") is not None and not e["cedo"]:
@@ -327,8 +237,8 @@ def checklist(e=None, t=None, sem=None, janelas=None, fora=None, fora_existe=Fal
          "txt": "Até o pior da faixa passa o CDI" if sem == "ganhando" else "A faixa toda está abaixo do CDI" if sem == "perdendo" else "A faixa ainda cruza o CDI (ou é cedo)"},
         {"id": "fora", "ok": None if not fora_existe else (fora["retorno"] > 0 if fora else False),
          "txt": "Esta forma não tem esse teste" if not fora_existe else (f"{fora['retorno'] * 100:+.1f}% escolhendo sem saber o futuro".replace(".", ",") if fora else "Ainda sem resultado")},
-        {"id": "queda", "ok": (t.get("queda") or 0) < CRITERIOS["queda"] if t else False,
-         "txt": f"A pior foi de {-(t.get('queda') or 0) * 100:.1f}%".replace(".", ",") if t else "Sem dias medidos"},
+        {"id": "queda", "ok": t["queda"] < CRITERIOS["queda"],
+         "txt": f"A pior foi de {-t['queda'] * 100:.1f}%".replace("-0.0%", "0.0%").replace(".", ",")},
         {"id": "janelas", "ok": (de10(janelas) >= CRITERIOS["janelas"]) if janelas and janelas.get("n") else None,
          "txt": f"{de10(janelas)} de 10 janelas" if janelas and janelas.get("n") else "Sem janelas do teste no passado"},
         {"id": "sorte", "ok": sorte["ok"] if sorte else None, "txt": sorte["txt"] if sorte else "Sem dados para o exame"},
@@ -451,43 +361,38 @@ def nome_versao(f, v):
     return f"{v['nome']} · {nome_pool(pl)}" if pl else v["nome"]
 
 
-def resumo_versao(p, f, v):
+def resumo_versao(p, v):
     a = v.get("aoVivo")
-    t = trecho(a, dia_de(f.get("agora") or p.get("agora"))) if a else None
+    t = trecho(a)
     if not t:
         return None
-    refs = refs_de(p)
-    m = metricas_de(a, refs)
+    m = a.get("metricas") or {}  # o papel.py põe em toda conta com série
     e = com_metricas(estimativa(t), m)
-    cdi = cdi_taxas(refs)
-    ate = t["pts"][-1][0] if t["pts"] else None
-    cdi_periodo = m.get("cdi") if m and m.get("cdi") is not None else (
-        retorno_ref(((p.get("indice") or {}).get("ref") or {}).get("cdi"), t["de"], ate) if t["de"] else None)
-    frente = bool(m["venceCdi"]) if m and m.get("venceCdi") is not None else (cdi_periodo is not None and t["retorno"] > cdi_periodo)
-    return {"t": t, "e": e, "m": m, "cdi": cdi, "sem": semaforo(e, cdi["mes"], math.inf),
-            "risco": v.get("risco") or nivel_risco(t["queda"], t["nLiq"], v.get("alav") or 1), "frente": frente,
-            "aproximado": bool(v.get("aproximado") or (a or {}).get("aproximado"))}
+    cdi = cdi_taxas(refs_de(p))
+    return {"t": t, "e": e, "sharpe": m.get("sharpe"), "sem": semaforo(e, cdi["mes"], math.inf),
+            "risco": v.get("risco") or nivel_risco(t["queda"], t["nLiq"], v.get("alav") or 1), "frente": bool(m.get("venceCdi")),
+            "aproximado": bool(v.get("aproximado") or a.get("aproximado"))}
 
 
 def exame_da_versao(k, v, r):
     x = (v.get("aoVivo") or {}).get("extra")
     if k == "apostas":
         return exame({"apostas": x.get("apostas") or 0, "acerto": x.get("acerto"), "empate": x.get("acertoEmpate")}) if x and not x.get("ganhoGratis") else None
-    return exame({"dias": r["e"]["dias"], "sharpe": (r.get("m") or {}).get("sharpe")}) if r and r.get("e") else None
+    return exame({"dias": r["e"]["dias"], "sharpe": r["sharpe"]}) if r and r.get("e") else None
 
 
 def fora_da_versao(k, f, vid):
     """(fora, fora_existe): o teste fora da amostra dos cofres e do funding."""
     if k == "cofres" and f.get("passado"):
         conta = (((f["passado"] or {}).get("resultado") or {}).get("contas") or {}).get(vid)
-        t = trecho(conta, None) if conta and conta.get("serie") else None
+        t = trecho(conta) if conta and conta.get("serie") else None
         return ({"retorno": t["retorno"]} if t else None), True
     fa = f.get("foraDaAmostra") if k == "funding" else None
     if fa and isinstance(fa.get("regras"), list):
         rg = next((x for x in fa["regras"] if x.get("id") == vid), None)
         if rg:
             c = rg.get("conta")
-            t = trecho(c, None) if c and c.get("serie") else None
+            t = trecho(c) if c and c.get("serie") else None
             return ({"retorno": t["retorno"]} if t else None), True
     return None, False
 
@@ -536,10 +441,9 @@ def alav_da_copia(c, k):
 
 
 def carteira_na_combinacao(d, k):
-    hoje = dia_de(d.get("agora") or 0)
     ps = []
     for c in d.get("carteiras") or []:
-        t = trecho(((c.get("aoVivo") or {}).get(k)), hoje)
+        t = trecho((c.get("aoVivo") or {}).get(k))
         if t and t["pts"]:
             ps.append(t)
     if not ps:
@@ -575,7 +479,7 @@ def resumo_copia(d, k):
     cdi = cdi_taxas(d)
     alav = mediana([alav_da_copia(x, k) for x in d.get("carteiras") or []]) or 1
     cdi_periodo = retorno_ref((d.get("referencias") or {}).get("cdi"), cc["de"], cc["pts"][-1][0])
-    return {"t": cc, "e": e, "cdi": cdi, "k": k, "sem": semaforo(e, cdi["mes"], cc["ops"] or 0),
+    return {"t": cc, "e": e, "sharpe": sharpe_de(cc["pts"], cdi["ano"]), "sem": semaforo(e, cdi["mes"], cc["ops"] or 0),
             "risco": nivel_risco(cc["queda"], cc["nLiq"], alav), "frente": cdi_periodo is not None and cc["retorno"] > cdi_periodo}
 
 
@@ -583,10 +487,9 @@ def checklist_da_copia(d, r, k):
     fa = d.get("passado") if isinstance(d.get("passado"), dict) else None
     res = (fa or {}).get("resultado") if isinstance((fa or {}).get("resultado"), dict) else None
     conta = ((res or {}).get("contas") or {}).get(k)
-    fora_t = trecho(conta, None) if conta and conta.get("serie") else None
-    sorte = exame({"dias": r["e"]["dias"], "sharpe": r["e"].get("sharpe") if r["e"].get("sharpe") is not None
-                   else sharpe_de(r["t"]["pts"], cdi_taxas(d)["ano"])}) if r and r.get("e") else None
-    return checklist(e=r and r["e"], t=r and r["t"], sem=r and r["sem"], janelas=None,
+    fora_t = trecho(conta) if conta and conta.get("serie") else None
+    sorte = exame({"dias": r["e"]["dias"], "sharpe": r["sharpe"]}) if r["e"] else None
+    return checklist(e=r["e"], t=r["t"], sem=r["sem"],
                      fora={"retorno": fora_t["retorno"]} if fora_t else None, fora_existe=bool(fa), sorte=sorte)
 
 
@@ -619,7 +522,7 @@ def linha_versao(forma, nome_f, vid, nome, grupo, r, ck, entra, cdi_ano, extra=N
         "queda": arred(t["queda"]), "nLiq": t.get("nLiq") or 0, "semaforo": r["sem"], "risco": r["risco"],
         "frente": r["frente"], "aproximado": r.get("aproximado", False), "placar": entra,
         "semana": arred(variacao(t["pts"], 7)), "ordem": arred(valor_ordem(r["e"], t)),
-        "sharpe": arred(((r.get("m") or {}).get("sharpe")) if r.get("m") else sharpe_de(t["pts"], cdi_ano)),
+        "sharpe": arred(r["sharpe"]),
         "serie": serie_curta(t["pts"]),
     }
     if cem:
@@ -651,7 +554,7 @@ def montar(p: dict, d: dict | None) -> dict:
         formas[k] = {"nome": nome_forma(p, k), "arquivo": ind.get("arquivo"), "ramo": "papel", "agora": f.get("agora"),
                      "ok": ind.get("ok", True), "frase": f.get("frase"), "padrao": f.get("padrao")}
         for v in f.get("versoes") or []:
-            r = resumo_versao(p, f, v)
+            r = resumo_versao(p, v)
             if not r:
                 continue
             fora, existe = fora_da_versao(k, f, v["id"])

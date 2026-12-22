@@ -27,7 +27,6 @@ import os
 import re
 import statistics
 import sys
-import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import descobrir as D  # noqa: E402
@@ -47,7 +46,7 @@ def agora_utc():
 
 
 def iso(t):
-    return t.isoformat().replace("+00:00", "Z")
+    return t.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _quando(s):
@@ -107,7 +106,7 @@ def ler_pagina(pagina):
 
 def ler_feed(texto):
     """O feed do canal → [{id, titulo, publicado, views, curtidas}]."""
-    raiz = ET.fromstring(texto)
+    raiz = D.xml_de(texto)
     out = []
     for e in raiz.findall("a:entry", NS):
         vid = e.findtext("yt:videoId", None, NS)
@@ -226,7 +225,8 @@ def rodada(dados, config, rede, log, agora=None):
         p["cresc30"] = crescimento(p["historico"], agora)
         p["antena"] = antena(indice, chave)
         p["erro"] = "; ".join(erros) or None
-        log(f"{chave}: {p['inscritos']} inscritos, {p['videos']} vídeos" + (f" ({p['erro']})" if p["erro"] else ""))
+        diz = lambda x: "?" if x is None else x  # noqa: E731
+        log(f"{chave}: {diz(p['inscritos'])} inscritos, {diz(p['videos'])} vídeos" + (f" ({p['erro']})" if p["erro"] else ""))
         saida.append(p)
     out = {"versao": VERSAO, "em": iso(agora),
            "sobre": "Canais que a antena de ideias acompanha, com foto e números públicos (tools/ideias/perfis.py).",
@@ -244,13 +244,14 @@ def main(argv=None):
     ap.add_argument("--cada", type=float, default=20, help="horas entre duas buscas")
     ap.add_argument("--falso", help="pasta com páginas de mentira (teste)")
     a = ap.parse_args(argv)
-    log = D.Log() if hasattr(D, "Log") else print
+    log = D.Log(quem="perfis")
     agora = agora_utc()
     if not precisa(a.dados, a.cada, agora):
         log("canais.json tem menos de", a.cada, "h: nada a fazer")
         return 0
     rede = D.RedeFalsa(a.falso, log) if a.falso else D.Rede(log)
     rodada(a.dados, D.ler_json(a.config), rede, log, agora)
+    log.guardar(a.dados)
     return 0
 
 

@@ -1224,6 +1224,6 @@ quando o arquivo mudou. O app baixa o `app.json` só quando ele muda (ETag) e o 
   inteiros: `evolucao.json`, `<forma>.json` ou, no copy trading, `resumo.json` do ramo `mercado`; desde 03/12/2026 com o
   `.json`, e o copy trading também em `formas.copia.arquivo`)
 
-Uma diferença de propósito do app 1.0: as janelas de 30 dias contam `vence` (contra a régua da forma) quando não há
+Quem perdeu tudo (−100%) tem `mes`, `ano` e `faixaMes` em −1, e não `cedo` (22/12/2026). Uma diferença de propósito do app 1.0: as janelas de 30 dias contam `vence` (contra a régua da forma) quando não há
 `venceCdi` (o looping); o 1.0 não as contava. Teste: `python3 tools/papel/teste_app.py` (contra o que o 1.0 calculou
 com a entrada de `teste_app/entrada/`).

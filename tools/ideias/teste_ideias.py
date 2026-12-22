@@ -96,12 +96,22 @@ class YtFalso(I.YtDlp):
         return 0, "", ""
 
 
-def api_falsa(ok):
-    def buscar(vid, idiomas):
-        if vid in ok:
-            return [{"text": "texto"}, {"text": "pela &amp; API"}], "pt"
-        raise RuntimeError("NoTranscriptFound: no transcript")
-    return buscar
+def api_falsa(ok, so_ingles=()):
+    """O youtube-transcript-api: imprime o JSON das falas ou o motivo."""
+    def rodar(args, prazo=180):
+        vid, codigos = args[1], args[args.index("--languages") + 1:]
+        if vid in ok or (vid in so_ingles and "en" in codigos):
+            return 0, json.dumps([[{"text": "texto"}, {"text": "pela &amp; API"}, {"text": "[Música]"}]]), ""
+        return 0, SEM_LEGENDA.format(vid), ""
+    return I.TranscriptApi(exe="youtube_transcript_api", rodar=rodar)
+
+
+SEM_LEGENDA = """
+Could not retrieve a transcript for the video https://www.youtube.com/watch?v={}! This is most likely caused by:
+
+No transcripts were found for any of the requested language codes: ['pt']
+
+If you are sure that the described cause is not responsible for this error, please create an issue at https://x.test/i"""
 
 
 def teste_vtt():
@@ -119,6 +129,45 @@ def teste_erros():
     assert I.classificar_erro("Private video").startswith("vídeo indisponível")
 
 
+    assert I.classificar_erro(SEM_LEGENDA.format("x")) == "sem legendas"
+    estranho = SEM_LEGENDA.replace("No transcripts were found for any", "YouTube changed the shape of any")
+    assert I.classificar_erro(estranho).startswith("erro: YouTube changed the shape"), "o motivo, e não o pedido de ajuda"
+    assert I.classificar_erro("ERROR: a\nERROR: b\n") == "erro: ERROR: b" and I.classificar_erro("") == "erro: ?"
+
+
+def teste_api_por_idioma():
+    api = api_falsa({"p"}, so_ingles={"e"})
+    assert api.transcrever("p") == {"texto": "texto pela & API", "idioma": "pt", "info": {}}
+    assert api.transcrever("e")["idioma"] == "en"
+    try:
+        api.transcrever("nada")
+        raise AssertionError("tinha de falhar")
+    except I.SemTranscricao as e:
+        assert I.classificar_erro(str(e)) == "sem legendas"
+
+
+def teste_bloqueios_no_meio():
+    """Um sucesso no começo não pode deixar a rodada insistir 40 vezes com o IP bloqueado (22/12/2026)."""
+    d = tempfile.mkdtemp()
+    try:
+        cid = CONFIG["canais"][0]["channel_id"]
+        ids = [f"v{i}" for i in range(1, 10)]
+        yt = YtFalso({}, bloqueado=set(ids) - {"v8"})  # do mais novo ao mais velho: v9 bloqueado, v8 ok, o resto não
+        idx = I.rodada(d, {"canais": [CONFIG["canais"][0]]}, baixar_fn=Rede({cid: feed(ids)}), ytdlp=yt,
+                       api=api_falsa(set()), pausa=0, log=I.Log(eco=False), inicio=0, agora="2026-11-20T10:00:00Z")
+        assert len(yt.chamadas) == 7 and idx["comTranscricao"] == 1, len(yt.chamadas)
+        assert sum(v["tentativas"] for v in idx["videos"]) == 7
+    finally:
+        shutil.rmtree(d)
+
+
+def teste_datas():
+    assert I.data_do_item("Tue, 10 Nov 2026 12:00:00 -0300") == "2026-11-10T15:00:00Z"
+    assert I.data_do_item("2026-11-10T12:00:00+02:00") == "2026-11-10T10:00:00Z"
+    assert I.data_do_item("Tue, 10 Nov 2026 12:00:00 GMT") == "2026-11-10T12:00:00Z"
+    assert I.data_do_item("ontem") is None and I.data_do_item(None) is None
+
+
 def teste_channel_id():
     assert I.channel_id_da_pagina('x "externalId":"' + ID_B + '" y') == ID_B
     assert I.channel_id_da_pagina('<link href="https://www.youtube.com/channel/' + ID_B + '">') == ID_B
@@ -131,7 +180,7 @@ def teste_rodada():
         ida = CONFIG["canais"][0]["channel_id"]
         rede = Rede({ida: feed(["a1", "a2"]), ID_B: feed(["b1"])})
         yt = YtFalso({ida: ["a1", "a2", "a3", "a4"], ID_B: ["b1", "b2"]}, sem_legenda={"a3"}, bloqueado={"b2"})
-        api = I.TranscriptApi(buscar=api_falsa({"b2"}))
+        api = api_falsa({"b2"})
         log = I.Log(eco=False)
         idx = I.rodada(d, CONFIG, baixar_fn=rede, ytdlp=yt, api=api, inicio=30, pausa=0, log=log,
                        agora="2026-11-09T10:00:00Z")
@@ -181,7 +230,7 @@ def teste_limites():
         rede = Rede({ida: feed(["v1", "v2", "v3", "v4", "v5", "v6", "v7"])})
         yt = YtFalso({}, bloqueado={f"v{i}" for i in range(1, 8)})
         log = I.Log(eco=False)
-        idx = I.rodada(d, cfg, baixar_fn=rede, ytdlp=yt, api=I.TranscriptApi(buscar=api_falsa(set())), pausa=0,
+        idx = I.rodada(d, cfg, baixar_fn=rede, ytdlp=yt, api=api_falsa(set()), pausa=0,
                        log=log, inicio=0)
         assert len([c for c in yt.chamadas if "--flat-playlist" not in c]) == 5  # para depois de 5 bloqueios
         assert idx["total"] == 7 and idx["comTranscricao"] == 0
@@ -195,7 +244,7 @@ def teste_limites():
             j["tentativas"] = I.MAX_TENTATIVAS
             json.dump(j, open(p, "w"))
         yt.chamadas.clear()
-        I.rodada(d, cfg, baixar_fn=rede, ytdlp=yt, api=I.TranscriptApi(buscar=api_falsa(set())), pausa=0, log=log)
+        I.rodada(d, cfg, baixar_fn=rede, ytdlp=yt, api=api_falsa(set()), pausa=0, log=log)
         assert not yt.chamadas
         # vídeo velho sai
         p = os.path.join(d, "videos", "v1.json")
@@ -203,7 +252,7 @@ def teste_limites():
         j["publicado"] = "2020-01-01T00:00:00Z"
         json.dump(j, open(p, "w"))
         rede.feeds[ida] = feed(["v2"])
-        idx = I.rodada(d, cfg, baixar_fn=rede, ytdlp=yt, api=I.TranscriptApi(buscar=api_falsa(set())), pausa=0,
+        idx = I.rodada(d, cfg, baixar_fn=rede, ytdlp=yt, api=api_falsa(set()), pausa=0,
                        log=log)
         assert not os.path.exists(p) and idx["total"] == 6
     finally:
@@ -216,8 +265,8 @@ def teste_sem_ferramentas():
         ida = CONFIG["canais"][0]["channel_id"]
         yt = I.YtDlp(exe=None)
         yt.exe = None
-        api = I.TranscriptApi(buscar=None)
-        api._yta = None
+        api = I.TranscriptApi()
+        api.exe = None
         idx = I.rodada(d, {"canais": [CONFIG["canais"][0]]}, baixar_fn=Rede({ida: feed(["z1"])}), ytdlp=yt, api=api,
                        pausa=0, log=I.Log(eco=False))
         v = json.load(open(os.path.join(d, "videos", "z1.json")))
@@ -257,7 +306,7 @@ def teste_feeds_de_fora():
     d = tempfile.mkdtemp()
     try:
         yt = YtFalso({})
-        idx = I.rodada(d, cfg, baixar_fn=chamar, ytdlp=yt, api=I.TranscriptApi(buscar=api_falsa(set())), pausa=0, log=I.Log(eco=False))
+        idx = I.rodada(d, cfg, baixar_fn=chamar, ytdlp=yt, api=api_falsa(set()), pausa=0, log=I.Log(eco=False))
         ids = {v["id"]: v for v in idx["videos"]}
         assert len(ids) == 3, ids   # a de política fica de fora pelas palavras
         assert not yt.chamadas, "nada de yt-dlp para os feeds"
@@ -268,7 +317,7 @@ def teste_feeds_de_fora():
         assert ids[I.id_do_item("https://pod.test/12")]["tipo"] == "podcast"
         assert idx["canais"]["quebrado"]["feed"] is False and "off" not in idx["canais"] and idx["canais"]["blog"]["fora"]
         # a 2ª rodada não repete
-        idx2 = I.rodada(d, cfg, baixar_fn=chamar, ytdlp=yt, api=I.TranscriptApi(buscar=api_falsa(set())), pausa=0, log=I.Log(eco=False))
+        idx2 = I.rodada(d, cfg, baixar_fn=chamar, ytdlp=yt, api=api_falsa(set()), pausa=0, log=I.Log(eco=False))
         assert idx2["rodadas"][-1]["novos"] == 0 and idx2["total"] == 3
     finally:
         shutil.rmtree(d)
@@ -309,7 +358,7 @@ def teste_sites_sem_feed():
     d = tempfile.mkdtemp()
     try:
         yt = YtFalso({})
-        api = I.TranscriptApi(buscar=api_falsa(set()))
+        api = api_falsa(set())
         idx = I.rodada(d, cfg, baixar_fn=chamar, ytdlp=yt, api=api, pausa=0, agora="2026-12-14T21:00:00Z", log=I.Log(eco=False))
         ids = {v["id"]: v for v in idx["videos"]}
         assert set(ids) == {"aaaaaaaaa01", I.id_do_site("https://site.test/sem-video")}, ids   # max 2: o velho fica

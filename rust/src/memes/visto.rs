@@ -2,7 +2,7 @@
 
 use super::curva::{K_CURVA, OFERTA, P_GRAD, TOKENS_VIRTUAIS};
 use super::regras::{Lancado, MIN, Vela, preco_em};
-use crate::num::{arred, maior};
+use crate::num::{arred, maior, wilson_4};
 use crate::tempo::HORA;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -263,19 +263,6 @@ pub fn vela_em_outra_moeda(maxima: Option<f64>, x24: f64) -> bool {
 }
 
 // ---------------------------------------------------------------------------------------------------- as contas
-/// O intervalo de 95% de Wilson para `k` em `n`.
-fn wilson(k: usize, n: usize) -> Option<[f64; 2]> {
-    if n == 0 {
-        return None;
-    }
-    let (n, z) = (n as f64, 1.96);
-    let p = k as f64 / n;
-    let den = 1.0 + z * z / n;
-    let centro = (p + z * z / (2.0 * n)) / den;
-    let meia = z * (p * (1.0 - p) / n + z * z / (4.0 * n * n)).sqrt() / den;
-    Some([arred(maior(0.0, centro - meia), 4), arred(crate::num::menor(1.0, centro + meia), 4)])
-}
-
 fn parte(k: usize, n: usize) -> Option<f64> {
     (n > 0).then(|| arred(k as f64 / n as f64, 4))
 }
@@ -299,7 +286,7 @@ fn ponto((id, nome): (&str, &str), mut xs: Vec<f64>) -> Value {
 }
 
 fn taxa(id: &str, nome: &str, k: usize, n: usize, dica: &str) -> Value {
-    json!({"id": id, "nome": nome, "k": k, "n": n, "p": parte(k, n), "ic": wilson(k, n), "dica": dica})
+    json!({"id": id, "nome": nome, "k": k, "n": n, "p": parte(k, n), "ic": wilson_4(k, n), "dica": dica})
 }
 
 pub fn contagens(lista: &[&Visto]) -> Value {
@@ -399,8 +386,8 @@ impl<'a> Observatorio<'a> {
             let n = xs.len();
             let vivos = xs.iter().filter(|x| x.x24.unwrap_or(0.0) >= 0.5).count();
             let dobraram = xs.iter().filter(|x| x.x >= 2.0).count();
-            json!({"n": n, "sobreviveram": parte(vivos, n), "icSobreviveram": wilson(vivos, n),
-                   "dobraram": parte(dobraram, n), "icDobraram": wilson(dobraram, n)})
+            json!({"n": n, "sobreviveram": parte(vivos, n), "icSobreviveram": wilson_4(vivos, n),
+                   "dobraram": parte(dobraram, n), "icDobraram": wilson_4(dobraram, n)})
         };
         let linha = |(id, nome, f): &Pergunta<Sinais>| {
             let (mut com, mut sem, mut nada) = (vec![], vec![], 0);
@@ -425,7 +412,7 @@ impl<'a> Observatorio<'a> {
             nomes.enumerate().map(|(i, nomes)| ponto(nomes, depois().filter_map(|g| g.c[i]).collect())).collect();
         let (n, k) = (self.vistos.len(), formados.len());
         let dela = |r: &&Value| r["id"] == "graduacao" || r["id"] == "grad1h";
-        json!({"n": n, "graduaram": k, "taxa": parte(k, n), "ic": wilson(k, n),
+        json!({"n": n, "graduaram": k, "taxa": parte(k, n), "ic": wilson_4(k, n),
                "minutosMediana": do_meio(depois().map(|g| g.min)), "curva": curva,
                "regras": regras.iter().filter(dela).collect::<Vec<_>>()})
     }

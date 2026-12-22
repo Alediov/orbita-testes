@@ -2,11 +2,11 @@
 //! guardou), liquidada pelo que a ESPN conta do jogo.
 
 use super::lances::rx;
-use super::resumo::{mediana, wilson};
+use super::resumo::mediana;
 use super::{GUARDA_DIAS, nome_da_liga};
 use crate::apostas::nomes::mesmo_time;
 use crate::intervalo::{Captura, Foto};
-use crate::num::{arred, primeiro_maior, soma};
+use crate::num::{arred, primeiro_maior, soma, wilson};
 use crate::tempo::{DIA, HORA};
 use indexmap::IndexMap;
 use regex::Regex;
