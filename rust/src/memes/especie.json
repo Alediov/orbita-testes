@@ -1,0 +1,133 @@
+{
+ "id": "cacada",
+ "nome": "Caçada",
+ "icone": "🐸",
+ "prefixo": "k",
+ "controle": "min1rc",
+ "frase": "Aposta US$ 10 nos lançamentos que passam nos filtros: quando entrar, os filtros da hora do lançamento e a saída evoluem.",
+ "genes": [
+  {
+   "k": "entra",
+   "nome": "Entra",
+   "tipo": "op",
+   "opcoes": [
+    "min1",
+    "min5",
+    "momento"
+   ],
+   "rotulos": {
+    "min1": "No 1º minuto",
+    "min5": "No 5º minuto",
+    "momento": "Aos 60 SOL"
+   },
+   "neutro": "min1"
+  },
+  {
+   "k": "rc",
+   "nome": "Sem risco no RugCheck",
+   "tipo": "bool",
+   "neutro": true
+  },
+  {
+   "k": "criador",
+   "nome": "O criador comprou no máximo",
+   "tipo": "op",
+   "opcoes": [
+    1,
+    0.1,
+    0.05,
+    0.02
+   ],
+   "un": "%",
+   "rotulos": {
+    "1": "Sem filtro"
+   },
+   "neutro": 1
+  },
+  {
+   "k": "donos",
+   "nome": "Os 10 maiores com no máximo",
+   "tipo": "op",
+   "opcoes": [
+    1,
+    0.5,
+    0.35,
+    0.25
+   ],
+   "un": "%",
+   "rotulos": {
+    "1": "Sem filtro"
+   },
+   "neutro": 1
+  },
+  {
+   "k": "bundle",
+   "nome": "Sem bundle",
+   "tipo": "bool",
+   "neutro": false
+  },
+  {
+   "k": "redes",
+   "nome": "Com site ou redes",
+   "tipo": "bool",
+   "neutro": false
+  },
+  {
+   "k": "velha",
+   "nome": "Criador sem carteira nova",
+   "tipo": "bool",
+   "neutro": false
+  },
+  {
+   "k": "alvo",
+   "nome": "Vende ao multiplicar por",
+   "tipo": "op",
+   "opcoes": [
+    1.5,
+    2,
+    3,
+    5,
+    0
+   ],
+   "un": "×",
+   "rotulos": {
+    "0": "Sem alvo"
+   },
+   "neutro": 2
+  },
+  {
+   "k": "stop",
+   "nome": "Vende ao cair a",
+   "tipo": "op",
+   "opcoes": [
+    0.8,
+    0.7,
+    0.5,
+    0.3,
+    0
+   ],
+   "un": "%",
+   "rotulos": {
+    "0": "Sem stop"
+   },
+   "neutro": 0.5
+  },
+  {
+   "k": "tempo",
+   "nome": "Vende depois de",
+   "tipo": "op",
+   "opcoes": [
+    5,
+    15,
+    30,
+    60,
+    1440
+   ],
+   "un": "min",
+   "rotulos": {
+    "1440": "24 h"
+   },
+   "neutro": 30
+  }
+ ]
+}

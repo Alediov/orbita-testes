@@ -27,8 +27,8 @@ acabavam; aqui os executores padrão não têm limite.
 
 - `rust/` + `docs/plano-rust.md` + `rust.yml`: **a reescrita em Rust** (pedido do Alediov, 22/12/2026: tudo, em blocos,
   conferindo os dois resultados e corrigindo os defeitos do antigo). O Python segue valendo até a troca de cada bloco.
-  Já em Rust (só na conferência): os Cofres, o Funding, os Robôs, a Evolução deles, o Copy trading, o Looping, as Opções, as Pools, as Apostas (com os cartões e a Evolução), o robô do intervalo e a Previsão. **Mudou uma regra deles? Mudar nos dois** e conferir:
-  `python3 tools/papel/gravar_fitas.py /tmp/fitas cofres` (ou `funding`, `robos`, `looping`, `opcoes`, `pools`, `apostas`, `intervalo`, `previsao`, `evolucao`; o copy trading é o
+  Já em Rust (só na conferência): os Cofres, o Funding, os Robôs, a Evolução deles, o Copy trading, o Looping, as Opções, as Pools, as Apostas (com os cartões e a Evolução), o robô do intervalo, a Previsão e as Memecoins. **Mudou uma regra deles? Mudar nos dois** e conferir:
+  `python3 tools/papel/gravar_fitas.py /tmp/fitas cofres` (ou `funding`, `robos`, `looping`, `opcoes`, `pools`, `apostas`, `intervalo`, `previsao`, `memes`, `evolucao`; o copy trading é o
   `tools/mercado/gravar_fitas.py /tmp/fitas`), `cargo build --release` em `rust/` e
   `rust/target/release/conferir $(find /tmp/fitas -name '*.gz')`. O `rust.yml` confere com dados reais 2×/dia, sem
   gravar nada. `papel.py --rust rust/target/release/forma` roda no Rust as formas de `EM_RUST` (ainda desligado no
@@ -264,8 +264,8 @@ acabavam; aqui os executores padrão não têm limite.
   `FORMATO.md`, "Memecoins"; não recomeça): a curva de cada token (5 min, 1 h, 6 h, 24 h e 7 dias, numa 2ª olhada com
   velas de 1 h) com as taxas "de cada 100" e o intervalo de Wilson; os sinais da hora do lançamento (criador, os 10
   maiores donos, bundle pelas assinaturas da curva no RPC público da Solana, site/redes SIM/NÃO pelos metadados no IPFS,
-  histórico do criador visto aqui, carteira nova, RugCheck), comparados só com 20 tokens de cada lado; amostra de ~200
-  por dia (3 rodadas de 10 min, `memes.yml` 3×/dia); custos medidos (gorjeta da Jito, prioridade, deslize pela curva e
+  histórico do criador visto aqui, carteira nova, RugCheck), comparados só com 20 tokens de cada lado; amostra de até ~120
+  por dia (3 rodadas de 6 min, `memes.yml` 3×/dia; ~200 até 22/12/2026, mais do que o GeckoTerminal deixa ver); custos medidos (gorjeta da Jito, prioridade, deslize pela curva e
   pelo pool, o 1º minuto depois do bundle); regra `grad1h` e a curva depois da graduação; carteiras que chegam cedo
   (contagens por semana, marcas de criador e bundle) e a regra `copia` fora da amostra (as 10 da semana anterior); e o
   medidor de golpe (criador vendeu tudo, queda, RugCheck, liquidez; fração das apostas de cada regra). Os links e nomes
