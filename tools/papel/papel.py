@@ -50,7 +50,7 @@ FORMAS = ["cofres", "funding", "robos", "apostas", "looping", "opcoes", "pools",
 # Evolução (as versões que evoluem sozinhas), 1 vez por dia (`evolucao.yml`)
 FORMAS_A_PARTE = ["memes", "evolucao"]
 # as formas já reescritas em Rust (docs/plano-rust.md): com `--rust <programa>` rodam nele; sem, aqui mesmo
-EM_RUST = ["cofres", "funding"]
+EM_RUST = ["cofres", "funding", "robos"]
 V = 1
 CDI_ANO = 0.149
 REF_DIAS = 400

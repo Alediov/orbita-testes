@@ -73,7 +73,7 @@ LEV_MAX_PADRAO = {"BTC": 40, "ETH": 25, "SOL": 20, "HYPE": 10}
 PARES_PADRAO = {"BTC": "@142", "ETH": "@151", "SOL": "@156", "HYPE": "@107"}
 TOKENS = {"BTC": "UBTC", "ETH": "UETH", "SOL": "USOL", "HYPE": "HYPE"}
 REFAZER_META_MS = DIA
-HIST_V = 4              # mudar o teste no passado (versões, regras, contas): subir para refazer na próxima rodada
+HIST_V = 5              # mudar o teste no passado (versões, regras, contas): subir para refazer na próxima rodada
 ANO_MS = 365 * DIA
 
 # grade com saída (09/11/2026): fecha tudo quando o preço passa SAIDA_ALEM degraus além da borda da grade OU a conta
@@ -959,10 +959,11 @@ class Robo:
         antes_eq = self.patrimonio(s, c)
         q = s["moeda"] if self.spot else s["p"]
         if abs(q) > 1e-12:  # fecha o que tem
-            res = self.negociar(s, -q, c, "mercado", t)
-            s["buf"]["fech"].append(res if self.spot else self.patrimonio(s, c) - s.get("eqEntrada", antes_eq))
+            self.negociar(s, -q, c, "mercado", t)
+            res = self.patrimonio(s, c) - s.get("eqEntrada", antes_eq)  # com a taxa e o deslize da entrada
+            s["buf"]["fech"].append(res)
             a = s.setdefault("acc", _acc())
-            a["pares"] += (self.patrimonio(s, c) - s.get("eqEntrada", antes_eq)) + (a["tx"] + a["des"] + s["fund"] - s.get("c0", a["tx"] + a["des"] + s["fund"]))
+            a["pares"] += res + (a["tx"] + a["des"] + s["fund"] - s.get("c0", a["tx"] + a["des"] + s["fund"]))
             s["dia"]["n"] += 1
         if alvo:
             eq = self.patrimonio(s, c)
@@ -1105,12 +1106,13 @@ class Robo:
         B = eq * self.alav / soma / 1.003
         if B < 1:
             return
+        a = s.setdefault("acc", _acc())
+        c0 = a["tx"] + a["des"] + s["fund"]  # os custos de antes da 1ª compra: a taxa dela é do ciclo
         if self.spot:
             self.comprar_dolares(s, B, px, "mercado", t)
         else:
             self.negociar(s, B / px, px, "mercado", t)
-        a = s.setdefault("acc", _acc())
-        s.update(fase="ciclo", ref=px, k=0, B=B, eq0=eq, c0=a["tx"] + a["des"] + s["fund"])
+        s.update(fase="ciclo", ref=px, k=0, B=B, eq0=eq, c0=c0)
 
     def _exec_mart(self, s, chave, px, t):
         cfg = self.cfg
@@ -1280,7 +1282,7 @@ class Robo:
             for k in [k for k in mx if int(k) + HORA <= corte]:
                 del mx[k]
             topo = max(mx.values())
-            if (s["compras"] < self.cfg["partes"] and t >= s["prox"] and s["caixa"] > 1
+            if (s["compras"] < self.cfg["partes"] and t >= s["prox"] and s["caixa"] + s.get("aave", 0.0) > 1
                     and c <= topo * (1 - self.cfg["queda"])):
                 abaixo = 1 - c / topo
                 self._compra_dca(s, T, c, f"{pct_br(abaixo)} abaixo da máxima de 7 dias; compra {s['compras'] + 1} de "
@@ -1731,23 +1733,26 @@ def rodar(ctx):
         for cfg in cfgs:
             vv = vivo[cfg["id"]]
             robo = robo_de(cfg, moeda)
-            s, curva = vv["bot"], Curva.de_json(vv["curva"])
+            # numa cópia: a versão que falhar no meio fica como estava, com a curva dela
+            s, curva = copy.deepcopy(vv["bot"]), Curva.de_json(vv["curva"])
             try:
                 n = processar(robo, s, curva, velas, fund, ev)
             except Exception as e:  # noqa: BLE001  (uma versão com defeito não derruba as outras)
                 erros.append(f"robos: {cfg['id']} ao vivo ({e})")
                 continue
-            vv["curva"] = curva.para_json()
+            vv["bot"], vv["curva"] = s, curva.para_json()
             log(f"  robos: {cfg['id']} {n} velas de {intervalo}, patrimônio {num_br(curva.ultimo)}")
 
     # ---------------------------------------------------------------- teste no passado (1 h, ~180 dias)
     hist = est.get("hist") or {}
     sem_dados = dict(hist.get("semDados") or {})
-    faltam = [c for c in VERSOES if c["id"] not in (hist.get("contas") or {})]
+    # as que ficaram velhas porque a moeda delas não respondeu quando as outras foram refeitas
+    atrasadas = set(hist.get("atrasadas") or [])
+    faltam = [c for c in VERSOES if c["id"] not in (hist.get("contas") or {}) or c["id"] in atrasadas]
     velho = agora - hist.get("em", 0) >= REFAZER_HIST_MS or hist.get("hv") != HIST_V
     if (velho or faltam) and ctx.restante() > SEG_MIN_HIST:
         contas = dict(hist.get("contas") or {})
-        refeitas = 0
+        refeitas = set()
         ini = agora - HIST_DIAS * DIA
         dados = {}
         for (merc, moeda), cfgs in mercados.items():
@@ -1784,13 +1789,16 @@ def rodar(ctx):
                     contas[cfg["id"]] = curva.resumo(de=dia_de(depois[0][0]), ate=dia_de(depois[-1][1]),
                                                      aproximado=False, nota=nota)
                     sem_dados.pop(cfg["id"], None)
-                    refeitas += 1
+                    refeitas.add(cfg["id"])
                 except Exception as e:  # noqa: BLE001
                     erros.append(f"robos: {cfg['id']} teste no passado ({e})")
         if refeitas or sem_dados != (hist.get("semDados") or {}):
+            if refeitas:
+                atrasadas = {i for i in contas if i not in refeitas and (velho or i in atrasadas)}
             est["hist"] = {"em": agora if (velho and refeitas) or not hist.get("em") else hist["em"], "contas": contas,
-                           "hv": HIST_V if refeitas else hist.get("hv"), "semDados": sem_dados}
-            log(f"  robos: teste no passado refeito ({refeitas} versões)")
+                           "hv": HIST_V if refeitas else hist.get("hv"), "semDados": sem_dados,
+                           "atrasadas": sorted(atrasadas)}
+            log(f"  robos: teste no passado refeito ({len(refeitas)} versões)")
     elif velho or faltam:
         log("  robos: pouco tempo na rodada; o teste no passado fica para a próxima")
 

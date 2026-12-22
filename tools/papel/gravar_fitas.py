@@ -53,9 +53,10 @@ class ComFalhas(falso.ClientePapelFalso):
             return out
         if a[0] == "@107" and self.agora // DIA % 3 == 0:
             return []
-        for c in out:   # disparadas que liquidam o vendido (de 1× e de 3×) e voltam na mesma vela
+        for c in out:   # disparadas e tombos que liquidam o vendido e o comprado (de 1× e de 3×) e voltam na mesma vela
             h = int(c["t"]) // HORA
             c["h"] = f"{float(c['h']) * (2.2 if h % 397 == 0 else 1.45 if h % 151 == 0 else 1):.6g}"
+            c["l"] = f"{float(c['l']) * (0.4 if h % 499 == 0 else 0.7 if h % 211 == 0 else 1):.6g}"
         return [c for c in out if int(c["t"]) // HORA % 50 not in (3, 4)]
 
     def financiamento(self, *a, **k):

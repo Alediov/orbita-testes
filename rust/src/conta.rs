@@ -150,6 +150,8 @@ pub struct Resumo {
     pub ate: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub aproximado: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub nota: Option<String>,
     /// Refeitas a cada rodada (o CDI muda): nunca lidas do estado.
     #[serde(skip_deserializing, skip_serializing_if = "Option::is_none")]
     pub metricas: Option<Metricas>,
@@ -205,12 +207,31 @@ pub fn cdi_ano_da_serie(cdi: &Cdi, padrao: f64) -> f64 {
 }
 
 /// O CDI de um dia: o da série; fora dela, a taxa de agora nos dias úteis; dentro dela, dia útil sem valor é feriado.
-fn cdi_do_dia(cdi: &Cdi, d: i64, primeiro: &str, ultimo: &str, diaria: f64) -> f64 {
-    let k = iso(d);
-    match cdi.get(&k) {
-        Some(v) => *v,
-        None if (k.as_str() > ultimo || k.as_str() < primeiro) && dia_da_semana(d) < 5 => diaria,
-        None => 0.0,
+pub struct CdiDoDia<'a> {
+    cdi: &'a Cdi,
+    primeiro: &'a str,
+    ultimo: &'a str,
+    diaria: f64,
+}
+
+impl<'a> CdiDoDia<'a> {
+    pub fn novo(cdi: &'a Cdi, cdi_ano: f64) -> Self {
+        let borda = |k: Option<&'a String>| k.map_or("", String::as_str);
+        CdiDoDia {
+            cdi,
+            primeiro: borda(cdi.keys().next()),
+            ultimo: borda(cdi.keys().next_back()),
+            diaria: pot(1.0 + cdi_ano, 1.0 / 252.0) - 1.0,
+        }
+    }
+
+    pub fn taxa(&self, d: i64) -> f64 {
+        let k = iso(d);
+        match self.cdi.get(&k) {
+            Some(v) => *v,
+            None if (k.as_str() > self.ultimo || k.as_str() < self.primeiro) && dia_da_semana(d) < 5 => self.diaria,
+            None => 0.0,
+        }
     }
 }
 
@@ -218,15 +239,13 @@ pub fn metricas(serie: &[(String, f64)], inicio: i64, pior_queda: f64, cdi: &Cdi
     let pontos: BTreeMap<i64, f64> = serie.iter().map(|(d, v)| (ordinal(d), *v)).collect();
     let fim = *pontos.keys().next_back()?;
     let ini = dia_num(inicio).min(*pontos.keys().next()?);
-    let vazio = String::new();
-    let (primeiro, ultimo) = (cdi.keys().next().unwrap_or(&vazio), cdi.keys().next_back().unwrap_or(&vazio));
-    let diaria = pot(1.0 + cdi_ano, 1.0 / 252.0) - 1.0;
+    let do_dia = CdiDoDia::novo(cdi, cdi_ano);
     let (mut rets, mut livres, mut ind_cdi) = (vec![], vec![], 1.0);
     let (mut v, mut anterior) = (CAPITAL, CAPITAL);
     for d in ini..=fim {
         v = pontos.get(&d).copied().unwrap_or(v); // dia sem ponto: a conta ficou parada
         if d > ini {
-            let rf = cdi_do_dia(cdi, d - 1, primeiro, ultimo, diaria);
+            let rf = do_dia.taxa(d - 1);
             ind_cdi *= 1.0 + rf;
             if anterior > 0.0 {
                 rets.push(v / anterior - 1.0);

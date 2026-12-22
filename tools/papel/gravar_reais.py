@@ -37,7 +37,8 @@ def preparar(dados, variante):
         (c.get("bancoEv") or {})["ate"] = None
         for x in c["cofres"].values():
             x["histEm"] = 0
-        (est["formas"]["funding"].get("hist") or {})["em"] = 0
+        for f in ("funding", "robos"):
+            (est["formas"][f].get("hist") or {})["em"] = 0
         papel.gravar_json(arq, est)
 
 

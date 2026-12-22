@@ -2,7 +2,7 @@
 
 use crate::conta::Cdi;
 use crate::fonte::{Fonte, Relogio};
-use crate::{cofres, funding};
+use crate::{cofres, funding, robos};
 use serde::Deserialize;
 use serde_json::Value;
 use std::error::Error;
@@ -41,6 +41,11 @@ pub fn rodar(p: Pedido, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio) -> Res
         "funding" => {
             let estado = serde_json::from_value(estado)?;
             let r = funding::rodar(funding::Entrada { estado, agora, exemplo, cdi }, fonte, relogio)?;
+            Ok(Resultado { saida: r.saida, estado: serde_json::to_value(r.estado)?, log: r.log })
+        }
+        "robos" => {
+            let estado = serde_json::from_value(estado)?;
+            let r = robos::rodar(robos::Entrada { estado, agora, cdi }, fonte, relogio)?;
             Ok(Resultado { saida: r.saida, estado: serde_json::to_value(r.estado)?, log: r.log })
         }
         _ => Err(format!("a forma {forma:?} ainda não foi reescrita").into()),

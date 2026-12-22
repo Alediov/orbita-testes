@@ -1,9 +1,9 @@
-//! Os dados do Funding: as velas de 1 h do perpétuo e do à vista, o financiamento de hora em hora e o juro da Aave.
+//! Os dados do Funding: as velas de 1 h do perpétuo e do à vista, e o financiamento de hora em hora.
 
+use crate::aave::Aave;
 use crate::fonte::numero;
-use crate::num::{maior, soma};
-use crate::tempo::{DIA, HORA, iso};
-use serde::{Deserialize, Serialize};
+use crate::num::soma;
+use crate::tempo::HORA;
 use serde_json::Value;
 use std::cell::RefCell;
 use std::collections::{BTreeMap, HashMap};
@@ -115,25 +115,6 @@ pub struct Precos {
     pub vista: f64,
 }
 
-/// O juro de depósito de USDC na Aave (por dia UTC) e o de agora.
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct Aave {
-    pub em: i64,
-    pub serie: BTreeMap<String, f64>,
-    pub atual: Option<f64>,
-}
-
-impl Aave {
-    fn taxa(&self, t: i64) -> f64 {
-        let dia = iso(t.div_euclid(DIA));
-        match (self.serie.range(..=dia.clone()).next_back(), self.atual) {
-            (Some((d, _)), Some(agora)) if *d < dia && self.serie.last_key_value().is_some_and(|u| u.0 == d) => agora,
-            (Some((_, v)), _) => *v,
-            (None, _) => self.serie.values().next().copied().unwrap_or(0.0),
-        }
-    }
-}
-
 /// As médias já feitas: (moeda, até quando, de quantas horas ou dias) → a média.
 pub type Medias = RefCell<HashMap<(&'static str, i64, i64), Option<f64>>>;
 
@@ -158,7 +139,7 @@ impl Dados {
     }
 
     pub fn juro(&self, t: i64) -> f64 {
-        self.aave.as_ref().map_or(0.0, |a| maior(0.0, a.taxa(t)))
+        self.aave.as_ref().map_or(0.0, |a| a.juro(t))
     }
 
     /// A 1ª hora com preço do perpétuo.
@@ -207,15 +188,5 @@ mod testes {
         assert_eq!((v.em(2 * HORA), v.em(3 * HORA)), (Some((10.0, 10.0)), Some((12.0, 11.0))));
         assert_eq!(v.em(9 * HORA), Some((11.0, 11.0))); // sem a vela, a máxima é o último fechamento
         assert_eq!(horas(HORA + 1, 3 * HORA).collect::<Vec<_>>(), [2 * HORA, 3 * HORA]);
-    }
-
-    #[test]
-    fn juro_da_aave() {
-        let serie = [("1970-01-03".to_string(), 0.03), ("1970-01-05".to_string(), 0.05)].into();
-        let mut a = Aave { em: 0, serie, atual: Some(0.09) };
-        let no_dia = |a: &Aave, d: i64| a.taxa((d - 1) * DIA + HORA);
-        assert_eq!([1, 3, 4, 5, 6].map(|d| no_dia(&a, d)), [0.03, 0.03, 0.03, 0.05, 0.09]);
-        a.atual = None;
-        assert_eq!(no_dia(&a, 6), 0.05);
     }
 }

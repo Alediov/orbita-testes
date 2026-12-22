@@ -4,6 +4,7 @@
 //! `fonte::Fonte` e `fonte::Relogio`. Assim a mesma rodada do Python se repete aqui a partir da fita (`fita`) e o
 //! resultado é comparado campo a campo (`comparar`).
 
+pub mod aave;
 pub mod cofres;
 pub mod comparar;
 pub mod conta;
@@ -15,6 +16,7 @@ pub mod funding;
 pub mod genetica;
 pub mod hl;
 pub mod num;
+pub mod robos;
 pub mod sim;
 pub mod sorte;
 pub mod tempo;
