@@ -5,12 +5,13 @@ use crate::num::{arred, limitar, maior, pot, soma};
 use crate::tempo::{dia_da_semana, dia_de, dia_num, iso, ordinal};
 use indexmap::IndexMap;
 use serde::{Deserialize, Serialize};
-use serde_json::{Map, Value};
+use serde_json::{Map, Value, json};
 use std::collections::BTreeMap;
 
 pub const CAPITAL: f64 = 1000.0;
 const MAX_EVENTOS: usize = 300;
 const MAX_GANHOS: usize = 500;
+const MAX_LIQ: usize = 50;
 const SHARPE_MAX: f64 = 10.0;
 
 /// A série do CDI: dia → taxa do dia (fração).
@@ -76,8 +77,20 @@ impl Curva {
     }
 
     pub fn operou(&mut self, taxa: f64) {
-        self.ops += 1;
+        self.operou_n(taxa, 1);
+    }
+
+    /// `n` operações que custaram `taxa` juntas.
+    pub fn operou_n(&mut self, taxa: f64, n: i64) {
+        self.ops += n;
         self.taxas += maior(0.0, taxa);
+    }
+
+    pub fn liquidou(&mut self, t: i64, moeda: &str, perda: f64) {
+        self.n_liq += 1;
+        self.liq.push(json!({"em": t, "moeda": moeda, "perda": arred(perda, 2)}));
+        let sobra = self.liq.len().saturating_sub(MAX_LIQ);
+        self.liq.drain(..sobra);
     }
 
     pub fn fechou(&mut self, resultado: f64) {
@@ -147,6 +160,10 @@ impl Resumo {
     pub fn com_metricas(mut self, cdi: &Cdi, cdi_ano: f64) -> Self {
         self.metricas = metricas(&self.serie, self.inicio, self.pior_queda, cdi, cdi_ano);
         self
+    }
+
+    pub fn no_periodo(self, de: i64, ate: i64, aproximado: bool) -> Self {
+        Resumo { de: Some(dia_de(de)), ate: Some(dia_de(ate)), aproximado: Some(aproximado), ..self }
     }
 
     /// Só o que é comum a toda conta (sem o acerto, os números próprios e as datas).

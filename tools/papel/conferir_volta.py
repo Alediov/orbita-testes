@@ -38,7 +38,7 @@ class Toca:
         self.restante = collections.deque(f["relogio"]["restante"])
 
     def __getattr__(self, metodo):
-        if metodo not in ("cofres", "cofre", "execucoes_entre", "velas", "financiamento"):
+        if metodo.startswith("_") or metodo == "pedidos":
             raise AttributeError(metodo)
 
         def pedir(*args, **kw):
@@ -70,7 +70,8 @@ def rodar(f, estado):
     ctx = SimpleNamespace(cli=toca, agora=f["agora"], est=estado, antigo=None, log=lambda _: None, exemplo=f["exemplo"],
                           ref=f["ref"], restante=toca.restante.popleft)
     modulos = [importlib.import_module(m) for m in fita.FORMAS[f["forma"]][0]]
-    mod.ler_fixos = lambda: f["fixos"]
+    if "fixos" in f:
+        mod.ler_fixos = lambda: f["fixos"]
     for m in modulos:
         m.time = SimpleNamespace(monotonic=toca.mono.popleft, sleep=time.sleep)
     try:
@@ -86,9 +87,10 @@ def rodar(f, estado):
 def main():
     programa, caminhos = sys.argv[1], sys.argv[2:]
     iguais = ruins = 0
-    antes = None
+    ultima = {}   # forma → (o caminho, a fita) da rodada anterior dela
     for caminho in caminhos:
         f = abrir(caminho)
+        antes = ultima.get(f["forma"])
         if antes and antes[1]["estadoDepois"] == f["estado"]:   # é a rodada seguinte
             r = subprocess.run([programa, "fita", antes[0]], stdout=subprocess.PIPE, check=True)
             try:
@@ -101,8 +103,10 @@ def main():
             iguais, ruins = iguais + (not problema), ruins + bool(problema)
             if problema:
                 print(f"DIFERENTE {caminho}: {problema}")
-        antes = (caminho, f)
+        ultima[f["forma"]] = (caminho, f)
     print(f"a volta ao Python: {iguais} rodadas iguais, {ruins} diferentes")
+    if not iguais + ruins:
+        sys.exit("nenhum par de rodadas seguidas: não provou nada")
     sys.exit(bool(ruins))
 
 
