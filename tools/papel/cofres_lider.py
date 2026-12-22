@@ -98,7 +98,11 @@ def avancar(ctx, est, alvos, dets, erros):
             continue
         ops = [o for o in operacoes_da_carteira(fills) if o["t"] > x["cursor"] and o["t"] + ATRASO <= agora]
         x["muitas"] = len(fills) >= MAX_FILLS
-        moedas = {o["moeda"] for o in ops} | set(conta.pos)
+        # veio só uma parte das execuções: a cópia anda até a última que veio e o resto entra na próxima rodada
+        # (antes o cursor pulava para agora e as que faltavam se perdiam)
+        ult = max(int(f["time"]) for f in fills) if x["muitas"] else agora - ATRASO
+        fim = min(agora, ult + ATRASO)
+        moedas = sorted({o["moeda"] for o in ops} | set(conta.pos))
         ini = min(x["cursor"], conta.t) - 2 * PASSO
         falhou = False
         for m in moedas:
@@ -119,10 +123,10 @@ def avancar(ctx, est, alvos, dets, erros):
         merc = Mercado({m: velas[m] for m in moedas if m in velas}, {m: fund[m] for m in moedas if m in fund}, {})
         d = dets.get(a)
         eq = _av_do_cofre(d) if d else []
-        simular(ops, Patrimonio(eq or [(agora, 1.0)]), merc, [conta], agora)
-        x["cursor"] = max(x["cursor"], agora - ATRASO)
+        simular(ops, Patrimonio(eq or [(agora, 1.0)]), merc, [conta], fim)
+        x["cursor"] = max(x["cursor"], fim - ATRASO)
         x["conta"] = conta.para_json()
-        x["resumo"] = _conta_papel(conta.resumo(merc, agora), x["desde"])
+        x["resumo"] = _conta_papel(conta.resumo(merc, fim), x["desde"])
         x["ops"] = conta.ops
         x["em"] = agora
         if d and d.get("leader"):

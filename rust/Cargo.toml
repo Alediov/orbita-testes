@@ -1,0 +1,20 @@
+[package]
+name = "orbita-testes"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+description = "Testes de mercado do Órbita, no papel (reescrita em Rust do tools/)"
+
+[dependencies]
+flate2 = "1"
+indexmap = { version = "2", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+# float_roundtrip: os números do estado voltam idênticos; preserve_order: a ordem das chaves faz parte do estado
+serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
+
+[profile.release]
+debug = 1
+
+[lints.clippy]
+too_many_arguments = "allow"

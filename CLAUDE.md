@@ -25,6 +25,12 @@ acabavam; aqui os executores padrão não têm limite.
 
 ## Estrutura
 
+- `rust/` + `docs/plano-rust.md` + `rust.yml`: **a reescrita em Rust** (pedido do Alediov, 22/12/2026: tudo, em blocos,
+  conferindo os dois resultados e corrigindo os defeitos do antigo). O Python segue valendo até a troca de cada bloco.
+  Já em Rust (só na conferência): os Cofres. **Mudou uma regra dos Cofres? Mudar nos dois** e conferir:
+  `python3 tools/papel/gravar_fitas.py /tmp/fitas`, `cargo build --release` em `rust/` e
+  `rust/target/release/conferir $(find /tmp/fitas -name '*.gz')`. O `rust.yml` confere com dados reais 2×/dia, sem
+  gravar nada.
 - `espelho/` + `tools/dados/` + `dados.yml`, `even3.yml`, `whisper.yml`, `llama.yml`: **o espelho do app** (17/11/2026).
   `dados.yml` (SIA/SUS dos dois CNES da clínica da UNIOESTE, agregado, todo dia 22; `qual` = xadrez: problemas do
   Lichess, CC0; `qual` = enderecos: ruas e números de casa de Cascavel do OSM, ODbL, desde 23/11/2026), `whisper.yml` e `llama.yml` (whisper.cpp e llama.cpp, MIT, compilados para arm64 com as pontes JNI;

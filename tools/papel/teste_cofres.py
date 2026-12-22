@@ -161,6 +161,17 @@ def teste_contas_pequenas():
     assert C.conferir_stop(cart, "top5s", DIA + 1, lambda a: 0.9, info) == ["a"]
     assert abs(cart.d["caixa"] - 900) < 1e-9
 
+    # a corretora recusa o depósito que deixaria o líder com menos de 5% (aqui, com 5,0008%, cabem uns US$ 40)
+    frio = {"endereco": "0x1", "lf": 0.05000762466250538, "tvl": 261688.783849}
+    assert not C.cabe(frio, 60) and C.cabe(frio, 30) and C.cabe({**frio, "endereco": C.HLP}, 1000) and C.cabe({}, 1000)
+    info3 = lambda a: {**info(a), **(frio if a == "a" else {})}  # noqa: E731
+    cart = C.Carteira({}, 0)
+    C.ajustar(cart, "v", 0, ["a", "b", "c"], 2, info3, lambda a: 1.0)
+    assert set(cart.h) == {"b", "c"}, cart.h
+    cart = C.Carteira({}, 0)
+    C.ajustar_pesos(cart, "mix50", 0, {"a": 0.5, "b": 0.5}, info3, lambda a: 1.0)
+    assert set(cart.h) == {"b"} and cart.d["caixa"] < 1e-6, cart.h
+
     # regra
     base = {"endereco": "0x1", "aceita": True, "fechado": False, "tvl": 2e5, "idadeDias": 60, "lf": 0.1,
             "lucroMes": 0.01, "lucroTotal": 0.2, "piorQueda": 0.1}
@@ -249,9 +260,10 @@ def teste_novos():
 def teste_rodadas():
     pasta = tempfile.mkdtemp(prefix="cofres-")
     arq_fixos = os.path.join(pasta, "fixos.json")
-    timido = FC.endereco("Líder Tímido")
+    # o "Líder Tímido" tem só 3% do cofre: a corretora recusaria o depósito (22/12/2026); o outro fixado entra
+    timido, russa = FC.endereco("Líder Tímido"), FC.endereco("Montanha-russa")
     with open(arq_fixos, "w") as f:
-        json.dump({"fixos": [{"endereco": timido, "em": "2026-10-25"}]}, f)
+        json.dump({"fixos": [{"endereco": timido, "em": "2026-10-25"}, {"endereco": russa}]}, f)
     antigo = C.ARQ_FIXOS
     try:
         t0 = FC.A0 + 6 * HORA
@@ -270,7 +282,9 @@ def teste_rodadas():
         assert all(x["historico"] for x in d["versoes"] if x["id"] != "fixos") and v["fixos"]["historico"] is None
         nomes = {it["nome"]: it for it in d["itens"]}
         assert nomes["Hyperliquidity Provider (HLP)"]["comissao"] == 0
-        assert nomes["Líder Tímido"]["fixo"] is True
+        assert nomes["Líder Tímido"]["fixo"] is True and nomes["Montanha-russa"]["fixo"] is True
+        assert any("Entrou no cofre Montanha-russa" in e["texto"] for e in d["eventos"] if e["versao"] == "fixos")
+        assert not any("Entrou no cofre Líder Tímido" in e["texto"] for e in d["eventos"])
         # os que mudaram no meio: fechou, sumiu, parou de aceitar depósitos (sai na segunda)
         assert "fechou" in nomes["Vai Fechar"]["saiu"]["motivo"], nomes["Vai Fechar"]["saiu"]
         assert "sumiu" in nomes["Fantasma"]["saiu"]["motivo"]
@@ -318,6 +332,18 @@ def teste_falhas():
     pasta = tempfile.mkdtemp(prefix="cofres-f-")
     antigo = C.ARQ_FIXOS
     C.ARQ_FIXOS = os.path.join(pasta, "nenhum.json")
+    # um estado que existe mas não abre para a rodada (não recomeça do zero, como em 18/12/2026)
+    ruim = os.path.join(pasta, "estado.json")
+    for conteudo in ("{nada", "", "{}"):
+        with open(ruim, "w") as f:
+            f.write(conteudo)
+        try:
+            papel.ler_estado(ruim)
+            raise AssertionError(f"aceitou {conteudo!r}")
+        except ValueError:
+            pass
+    os.remove(ruim)
+    assert papel.ler_estado(ruim) == {}
     try:
         # a lista falha na 1ª rodada: a forma fica ok: false (sem arquivo), sem quebrar a rodada
         cli = falso.ClientePapelFalso()

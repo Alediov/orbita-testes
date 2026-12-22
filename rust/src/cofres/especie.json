@@ -1,0 +1,124 @@
+{
+ "id": "cofres",
+ "nome": "Carteira de cofres",
+ "icone": "🔐",
+ "prefixo": "v",
+ "controle": "top5",
+ "frase": "Toda semana, o dinheiro vai em partes iguais para os cofres da regra: como ordenar, quantos, o tamanho, a idade, a queda aceita, o stop e a parte no HLP evoluem.",
+ "genes": [
+  {
+   "k": "ordem",
+   "nome": "Ordena por",
+   "tipo": "op",
+   "opcoes": [
+    "nota",
+    "mes",
+    "tri",
+    "const"
+   ],
+   "rotulos": {
+    "nota": "Nota de hoje",
+    "mes": "Lucro do mês",
+    "tri": "Lucro de 90 dias",
+    "const": "Constância"
+   },
+   "neutro": "nota"
+  },
+  {
+   "k": "n",
+   "nome": "Quantos",
+   "tipo": "int",
+   "min": 1,
+   "max": 10,
+   "passo": 1,
+   "neutro": 5
+  },
+  {
+   "k": "tvl",
+   "nome": "Tamanho mínimo",
+   "tipo": "op",
+   "opcoes": [
+    100000,
+    300000,
+    1000000,
+    3000000
+   ],
+   "rotulos": {
+    "100000": "US$ 100 mil",
+    "300000": "US$ 300 mil",
+    "1000000": "US$ 1 mi",
+    "3000000": "US$ 3 mi"
+   },
+   "neutro": 100000
+  },
+  {
+   "k": "idade",
+   "nome": "Idade mínima",
+   "tipo": "op",
+   "opcoes": [
+    30,
+    60,
+    90,
+    180
+   ],
+   "un": "d",
+   "neutro": 30
+  },
+  {
+   "k": "queda",
+   "nome": "Queda aceita",
+   "tipo": "op",
+   "opcoes": [
+    0.15,
+    0.2,
+    0.3,
+    0.5
+   ],
+   "un": "%",
+   "neutro": 0.3
+  },
+  {
+   "k": "fica",
+   "nome": "Fica pelo menos",
+   "tipo": "op",
+   "opcoes": [
+    7,
+    14,
+    28
+   ],
+   "un": "d",
+   "neutro": 28
+  },
+  {
+   "k": "stop",
+   "nome": "Stop",
+   "tipo": "op",
+   "opcoes": [
+    0,
+    0.1,
+    0.15,
+    0.2
+   ],
+   "un": "%",
+   "rotulos": {
+    "0": "Sem"
+   },
+   "neutro": 0
+  },
+  {
+   "k": "hlp",
+   "nome": "Parte no HLP",
+   "tipo": "op",
+   "opcoes": [
+    0,
+    0.25,
+    0.5
+   ],
+   "un": "%",
+   "rotulos": {
+    "0": "Nada"
+   },
+   "neutro": 0
+  }
+ ]
+}

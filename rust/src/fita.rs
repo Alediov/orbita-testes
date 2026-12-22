@@ -1,0 +1,154 @@
+//! A fita de uma rodada do Python (tools/papel/fita.py): as respostas da rede e as leituras do relógio, na ordem em que
+//! ele as recebeu, e o que ele devolveu. Repetir a rodada por ela não usa rede.
+
+use crate::fonte::{Erro, Fonte, Relogio, Resposta};
+use flate2::read::GzDecoder;
+use serde::Deserialize;
+use serde_json::{Value, json};
+use std::collections::{HashMap, VecDeque};
+use std::io::Read;
+
+#[derive(Deserialize)]
+pub struct Fita {
+    pub forma: String,
+    pub agora: i64,
+    #[serde(default)]
+    pub exemplo: bool,
+    #[serde(rename = "ref")]
+    pub referencias: Referencias,
+    pub estado: Value,
+    #[serde(default)]
+    pub fixos: Vec<String>,
+    chamadas: Vec<(String, Value, Value)>,
+    relogio: Leituras,
+    pub log: Vec<String>,
+    pub saida: Value,
+    #[serde(rename = "estadoDepois")]
+    pub estado_depois: Value,
+}
+
+#[derive(Deserialize)]
+pub struct Referencias {
+    pub cdi: crate::conta::Cdi,
+}
+
+#[derive(Deserialize)]
+struct Leituras {
+    restante: VecDeque<f64>,
+    mono: VecDeque<f64>,
+}
+
+impl Fita {
+    pub fn abrir(caminho: &str) -> Result<Self, Box<dyn std::error::Error>> {
+        let mut texto = String::new();
+        GzDecoder::new(std::fs::File::open(caminho)?).read_to_string(&mut texto)?;
+        Ok(serde_json::from_str(&texto)?)
+    }
+
+    /// Separa as respostas e o relógio (para a rodada consumir) do resto.
+    pub fn tocar(&mut self) -> (Toca, Ponteiro) {
+        let mut respostas: HashMap<String, VecDeque<Value>> = HashMap::new();
+        for (metodo, args, r) in self.chamadas.drain(..) {
+            respostas.entry(format!("{metodo}{args}")).or_default().push_back(r);
+        }
+        let r = &mut self.relogio;
+        (
+            Toca { respostas, fora: vec![] },
+            Ponteiro { restante: std::mem::take(&mut r.restante), mono: std::mem::take(&mut r.mono), fora: 0 },
+        )
+    }
+}
+
+/// As respostas da fita. Um pedido que o Python não fez vira erro e fica anotado.
+pub struct Toca {
+    respostas: HashMap<String, VecDeque<Value>>,
+    fora: Vec<String>,
+}
+
+impl Toca {
+    fn pedir(&mut self, metodo: &str, args: Value) -> Resposta<Value> {
+        let k = format!("{metodo}{args}");
+        let Some(mut r) = self.respostas.get_mut(&k).and_then(VecDeque::pop_front) else {
+            self.fora.push(format!("pedido que o Python não fez: {k}"));
+            return Err(Erro(format!("fora da fita: {k}")));
+        };
+        match r.get("erro").and_then(Value::as_str) {
+            Some(e) => Err(Erro(e.into())),
+            None => Ok(r["ok"].take()),
+        }
+    }
+
+    fn pedir_lista(&mut self, metodo: &str, args: Value) -> Resposta<Vec<Value>> {
+        Ok(match self.pedir(metodo, args)? {
+            Value::Array(l) => l,
+            _ => vec![],
+        })
+    }
+
+    /// Os pedidos a mais e a menos (vazio = a rodada pediu exatamente o mesmo).
+    pub fn sobras(mut self) -> Vec<String> {
+        let mut faltou: Vec<String> = self
+            .respostas
+            .into_iter()
+            .filter(|(_, v)| !v.is_empty())
+            .map(|(k, v)| format!("pedido que o Rust não fez ({}×): {k}", v.len()))
+            .collect();
+        faltou.sort();
+        self.fora.append(&mut faltou);
+        self.fora
+    }
+}
+
+impl Fonte for Toca {
+    fn cofres(&mut self) -> Resposta<Vec<Value>> {
+        self.pedir_lista("cofres", json!([]))
+    }
+    fn cofre(&mut self, endereco: &str) -> Resposta<Value> {
+        self.pedir("cofre", json!([endereco]))
+    }
+    fn execucoes_entre(&mut self, conta: &str, ini: i64, fim: i64, maximo: usize) -> Resposta<Vec<Value>> {
+        self.pedir_lista("execucoes_entre", json!([conta, ini, fim, maximo]))
+    }
+    fn velas(&mut self, moeda: &str, intervalo: &str, ini: i64, fim: i64) -> Resposta<Vec<Value>> {
+        self.pedir_lista("velas", json!([moeda, intervalo, ini, fim]))
+    }
+    fn financiamento(&mut self, moeda: &str, ini: i64, fim: i64) -> Resposta<Vec<Value>> {
+        self.pedir_lista("financiamento", json!([moeda, ini, fim]))
+    }
+}
+
+/// O relógio da fita.
+pub struct Ponteiro {
+    restante: VecDeque<f64>,
+    mono: VecDeque<f64>,
+    fora: usize,
+}
+
+impl Ponteiro {
+    pub fn sobras(&self) -> Vec<String> {
+        let n = self.restante.len() + self.mono.len();
+        let mut out = vec![];
+        if n > 0 {
+            out.push(format!("relógio: {n} leituras do Python que o Rust não fez"));
+        }
+        if self.fora > 0 {
+            out.push(format!("relógio: {} leituras que o Python não fez", self.fora));
+        }
+        out
+    }
+}
+
+impl Relogio for Ponteiro {
+    fn restante(&mut self) -> f64 {
+        self.restante.pop_front().unwrap_or_else(|| {
+            self.fora += 1;
+            0.0
+        })
+    }
+    fn agora(&mut self) -> f64 {
+        self.mono.pop_front().unwrap_or_else(|| {
+            self.fora += 1;
+            f64::MAX
+        })
+    }
+}
