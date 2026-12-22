@@ -225,8 +225,8 @@ Bloco 8, Ideias, o resumo para o app e o vigia (22/12/2026), nos dois códigos:
 - **O vigia media a rodada inteira só pelos Cofres**: enquanto eles falhassem, ele a dispararia sem parar. Agora vale a
   forma mais nova, e uma que falhou só é disparada de novo depois de 30 min.
 
-Visto e **não** mudado nas Ideias: os canais em destaque nos seguidos (uma das três origens dos canais parecidos) não
-aparecem em nenhuma página desde que o YouTube mudou o formato; a busca e as citações seguem.
+Visto e **não** mudado nas Ideias: dos 7 canais seguidos, só um mostra canais em destaque (uma das três origens dos
+canais parecidos); quase todos os candidatos vêm da busca. E o YouTube bloqueia as transcrições nos IPs do Actions.
 
 Visto e **não** mudado nas Apostas: a justa das planilhas vem da média das casas em 38% dos jogos (as que não trazem a
 Pinnacle), e o total de escanteios da ESPN pode contar a prorrogação.
