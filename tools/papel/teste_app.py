@@ -20,6 +20,8 @@ ENT = os.path.join(AQUI, "teste_app", "entrada")
 ESP = json.load(open(os.path.join(AQUI, "teste_app", "esperado.json"), encoding="utf-8"))
 # as versões em que o app.py, de propósito, difere do 1.0: as janelas pela régua certa (`vence` contra o Só wstETH)
 JANELAS_CORRIGIDAS = {"looping:wst1", "looping:wst3", "looping:wst6"}
+# e a conta que perdeu tudo (o 1.0 dizia "cedo")
+PERDEU_TUDO = {"robos:gsol1"}
 
 
 def perto(a, b, tol=1e-4):
@@ -49,6 +51,9 @@ def teste_bate_com_o_app_antigo(out):
             assert dict(itens)["janelas"] is True and dict(e["itens"])["janelas"] is False, k
             assert v["passam"] == e["passam"] + 1, k
             continue
+        if k in PERDEU_TUDO:
+            assert v["mes"] == -1 and v["semaforo"] == "perdendo", k
+            e = {**e, "sem": "perdendo"}
         for a, b in campos:
             assert perto(v.get(a), e.get(b)), (k, a, v.get(a), e.get(b))
         assert itens == e["itens"], (k, itens, e["itens"])

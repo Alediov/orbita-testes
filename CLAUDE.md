@@ -27,9 +27,10 @@ acabavam; aqui os executores padrão não têm limite.
 
 - `rust/` + `docs/plano-rust.md` + `rust.yml`: **a reescrita em Rust** (pedido do Alediov, 22/12/2026: tudo, em blocos,
   conferindo os dois resultados e corrigindo os defeitos do antigo). O Python segue valendo até a troca de cada bloco.
-  Já em Rust (só na conferência): os Cofres, o Funding, os Robôs, a Evolução deles, o Copy trading, o Looping, as Opções, as Pools, as Apostas (com os cartões e a Evolução), o robô do intervalo, a Previsão e as Memecoins. **Mudou uma regra deles? Mudar nos dois** e conferir:
+  Já em Rust (só na conferência): os Cofres, o Funding, os Robôs, a Evolução deles, o Copy trading, o Looping, as Opções, as Pools, as Apostas (com os cartões e a Evolução), o robô do intervalo, a Previsão, as Memecoins, as
+  Ideias, o resumo para o app (`app.py`) e o vigia. **Mudou uma regra deles? Mudar nos dois** e conferir:
   `python3 tools/papel/gravar_fitas.py /tmp/fitas cofres` (ou `funding`, `robos`, `looping`, `opcoes`, `pools`, `apostas`, `intervalo`, `previsao`, `memes`, `evolucao`; o copy trading é o
-  `tools/mercado/gravar_fitas.py /tmp/fitas`), `cargo build --release` em `rust/` e
+  `tools/mercado/gravar_fitas.py /tmp/fitas`; as Ideias, o `tools/ideias/gravar_fita.py`; o resumo, `conferir --json`), `cargo build --release` em `rust/` e
   `rust/target/release/conferir $(find /tmp/fitas -name '*.gz')`. O `rust.yml` confere com dados reais 2×/dia, sem
   gravar nada. `papel.py --rust rust/target/release/forma` roda no Rust as formas de `EM_RUST` (ainda desligado no
   `papel.yml`); testes `teste_rust.py` e `conferir_volta.py`.

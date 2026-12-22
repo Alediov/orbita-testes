@@ -14,11 +14,13 @@ corrigindo os problemas do código antigo. O Python continua rodando os testes a
 3. **No mercado de mentira**: `python3 tools/papel/gravar_fitas.py <pasta> <forma>` (centenas de rodadas:
    seguidas, com fixados, com buracos de dias, com falhas de rede, com preços e taxas extremos, com pouco tempo, sem
    tempo, com a Evolução inteira). O copy trading: `python3 tools/mercado/gravar_fitas.py <pasta>`. O robô do intervalo é a
-   forma `intervalo` (voltas de 7 em 7 min com jogos rolando).
+   forma `intervalo` (voltas de 7 em 7 min com jogos rolando). As ideias: `python3 tools/ideias/gravar_fita.py
+   <pasta>/ideias.json.gz --dados <pasta> --falso <semente>`, um YouTube de mentira sorteado pela semente.
 4. **Com dados reais**: `rust.yml` (2 vezes por dia) roda o Python numa cópia dos dados do ramo `papel` e confere, em 3
    variantes: a rodada de agora, a de uma segunda-feira (escolha e testes no passado refeitos) e do zero. Só lê. O copy
    trading tem o job dele, com os dados do ramo `mercado` (`tools/mercado/gravar_reais.py`). As APIs com cota (a OddsPapi
-   e a The Odds API) nunca são pedidas ali: recusam tudo, e o resto segue.
+   e a The Odds API) nunca são pedidas ali: recusam tudo, e o resto segue. As ideias, o resumo para o app
+   (`conferir --json`) e o vigia (`--olhar`: só diz o que dispararia) têm um job à parte.
 5. **O cliente da corretora** (`rust/src/hl.rs`): no mesmo `rust.yml`, os dois clientes fazem os mesmos pedidos
    (`conferir_cliente.py`) e o Rust faz uma rodada inteira com a rede dele, que não é guardada.
 6. **A volta** (`conferir_volta.py`): o Python continua do estado que o Rust deixou e a rodada seguinte tem de dar o
@@ -49,7 +51,8 @@ Para desligar: tirar o `--rust`. O `papel.py` vai para o Rust no fim, quando tod
 | 5 | **Looping**, **Opções** e **Pools** | pronto, falta ligar |
 | 6 | **Apostas** (as contas, o Theo, o ranking e a Evolução), **cartões** e o **robô do intervalo** | pronto, falta ligar (o robô, no `intervalo.yml`: `intervalo.py --rust`) |
 | 7 | **Previsão** e **Memecoins** | pronto, falta ligar (as Memecoins, no `memes.yml`) |
-| 8 | Ideias, o resumo do app e o vigia | |
+| 8 | **Ideias** (a antena, os canais parecidos e os perfis), o **resumo para o app** e o **vigia** dos agendamentos | pronto, falta ligar (no `ideias.yml`, no `app.yml` e no `intervalo.yml`) |
+| 9 | O que segura as formas: `papel.py`, `mercado.py` e `intervalo.py` (o estado, o CDI, os arquivos e o índice) | por último, com todas as formas ligadas |
 
 `espelho/` não entra: são cópias, e a fonte é o repositório do app.
 
@@ -204,6 +207,26 @@ Bloco 7, Memecoins (22/12/2026), nos dois códigos:
 
 Visto e **não** mudado nas Memecoins: o "preço de 24 h" é o da hora da análise, que pode ser até 3 dias depois. As
 apostas já fechadas nas contas ficam como estão.
+
+Bloco 8, Ideias, o resumo para o app e o vigia (22/12/2026), nos dois códigos:
+
+- **Cinco bloqueios do YouTube só paravam a rodada se fossem os cinco primeiros**: no meio dela, seguia gastando as 6
+  tentativas de cada vídeo. Agora, cinco seguidos em qualquer ponto. O "ficaram para a próxima rodada" também não contava
+  esses.
+- **A transcrição de reserva só tentava um idioma**: com o vídeo sem legenda em português, o inglês não era pedido.
+- **O motivo da falha se perdia**: do youtube-transcript-api ficava só a última linha, que é um pedido de ajuda.
+- **A ordem pela data errada**: as datas dos blogs vinham cada uma no seu fuso e eram comparadas como texto. Agora tudo
+  em UTC.
+- **E-mails viravam canais**: "contato@site.com" numa descrição era lido como o canal @site.com, e gastava um pedido.
+- **Buscas repetidas** entre os canais seguidos eram feitas uma vez para cada um.
+- **O id do canal errado**: nos canais parecidos valia o primeiro id da página, que podia ser o de um canal em destaque.
+- **Quem perdeu tudo aparecia como "cedo"**: no resumo para o app, uma conta com −100% ficava sem o resultado por mês e
+  sem o selo de "perdendo". E o "-0,0%" virou "0,0%".
+- **O vigia media a rodada inteira só pelos Cofres**: enquanto eles falhassem, ele a dispararia sem parar. Agora vale a
+  forma mais nova, e uma que falhou só é disparada de novo depois de 30 min.
+
+Visto e **não** mudado nas Ideias: dos 7 canais seguidos, só um mostra canais em destaque (uma das três origens dos
+canais parecidos); quase todos os candidatos vêm da busca. E o YouTube bloqueia as transcrições nos IPs do Actions.
 
 Visto e **não** mudado nas Apostas: a justa das planilhas vem da média das casas em 38% dos jogos (as que não trazem a
 Pinnacle), e o total de escanteios da ESPN pode contar a prorrogação.

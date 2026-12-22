@@ -6,6 +6,7 @@
 
 pub mod aave;
 pub mod apostas;
+pub mod app;
 pub mod cartoes;
 pub mod cofres;
 pub mod comparar;
@@ -18,6 +19,7 @@ pub mod formas;
 pub mod funding;
 pub mod genetica;
 pub mod hl;
+pub mod ideias;
 pub mod intervalo;
 pub mod janelas;
 pub mod liga;
@@ -34,5 +36,6 @@ pub mod sim;
 pub mod sorte;
 pub mod tempo;
 pub mod texto;
+pub mod vigia;
 
 pub use indexmap::IndexMap;

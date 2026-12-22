@@ -9,7 +9,7 @@ on:
     - cron: "41 4,16 * * *"
   push:
     branches: ["claude/rust-**"]
-    paths: ["rust/**", "tools/papel/**", "tools/mercado/**", ".github/workflows/rust.yml"]
+    paths: ["rust/**", "tools/**", "config/**", ".github/workflows/rust.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -138,4 +138,64 @@ jobs:
         with:
           name: fitas-copy-trading-${{ matrix.variante }}
           path: ${{ runner.temp }}/fitas
+          retention-days: 7
+  # a antena de ideias, o resumo para o app e o vigia dos agendamentos (que aqui só diz o que dispararia)
+  ideias-app-vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            rust/target
+          key: rust-${{ hashFiles('rust/Cargo.lock') }}
+      - name: Compilar
+        run: rustup update stable --no-self-update && cargo build --release --locked --manifest-path rust/Cargo.toml
+      - name: Cópia dos dados dos ramos
+        run: |
+          for ramo in papel mercado ideias; do
+            mkdir -p "$RUNNER_TEMP/$ramo"
+            git fetch -q --depth=1 origin "$ramo"
+            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/$ramo"
+          done
+          cp -r "$RUNNER_TEMP/ideias" "$RUNNER_TEMP/ideias-rust"
+      - name: O resumo para o app, nos dois
+        run: |
+          cd "$RUNNER_TEMP"
+          python3 "$GITHUB_WORKSPACE/tools/papel/app.py" --papel papel --mercado mercado --saida app-python.json
+          "$GITHUB_WORKSPACE/rust/target/release/app" --papel papel --mercado mercado --saida app-rust.json
+          "$GITHUB_WORKSPACE/rust/target/release/conferir" --json app-python.json app-rust.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: O vigia, nos dois
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/papel/vigia.py --olhar | tee "$RUNNER_TEMP/vigia-python.txt"
+          rust/target/release/vigia --olhar | tee "$RUNNER_TEMP/vigia-rust.txt"
+          diff "$RUNNER_TEMP/vigia-python.txt" "$RUNNER_TEMP/vigia-rust.txt"
+      - name: Ferramentas das ideias
+        run: python3 -m pip install -q yt-dlp youtube-transcript-api
+      - name: Ideias, rodada do Python (gravada)
+        run: python3 tools/ideias/gravar_fita.py "$RUNNER_TEMP/fitas/ideias.json.gz" --dados "$RUNNER_TEMP/ideias" --max 3
+      - name: A mesma rodada no Rust
+        run: rust/target/release/conferir "$RUNNER_TEMP/fitas/ideias.json.gz" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Uma rodada inteira das ideias no Rust, com a rede dele
+        run: |
+          for passo in "antena --max 3" "descobrir --cada 0" "perfis --cada 0"; do
+            rust/target/release/ideias $passo --dados "$RUNNER_TEMP/ideias-rust"
+          done
+          jq -e '[.canais[] | select(.feed)] | length > 0' "$RUNNER_TEMP/ideias-rust/indice.json"
+          jq -e '[.canais[] | select(.erro == null and .inscritos > 0)] | length > 0' "$RUNNER_TEMP/ideias-rust/canais.json"
+          jq -e '.candidatos > 0' "$RUNNER_TEMP/ideias-rust/sugestoes.json"
+      - name: Guardar a fita que deu diferença
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fita-ideias
+          path: ${{ runner.temp }}/fitas
+          if-no-files-found: ignore
           retention-days: 7

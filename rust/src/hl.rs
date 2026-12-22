@@ -693,7 +693,7 @@ fn ler_json(dados: &[u8], rotulo: &str) -> Resposta<Value> {
 }
 
 /// Um valor dentro da consulta de um endereço.
-fn na_url(x: &str) -> String {
+pub fn na_url(x: &str) -> String {
     let comum = |b: u8| b.is_ascii_alphanumeric() || b"-._~".contains(&b);
     x.bytes().map(|b| if comum(b) { char::from(b).to_string() } else { format!("%{b:02X}") }).collect()
 }

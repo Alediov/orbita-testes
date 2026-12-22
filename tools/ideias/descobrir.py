@@ -74,14 +74,19 @@ def agora_iso():
 
 
 class Log:
-    def __init__(self, eco=True):
-        self.linhas, self.eco = [], eco
+    def __init__(self, eco=True, quem="descobrir"):
+        self.linhas, self.eco, self.quem = [], eco, quem
 
     def __call__(self, *partes):
         s = " ".join(str(p) for p in partes)
-        self.linhas.append(f"{dt.datetime.now(dt.timezone.utc):%H:%M:%S} [descobrir] {s}")
+        self.linhas.append(f"{dt.datetime.now(dt.timezone.utc):%H:%M:%S} [{self.quem}] {s}")
         if self.eco:
             print(s, flush=True)
+
+    def guardar(self, dados):
+        """No fim do log.txt da rodada."""
+        with open(os.path.join(dados, "log.txt"), "a", encoding="utf-8") as f:
+            f.write("\n".join(self.linhas) + "\n")
 
 
 # ------------------------------------------------------------------------------------------------ texto
@@ -238,20 +243,31 @@ def canais_no_json(obj):
     return out
 
 
+def xml_de(texto):
+    try:
+        return ET.fromstring(texto)
+    except ET.ParseError:
+        raise ValueError("a resposta não é XML") from None
+
+
 def feed(rede, channel_id):
     """Os vídeos do feed RSS: (nome do canal, [(titulo, publicado)])."""
-    raiz = ET.fromstring(rede.texto(FEED.format(channel_id)))
+    raiz = xml_de(rede.texto(FEED.format(channel_id)))
     nome = (raiz.findtext("a:title", default="", namespaces=NS) or "").strip()
     vs = []
     for e in raiz.findall("a:entry", NS):
-        vs.append((e.findtext("a:title", default="", namespaces=NS) or "", e.findtext("a:published", default="", namespaces=NS) or ""))
+        vs.append(((e.findtext("a:title", default="", namespaces=NS) or "").strip(), e.findtext("a:published", default="", namespaces=NS) or ""))
     return nome, vs
 
 
-def channel_id_do_handle(rede, handle):
-    p = rede.texto(PAGINA.format(urllib.parse.quote(handle)))
-    m = re.search(r'"(?:externalId|channelId)":"(UC[\w-]{22})"', p) or re.search(r"/channel/(UC[\w-]{22})", p)
-    return m.group(1) if m else None
+def channel_id_da_pagina(pagina):
+    """O channel_id na página de um canal: primeiro onde só pode ser o do dono dela."""
+    for pad in (r'"externalId":"(UC[\w-]{22})"', r'<meta itemprop="identifier" content="(UC[\w-]{22})"',
+                r'"channelId":"(UC[\w-]{22})"', r'channel_id=(UC[\w-]{22})', r'/channel/(UC[\w-]{22})'):
+        m = re.search(pad, pagina)
+        if m:
+            return m.group(1)
+    return None
 
 
 # ------------------------------------------------------------------------------------------------ a rodada
@@ -283,7 +299,7 @@ def precisa(dados, cada, agora):
 
 def videos_guardados(dados):
     out = []
-    for p in glob.glob(os.path.join(dados, "videos", "*.json")):
+    for p in sorted(glob.glob(os.path.join(dados, "videos", "*.json"))):
         v = ler_json(p)
         if v:
             out.append(v)
@@ -291,7 +307,7 @@ def videos_guardados(dados):
 
 
 def rodada(dados, config_path, rede, log, agora=None):
-    agora = agora or dt.datetime.now(dt.timezone.utc)
+    agora = (agora or dt.datetime.now(dt.timezone.utc)).replace(microsecond=0)
     cfg = ler_json(config_path, {}) or {}
     seguidos = cfg.get("canais") or []
     idiomas = set(cfg.get("idiomas") or ["pt"])
@@ -371,11 +387,11 @@ def rodada(dados, config_path, rede, log, agora=None):
             buscas.append((b, c.get("chave")))
     for b in cfg.get("buscas") or []:
         buscas.append((b, None))
-    vistas = set()
+    unicas = {}
     for b, de in buscas:
-        if dobrar(b) in vistas:
-            continue
-        vistas.add(dobrar(b))
+        unicas.setdefault(dobrar(b), (b, de))
+    buscas = list(unicas.values())
+    for b, de in buscas:
         try:
             d = dados_iniciais(rede.texto(BUSCA.format(urllib.parse.quote_plus(b))))
             achados = canais_no_json(d or {})[:POR_BUSCA]
@@ -389,9 +405,10 @@ def rodada(dados, config_path, rede, log, agora=None):
 
     # 3. citados nas descrições
     for v in guard:
-        for h in re.findall(r"(?:youtube\.com/)?@([A-Za-z0-9_.-]{3,40})", v.get("descricao") or ""):
-            if "." in h and h.split(".")[-1] in ("com", "br", "net"):
-                continue  # e-mail
+        for h in re.findall(r"(?:^|[^\w.])@([A-Za-z0-9_.-]{3,40})", v.get("descricao") or ""):  # sem os e-mails
+            h = h.rstrip(".-")
+            if len(h) < 3:
+                continue
             nome_seg = next((c.get("nome") for c in seguidos if c.get("chave") == v.get("canal")), v.get("canal"))
             anotar({"handle": h}, "citado", f"citado num vídeo do {nome_seg}", v.get("canal"))
             fontes["citado"] += 1
@@ -399,14 +416,14 @@ def rodada(dados, config_path, rede, log, agora=None):
             anotar({"channel_id": cid}, "citado", "citado numa descrição", v.get("canal"))
             fontes["citado"] += 1
 
-    log(f"{len(candidatos)} candidatos ({dict(fontes)})")
+    log(f"{len(candidatos)} candidatos (" + ", ".join(f"{k} {fontes[k]}" for k in PESO_ORIGEM) + ")")
     # os candidatos que vieram por mais caminhos primeiro
     ordem = sorted(candidatos.values(), key=lambda x: (-x["peso"], x["nome"]))[:MAX_CANDIDATOS]
     perfis = []
     for x in ordem:
         try:
             if not x["channel_id"]:
-                x["channel_id"] = channel_id_do_handle(rede, x["handle"])
+                x["channel_id"] = channel_id_da_pagina(rede.texto(PAGINA.format(urllib.parse.quote(x["handle"]))))
                 if not x["channel_id"] or x["channel_id"] in ids_seg or x["channel_id"] in disp:
                     continue
             nome, vs = feed(rede, x["channel_id"])
@@ -422,7 +439,7 @@ def rodada(dados, config_path, rede, log, agora=None):
         extra = palavras(" ".join([("" if c.get("sugerido") else c.get("foco") or "")] + list(c.get("buscas") or [])))
         return ws + extra * 3
     vet_seg = {c.get("chave"): corpus.vetor(palavras_seg(c)) for c in seguidos}
-    ignorados = collections.Counter()
+    ignorados = collections.Counter({"sem postar": 0, "outro idioma": 0})
     avaliados = []
     nome_seg = {c.get("chave"): c.get("nome") for c in seguidos}
     canais = []
@@ -443,7 +460,7 @@ def rodada(dados, config_path, rede, log, agora=None):
         # o seguido mais parecido; quem levou até ele (a busca ou o destaque daquele canal) desempata
         perto = max(sims, key=lambda k: sims[k] + 0.06 * min(2, x["de"].get(k, 0))) if sims else None
         sim = sims.get(perto, 0.0) if perto else 0.0
-        nota = (45 * min(1.0, sim / 0.22) + 20 * min(1.0, v30 / 8) + 15 * max(0.0, 1 - (ultimo or 60) / 30)
+        nota = (45 * min(1.0, sim / 0.22) + 20 * min(1.0, v30 / 8) + 15 * max(0.0, 1 - ultimo / 30)
                 + 20 * min(1.0, x["peso"] / 1.0))
         avaliados.append({"nome": x["nome"], "nota": round(nota), "parecenca": round(sim, 3), "perto": perto, "videos30": v30,
                           "pt": round(pt, 2), "peso": round(x["peso"], 2)})
@@ -454,7 +471,7 @@ def rodada(dados, config_path, rede, log, agora=None):
             "nota": round(nota), "parecidoCom": nome_seg.get(perto), "parecidoComChave": perto, "parecenca": round(sim, 3),
             "videos30": v30, "ultimo": round(ultimo, 1), "inscritos": x.get("inscritos"), "origens": sorted(x["origens"]),
             "motivo": "; ".join(x["motivos"][:3]), "titulos": tits[:4],
-            "primeiraVez": ja_sugeridos.get(cid) or agora.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+            "primeiraVez": ja_sugeridos.get(cid) or agora.isoformat().replace("+00:00", "Z"),
             "novo": cid not in ja_sugeridos,
         })
     canais.sort(key=lambda c: -c["nota"])
@@ -463,8 +480,8 @@ def rodada(dados, config_path, rede, log, agora=None):
     vistos = dict(anterior.get("vistos") or {})
     for c in canais:
         vistos.setdefault(c["channel_id"], c["primeiraVez"])
-    em = agora.replace(microsecond=0).isoformat().replace("+00:00", "Z")
-    out = {"versao": VERSAO, "em": em, "proxima": (agora + dt.timedelta(days=7)).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+    em = agora.isoformat().replace("+00:00", "Z")
+    out = {"versao": VERSAO, "em": em, "proxima": (agora + dt.timedelta(days=7)).isoformat().replace("+00:00", "Z"),
            "sobre": "Canais parecidos com os que a antena segue (tools/ideias/descobrir.py, 1×/semana). Só sugestões: seguir ou dispensar é no app.",
            "buscas": [b for b, _ in buscas], "fontes": dict(fontes), "candidatos": len(candidatos), "canais": canais,
            "ignorados": dict(ignorados), "avaliados": sorted(avaliados, key=lambda a: -a["nota"])[:30],
@@ -489,11 +506,7 @@ def main():
         return 0
     rede = RedeFalsa(a.falso, log) if a.falso else Rede(log)
     rodada(a.dados, a.config, rede, log, agora)
-    try:
-        with open(os.path.join(a.dados, "log.txt"), "a", encoding="utf-8") as f:
-            f.write("\n".join(log.linhas) + "\n")
-    except OSError:
-        pass
+    log.guardar(a.dados)
     return 0
 
 

@@ -16,7 +16,7 @@ Descoberta: o feed RSS de cada canal (`/feeds/videos.xml?channel_id=…`, os 15 
 channel_id é procurado de novo na página do @handle. Na 1ª rodada de um canal (nenhum vídeo dele no índice) também a
 lista dos últimos `--inicio` (30) envios pelo yt-dlp (`--flat-playlist` na playlist de envios "UU…", que inclui os
 Shorts). Transcrição: legendas (automáticas ou não, pt e depois en) pelo yt-dlp; se falhar, pelo
-youtube-transcript-api. O YouTube às vezes bloqueia IPs de datacenter: o motivo vai para o vídeo e para o log, os
+youtube-transcript-api (os dois pela linha de comando). O YouTube às vezes bloqueia IPs de datacenter: o motivo vai para o vídeo e para o log, os
 metadados ficam assim mesmo e o vídeo é tentado de novo nas rodadas seguintes (`MAX_TENTATIVAS`).
 
 Além do YouTube (pedido do Alediov, 11/11/2026): os feeds RSS/Atom de blogs, newsletters e podcasts de `feeds` na
@@ -51,7 +51,9 @@ import sys
 import tempfile
 import time
 import urllib.request
-import xml.etree.ElementTree as ET
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from descobrir import channel_id_da_pagina, xml_de  # noqa: E402
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.normpath(os.path.join(AQUI, "..", ".."))
@@ -65,9 +67,10 @@ UPLOADS = "https://www.youtube.com/playlist?list=UU{}"
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
       "media": "http://search.yahoo.com/mrss/"}
 
-IDIOMAS = ["pt", "pt-BR", "pt-PT", "en", "en-US"]
+IDIOMAS = {"pt": ["pt", "pt-BR", "pt-PT"], "en": ["en", "en-US"]}
 MAX_TENTATIVAS = 6        # sem transcrição: tenta de novo em até 6 rodadas (~3 dias com 2 por dia)
 MAX_POR_RODADA = 40       # transcrições tentadas por rodada (as mais novas primeiro)
+MAX_BLOQUEIOS = 5         # bloqueios seguidos do YouTube: a rodada para de transcrever
 PAUSA = 4.0               # s entre dois vídeos, para não parecer robô
 GUARDAR_DIAS = 200        # vídeos publicados há mais que isso saem do ramo
 MAX_RODADAS = 30
@@ -98,18 +101,9 @@ def baixar(url, prazo=30):
         return r.read().decode("utf-8", "replace")
 
 
-def channel_id_da_pagina(texto):
-    for pad in (r'"externalId":"(UC[\w-]{22})"', r'<meta itemprop="identifier" content="(UC[\w-]{22})"',
-                r'"channelId":"(UC[\w-]{22})"', r'channel_id=(UC[\w-]{22})', r'/channel/(UC[\w-]{22})'):
-        m = re.search(pad, texto)
-        if m:
-            return m.group(1)
-    return None
-
-
 def ler_feed(texto, canal):
     """Os vídeos de um feed Atom do YouTube: [{id, titulo, publicado, descricao}]."""
-    raiz = ET.fromstring(texto)
+    raiz = xml_de(texto)
     out = []
     for e in raiz.findall("a:entry", NS):
         vid = e.findtext("yt:videoId", None, NS)
@@ -129,9 +123,16 @@ _NS_FEED = {"a": "http://www.w3.org/2005/Atom", "content": "http://purl.org/rss/
             "itunes": "http://www.itunes.com/dtds/podcast-1.0.dtd"}
 
 
+def sem_marcas(h, *nomes):
+    """O HTML sem essas marcas e o que há dentro delas."""
+    for m in nomes:
+        h = re.sub(rf"(?is)<{m}\b[^>]*>.*?</{m}>", " ", h)
+    return h
+
+
 def texto_de_html(h):
     """HTML → texto corrido (parágrafos viram espaço; entidades decodificadas)."""
-    h = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", h or "")
+    h = sem_marcas(h or "", "script", "style")
     h = re.sub(r"(?i)<br\s*/?>|</p>|</li>|</h\d>", "\n", h)
     t = html.unescape(_TAG.sub(" ", h))
     return re.sub(r"[ \t\r\f\v]+", " ", re.sub(r"\n\s*\n+", "\n", t)).strip()
@@ -143,27 +144,22 @@ def id_do_item(link):
 
 
 def data_do_item(s):
-    """RFC 822 (RSS) ou ISO (Atom) → ISO com fuso, ou None."""
-    if not s:
-        return None
-    s = s.strip()
-    try:
-        from email.utils import parsedate_to_datetime
-        d = parsedate_to_datetime(s)
-        if d.tzinfo is None:
-            d = d.replace(tzinfo=dt.timezone.utc)
-        return d.isoformat()
-    except (TypeError, ValueError, IndexError):
-        pass
-    try:
-        return dt.datetime.fromisoformat(s.replace("Z", "+00:00")).isoformat()
-    except ValueError:
-        return None
+    """RFC 822 (RSS) ou ISO (Atom) → ISO em UTC (assim a ordem do texto é a do tempo), ou None."""
+    from email.utils import parsedate_to_datetime
+    s = (s or "").strip()
+    for ler in (parsedate_to_datetime, lambda x: dt.datetime.fromisoformat(x.replace("Z", "+00:00"))):
+        try:
+            d = ler(s)
+        except (TypeError, ValueError, IndexError):
+            continue
+        d = d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
+        return d.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return None
 
 
 def ler_feed_fora(texto, chave):
     """Os itens de um feed RSS 2.0 ou Atom: [{id, canal, titulo, publicado, url, resumo, texto}]."""
-    raiz = ET.fromstring(texto)
+    raiz = xml_de(texto)
     out = []
     itens = raiz.findall("./channel/item") or raiz.findall("a:entry", _NS_FEED)
     for e in itens:
@@ -300,7 +296,7 @@ def ler_artigo(pagina):
     if corpo is None:
         m = re.search(r"(?is)<body\b[^>]*>(.*)</body>", pagina or "")
         corpo = m.group(1) if m else (pagina or "")
-    corpo = re.sub(r"(?is)<(nav|header|footer|aside|form)\b[^>]*>.*?</\1>", " ", corpo)
+    corpo = sem_marcas(corpo, "nav", "header", "footer", "aside", "form")
     yt = _YT.search(pagina or "")
     return {"titulo": titulo or "", "resumo": (_meta(pagina, "og:description") or _meta(pagina, "description") or "")[:600],
             "texto": texto_de_html(corpo)[:MAX_TEXTO_SITE], "publicado": data_do_item(pub),
@@ -380,7 +376,7 @@ def vtt_para_texto(vtt):
     As automáticas do YouTube "rolam": cada bloco repete a linha anterior e acrescenta a nova (que vem com as marcas de
     tempo por palavra). Fica a 1ª vez de cada linha, comparando com as últimas emitidas."""
     linhas, ultimas = [], []
-    for bruta in vtt.splitlines():
+    for bruta in vtt.split("\n"):
         s = bruta.strip()
         if (not s or s == "WEBVTT" or s.isdigit() or _TEMPO.match(s) or s.startswith(("Kind:", "Language:", "NOTE"))
                 or s.startswith(("STYLE", "REGION"))):
@@ -399,7 +395,7 @@ def vtt_para_texto(vtt):
 
 def classificar_erro(msg):
     m = (msg or "").lower()
-    if any(k in m for k in ("sign in to confirm", "not a bot", "429", "too many requests", "ipblocked", "ip blocked",
+    if any(k in m for k in ("sign in to confirm", "not a bot", "429", "too many requests", "ipblocked", "blocking requests",
                             "requestblocked", "blocked")):
         return "bloqueio do YouTube a este IP"
     if any(k in m for k in ("no subtitles", "there are no subtitles", "transcriptsdisabled", "subtitles are disabled",
@@ -407,105 +403,115 @@ def classificar_erro(msg):
         return "sem legendas"
     if any(k in m for k in ("premiere", "live event", "upcoming", "will begin", "this live")):
         return "estreia ou ao vivo ainda não aconteceu"
-    if any(k in m for k in ("private video", "video unavailable", "members-only", "join this channel")):
+    if any(k in m for k in ("private video", "video unavailable", "members-only", "join this channel", "no longer available",
+                            "content isn’t available", "content isn't available")):
         return "vídeo indisponível"
-    return "erro: " + (msg or "?").strip().splitlines()[-1][:200]
+    linhas = [x.strip() for x in (msg or "").split("\n") if x.strip()] or ["?"]
+    # o youtube-transcript-api põe o motivo no meio e termina com um pedido de ajuda
+    causa = next((i + 1 for i, x in enumerate(linhas[:-1]) if "caused by" in x), -1)
+    return "erro: " + linhas[causa][:200]
+
+
+def rodar(args, prazo=180):
+    """Um programa de fora → (código, saída, erros)."""
+    try:
+        p = subprocess.run(args, capture_output=True, text=True, timeout=prazo)
+    except subprocess.TimeoutExpired:
+        return 124, "", f"passou de {prazo} s"
+    return p.returncode, p.stdout, p.stderr
+
+
+class SemTranscricao(Exception):
+    """`info`: os metadados do vídeo, que servem mesmo sem legenda."""
+
+    def __init__(self, msg, info=None):
+        super().__init__(msg)
+        self.info = info or {}
 
 
 class YtDlp:
     """O yt-dlp pela linha de comando (instalado pelo workflow). `rodar` é trocado nos testes."""
 
-    def __init__(self, exe=None, rodar=None, log=print):
+    def __init__(self, exe=None, rodar=rodar):
         self.exe = exe or shutil.which("yt-dlp")
-        self.rodar = rodar or self._rodar
-        self.log = log
+        self.rodar = rodar
 
     def disponivel(self):
         return bool(self.exe)
 
-    def _rodar(self, args, prazo=180):
-        p = subprocess.run([self.exe] + args, capture_output=True, text=True, timeout=prazo)
-        return p.returncode, p.stdout, p.stderr
+    def playlist(self, channel_id, n):
+        """O JSON da playlist de envios, em texto: (código, saída, erros)."""
+        return self.rodar([self.exe, "--flat-playlist", "-J", "--playlist-end", str(n), "--no-warnings",
+                           UPLOADS.format(channel_id[2:])])
 
     def lista(self, channel_id, n):
-        """Os últimos n envios (vídeos e Shorts) pela playlist de envios: [{id, titulo, duracao}]."""
-        cod, out, err = self.rodar(["--flat-playlist", "-J", "--playlist-end", str(n), "--no-warnings",
-                                    UPLOADS.format(channel_id[2:])])
+        """Os últimos n envios (vídeos e Shorts): [{id, titulo, duracao}]."""
+        cod, out, err = self.playlist(channel_id, n)
         if cod != 0:
             raise RuntimeError(err or f"yt-dlp saiu com {cod}")
         j = json.loads(out)
         return [{"id": e["id"], "titulo": e.get("title") or "", "duracao": e.get("duration")}
                 for e in j.get("entries") or [] if e.get("id")]
 
+    def legendas(self, vid):
+        """Baixa as legendas e os metadados: (código, erros, {nome do arquivo: texto})."""
+        with tempfile.TemporaryDirectory(prefix="ideias-") as pasta:
+            cod, _out, err = self.rodar([self.exe, "--skip-download", "--write-subs", "--write-auto-subs",
+                                         "--write-info-json", "--sub-langs", "pt.*,pt,en.*,en,-live_chat",
+                                         "--sub-format", "vtt/srt/best", "--no-warnings", "--no-progress",
+                                         "-o", os.path.join(pasta, "%(id)s.%(ext)s"), VIDEO.format(vid)])
+            arquivos = {}
+            for nome in sorted(os.listdir(pasta)):
+                if nome.endswith((".info.json", ".vtt", ".srt")):
+                    with open(os.path.join(pasta, nome), encoding="utf-8", errors="replace") as fh:
+                        arquivos[nome] = fh.read()
+        return cod, err, arquivos
+
     def transcrever(self, vid):
         """{texto, idioma, info} ou levanta com a mensagem do yt-dlp."""
-        pasta = tempfile.mkdtemp(prefix="ideias-")
-        try:
-            cod, out, err = self.rodar(["--skip-download", "--write-subs", "--write-auto-subs", "--write-info-json",
-                                        "--sub-langs", "pt.*,pt,en.*,en,-live_chat", "--sub-format", "vtt/srt/best",
-                                        "--no-warnings", "--no-progress", "-o", os.path.join(pasta, "%(id)s.%(ext)s"),
-                                        VIDEO.format(vid)])
-            info = {}
-            for f in glob.glob(os.path.join(pasta, "*.info.json")):
-                with open(f, encoding="utf-8") as fh:
-                    info = json.load(fh)
-            subs = sorted(glob.glob(os.path.join(pasta, "*.vtt")) + glob.glob(os.path.join(pasta, "*.srt")))
-            escolhida = None
-            for pref in ("pt", "en"):
-                # a legenda manual (sem "-orig"/auto no nome não dá para saber; o yt-dlp põe a manual por cima da
-                # automática quando as duas existem com o mesmo idioma)
-                cand = [s for s in subs if re.search(rf"\.{pref}([-.][\w-]+)?\.(vtt|srt)$", s)]
-                if cand:
-                    escolhida = cand[0]
-                    break
-            if not escolhida and subs:
-                escolhida = subs[0]
-            if not escolhida:
-                e = RuntimeError((err or f"yt-dlp saiu com {cod}") if cod != 0 else "no subtitles")
-                e.info = info  # os metadados servem mesmo sem legenda
-                raise e
-            with open(escolhida, encoding="utf-8", errors="replace") as fh:
-                texto = vtt_para_texto(fh.read())
-            idioma = re.search(r"\.([\w-]+)\.(vtt|srt)$", escolhida).group(1)
-            if not texto:
-                raise RuntimeError("no subtitles (legenda vazia)")
-            return {"texto": texto, "idioma": idioma, "info": info}
-        finally:
-            shutil.rmtree(pasta, ignore_errors=True)
+        cod, err, arquivos = self.legendas(vid)
+        info = next((json.loads(x) for nome, x in arquivos.items() if nome.endswith(".info.json")), {})
+        subs = [n for n in arquivos if n.endswith((".vtt", ".srt"))]
+        if not subs:
+            raise SemTranscricao((err or f"yt-dlp saiu com {cod}") if cod != 0 else "no subtitles", info)
+        # em português, senão em inglês, senão a que houver (a manual o yt-dlp põe por cima da automática do mesmo idioma)
+        idioma = lambda n: n.split(".")[-2]  # noqa: E731
+        escolhida = next((n for pref in ("pt", "en") for n in subs if idioma(n).split("-")[0] == pref), subs[0])
+        texto = vtt_para_texto(arquivos[escolhida])
+        if not texto:
+            raise SemTranscricao("no subtitles (legenda vazia)", info)
+        return {"texto": texto, "idioma": idioma(escolhida), "info": info}
 
 
 class TranscriptApi:
-    """youtube-transcript-api (1.x: `YouTubeTranscriptApi().fetch`; 0.x: `get_transcript`). `buscar` é trocado nos
-    testes por uma função (vid, idiomas) → [{text}] ou (lista, idioma)."""
+    """O youtube-transcript-api pela linha de comando (instalado pelo workflow). `rodar` é trocado nos testes."""
 
-    def __init__(self, buscar=None):
-        self.buscar = buscar
-        if buscar is None:
-            try:
-                import youtube_transcript_api as yta  # noqa: F401
-                self._yta = yta
-            except Exception:  # noqa: BLE001
-                self._yta = None
+    def __init__(self, exe=None, rodar=rodar):
+        self.exe = exe or shutil.which("youtube_transcript_api")
+        self.rodar = rodar
 
     def disponivel(self):
-        return self.buscar is not None or self._yta is not None
+        return bool(self.exe)
+
+    def buscar(self, vid, codigos):
+        """O que o programa imprime: o JSON das falas ou o motivo."""
+        cod, out, err = self.rodar([self.exe, vid, "--format", "json", "--languages", *codigos])
+        return out if cod == 0 else err or out
 
     def transcrever(self, vid):
-        if self.buscar is not None:
-            r = self.buscar(vid, IDIOMAS)
-            itens, idioma = r if isinstance(r, tuple) else (r, None)
-        else:
-            api = self._yta.YouTubeTranscriptApi
-            if hasattr(api, "get_transcript"):
-                itens, idioma = api.get_transcript(vid, languages=IDIOMAS), None
-            else:
-                f = api().fetch(vid, languages=IDIOMAS)
-                itens, idioma = [{"text": s.text} for s in f], getattr(f, "language_code", None)
-        texto = re.sub(r"\s+", " ", " ".join(html.unescape(i.get("text", "")) for i in itens
-                                             if i.get("text") not in ("[Música]", "[Music]"))).strip()
-        if not texto:
-            raise RuntimeError("no transcript (vazia)")
-        return {"texto": texto, "idioma": idioma, "info": {}}
+        for idioma, codigos in IDIOMAS.items():
+            saida = self.buscar(vid, codigos)
+            try:
+                [falas] = json.loads(saida)
+            except ValueError:
+                if classificar_erro(saida) == "sem legendas":
+                    continue  # nesse idioma não há: tenta o próximo
+                raise SemTranscricao(saida) from None
+            texto = " ".join(html.unescape(f["text"]) for f in falas if f["text"] not in ("[Música]", "[Music]"))
+            texto = re.sub(r"\s+", " ", texto).strip()
+            if texto:
+                return {"texto": texto, "idioma": idioma, "info": {}}
+        raise SemTranscricao("no transcript")
 
 
 # ---------------------------------------------------------------------------------------------- rodada
@@ -529,7 +535,7 @@ def gravar_json(caminho, obj):
 def data_iso_de(info):
     """upload_date (AAAAMMDD) ou timestamp do info.json do yt-dlp → ISO."""
     if info.get("timestamp"):
-        return dt.datetime.fromtimestamp(info["timestamp"], dt.timezone.utc).isoformat().replace("+00:00", "Z")
+        return dt.datetime.fromtimestamp(int(info["timestamp"]), dt.timezone.utc).isoformat().replace("+00:00", "Z")
     d = info.get("upload_date") or info.get("release_date")
     if d and len(d) == 8:
         return f"{d[:4]}-{d[4:6]}-{d[6:]}T00:00:00Z"
@@ -562,7 +568,7 @@ def rodada(dados, config, baixar_fn=baixar, ytdlp=None, api=None, inicio=30, max
            pausa=PAUSA, dormir=time.sleep, agora=None, log=None):
     log = log or Log()
     agora = agora or agora_iso()
-    ytdlp = ytdlp or YtDlp(log=log)
+    ytdlp = ytdlp or YtDlp()
     api = api if api is not None else TranscriptApi()
     pasta_v = os.path.join(dados, "videos")
     os.makedirs(pasta_v, exist_ok=True)
@@ -575,7 +581,7 @@ def rodada(dados, config, baixar_fn=baixar, ytdlp=None, api=None, inicio=30, max
 
     # os vídeos já guardados
     videos = {}
-    for f in glob.glob(os.path.join(pasta_v, "*.json")):
+    for f in sorted(glob.glob(os.path.join(pasta_v, "*.json"))):
         v = ler_json(f)
         if v and v.get("id"):
             videos[v["id"]] = v
@@ -592,7 +598,7 @@ def rodada(dados, config, baixar_fn=baixar, ytdlp=None, api=None, inicio=30, max
                 try:
                     cid = channel_id_da_pagina(baixar_fn(CANAL.format(c["handle"])))
                     st["channel_id"] = cid
-                    log(f"{chave}: channel_id pela página do @{c['handle']}: {cid}")
+                    log(f"{chave}: channel_id pela página do @{c['handle']}: {cid or '?'}")
                 except Exception as e:  # noqa: BLE001
                     st["erro"] = f"página do canal: {e}"
                     log(f"{chave}: não deu para abrir a página do @{c['handle']}: {e}")
@@ -601,7 +607,7 @@ def rodada(dados, config, baixar_fn=baixar, ytdlp=None, api=None, inicio=30, max
                 break
             try:
                 achados = ler_feed(baixar_fn(FEED.format(cid)), chave)
-                st["feed"] = True
+                st["feed"], st["erro"] = True, None
                 break
             except Exception as e:  # noqa: BLE001
                 st["feed"], st["erro"] = False, f"feed: {e}"
@@ -641,7 +647,7 @@ def rodada(dados, config, baixar_fn=baixar, ytdlp=None, api=None, inicio=30, max
                     v["publicado"] = a["publicado"]  # veio antes pelo site, sem data: vale a do YouTube
         st["achados"] = len(achados)
         canais_out[chave] = st
-        log(f"{chave}: {len(achados)} no feed/lista, channel_id {cid}")
+        log(f"{chave}: {len(achados)} no feed/lista, channel_id {cid or '?'}")
     fora, novos_fora = coletar_feeds(config, videos, baixar_fn, agora, log)
     canais_out.update(fora)
     novos += novos_fora
@@ -651,10 +657,9 @@ def rodada(dados, config, baixar_fn=baixar, ytdlp=None, api=None, inicio=30, max
     log(f"{novos} vídeos novos")
 
     # 2) transcrever (mais novos primeiro; os nunca tentados antes dos que já falharam)
-    fila = [v for v in videos.values() if not v.get("transcricao") and v.get("tentativas", 0) < MAX_TENTATIVAS and not v.get("tipo")
-            and v.get("motivoSemTranscricao") != "vídeo indisponível"]
+    fila = [v for v in videos.values() if not v.get("transcricao") and v.get("tentativas", 0) < MAX_TENTATIVAS and not v.get("tipo")]
     fila.sort(key=lambda v: (v.get("tentativas", 0) > 0, -publicado_ts(v)))
-    bloqueios = 0
+    bloqueios = feitos = 0
     for i, v in enumerate(fila[:max_rodada]):
         if i and pausa:
             dormir(pausa)
@@ -671,7 +676,8 @@ def rodada(dados, config, baixar_fn=baixar, ytdlp=None, api=None, inicio=30, max
             except Exception as e:  # noqa: BLE001
                 metodos[nome]["falhas"] += 1
                 motivos.append((nome, classificar_erro(str(e))))
-                aplicar_info(v, getattr(e, "info", None) or {})
+                aplicar_info(v, getattr(e, "info", {}))
+        feitos += 1
         v["tentativas"] = v.get("tentativas", 0) + 1
         v["atualizado"] = agora
         if resultado:
@@ -683,16 +689,16 @@ def rodada(dados, config, baixar_fn=baixar, ytdlp=None, api=None, inicio=30, max
         else:
             v["motivoSemTranscricao"] = "; ".join(f"{n}: {m}" for n, m in motivos) or "nenhum método disponível"
             log(f"sem transcrição {v['canal']} {v['id']}: {v['motivoSemTranscricao']}")
-            if any("bloqueio" in m for _, m in motivos):
-                bloqueios += 1
-                if bloqueios >= 5 and bloqueios == i + 1:
-                    log("5 bloqueios seguidos desde o começo: o resto fica para a próxima rodada")
-                    break
-    if len(fila) > max_rodada:
-        log(f"{len(fila) - max_rodada} ficaram para a próxima rodada")
+        # seguidos em qualquer ponto da rodada: insistir só gasta as tentativas dos outros vídeos
+        bloqueios = bloqueios + 1 if not resultado and any("bloqueio" in m for _, m in motivos) else 0
+        if bloqueios >= MAX_BLOQUEIOS:
+            log(f"{MAX_BLOQUEIOS} bloqueios seguidos: o resto fica para a próxima rodada")
+            break
+    if len(fila) > feitos:
+        log(f"{len(fila) - feitos} ficaram para a próxima rodada")
 
     # 3) limpar os velhos e gravar
-    limite = time.time() - GUARDAR_DIAS * 86400
+    limite = publicado_ts({"publicado": agora}) - GUARDAR_DIAS * 86400
     for vid, v in list(videos.items()):
         if v.get("publicado") and publicado_ts(v) < limite:
             del videos[vid]
