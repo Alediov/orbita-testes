@@ -183,7 +183,10 @@ struct PoolNoEstado {
     /// quando os tokens da escolha foram conferidos de novo
     #[serde(skip_serializing_if = "Option::is_none")]
     conferido: Option<i64>,
+    /// Sem ele o pool ainda não começou: no Python, o campo vazio seria um que já começou.
+    #[serde(skip_serializing_if = "Option::is_none")]
     vivo: Option<GrupoNoEstado>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     hist: Option<GrupoNoEstado>,
     banco_ev: Option<evolucao::Banco>,
     #[serde(skip_serializing_if = "Pedaco::nenhum")]
