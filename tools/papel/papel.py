@@ -22,6 +22,7 @@ Uso: python3 tools/papel/papel.py --dados <pasta do ramo> [--formas cofres,fundi
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
 import importlib
 import json
@@ -39,6 +40,7 @@ sys.path.insert(0, AQUI)  # antes do mercado: os dois têm um falso.py
 
 import hl  # noqa: E402
 from conta import DIA, cdi_ano_da_serie, com_metricas, dia_de  # noqa: E402
+import fita as FITA  # noqa: E402
 import publicar  # noqa: E402
 
 FORMAS = ["cofres", "funding", "robos", "apostas", "looping", "opcoes", "pools", "previsao"]
@@ -60,6 +62,18 @@ class Log:
         self.linhas.append(texto)
         if not self.quieto:
             print(texto, flush=True)
+
+
+def ler_estado(caminho):
+    """O estado da rodada anterior ({} se ainda não existe). Um arquivo que existe mas não abre PARA a rodada: seguir
+    com o estado vazio recomeçaria todos os testes do zero e apagaria o histórico, como em 18/12/2026."""
+    if not os.path.exists(caminho):
+        return {}
+    with open(caminho) as f:
+        d = json.load(f)
+    if not isinstance(d, dict) or not d:
+        raise ValueError(f"{caminho}: estado vazio ou inválido")
+    return d
 
 
 def ler_json(caminho, padrao=None):
@@ -135,13 +149,14 @@ def indice_cdi(cdi, de, ate, cdi_ano=CDI_ANO):
     return out
 
 
-def rodada(cli, pasta, agora=None, formas=None, prazo_min=20.0, exemplo=False, buscar_cdi=True, log=None):
-    """Uma rodada de todas as formas pedidas. Devolve o índice."""
+def rodada(cli, pasta, agora=None, formas=None, prazo_min=20.0, exemplo=False, buscar_cdi=True, log=None, fita=None):
+    """Uma rodada de todas as formas pedidas. Devolve o índice. `fita`: a pasta em que cada forma de `fita.FORMAS`
+    grava o que recebeu e devolveu (a conferência do Rust)."""
     log = log or Log()
     t0 = time.monotonic()
     agora = int(agora or time.time() * 1000)
     os.makedirs(pasta, exist_ok=True)
-    est = ler_json(os.path.join(pasta, "estado.json"), {}) or {}
+    est = ler_estado(os.path.join(pasta, "estado.json"))
     if est.get("v") != V:
         est = {"v": V, "formas": {}, "ref": {"btc": {}, "cdi": {}}}
     est.setdefault("formas", {})
@@ -165,8 +180,15 @@ def rodada(cli, pasta, agora=None, formas=None, prazo_min=20.0, exemplo=False, b
             guardado = {"_v": mod.VERSAO}
         ctx = SimpleNamespace(cli=cli, agora=agora, est=guardado, antigo=antigo, log=log, exemplo=exemplo,
                               ref=est["ref"], restante=lambda: prazo_min * 60 - (time.monotonic() - t0))
+        gravador = None
+        if fita and nome in FITA.FORMAS:
+            try:
+                gravador = FITA.Gravador(fita, nome, mod, ctx)
+            except Exception as e:  # noqa: BLE001 (a fita nunca derruba a rodada)
+                log(f"  {nome}: sem fita ({e})")
         try:
-            saida = mod.rodar(ctx)
+            with gravador or contextlib.nullcontext():
+                saida = mod.rodar(ctx)
             saida.update({"v": V, "forma": nome, "nome": mod.NOME, "agora": agora,
                           "rodada": {"pedidos": getattr(cli, "pedidos", 0) - p0,
                                      "segundos": round(time.monotonic() - peso0, 1), "erros": saida.get("erros", [])}})
@@ -182,6 +204,11 @@ def rodada(cli, pasta, agora=None, formas=None, prazo_min=20.0, exemplo=False, b
             gravar_json(os.path.join(pasta, f"{nome}.json"), saida)
             est["formas"][nome] = ctx.est
             ind_formas[nome] = {"arquivo": f"{nome}.json", "agora": agora, "nome": mod.NOME, "ok": True}
+            if gravador:
+                try:
+                    gravador.guardar(saida)
+                except Exception as e:  # noqa: BLE001
+                    log(f"  {nome}: a fita não foi gravada ({e})")
             log(f"  {nome}: ok ({len(saida.get('versoes') or [])} versões, {saida['rodada']['pedidos']} pedidos, {saida['rodada']['segundos']} s)")
         except Exception as e:  # noqa: BLE001
             log(f"  {nome}: ERRO {e}")
@@ -219,13 +246,14 @@ def main():
     ap.add_argument("--formas", default=",".join(FORMAS))
     ap.add_argument("--prazo", type=float, default=20.0, help="minutos")
     ap.add_argument("--exemplos", action="store_true", help="mercado de mentira (sem rede)")
+    ap.add_argument("--fita", help="pasta em que as formas gravam a fita da rodada (conferência do Rust)")
     a = ap.parse_args()
     if a.exemplos:
         import falso
         cli = falso.ClientePapelFalso()
-        rodada(cli, a.dados, cli.agora, a.formas.split(","), a.prazo, exemplo=True, buscar_cdi=False)
+        rodada(cli, a.dados, cli.agora, a.formas.split(","), a.prazo, exemplo=True, buscar_cdi=False, fita=a.fita)
     else:
-        rodada(hl.Cliente(), a.dados, None, a.formas.split(","), a.prazo)
+        rodada(hl.Cliente(), a.dados, None, a.formas.split(","), a.prazo, fita=a.fita)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,20 @@
+//! Testes de mercado do Órbita, no papel: a reescrita em Rust do `tools/` (docs/plano-rust.md).
+//!
+//! Cada forma é uma função pura do que recebe (estado, respostas da rede, relógio): a rede e o relógio entram por
+//! `fonte::Fonte` e `fonte::Relogio`. Assim a mesma rodada do Python se repete aqui a partir da fita (`fita`) e o
+//! resultado é comparado campo a campo (`comparar`).
+
+pub mod cofres;
+pub mod comparar;
+pub mod conta;
+pub mod evolucao_series;
+pub mod fita;
+pub mod fonte;
+pub mod genetica;
+pub mod num;
+pub mod sim;
+pub mod sorte;
+pub mod tempo;
+pub mod texto;
+
+pub use indexmap::IndexMap;

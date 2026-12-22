@@ -485,6 +485,15 @@ class Carteira:
         return self.d
 
 
+def cabe(inf, valor):
+    """O cofre aceita mais `valor` nosso? A corretora recusa o depósito que deixaria o líder com menos de 5% do cofre
+    (corrigido em 22/12/2026: o papel depositava mesmo com o líder em 5,0008%). O HLP não tem essa regra; sem a parte do líder (teste no passado), não dá para saber: aceita."""
+    lf, tvl = inf.get("lf"), inf.get("tvl")
+    if inf.get("endereco") == HLP or lf is None or not tvl or tvl <= 0:
+        return True
+    return lf * tvl >= PARTE_LIDER_MIN * (tvl + max(0.0, valor))
+
+
 def trava_de(a):
     return TRAVA_HLP if a == HLP else TRAVA
 
@@ -532,13 +541,14 @@ def ajustar(cart, vid, t, desejados, n, info, cota, ev=None, motivos=None, limit
     ban = {a: x for a, x in cart.d["ban"].items() if x > t}
     cart.d["ban"] = ban
     novos = []
+    parte_nova = cart.valor(cota) / max(1, n)
     for a in desejados:
         if len(novos) >= vagas:
             break
         if a in cart.h or a in ban or a in forcar:
             continue
         inf = info(a)
-        if not inf or inf.get("fechado") or not inf.get("aceita", True) or cota(a) is None:
+        if not inf or inf.get("fechado") or not inf.get("aceita", True) or cota(a) is None or not cabe(inf, parte_nova):
             continue
         novos.append(a)
     primeira = cart.curva.ops == 0
@@ -564,7 +574,7 @@ def ajustar(cart, vid, t, desejados, n, info, cota, ev=None, motivos=None, limit
     if reequilibrar and cart.d["caixa"] > max(1.0, 0.01 * cart.valor(cota)):
         # dinheiro parado (cofre que fechou sem substituto): vai para os cofres que já tem, em partes iguais
         abertos = [a for a, p in cart.h.items() if not p.get("sair") and cota(a) and info(a).get("aceita", True)
-                   and not info(a).get("fechado") and a not in forcar]
+                   and not info(a).get("fechado") and a not in forcar and cabe(info(a), cart.d["caixa"])]
         if abertos:
             parte = cart.d["caixa"] / len(abertos)
             for a in abertos:
@@ -770,13 +780,14 @@ def ajustar_pesos(cart, vid, t, pesos, info, cota, ev=None, motivos=None, limite
         if a in cart.h or a in forcar or ban.get(a, 0) > t or not inf or inf.get("fechado") or not inf.get("aceita", True) or cota(a) is None:
             continue
         validos[a] = w
+    total = cart.valor(cota)
+    validos = {a: w for a, w in validos.items() if a in cart.h or cabe(info(a), w * total)}
     soma_w = sum(validos.values())
     if soma_w <= 0:
         if ev is not None and saidas:
             eventos_ajuste(ev, vid, t, saidas, [], info)
         return saidas, []
     validos = {a: w / soma_w for a, w in validos.items()}
-    total = cart.valor(cota)
     tirado = 0.0
     if rebalancear:
         for a in list(cart.h):
@@ -787,6 +798,7 @@ def ajustar_pesos(cart, vid, t, pesos, info, cota, ev=None, motivos=None, limite
             if v > alvo * 1.02 and v > 1:
                 tirado += cart.sair(a, t, cota(a), min(0.95, (v - alvo) / v))[0]
     falta = {a: max(0.0, validos[a] * total - (cart.liquido(a, cota(a)) if a in cart.h else 0.0)) for a in validos}
+    falta = {a: f if cabe(info(a), f) else 0.0 for a, f in falta.items()}
     soma = sum(falta.values())
     entradas = []
     primeira = cart.curva.ops == 0
@@ -1200,7 +1212,7 @@ def escolher(ctx, est, dets, fixos, erros, ev, novo_acompanhado, motivos_saida, 
     grandes_pre = sorted((l for l in pre if l["tvl"] >= TVL_GRANDE), key=lambda l: -l["tvl"])[:DETALHAR_GRANDES]
     analisar += [l["endereco"] for l in grandes_pre if l["endereco"] not in analisar]
     listas = est.setdefault("listas", {})
-    analisar += [a for a in list(seg) + [a for lst in listas.values() for a in lst] if a not in analisar]
+    analisar = list(dict.fromkeys(analisar + list(seg) + [a for lst in listas.values() for a in lst]))
     if cache is not None:
         cache["linhas"] = linhas
     # vaultDetails do que falta (o tempo da rodada é dividido com as outras formas)
@@ -1218,19 +1230,20 @@ def escolher(ctx, est, dets, fixos, erros, ev, novo_acompanhado, motivos_saida, 
         if isinstance(d, dict) and d.get("portfolio"):
             dets[a] = d
     metas = {}
-    for a in set(analisar) | set(seg) | set(fixos) | {HLP}:
+    for a in sorted(set(analisar) | set(seg) | set(fixos) | {HLP}):  # em ordem: a rodada se repete igual
         d = dets.get(a)
         if not d:
             continue
         inf = info_detalhe(d, linhas.get(a), agora)
         s, av = serie_cota(d)
         md = medidas(s, av, inf["criado"], agora, tvl=inf["tvl"]) or {}
+        com_historico = bool(md)
         sem = janela(d, "week")
         if sem:
             ch, _ = encadear(sem, sem[0][0], 1.0)
             md["lucroSemana"] = ch[-1][1] - 1 if ch else 0.0
         m = {**inf, **md, "s": s, "av": av}
-        m["motivoRecusa"] = motivo_regra(m) if md else "sem histórico"
+        m["motivoRecusa"] = motivo_regra(m) if com_historico else "sem histórico"
         metas[a] = m
     passam = sorted((a for a, m in metas.items() if not m["motivoRecusa"]), key=lambda a: -metas[a]["nota"])
 

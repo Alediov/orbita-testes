@@ -1,0 +1,73 @@
+//! De onde vêm os dados de uma rodada: a rede (ou a fita) e o relógio.
+
+use serde_json::Value;
+
+/// Um pedido que falhou, com o texto que vai para o log e para os `erros` da rodada.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Erro(pub String);
+
+impl std::fmt::Display for Erro {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
+impl std::error::Error for Erro {}
+
+pub type Resposta<T> = Result<T, Erro>;
+
+/// A API pública de leitura da Hyperliquid (tools/mercado/hl.py).
+pub trait Fonte {
+    /// Todos os cofres (o arquivo do site, ~14 MB).
+    fn cofres(&mut self) -> Resposta<Vec<Value>>;
+    /// `vaultDetails` de um cofre (`null` se ele não existe mais).
+    fn cofre(&mut self, endereco: &str) -> Resposta<Value>;
+    /// As execuções de uma conta entre dois instantes, em ordem; `maximo` corta as que passam disso.
+    fn execucoes_entre(&mut self, conta: &str, ini: i64, fim: i64, maximo: usize) -> Resposta<Vec<Value>>;
+    fn velas(&mut self, moeda: &str, intervalo: &str, ini: i64, fim: i64) -> Resposta<Vec<Value>>;
+    fn financiamento(&mut self, moeda: &str, ini: i64, fim: i64) -> Resposta<Vec<Value>>;
+}
+
+pub trait Relogio {
+    /// Segundos até o prazo da rodada.
+    fn restante(&mut self) -> f64;
+    /// Segundos de um relógio que só anda para a frente.
+    fn agora(&mut self) -> f64;
+}
+
+/// Um número que a API manda como número ou como texto (`float(x)`), se for finito.
+pub fn numero(x: &Value) -> Option<f64> {
+    let v = match x {
+        Value::Number(n) => n.as_f64()?,
+        Value::String(s) => s.trim().parse().ok()?,
+        Value::Bool(b) => f64::from(u8::from(*b)),
+        _ => return None,
+    };
+    v.is_finite().then_some(v)
+}
+
+pub fn inteiro(x: &Value) -> Option<i64> {
+    x.as_i64().or_else(|| numero(x).map(|v| v as i64))
+}
+
+/// Um texto não vazio.
+pub fn texto(x: &Value) -> Option<&str> {
+    x.as_str().filter(|s| !s.is_empty())
+}
+
+pub fn lista(x: &Value) -> &[Value] {
+    x.as_array().map_or(&[], Vec::as_slice)
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn numeros_da_api() {
+        assert_eq!(numero(&json!("12.5")), Some(12.5));
+        assert_eq!((numero(&json!("NaN")), numero(&json!(null)), numero(&json!("x"))), (None, None, None));
+        assert_eq!((inteiro(&json!(1797900622054i64)), inteiro(&json!("7"))), (Some(1797900622054), Some(7)));
+    }
+}

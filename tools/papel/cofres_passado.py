@@ -226,6 +226,8 @@ def avancar(ctx, est, cache, erros):
                     linhas[l["endereco"]] = l
         if not linhas:
             raise hl.Erro("a lista de cofres veio vazia")
+        if cache is not None:
+            cache["linhas"] = linhas  # a evolução, logo depois, não baixa os 14 MB de novo
         novo(ctx, est, linhas)
         p = est["passado"]
     if p["fase"] == "pronto":
