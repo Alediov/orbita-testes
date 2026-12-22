@@ -3,9 +3,10 @@
 use crate::conta::Cdi;
 use crate::fonte::{Fonte, Relogio};
 use crate::robos::evolucao;
-use crate::{cofres, funding, looping, mercado, opcoes, robos};
+use crate::{cofres, funding, looping, mercado, opcoes, pools, robos};
 use serde::Deserialize;
 use serde_json::Value;
+use std::collections::BTreeMap;
 use std::error::Error;
 
 #[derive(Deserialize)]
@@ -18,6 +19,9 @@ pub struct Pedido {
     #[serde(default)]
     pub exemplo: bool,
     pub cdi: Cdi,
+    /// o fechamento de cada dia do bitcoin
+    #[serde(default)]
+    pub btc: BTreeMap<String, f64>,
     /// os cofres fixados à mão
     #[serde(default)]
     pub fixos: Vec<String>,
@@ -31,7 +35,7 @@ pub struct Resultado {
 }
 
 pub fn rodar(p: Pedido, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio) -> Result<Resultado, Box<dyn Error>> {
-    let Pedido { forma, estado, agora, exemplo, cdi, fixos } = p;
+    let Pedido { forma, estado, agora, exemplo, cdi, btc, fixos } = p;
     let cdi = &cdi;
     match forma.as_str() {
         "cofres" => {
@@ -62,6 +66,11 @@ pub fn rodar(p: Pedido, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio) -> Res
         "opcoes" => {
             let estado = serde_json::from_value(estado)?;
             let r = opcoes::rodar(opcoes::Entrada { estado, agora, exemplo, cdi }, fonte, relogio)?;
+            Ok(Resultado { saida: r.saida, estado: serde_json::to_value(r.estado)?, log: r.log })
+        }
+        "pools" => {
+            let estado = serde_json::from_value(estado)?;
+            let r = pools::rodar(pools::Entrada { estado, agora, exemplo, cdi, btc: &btc }, fonte, relogio)?;
             Ok(Resultado { saida: r.saida, estado: serde_json::to_value(r.estado)?, log: r.log })
         }
         "mercado" => {

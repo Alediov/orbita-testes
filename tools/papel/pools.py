@@ -47,8 +47,11 @@ com o ao vivo (as mesmas trocas); na 1ª vez leva vários minutos e, se o prazo 
 seguinte. Com vários pools, o ao vivo de todos vem primeiro e os passados se revezam (`vez`): cada rodada começa por um
 pool diferente. Um pedido a cada `rede.INTERVALO["base"]` s.
 
-Tempo: a Base faz um bloco a cada 2 s, exatos; a hora de um bloco = a do bloco de referência da rodada (`latest`) ±
-2 s por bloco.
+Tempo: a Base faz um bloco a cada 0,2 s, exatos, desde 05/11/2026 às 18h UTC (atualização Denim; antes, 2 s); a hora de
+um bloco = a do bloco de referência da rodada (`latest`) ± 0,2 s por bloco. Cada rodada confere esse ritmo com o bloco de
+um dia antes e PARA se ele mudar: até 22/12/2026 o código ainda contava 2 s, e tudo o que depende da hora ("1 h fora", a
+olhada do dia, os 28 dias do passado, o AERO por segundo) saiu 10 vezes errado. Por isso as contas recomeçaram
+(`relogio_certo`).
 
 CONFERIDO (Teste de alcance): `eth_getLogs` do WETH/USDC com o tópico do Swap. CONFERIDO daqui só pelo cálculo: o
 tópico do Swap e os seletores (keccak de `keccak.py`, que bate com os valores conhecidos). NÃO conferidos (a 1ª rodada de
@@ -63,6 +66,7 @@ from __future__ import annotations
 
 import bisect
 import copy
+import datetime as dt
 import math
 
 import arrojadas as ARR
@@ -118,17 +122,17 @@ GAS_VENDER = 350_000                   # no gauge: coletar o AERO e vender (uma 
 CUSTO_VENDA_AERO = 0.004               # taxa + deslize da venda do AERO
 GAS_PADRAO = 10_000_000                # wei por unidade de gás (0,01 gwei), se a rodada não conseguir medir
 L1_US = 0.01                           # a taxa de dados da L1 nas 3 transações (estimativa fixa)
-BLOCO_MS = 2000
+BLOCO_MS = 200
 BLOCOS_DIA = DIA // BLOCO_MS
-CONFIRMACOES = 10                      # não lê os últimos 10 blocos (20 s)
+CONFIRMACOES = 100                     # não lê os últimos 100 blocos (20 s)
 HIST_DIAS = 28                         # o publicnode recusa mais de ~30 dias para trás
-PEDACO_INI, PEDACO_MIN, PEDACO_MAX = 10_000, 250, 40_000
+PEDACO_INI, PEDACO_MIN, PEDACO_MAX = 40_000, 2_500, 320_000  # 2 h 13 min, 8 min, 18 h
 MAX_EVENTOS_PEDIDO = 20_000
 RESERVA_S = 90                         # segundos que precisam sobrar na rodada para buscar mais um pedaço
 MARCA_MS = 10 * 60_000                 # a curva é marcada no máximo a cada 10 min (e no fim de cada pedaço)
 FORA_ESPERA = HORA
 GAS_GUARDAR = 60
-INICIO_BLOCOS = 300                    # o ao vivo começa ~10 min antes da 1ª rodada (para pôr no preço de agora)
+INICIO_BLOCOS = 3000                   # o ao vivo começa ~10 min antes da 1ª rodada (para pôr no preço de agora)
 VOL_HORAS = 48
 HORA_CONFERIR = 12                     # "dia": a hora (Brasília) em que a pessoa olha a pool
 REINVESTIR_DIAS = 7                    # "dia": a cada quantos dias põe as taxas de volta
@@ -161,7 +165,7 @@ KRYSTAL_COMPOUND = DIA
 KRYSTAL_REBAL = 0.0001
 KRYSTAL_COMP = 0.02
 PARAMS_REFAZER = 7 * DIA
-AMOSTRA_BLOCOS = 1800                  # a escolha do pool compara as trocas da última hora de cada candidato
+AMOSTRA_BLOCOS = 18_000                # a escolha do pool compara as trocas da última hora de cada candidato
 VOL_MEIA_VIDA_H = 7 * 24               # meia-vida da volatilidade medida (horas)
 LARGURA_MAX = 0.5
 OBSERVADOR_VIRA = 50_000               # US$ por dia: com mais que isso, o observador avisa que dá para virar teste
@@ -388,8 +392,9 @@ class Par:
         self.escala_l = 10 ** ((self.dec0 + self.dec1) / 2)  # liquidez crua = L × isto
         self.fee = int(esc.get("fee", 500))
         self.espaco = int(esc.get("espaco", ESPACO_TICK))
-        self.unstaked = int(esc.get("unstakedFee") or 0) if self.dex == "aero" else 0
         self.gauge = esc.get("gauge")
+        uf = esc.get("unstakedFee")
+        self.unstaked = int((UNSTAKED_PADRAO if self.gauge else 0) if uf is None else uf) if self.dex == "aero" else 0
         self.medida = esc.get("medida", "usd")
         self.cot0 = self.cot == self.sim0      # a cotação é o token0: o preço da base = 1 / P
         self.btc_usd = lambda t: 1.0           # posto pela rodada (`ref.btc`)
@@ -553,6 +558,11 @@ def grupo_da_versao(cfg):
 
 
 # ---------------------------------------------------------------------------------------------------- conta
+def ms_do_dia(dia):
+    """A meia-noite de Brasília de um dia "AAAA-MM-DD"."""
+    return (dt.date.fromisoformat(dia) - dt.date(1970, 1, 1)).days * DIA - FUSO_MS
+
+
 class Conta:
     """Uma versão: liquidez `L` na faixa [`sa`, `sb`] (√P), as taxas ainda não coletadas (`fx` token0, `fy` token1) e,
     na referência, `x`/`y` parados. Por dentro em token1; a curva na unidade da conta (`Par.u1`)."""
@@ -568,6 +578,9 @@ class Conta:
         self.par = par or LEGADO
         e = estado or {}
         self.curva = Curva.de_json(e.get("curva")) or Curva(inicio=inicio)
+        # uma versão que entrou depois das outras foi guardada (até 22/12/2026) com o começo delas
+        if self.curva.serie:
+            self.curva.inicio = max(self.curva.inicio, ms_do_dia(min(self.curva.serie)))
         self.L, self.sa, self.sb = float(e.get("L", 0.0)), float(e.get("sa", 0.0)), float(e.get("sb", 0.0))
         self.fx, self.fy = float(e.get("fx", 0.0)), float(e.get("fy", 0.0))
         self.x, self.y = float(e.get("x", 0.0)), float(e.get("y", 0.0))
@@ -673,6 +686,7 @@ class Conta:
     def montar(self, t, s, gas_wei, ev, sigma=None):
         if self.par.medida == "btc" and not self.pref:
             self.pref = self.par.btc_usd(t)
+        self.curva.inicio = max(self.curva.inicio, t)  # a conta começa quando põe o dinheiro
         V = self.curva.ultimo if self.curva.ultimo > 0 else CAPITAL
         gas = self._gas_t1(gas_wei, s, t)
         u1 = self.u1(s)
@@ -933,7 +947,7 @@ class Conta:
             self._fechar_dia(t, ev, s1, gas_wei)
         self.dia = dia
         if self.regra != "segurar":
-            dt_ms = max(0, t - self.t)
+            dt_ms = max(0, t - self.t) if s0 is not None else 0  # num pulo de blocos, não se sabe se ficou dentro
             self.acc["total"] += dt_ms
             dentro_antes = self.s is not None and self.dentro(self.s)
             if dentro_antes:
@@ -1005,10 +1019,9 @@ class Conta:
             self.vender_aero(t, s, gas_wei if gas_wei is not None else (self._gas or GAS_PADRAO))
         n = int(self.acc["diaRepos"])
         if n and ev is not None:
-            d = dia_de(t - 1)
             ganho = (f"já ganhou {moeda_br(self.acc['aeroUS'])} em AERO vendido" if self.gauge else
                      f"já ganhou {moeda_br(self.acc['taxas'])} de taxa")
-            self._ev(ev, t - 1, "reequilibrou", f"Reposicionou {n} {'vez' if n == 1 else 'vezes'} em {d[8:10]}/{d[5:7]}: "
+            self._ev(ev, t - 1, "reequilibrou", f"Reposicionou {n} {'vez' if n == 1 else 'vezes'} em {dia_br(t - 1)}: "
                                                 f"{ganho} e a perda impermanente realizada soma {moeda_br(self.acc['pi'])}.")
         self.acc["diaRepos"] = 0
 
@@ -1074,8 +1087,9 @@ class Volatilidade:
             return
         if h != self.h:
             if self.sh and s > 0:
-                r = 2 * math.log(s / self.sh)
-                self.var = self.LAMBDA * self.var + (1 - self.LAMBDA) * r * r
+                r, n = 2 * math.log(s / self.sh), h - self.h  # n horas sem troca: a variação é a das n juntas
+                fica = self.LAMBDA ** n
+                self.var = fica * self.var + (1 - fica) * r * r / n
             self.h, self.sh = h, s
 
     def dia(self):
@@ -1096,6 +1110,10 @@ def referencia(rpc):
     """(bloco, ms) do último bloco confirmado (o `latest` − CONFIRMACOES)."""
     b = rpc("eth_getBlockByNumber", ["latest", False]) or {}
     num, ts = int(b["number"], 16), int(b["timestamp"], 16) * 1000
+    ontem = rpc("eth_getBlockByNumber", [hex(num - BLOCOS_DIA), False]) or {}
+    ritmo = (ts - int(ontem["timestamp"], 16) * 1000) / BLOCOS_DIA
+    if abs(ritmo - BLOCO_MS) > BLOCO_MS * 0.02:
+        raise rede.Erro(f"a Base mudou o ritmo dos blocos ({ritmo:.0f} ms, e não {BLOCO_MS}): conferir BLOCO_MS")
     return num - CONFIRMACOES, ts - CONFIRMACOES * BLOCO_MS
 
 
@@ -1468,14 +1486,11 @@ def conferencia_gecko(fonte, est, agora, log, erros):
     return g
 
 
-def volume_24h(st, agora):
-    v = st.get("volume") or {}
-    return sum(x for h, x in v.items() if agora - 24 * HORA <= int(h) < agora)
-
-
-def trocas_24h(st, agora):
-    v = st.get("nTrocas") or {}
-    return sum(x for h, x in v.items() if agora - 24 * HORA <= int(h) < agora)
+def ultimas_24h(por_hora, agora):
+    """A soma das últimas 24 h; da hora em que elas começam, só a parte que entra."""
+    ini = agora - 24 * HORA
+    return sum(x * min(1.0, (int(h) + HORA - ini) / HORA) for h, x in sorted(por_hora.items())
+               if ini < int(h) + HORA and int(h) < agora)
 
 
 def migrar(est):
@@ -1487,6 +1502,22 @@ def migrar(est):
         if k in est:
             p[k] = est.pop(k)
     est["pools"] = {"weth_usdc": p} if p else {}
+
+
+def relogio_certo(est, log):
+    """As contas feitas com outro tempo de bloco recomeçam: as horas delas estão erradas, e não há como refazer. Ficam as
+    escolhas dos pools, as leituras do gauge (que têm a hora de verdade) e as arrojadas (que não usam os blocos)."""
+    if est.get("blocoMs") == BLOCO_MS:
+        return
+    est["blocoMs"] = BLOCO_MS
+    pools = est.get("pools") or {}
+    if any("vivo" in p for p in pools.values()):
+        log("  pools: as contas recomeçam com o tempo de bloco certo (0,2 s; estavam com 2 s)")
+    for p in pools.values():
+        for k in ("vivo", "hist", "bancoEv", "volume", "nTrocas", "pedaco"):
+            p.pop(k, None)
+    est.pop("evolucoes", None)
+    est["eventos"] = [e for e in est.get("eventos") or [] if str(e.get("versao")).startswith("arr")]
 
 
 def btc_de(ref):
@@ -1522,7 +1553,9 @@ class Corrida:
         self.observador = bool(spec.get("observador"))
         gauge = bool(par.dex == "aero" and par.gauge) and not self.observador
         self.versoes = [] if self.observador else versoes_do_pool(spec, gauge)
-        self.pedaco = st.setdefault("pedaco", {"n": PEDACO_INI})
+        # o tamanho do pedaço continua de onde estava, mas o teto (o pedaço recusado) vale só na rodada: uma queda da
+        # rede recusa todos os tamanhos, e com o teto guardado as rodadas seguintes só liam de 375 em 375 blocos
+        self.pedaco = st["pedaco"] = {"n": int((st.get("pedaco") or {}).get("n") or PEDACO_INI)}
         self.vol_st = st.setdefault("volume", {})
         self.n_st = st.setdefault("nTrocas", {})
         novo = "vivo" not in st
@@ -1553,6 +1586,7 @@ class Corrida:
                 self.banco.bloco = topo - HIST_DIAS * BLOCOS_DIA
 
     def guardar(self):
+        self.pedaco.pop("teto", None)
         self.st["vivo"] = self.vivo.para_json()
         if not self.observador:
             self.st["hist"] = self.hist.para_json()
@@ -1563,8 +1597,9 @@ class Corrida:
 def rodar(ctx):
     erros = []
     est = copy.deepcopy(ctx.est)
-    migrar(est)
     agora, log = int(ctx.agora), ctx.log
+    migrar(est)
+    relogio_certo(est, log)
     fonte = rede.fonte_de(ctx, "rpc")
     gecko = rede.fonte_de(ctx, "gecko")
     p0 = getattr(fonte, "pedidos", 0)
@@ -1704,18 +1739,24 @@ def ao_vivo(cor, rpc, topo, ref, gas_wei, ev, tempo, log, erros):
         [cor.banco] if cor.banco is not None and cor.banco.bloco == vivo.bloco else [])
     if vivo.bloco >= topo:
         return
-    try:
-        if vivo.bloco < topo - (HIST_DIAS + 1) * BLOCOS_DIA:
-            pulo = topo - HIST_DIAS * BLOCOS_DIA
-            log(f"  pools: {cor.spec['id']}: o ao vivo ficou para trás demais; pulando para o bloco {pulo}")
-            erros.append(f"{cor.spec['id']}: ao vivo ficou mais de 28 dias para trás: blocos pulados")
-            for gr in juntos:
-                gr.bloco = pulo
-                gr.pulo()
-        avancar(cor, juntos, vivo.bloco + 1, topo, rpc, ref, gas_wei, ev, tempo, log)
-    except Arquivo as e:
-        erros.append(f"{cor.spec['id']}: ao vivo: {e}")
-        raise rede.Erro(f"o RPC recusou os blocos do ao vivo: {e}") from None
+
+    def pular(pulo):
+        for gr in juntos:
+            gr.bloco = pulo
+            gr.pulo()
+    if vivo.bloco < topo - (HIST_DIAS + 1) * BLOCOS_DIA:
+        pulo = topo - HIST_DIAS * BLOCOS_DIA
+        log(f"  pools: {cor.spec['id']}: o ao vivo ficou para trás demais; pulando para o bloco {pulo}")
+        erros.append(f"{cor.spec['id']}: ao vivo ficou mais de 28 dias para trás: blocos pulados")
+        pular(pulo)
+    while vivo.bloco < topo:
+        try:
+            avancar(cor, juntos, vivo.bloco + 1, topo, rpc, ref, gas_wei, ev, tempo, log)
+            return
+        except Arquivo as e:  # o RPC guarda menos do que os 28 dias: segue do dia seguinte
+            log(f"  pools: {cor.spec['id']}: o RPC recusou os blocos do ao vivo ({str(e)[:100]}); pulando 1 dia")
+            erros.append(f"{cor.spec['id']}: ao vivo: um dia de blocos pulado ({e})")
+            pular(min(topo, vivo.bloco + BLOCOS_DIA))
 
 
 def passado(cor, rpc, ref, gas_wei, tempo, log, hist=None, nome="o teste no passado"):
@@ -1744,6 +1785,12 @@ def passado(cor, rpc, ref, gas_wei, tempo, log, hist=None, nome="o teste no pass
         log(f"  pools: {cor.spec['id']}: {nome} alcançou o ao vivo")
 
 
+def dia_br(ms):
+    """O dia de um instante, "22/10"."""
+    d = dia_de(ms)
+    return f"{d[8:10]}/{d[5:7]}"
+
+
 def _usd_base(cor, t):
     """US$ por unidade da base agora."""
     s = cor.vivo.s
@@ -1756,7 +1803,7 @@ def resumo_pool(cor, agora, btc):
     """O resumo de um pool para a tabela de comparação do app (`pools[]`)."""
     spec, par, st = cor.spec, cor.par, cor.st
     usd_cot = par.usd_cot(agora)
-    vol = volume_24h(st, agora) * usd_cot
+    vol = ultimas_24h(cor.vol_st, agora) * usd_cot
     tvl = None
     sal = st.get("saldos")
     ub = _usd_base(cor, agora)
@@ -1772,7 +1819,7 @@ def resumo_pool(cor, agora, btc):
            "taxa": par.taxa, "espacoTick": par.espaco, "medida": spec["medida"],
            "padrao": None if cor.observador else spec["padrao"], "versoes": [c["id"] for c in cor.versoes],
            "observador": cor.observador, "preco": round(par.preco_base(cor.vivo.s), 8) if cor.vivo.s else None,
-           "volume24h": round(vol, 0), "trocas24h": int(trocas_24h(st, agora)), "tvl": round(tvl, 0) if tvl else None,
+           "volume24h": round(vol, 0), "trocas24h": round(ultimas_24h(cor.n_st, agora)), "tvl": round(tvl, 0) if tvl else None,
            "giro": round(giro, 4) if giro is not None else None,
            "rendTaxaDia": round(giro * par.taxa * (1 - par.parte_gauge), 6) if giro is not None else None,
            "aprTaxas": round(giro * par.taxa * (1 - par.parte_gauge) * 365, 4) if giro is not None else None,
@@ -1796,6 +1843,14 @@ def resumo_pool(cor, agora, btc):
                 staked_usd = tvl * a["frac"]
                 g["aprEmissoes"] = round(aero_dia * a["preco"] * 365 / staked_usd, 4) if staked_usd > 0 else None
             out["gauge"] = g
+        if par.gauge and not cor.observador:
+            fim = am[-1].get("fim") if am else None
+            if not am:
+                out["nota"] = ("O gauge deste pool não respondeu: sem saber quanto AERO ele paga, as versões \"no gauge\" "
+                               "ficam sem ganho nenhum.")
+            elif not am[-1]["rate"]:
+                desde = f" desde {dia_br(fim * 1000)}" if fim and fim * 1000 < agora else ""
+                out["nota"] = f"O gauge deste pool não paga AERO{desde}: as versões \"no gauge\" ficam sem ganho nenhum."
     if cor.observador:
         out["nota"] = ("Já tem volume para virar teste." if vol >= OBSERVADOR_VIRA else
                        "Pouco volume e pouca liquidez: só observado (o papel não simula uma posição num pool deste "
@@ -1822,7 +1877,7 @@ def montar_saida(corridas, est, agora, gas_wei, gk, btc, erros):
             aprox = bool(cfg.get("gauge"))
             hres = None
             if ch.montada and ch.curva.serie:
-                hres = ch.curva.resumo(de=dia_de(cor.hist.inicio), ate=dia_de(ch.t), aproximado=aprox,
+                hres = ch.curva.resumo(de=min(ch.curva.serie), ate=dia_de(ch.t), aproximado=aprox,
                                        nota=(f"Desde {HIST_DIAS} dias antes do começo, troca a troca como o ao vivo"
                                              + ("; o AERO e a parte em stake do passado são estimados" if aprox else "")
                                              + ("" if alc else "; ainda lendo o passado (continua nas próximas rodadas)")

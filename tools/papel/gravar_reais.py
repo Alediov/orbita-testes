@@ -20,6 +20,8 @@ DIA = 86_400_000
 # a Evolução tem as rodadas dela: o laboratório usa todo o tempo que sobrar (6 min do prazo ficam para a liga)
 EVOLUCAO = ["evolucao"]
 FORMAS = [f for f in papel.EM_RUST if f not in EVOLUCAO]
+# do zero, os pools leriam 28 dias de trocas de uma vez (milhões, que a fita guarda na memória): a `semana` recomeça dois
+SEM_O_ZERO = ["pools"]
 # no mínimo 2, para conferir a volta (conferir_volta.py); o teste fora da amostra dos Cofres termina em ~4
 RODADAS = {"normal": 2, "semana": 4, "zero": 4}
 
@@ -44,7 +46,13 @@ def preparar(dados, variante):
         lp = est["formas"]["looping"]
         for g in [lp.get("hist"), lp.get("taxas"), lp.get("params"), lp.get("poolEth"), *(lp.get("dolar") or {}).values()]:
             (g or {})["em"] = 0
-        for e in [*(lp.get("evolucoes") or {}).values(), est["formas"]["opcoes"]]:
+        pl = est["formas"]["pools"]
+        for p in ("estavel", "brz"):   # escolhidos de novo, com os 28 dias
+            pl["pools"].pop(p, None)
+        for p in pl["pools"].values():
+            p.update(conferido=1, pool=None)
+        pl["arrojadas"]["dia"] = None
+        for e in [*(lp.get("evolucoes") or {}).values(), *(pl.get("evolucoes") or {}).values(), est["formas"]["opcoes"]]:
             if (e.get("evolucao") or {}).get("liga"):
                 e["evolucao"]["liga"]["semana"] -= 1
         for e in est["formas"]["evolucao"]["esp"].values():
@@ -67,8 +75,9 @@ def main():
     preparar(dados, variante)
     for k in range(2):
         rodada(dados, EVOLUCAO, 9.0, os.path.join(fitas, f"{variante}-evolucao-{k}"))
+    formas = [f for f in FORMAS if variante != "zero" or f not in SEM_O_ZERO]
     for k in range(RODADAS[variante]):
-        rodada(dados, FORMAS, 18.0, os.path.join(fitas, f"{variante}-{k}"))
+        rodada(dados, formas, 18.0, os.path.join(fitas, f"{variante}-{k}"))
         if k and papel.ler_estado(os.path.join(dados, "estado.json"))["formas"]["cofres"]["passado"]["fase"] == "pronto":
             break
 

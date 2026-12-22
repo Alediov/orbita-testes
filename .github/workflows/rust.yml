@@ -22,7 +22,7 @@ defaults:
 jobs:
   conferir:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 100
     strategy:
       fail-fast: false
       matrix:
@@ -55,8 +55,8 @@ jobs:
       - name: Uma rodada inteira no Rust, com a rede dele
         if: matrix.variante == 'normal'
         run: |
-          python3 -I tools/papel/papel.py --dados "$RUNNER_TEMP/dados-rust" --prazo 18 --formas cofres,funding,robos,looping,opcoes,evolucao --rust rust/target/release/forma
-          jq -e '.formas | .cofres.ok and .funding.ok and .robos.ok and .looping.ok and .opcoes.ok and .evolucao.ok' "$RUNNER_TEMP/dados-rust/indice.json"
+          python3 -I tools/papel/papel.py --dados "$RUNNER_TEMP/dados-rust" --prazo 18 --formas cofres,funding,robos,looping,opcoes,pools,evolucao --rust rust/target/release/forma
+          jq -e '.formas | .cofres.ok and .funding.ok and .robos.ok and .looping.ok and .opcoes.ok and .pools.ok and .evolucao.ok' "$RUNNER_TEMP/dados-rust/indice.json"
       - name: Guardar as fitas que deram diferença
         if: failure()
         uses: actions/upload-artifact@v4

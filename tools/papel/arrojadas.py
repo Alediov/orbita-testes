@@ -206,7 +206,6 @@ class Arrojadas:
             except (TypeError, ValueError, IndexError):
                 continue
         self.velas[chave] = out
-        self.velas[chave + "|cru"] = lista
         return out
 
     def preco_cot(self, p: dict, dia: str) -> float | None:
@@ -290,10 +289,12 @@ class Arrojadas:
         """Aplica as velas diárias depois do último dia aplicado, até `ate`."""
         if p.get("sumiu"):
             return
+        # os dias do calendário: um pool parado não tem vela nos dias sem trocas (e a posição não pode ficar presa nele)
+        p["dias"] = (dt.date.fromisoformat(ate) - dt.date.fromisoformat(p["desde"])).days
         try:
             velas = self.velas_de(p["endereco"], "base")
         except rede.Erro as e:
-            if getattr(e, "codigo", None) == 404 or "404" in str(e):
+            if str(e).startswith("HTTP 404"):  # só o começo: o endereço de um pool também pode ter "404"
                 p["sumiu"] = True
                 p["valor"] = 0.0
                 return
@@ -308,7 +309,6 @@ class Arrojadas:
             if p["liquidez"] > 0:
                 p["taxas"] += min(1.0, v / p["liquidez"]) * vol * p["taxa"]
             p["valor"], p["segurar"], p["ultimo"] = v, seg, d
-            p["dias"] += 1
             if pb <= p["pb0"] * (1 - QUEDA_SUMIU):
                 p["sumiu"] = True
                 break
@@ -338,7 +338,8 @@ class Arrojadas:
         for c in sorted(candidatos, key=lambda x: -x["apr"])[:MAX_FUNDO]:
             if not self.tempo():
                 break
-            ok, cn = constancia(self.velas.get(f"{c['endereco']}|base|cru") or self._cru(c["endereco"]))
+            ok, cn = constancia([[t, 0, 0, 0, fecha, vol] for d, (fecha, vol, t)
+                                 in self.velas_de(c["endereco"], "base").items() if d <= dia])  # sem o dia de hoje, pela metade
             c.update(cn)
             if not ok:
                 motivos["volume não constante"] = motivos.get("volume não constante", 0) + 1
@@ -357,10 +358,6 @@ class Arrojadas:
                 "motivos": motivos, "escolhido": filtro, "controle": ctl,
                 "passaram": [{k: p.get(k) for k in ("nome", "endereco", "apr", "volume24h", "liquidez", "idadeDias",
                                                     "mediana", "diasBons", "top10")} for p in passaram[:8]]}
-
-    def _cru(self, endereco):
-        self.velas_de(endereco, "base")
-        return self.velas.get(f"{endereco}|base|cru") or []
 
     def top10(self, c) -> float | None:
         """A parte dos 10 maiores donos do token pequeno (o GeckoTerminal, quando informa)."""

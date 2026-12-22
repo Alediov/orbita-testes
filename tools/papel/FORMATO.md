@@ -751,7 +751,7 @@ mesmas versões, ids e histórico de antes (o estado antigo é levado para `pool
   `giro` = volume ÷ liquidez; `rendTaxaDia`/`aprTaxas` = giro × taxa (× (1 − `parteGauge`) no Aerodrome), por dia e
   ×365: quanto o pool inteiro rende só de taxas; `volDia` = a oscilação diária medida no pool; `larguras` = a largura
   (fração para cada lado) que cada versão teria se pusesse agora. `observador: true` (o `brz`): sem versões, só volume,
-  liquidez e a `nota`. `gauge` só no Aerodrome com gauge: `aeroDia` = AERO pago por dia ao pool inteiro, `fracStake` = a
+  liquidez e a `nota`. A `nota` também avisa quando o gauge não responde ou não paga AERO (e desde quando). `gauge` só no Aerodrome com gauge: `aeroDia` = AERO pago por dia ao pool inteiro, `fracStake` = a
   parte da liquidez ativa em stake, `aprEmissoes` ≈ aeroDia × preço × 365 ÷ (liquidez × fracStake). A escolha (a 1ª
   rodada de cada pool) é o candidato de maior volume na última hora entre os que são o par certo (`escolha.candidatos`);
   fica para sempre.

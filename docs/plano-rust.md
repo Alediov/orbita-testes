@@ -44,7 +44,7 @@ Para desligar: tirar o `--rust`. O `papel.py` vai para o Rust no fim, quando tod
 | 2 | O cliente da corretora, a ligação com o `papel.py` e a troca dos Cofres | pronto (PR 12); falta ligar |
 | 3 | **Funding** (PR 13), **Robôs** (PR 14) e a **Evolução** deles (PR 15) | pronto; falta ligar (a Evolução, no `evolucao.yml`) |
 | 4 | **Copy trading** (`tools/mercado`: a cópia, as escolhas, ao contrário, agregadas, fora da amostra e a Evolução) | pronto; falta ligar (no `mercado.yml`) |
-| 5 | **Looping**, **Opções** e Pools | Looping e Opções prontos, falta ligar; Pools por fazer |
+| 5 | **Looping**, **Opções** e **Pools** | pronto, falta ligar |
 | 6 | Apostas, intervalo e cartões | |
 | 7 | Previsão e Memecoins | |
 | 8 | Ideias, o resumo do app e o vigia | |
@@ -123,6 +123,32 @@ Bloco 5, Opções (22/12/2026), nos dois códigos:
 - **Evolução sem semente**: se a 1ª rodada não tivesse tempo de baixar os 180 dias, o banco começava com 31 e nunca mais
   aceitava os dias de antes: a Evolução só começaria semanas depois.
 - **Sem o DVOL, a ordem importava**: a volatilidade de reserva de cada dia dependia de qual versão perguntava primeiro.
+
+Bloco 5, Pools (22/12/2026), nos dois códigos:
+
+- **O relógio 10 vezes errado**: em 05/11/2026 a Base passou de um bloco a cada 2 s para um a cada 0,2 s (atualização
+  Denim), e o código seguiu contando 2 s. "Uma hora fora da faixa" eram 6 minutos, as versões que olham uma vez por dia
+  olhavam dez, os 28 dias do passado eram menos de 3 e o AERO do gauge rendia dez vezes mais. Os preços e a ordem das
+  trocas estavam certos; as horas, não, e não há como refazer. **As contas das Pools recomeçam** (menos as arrojadas,
+  que não usam os blocos). Agora cada rodada mede o ritmo da rede e para, com aviso, se ele mudar de novo.
+- **O nó recusava os blocos do ao vivo**: depois de alguns dias sem rodar, a forma falhava para sempre. Agora pula de
+  dia em dia e registra.
+- **O começo errado das versões novas**: Krystal, "remonta com as taxas" e outras que entraram depois guardavam o dia em
+  que o pool começou. O CDI e os dias da comparação eram os de um período maior que o delas. As guardadas são consertadas.
+- **A rede caiu, a leitura ficou lenta para sempre**: uma falha geral fazia o teste aprender que só dava para pedir de 375
+  em 375 blocos, e isso ficava guardado. Agora vale só na rodada.
+- **Dias que não deram para ler contavam como dentro da faixa.**
+- **A oscilação dos pools parados** saía exagerada: a variação de várias horas sem troca contava como a de uma. Isso
+  alargava as faixas dos pools pequenos.
+- **24 horas de até 25**: o volume e as trocas de 24 h somavam a primeira hora inteira.
+- **A parte do gauge**: se o Aerodrome não respondesse, a conta de fora do gauge ganhava a taxa cheia; agora, o padrão
+  (10% a menos).
+- **O gauge parado, sem aviso**: os do Aerodrome não pagam AERO desde 22/10/2026 (ou não respondem), e as versões "no
+  gauge" ficavam em zero sem explicação. Agora o pool leva uma nota.
+- **Arrojadas presas**: os 7 dias eram contados por vela, e um pool sem trocas não tem vela: a posição nunca saía.
+  Agora são dias do calendário.
+- **Arrojadas, volume de hoje pela metade**: o dia em curso entrava na conta do volume constante.
+- **Arrojadas zeradas à toa**: um erro qualquer num pool com "404" no endereço valia por "o pool sumiu".
 
 Visto e **não** mudado: a Constância olha 90 dias, mas dos cofres mais velhos só os últimos 30 têm pontos finos; os
 outros 60 vêm de pontos espaçados, que escondem parte da oscilação e favorecem esses cofres. Mudar isso muda a regra.

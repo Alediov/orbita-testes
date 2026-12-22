@@ -21,9 +21,13 @@ const URL_DERIBIT: &str = "https://www.deribit.com/api/v2/public";
 const URL_BASE: &str = "https://base-rpc.publicnode.com";
 /// Segundos entre dois pedidos ao nó da Base.
 const ENTRE_RPC: f64 = 0.12;
+const URL_GECKO: &str = "https://api.geckoterminal.com/api/v2";
+/// O GeckoTerminal conta os pedidos de todo mundo que divide o IP do Actions: pouca pressa e muita espera.
+const ENTRE_GECKO: f64 = 2.5;
+const ESPERAS_GECKO: [f64; 3] = [30.0, 60.0, 90.0];
 const PRAZO: Duration = Duration::from_secs(40);
 const CORPO_MAX: u64 = 200 << 20;
-const TENTATIVAS: u32 = 5;
+const TENTATIVAS: usize = 5;
 const PESO: f64 = 20.0;
 const PESO_ESTADO: f64 = 2.0;
 const PESO_PAPEL: f64 = 60.0;
@@ -35,7 +39,8 @@ const PAGINA_VELAS: usize = 400;
 /// Por que um pedido não deu certo.
 #[derive(Clone, Debug)]
 pub enum Falha {
-    Http(u16),
+    /// o código e o corpo, se for JSON
+    Http(u16, Value),
     Rede(String),
 }
 
@@ -69,13 +74,18 @@ impl Transporte for Rede {
         let rede = |e: ureq::Error| Falha::Rede(e.to_string());
         let resposta = match corpo {
             Some(c) => self.agente.post(url).header("Content-Type", "application/json").send(c.to_string()),
+            None if url.starts_with(URL_GECKO) => {
+                self.agente.get(url).header("Accept", "application/json;version=20230302").call()
+            }
             None => self.agente.get(url).call(),
         };
         let mut r = resposta.map_err(rede)?;
+        let texto = r.body_mut().with_config().limit(CORPO_MAX).read_to_string().map_err(rede);
         if !r.status().is_success() {
-            return Err(Falha::Http(r.status().as_u16()));
+            let corpo = texto.ok().and_then(|x| serde_json::from_str(&x).ok());
+            return Err(Falha::Http(r.status().as_u16(), corpo.unwrap_or_default()));
         }
-        let texto = r.body_mut().with_config().limit(CORPO_MAX).read_to_string().map_err(rede)?;
+        let texto = texto?;
         serde_json::from_str(&texto).map_err(|e| Falha::Rede(format!("resposta ilegível: {e}")))
     }
 
@@ -95,13 +105,14 @@ pub struct Cliente<T> {
     tem: f64,
     t: f64,
     ultimo_rpc: Option<f64>,
+    ultimo_gecko: Option<f64>,
 }
 
 impl<T: Transporte> Cliente<T> {
     /// `livre`: o peso que o resto da rodada ainda não gastou (o limite é do IP, não do programa).
     pub fn novo(rede: T, livre: f64) -> Self {
         let t = rede.agora();
-        Cliente { rede, pedidos: 0, tem: livre.min(PESO_POR_MINUTO), t, ultimo_rpc: None }
+        Cliente { rede, pedidos: 0, tem: livre.min(PESO_POR_MINUTO), t, ultimo_rpc: None, ultimo_gecko: None }
     }
 
     /// O peso livre agora, para quem continuar a rodada.
@@ -123,6 +134,15 @@ impl<T: Transporte> Cliente<T> {
         self.tem -= peso;
     }
 
+    /// Espera até `intervalo` segundos depois do último pedido a uma fonte e devolve a hora deste.
+    fn espacar(&mut self, ultimo: Option<f64>, intervalo: f64) -> f64 {
+        let falta = ultimo.map_or(0.0, |u| u + intervalo - self.rede.agora());
+        if falta > 0.0 {
+            self.rede.dormir(falta);
+        }
+        self.rede.agora()
+    }
+
     fn pedir(&mut self, url: &str, corpo: Option<&Value>) -> Resposta<Value> {
         self.tentar(url, corpo, corpo.and_then(|c| c["type"].as_str()).unwrap_or(url), PESO)
     }
@@ -134,19 +154,27 @@ impl<T: Transporte> Cliente<T> {
 
     /// `peso`: quanto gasta do limite da corretora (0 nas outras fontes).
     fn tentar(&mut self, url: &str, corpo: Option<&Value>, nome: &str, peso: f64) -> Resposta<Value> {
+        let do_gecko = url.starts_with(URL_GECKO);
+        let vezes = if do_gecko { ESPERAS_GECKO.len() + 1 } else { TENTATIVAS };
         let mut espera = 1.0;
         for vez in 1.. {
             self.gastar(peso); // cada tentativa conta no limite da corretora
             self.pedidos += 1;
             let (segundos, erro) = match self.rede.http(url, corpo) {
                 Ok(v) => return Ok(v),
-                Err(Falha::Http(c @ (429 | 500 | 502 | 503 | 504))) => {
-                    (f64::min(60.0, 5.0 * espera), format!("HTTP {c} em {nome}"))
+                Err(Falha::Http(c @ (429 | 500 | 502 | 503 | 504), _)) => {
+                    let padrao = f64::min(60.0, 5.0 * espera);
+                    let segundos = if do_gecko && c == 429 { ESPERAS_GECKO.get(vez - 1) } else { None };
+                    (segundos.copied().unwrap_or(padrao), format!("HTTP {c} em {nome}"))
                 }
-                Err(Falha::Http(c)) => return Err(Erro(format!("HTTP {c} em {nome}"))),
+                // o nó da Base responde 403 com o erro no corpo ("Archive requests require…")
+                Err(Falha::Http(_, corpo)) if corpo["error"].is_object() => {
+                    return Err(Erro(format!("{nome}: {}", cortar(&corpo["error"]["message"], 200))));
+                }
+                Err(Falha::Http(c, _)) => return Err(Erro(format!("HTTP {c} em {nome}"))),
                 Err(Falha::Rede(e)) => (f64::min(30.0, 3.0 * espera), format!("rede: {e}")),
             };
-            if vez >= TENTATIVAS {
+            if vez >= vezes {
                 return Err(Erro(erro));
             }
             eprintln!("  {erro}; espera {segundos} s");
@@ -316,17 +344,19 @@ impl<T: Transporte> Fonte for Cliente<T> {
     }
 
     fn rpc(&mut self, metodo: &str, params: Value) -> Resposta<Value> {
-        let falta = self.ultimo_rpc.map_or(0.0, |u| u + ENTRE_RPC - self.rede.agora());
-        if falta > 0.0 {
-            self.rede.dormir(falta);
-        }
-        self.ultimo_rpc = Some(self.rede.agora());
+        self.ultimo_rpc = Some(self.espacar(self.ultimo_rpc, ENTRE_RPC));
         let corpo = json!({"jsonrpc": "2.0", "id": 1, "method": metodo, "params": params});
         let mut r = self.tentar(URL_BASE, Some(&corpo), &format!("RPC {metodo}"), 0.0)?;
         if r["error"].is_object() {
             return Err(Erro(format!("RPC {metodo}: {}", cortar(&r["error"]["message"], 200))));
         }
         Ok(r["result"].take())
+    }
+
+    fn gecko(&mut self, caminho: &str) -> Resposta<Value> {
+        self.ultimo_gecko = Some(self.espacar(self.ultimo_gecko, ENTRE_GECKO));
+        let sem_consulta: String = caminho.chars().take_while(|c| *c != '?').take(60).collect();
+        self.tentar(&format!("{URL_GECKO}{caminho}"), None, &format!("GeckoTerminal {sem_consulta}"), 0.0)
     }
 }
 
@@ -414,11 +444,17 @@ mod testes {
 
     #[test]
     fn tenta_de_novo_so_quando_adianta() {
-        let mut c = cliente(3, &[Falha::Http(429), Falha::Rede("caiu".into()), Falha::Http(502)]);
+        let mut c =
+            cliente(3, &[Falha::Http(429, Value::Null), Falha::Rede("caiu".into()), Falha::Http(502, Value::Null)]);
         assert_eq!(c.financiamento("BTC", 0, 1_000_000).unwrap().len(), 3);
         assert_eq!((c.pedidos, c.rede.t), (4, 5.0 + 6.0 + 20.0));
-        let mut c = cliente(3, &[Falha::Http(422)]);
+        let mut c = cliente(3, &[Falha::Http(422, Value::Null)]);
         assert_eq!(c.financiamento("BTC", 0, 1).unwrap_err().0, "HTTP 422 em fundingHistory");
+        let mut c = cliente(3, &[Falha::Http(403, json!({"error": {"message": "Archive requests require a token"}}))]);
+        assert_eq!(c.rpc("eth_getLogs", json!([])).unwrap_err().0, "RPC eth_getLogs: Archive requests require a token");
+        let mut c = cliente(3, &vec![Falha::Http(429, Value::Null); 4]);
+        assert_eq!(c.gecko("/x?y=1").unwrap_err().0, "HTTP 429 em GeckoTerminal /x");
+        assert_eq!((c.pedidos, c.rede.t), (4, 180.0));
         let mut c = cliente(3, &vec![Falha::Rede("caiu".into()); 5]);
         assert_eq!(c.financiamento("BTC", 0, 1).unwrap_err().0, "rede: caiu");
         assert_eq!(c.pedidos, 5);

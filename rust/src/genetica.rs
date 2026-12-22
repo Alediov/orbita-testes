@@ -122,6 +122,9 @@ impl Especie {
     /// Põe cada gene no domínio dele e os que não valem no neutro (duas versões iguais têm a mesma chave).
     pub fn reparar(&self, genes: &Genes) -> Genes {
         let mut out: Genes = self.genes.iter().map(|g| (g.k.clone(), g.reparar(genes.get(&g.k)))).collect();
+        if self.id == "faixa" && out["largura"].as_f64() == Some(0.0) {
+            out.insert("regra".into(), "nunca".into()); // a faixa cheia nunca sai: não há o que remontar
+        }
         for g in &self.genes {
             if !g.ativo(&out) {
                 out.insert(g.k.clone(), g.neutro.clone());

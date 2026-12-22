@@ -21,6 +21,8 @@ import cofres  # noqa: E402
 import falso  # noqa: E402
 import falso_cofres as FC  # noqa: E402
 import hl  # noqa: E402
+import pools as PL  # noqa: E402
+import rede  # noqa: E402
 
 HORA, DIA = falso.HORA, falso.DIA
 
@@ -44,9 +46,9 @@ class ComFalhas(falso.ClientePapelFalso):
     chance, sorte = 0.0, random.Random(22)
     extremos, longo = False, None   # `longo`: o tamanho das velas que existem também antes do mundo de mentira
 
-    def _talvez(self, nome):
+    def _talvez(self, nome, erro=hl.Erro):
         if self.sorte.random() < self.chance:
-            raise hl.Erro(f"{nome}: falha de mentira")
+            raise erro(f"{nome}: falha de mentira")
 
     def cofre(self, *a, **k):
         self._talvez("cofre")
@@ -136,7 +138,45 @@ class ComFalhas(falso.ClientePapelFalso):
 
     def rpc(self, *a, **k):
         self._talvez("rpc")
+        if not self.extremos:
+            return super().rpc(*a, **k)
+        metodo, params = a
+        semana, dados = self.agora // (7 * DIA), (params or [{}])[0]
+        topo = self._bloco_de(self.agora)
+        if metodo == "eth_getLogs" and int(dados["fromBlock"], 16) < topo - 27 * PL.BLOCOS_DIA:
+            raise rede.Erro("RPC eth_getLogs: Archive requests require a personal token", 403, -32000)
+        if metodo == "eth_call" and dados["data"][:10] == PL.SEL_FIM and semana % 2:   # a emissão do gauge acabou
+            return hex(int(self.agora / 1000) - 5 * 86400)
+        if metodo == "eth_call" and dados["data"][:10] in (PL.SEL_STAKED, PL.SEL_UNSTAKED) and semana % 3 == 0:
+            raise rede.Erro("RPC eth_call: execution reverted", codigo=3)
         return super().rpc(*a, **k)
+
+    def _usd(self, sim, b):
+        """Nos extremos, o ether e o bitcoin despencam e disparam por dias (saem até das faixas largas)."""
+        p, dia = super()._usd(sim, b), self._t_de(b) // DIA
+        if not self.extremos or sim not in ("WETH", "cbBTC"):
+            return p
+        return p * ((1, 1, 0.82, 0.8, 0.8, 0.78, 1.1, 1.25)[dia % 8] if sim == "WETH" else (1, 0.93, 1.12)[dia % 3])
+
+    def gecko(self, caminho):
+        self._talvez("gecko", rede.Erro)
+        dia = self.agora // DIA
+        if self.extremos and "/ohlcv/" in caminho:   # um pool que some, outro que despenca e volume que seca
+            if dia % 9 == 4 and "a1a1" in caminho:
+                raise rede.Erro("HTTP 404 em GeckoTerminal", 404)
+            r = super().gecko(caminho)
+            for v in r["data"]["attributes"]["ohlcv_list"]:
+                d = v[0] // 86400
+                v[4] *= 0.03 if d % 17 == 0 and "a6a6" in caminho else 1
+            r["data"]["attributes"]["ohlcv_list"] = [
+                v for v in r["data"]["attributes"]["ohlcv_list"] if (v[0] // 86400 + len(caminho)) % 11]
+            return r
+        r = super().gecko(caminho)
+        if self.extremos and caminho.endswith("/info") and dia % 2:
+            r["data"]["attributes"]["holders"] = None
+        if self.extremos and caminho.endswith(PL.TOKENS["AERO"][0].lower()) and dia % 3:
+            r["data"]["attributes"]["price_usd"] = None
+        return r
 
 
 def seguidas(n, passo=6 * HORA, de=0):
@@ -152,6 +192,7 @@ CENARIOS = {
     "falhas": (seguidas(70, 9 * HORA), 0.12, 20.0, True, {3: FIXOS[:1]}),
     "pouco-tempo": (seguidas(30, 20 * HORA), 0.0, 4.0, True, {}),
     "extremos": (seguidas(60, 11 * HORA), 0.0, 20.0, True, {}),
+    "sumico": ([0, 6 * HORA, 35 * DIA, 35 * DIA + 6 * HORA], 0.0, 20.0, True, {}),
     "sem-tempo": (seguidas(20, 20 * HORA), 0.0, 1.0, True, {}),
     "inteira": (seguidas(27, 24 * HORA), 0.0, 20.0, False, {}),
 }
@@ -180,6 +221,10 @@ def gravar(pasta, nome, forma):
         for k, t in enumerate(tempos):
             if k in fixos:
                 papel.gravar_json(arq, {"fixos": [{"endereco": a} for a in fixos[k]]})
+            if forma == "pools" and nome == "extremos" and k == 20:   # as contas do relógio errado recomeçam
+                est = papel.ler_estado(os.path.join(dados, "estado.json"))
+                del est["formas"]["pools"]["blocoMs"]
+                papel.gravar_json(os.path.join(dados, "estado.json"), est)
             cli.agora, cli.chance = FC.A0 + t, chance if k else 0.0
             papel.rodada(cli, dados, cli.agora, formas=[forma], prazo_min=prazo, exemplo=exemplo, buscar_cdi=False,
                          log=log, fita=os.path.join(pasta, nome, f"{k:03}"))

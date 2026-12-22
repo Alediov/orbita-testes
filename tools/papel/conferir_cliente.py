@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import hl  # noqa: E402
 import looping as LP  # noqa: E402
+import pools as PL  # noqa: E402
 import rede  # noqa: E402
 
 DIA = 86_400_000
@@ -29,6 +30,20 @@ def fechado(cofre):
     tudo = dict(cofre["portfolio"])["allTime"]
     return {"nome": cofre["name"], "lider": cofre["leader"],
             **{k: tudo[k][:-1] for k in ("accountValueHistory", "pnlHistory")}}
+
+
+def conferir_recusa(programa, fora, args):
+    """O MESMO erro nos dois, com a palavra que o pools.py procura."""
+    try:
+        fora.rpc(*args)
+        sys.exit("o nó da Base aceitou blocos de 60 dias atrás: conferir HIST_DIAS")
+    except rede.Erro as e:
+        a = str(e)
+    r = subprocess.run([programa, "pedir", "rpc", json.dumps(args)], capture_output=True, text=True, encoding="utf-8")
+    b = r.stderr.strip().splitlines()[-1]
+    print(f"recusa: Python {a!r}, Rust {b!r}", flush=True)
+    if a != b or not PL.eh_arquivo(a):
+        sys.exit("a recusa dos blocos antigos saiu diferente")
 
 
 def main():
@@ -63,7 +78,15 @@ def main():
          lambda l: sorted(x["instrument_name"] for x in l)),
         ("rpc", ["eth_call", [{"to": LP.POOL, "data": "0x35ea6a75" + LP.ENDERECOS["USDC"][2:].lower().rjust(64, "0")},
                               "latest"]], LP.config_reserva),
+        ("gecko", [f"/networks/base/pools/{PL.POOL.lower()}/ohlcv/day?aggregate=1&limit=40&currency=usd&token=base"],
+         lambda r: r["data"]["attributes"]["ohlcv_list"][2:]),
     ]
+    topo = int(fora.rpc("eth_blockNumber", []), 16) - 1000
+    trocas = {"address": PL.POOL, "topics": [PL.TOPICO_SWAP], "fromBlock": hex(topo - 500), "toBlock": hex(topo)}
+    pedidos.append(("rpc", ["eth_getLogs", [trocas]], None))
+    # o nó recusa os blocos antigos demais: a mensagem dele manda pular um dia
+    antigos = {**trocas, "fromBlock": hex(topo - 60 * PL.BLOCOS_DIA), "toBlock": hex(topo - 60 * PL.BLOCOS_DIA + 10)}
+    conferir_recusa(programa, fora, ["eth_getLogs", [antigos]])
     diferentes = 0
     for metodo, args, limpar in pedidos:
         for _ in range(2):   # a corretora pode atualizar a resposta entre um pedido e o outro

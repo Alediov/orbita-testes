@@ -6,7 +6,7 @@ use crate::formas::Pedido;
 use flate2::read::GzDecoder;
 use serde::Deserialize;
 use serde_json::{Value, json};
-use std::collections::{HashMap, VecDeque};
+use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::io::Read;
 
 #[derive(Deserialize)]
@@ -31,6 +31,8 @@ pub struct Fita {
 #[derive(Deserialize)]
 struct Referencias {
     cdi: crate::conta::Cdi,
+    #[serde(default)]
+    btc: BTreeMap<String, f64>,
 }
 
 #[derive(Deserialize)]
@@ -54,6 +56,7 @@ impl Fita {
             agora: self.agora,
             exemplo: self.exemplo,
             cdi: std::mem::take(&mut self.referencias.cdi),
+            btc: std::mem::take(&mut self.referencias.btc),
             fixos: std::mem::take(&mut self.fixos),
         }
     }
@@ -170,6 +173,9 @@ impl Fonte for Toca {
     }
     fn rpc(&mut self, metodo: &str, params: Value) -> Resposta<Value> {
         self.pedir("rpc", json!([metodo, params]))
+    }
+    fn gecko(&mut self, caminho: &str) -> Resposta<Value> {
+        self.pedir("gecko", json!([caminho]))
     }
 }
 
