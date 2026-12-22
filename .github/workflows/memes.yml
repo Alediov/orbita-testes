@@ -1,8 +1,8 @@
 # Testes de mercado do Órbita: o observatório de memecoins do pump.fun (tools/papel/memes.py), NO PAPEL: nenhuma
 # carteira, nenhuma ordem, nenhuma chave; só fontes públicas e gratuitas (PumpPortal, DexScreener, GeckoTerminal,
 # RugCheck, RPC público da Solana, gorjetas da Jito, metadados no IPFS). Job próprio, 3 vezes por dia desde 09/11/2026
-# (~200 lançamentos por dia): analisa as amostras de 24 h atrás (e os vivos de 7 dias atrás) com o freio do
-# GeckoTerminal, ouve os lançamentos por 10 min e anota os sinais da hora do lançamento. Grava memes.json no
+# (~120 lançamentos por dia): ouve os lançamentos por 6 min, anota os sinais da hora do lançamento e, com o tempo que
+# sobra, analisa as amostras de 24 h atrás (e os vivos de 7 dias atrás) com o freio do GeckoTerminal. Grava memes.json no
 # mesmo ramo órfão `papel` das outras formas (mesmo grupo de concorrência do papel.yml: um espera o outro).
 name: Testes de mercado (memecoins, observatório no papel)
 on:

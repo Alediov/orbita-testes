@@ -7,6 +7,9 @@ a escolha, os testes no passado e o banco da Evolução são refeitos) e `zero` 
 As APIs com cota (a OddsPapi das apostas e a The Odds API do robô do intervalo) nunca são pedidas: elas recusam tudo, e
 o resto (o estado de verdade, os palpites, as planilhas, a ESPN) segue. No `zero`, nem a chave de mentira existe.
 
+As memecoins têm a variante delas (`memes`), porque cada rodada leva até 25 min: a 1ª como se fosse ontem, a 2ª agora,
+que analisa a amostra da 1ª (os tokens têm minutos de vida em vez de 24 h: o formato das respostas é o mesmo).
+
 Uso: python3 tools/papel/gravar_reais.py <dados> <fitas> <variante> [<dados do ramo intervalo>]
 """
 from __future__ import annotations
@@ -28,7 +31,8 @@ import odds  # noqa: E402
 DIA = 86_400_000
 # a Evolução tem as rodadas dela: o laboratório usa todo o tempo que sobrar (6 min do prazo ficam para a liga)
 EVOLUCAO = ["evolucao"]
-FORMAS = [f for f in papel.EM_RUST if f not in EVOLUCAO]
+MEMES = ["memes"]
+FORMAS = [f for f in papel.EM_RUST if f not in EVOLUCAO + MEMES]
 # do zero, os pools leriam 28 dias de trocas de uma vez (milhões, que a fita guarda na memória): a `semana` recomeça dois
 SEM_O_ZERO = ["pools"]
 # no mínimo 2, para conferir a volta (conferir_volta.py); o teste fora da amostra dos Cofres termina em ~4
@@ -80,8 +84,8 @@ def preparar(dados, variante):
         papel.gravar_json(arq, est)
 
 
-def rodada(dados, formas, prazo, fita):
-    ind = papel.rodada(hl.Cliente(), dados, formas=formas, prazo_min=prazo, fita=fita)
+def rodada(dados, formas, prazo, fita, agora=None):
+    ind = papel.rodada(hl.Cliente(), dados, agora, formas=formas, prazo_min=prazo, fita=fita)
     ruins = [f for f in formas if not (ind["formas"].get(f) or {}).get("ok")]
     if ruins:
         sys.exit(f"a rodada falhou em {ruins}")
@@ -101,6 +105,10 @@ def voltas_do_intervalo(dados, fitas, n=2):
 
 def main():
     dados, fitas, variante = sys.argv[1:4]
+    if variante == "memes":
+        for k, atras in enumerate((25 * 3_600_000, 0)):
+            rodada(dados, MEMES, 25.0, os.path.join(fitas, f"memes-{k}"), int(time.time() * 1000) - atras)
+        return
     odds.Cliente = SemGastar
     if variante != "zero":
         os.environ["ODDSPAPI_KEY"] = "nenhuma"

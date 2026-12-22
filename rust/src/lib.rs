@@ -23,6 +23,7 @@ pub mod janelas;
 pub mod liga;
 pub mod linhagem;
 pub mod looping;
+pub mod memes;
 pub mod mercado;
 pub mod num;
 pub mod opcoes;

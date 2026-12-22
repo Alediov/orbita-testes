@@ -100,6 +100,19 @@ pub trait Fonte {
     fn fdorg(&mut self, url: &str) -> Resposta<Value>;
     /// Um caminho da API pública de uma casa de previsões, ex.: "/markets?closed=true".
     fn previsao(&mut self, casa: Casa, caminho: &str) -> Resposta<Value>;
+    /// As mensagens do PumpPortal (os lançamentos e as graduações do pump.fun) em até `segundos` ou `maximo` delas, com
+    /// a hora da chegada (`_t`, em ms) e sem o nome e o símbolo do token.
+    fn lancamentos(&mut self, segundos: i64, maximo: usize) -> Resposta<Vec<Value>>;
+    /// Um caminho da API pública da DexScreener, ex.: "/tokens/v1/solana/<token>,<token>".
+    fn dexscreener(&mut self, caminho: &str) -> Resposta<Value>;
+    /// O resumo dos riscos de um token da Solana no RugCheck.
+    fn rugcheck(&mut self, token: &str) -> Resposta<Value>;
+    /// O começo do JSON de metadados de um token (o endereço já vem conferido).
+    fn metadados(&mut self, url: &str) -> Resposta<Value>;
+    /// As gorjetas da Jito que entraram nos últimos blocos da Solana.
+    fn gorjetas(&mut self) -> Resposta<Value>;
+    /// O `result` de um pedido a um nó público da Solana.
+    fn solana(&mut self, metodo: &str, params: Value) -> Resposta<Value>;
 }
 
 /// Uma resposta da The Odds API, com os créditos que restam no mês e os que o pedido gastou (se ela disse).

@@ -208,6 +208,24 @@ impl Fonte for Toca {
     fn previsao(&mut self, casa: Casa, caminho: &str) -> Resposta<Value> {
         self.pedir(casa.nome(), json!([caminho]))
     }
+    fn lancamentos(&mut self, segundos: i64, maximo: usize) -> Resposta<Vec<Value>> {
+        self.pedir_lista("pumpportal_ouvir", json!([segundos, maximo]))
+    }
+    fn dexscreener(&mut self, caminho: &str) -> Resposta<Value> {
+        self.pedir("dexscreener", json!([caminho]))
+    }
+    fn rugcheck(&mut self, token: &str) -> Resposta<Value> {
+        self.pedir("rugcheck", json!([token]))
+    }
+    fn metadados(&mut self, url: &str) -> Resposta<Value> {
+        self.pedir("metadados", json!([url]))
+    }
+    fn gorjetas(&mut self) -> Resposta<Value> {
+        self.pedir("jito", json!([]))
+    }
+    fn solana(&mut self, metodo: &str, params: Value) -> Resposta<Value> {
+        self.pedir("solana", json!([metodo, params]))
+    }
 }
 
 /// O relógio da fita.

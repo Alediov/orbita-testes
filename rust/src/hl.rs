@@ -5,9 +5,12 @@
 //! erro de rede espera e tenta de novo. As respostas por intervalo de tempo vêm em páginas.
 
 use crate::fonte::{Casa, ComCreditos, Erro, Fonte, Relogio, Resposta, inteiro, lista};
-use serde_json::{Value, json};
+use serde_json::{Map, Value, json};
 use std::collections::{BTreeMap, HashMap, HashSet};
-use std::time::{Duration, Instant};
+use std::io::{Read, Write};
+use std::net::{TcpStream, ToSocketAddrs};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+use tungstenite::{Message, WebSocket};
 
 const URL_INFO: &str = "https://api.hyperliquid.xyz/info";
 /// Todos os cofres (~14 MB): o arquivo do próprio site, não documentado.
@@ -31,6 +34,19 @@ const URL_ODDSPAPI: &str = "https://api.oddspapi.io/v4";
 const ENTRE_ODDSPAPI: f64 = 6.0;
 /// Segundos entre dois pedidos à mesma casa de previsões.
 const ENTRE_PREVISOES: f64 = 0.3;
+const URL_DEX: &str = "https://api.dexscreener.com";
+const URL_RUGCHECK: &str = "https://api.rugcheck.xyz/v1/tokens";
+const URL_JITO: &str = "https://bundles.jito.wtf/api/v1/bundles/tip_floor";
+const URL_PUMPPORTAL: &str = "wss://pumpportal.fun/api/data";
+const URL_SOLANA: &str = "https://solana-rpc.publicnode.com";
+/// O nó da fundação Solana, para o que o de cima só dá com chave (precisa de índice).
+const URL_SOLANA_OFICIAL: &str = "https://api.mainnet-beta.solana.com";
+pub const SOLANA_COM_INDICE: [&str; 2] = ["getTokenLargestAccounts", "getTokenAccountsByOwner"];
+/// Os metadados de um token são um JSON pequeno: o que demora mais ou passa disso fica sem dados.
+const PRAZO_METADADOS: Duration = Duration::from_secs(8);
+const METADADOS_MAX: u64 = 32_768;
+/// Sem nenhuma mensagem por tanto tempo, o websocket parou.
+const SILENCIO: Duration = Duration::from_secs(30);
 const PRAZO: Duration = Duration::from_secs(40);
 const CORPO_MAX: u64 = 200 << 20;
 const TENTATIVAS: usize = 5;
@@ -62,6 +78,16 @@ pub trait Transporte {
     fn http(&mut self, url: &str, corpo: Option<&Value>) -> Result<Value, Falha>;
     /// Um endereço, com um cabeçalho a mais no pedido.
     fn baixar(&mut self, url: &str, cabecalho: Option<(&str, &str)>) -> Result<Baixado, Falha>;
+    /// O começo de um endereço que veio de fora, com pouco tempo.
+    fn espiar(&mut self, url: &str) -> Result<Vec<u8>, Falha>;
+    /// O que um websocket manda depois das `assinaturas`, por até `segundos` ou `maximo` textos: (ms da chegada, texto).
+    fn ouvir(
+        &mut self,
+        url: &str,
+        assinaturas: &[&str],
+        segundos: i64,
+        maximo: usize,
+    ) -> Result<Vec<(i64, String)>, Falha>;
     /// Segundos de um relógio que só anda para a frente.
     fn agora(&self) -> f64;
     fn dormir(&mut self, segundos: f64);
@@ -121,6 +147,29 @@ impl Transporte for Rede {
         Ok(Baixado { bytes, cabecalhos })
     }
 
+    fn espiar(&mut self, url: &str) -> Result<Vec<u8>, Falha> {
+        let rede = |e: ureq::Error| Falha::Rede(e.to_string());
+        let pedido = self.agente.get(url).config().timeout_global(Some(PRAZO_METADADOS)).build();
+        let mut r = pedido.call().map_err(rede)?;
+        if !r.status().is_success() {
+            return Err(Falha::Http(r.status().as_u16(), Value::Null));
+        }
+        let mut bytes = vec![];
+        r.body_mut().as_reader().take(METADADOS_MAX).read_to_end(&mut bytes).map_err(|e| Falha::Rede(e.to_string()))?;
+        Ok(bytes)
+    }
+
+    fn ouvir(
+        &mut self,
+        url: &str,
+        assinaturas: &[&str],
+        segundos: i64,
+        maximo: usize,
+    ) -> Result<Vec<(i64, String)>, Falha> {
+        let fim = Instant::now() + Duration::from_secs(segundos.max(0) as u64);
+        ouvir_websocket(url, assinaturas, fim, maximo).map_err(|e| Falha::Rede(e.to_string()))
+    }
+
     fn agora(&self) -> f64 {
         self.inicio.elapsed().as_secs_f64()
     }
@@ -128,6 +177,57 @@ impl Transporte for Rede {
     fn dormir(&mut self, segundos: f64) {
         std::thread::sleep(Duration::from_secs_f64(segundos));
     }
+}
+
+type ComHora = Vec<(i64, String)>;
+
+fn ouvir_websocket(
+    url: &str,
+    assinaturas: &[&str],
+    fim: Instant,
+    maximo: usize,
+) -> Result<ComHora, Box<dyn std::error::Error>> {
+    let host = url.split('/').nth(2).unwrap_or_default();
+    let endereco = (host, 443).to_socket_addrs()?.next().ok_or("endereço desconhecido")?;
+    let tcp = TcpStream::connect_timeout(&endereco, SILENCIO)?;
+    tcp.set_read_timeout(Some(SILENCIO))?;
+    tcp.set_write_timeout(Some(SILENCIO))?;
+    let conexao = tcp.try_clone()?;
+    let (ws, _) = tungstenite::client_tls(url, tcp).map_err(|e| e.to_string())?;
+    juntar_textos(ws, &conexao, assinaturas, fim, maximo)
+}
+
+/// `conexao`: a de `ws`, para mudar a espera de cada leitura.
+fn juntar_textos<S: Read + Write>(
+    mut ws: WebSocket<S>,
+    conexao: &TcpStream,
+    assinaturas: &[&str],
+    fim: Instant,
+    maximo: usize,
+) -> Result<ComHora, Box<dyn std::error::Error>> {
+    for a in assinaturas {
+        ws.send(Message::text(*a))?;
+    }
+    let mut out = vec![];
+    while out.len() < maximo {
+        let falta = fim.saturating_duration_since(Instant::now());
+        if falta.is_zero() {
+            break;
+        }
+        conexao.set_read_timeout(Some(falta.min(SILENCIO)))?;
+        // o tempo acabou, silêncio demais ou a conexão caiu: vale o que já chegou
+        match ws.read() {
+            Ok(Message::Text(texto)) => out.push((ms_de_agora(), texto.to_string())),
+            Ok(Message::Close(_)) | Err(_) => break,
+            Ok(_) => {}
+        }
+    }
+    let _ = ws.close(None).and_then(|()| ws.flush());
+    Ok(out)
+}
+
+fn ms_de_agora() -> i64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_millis() as i64)
 }
 
 pub struct Cliente<T> {
@@ -139,7 +239,8 @@ pub struct Cliente<T> {
     ultimo_rpc: Option<f64>,
     ultimo_gecko: Option<f64>,
     ultimo_odds: Option<f64>,
-    ultimo_previsao: HashMap<&'static str, f64>,
+    /// o último pedido a cada uma das outras fontes
+    ultimo: HashMap<&'static str, f64>,
     /// as chaves gratuitas das apostas, pelo nome da variável de ambiente: nunca vão para o log nem para um erro
     pub chaves: HashMap<String, String>,
 }
@@ -156,7 +257,7 @@ impl<T: Transporte> Cliente<T> {
             ultimo_rpc: None,
             ultimo_gecko: None,
             ultimo_odds: None,
-            ultimo_previsao: HashMap::new(),
+            ultimo: HashMap::new(),
             chaves: HashMap::new(),
         }
     }
@@ -189,6 +290,12 @@ impl<T: Transporte> Cliente<T> {
         self.rede.agora()
     }
 
+    /// O mesmo, pelo nome da fonte.
+    fn espacar_de(&mut self, fonte: &'static str, intervalo: f64) {
+        let agora = self.espacar(self.ultimo.get(fonte).copied(), intervalo);
+        self.ultimo.insert(fonte, agora);
+    }
+
     fn pedir(&mut self, url: &str, corpo: Option<&Value>) -> Resposta<Value> {
         self.tentar(url, corpo, corpo.and_then(|c| c["type"].as_str()).unwrap_or(url), PESO)
     }
@@ -198,10 +305,31 @@ impl<T: Transporte> Cliente<T> {
         self.tentar(URL_INFO, Some(&json!({"type": tipo, "user": conta})), tipo, peso)
     }
 
-    /// `peso`: quanto gasta do limite da corretora (0 nas outras fontes).
+    /// O `result` de um pedido a um nó de uma rede.
+    fn json_rpc(&mut self, no: &str, metodo: &str, params: &Value, vezes: usize) -> Resposta<Value> {
+        let corpo = json!({"jsonrpc": "2.0", "id": 1, "method": metodo, "params": params});
+        let mut r = self.tentar_vezes(no, Some(&corpo), &format!("RPC {metodo}"), 0.0, vezes)?;
+        if r["error"].is_object() {
+            return Err(Erro(format!("RPC {metodo}: {}", cortar(&r["error"]["message"], 200))));
+        }
+        Ok(r["result"].take())
+    }
+
     fn tentar(&mut self, url: &str, corpo: Option<&Value>, nome: &str, peso: f64) -> Resposta<Value> {
+        let vezes = if url.starts_with(URL_GECKO) { ESPERAS_GECKO.len() + 1 } else { TENTATIVAS };
+        self.tentar_vezes(url, corpo, nome, peso, vezes)
+    }
+
+    /// `peso`: quanto gasta do limite da corretora (0 nas outras fontes).
+    fn tentar_vezes(
+        &mut self,
+        url: &str,
+        corpo: Option<&Value>,
+        nome: &str,
+        peso: f64,
+        vezes: usize,
+    ) -> Resposta<Value> {
         let do_gecko = url.starts_with(URL_GECKO);
-        let vezes = if do_gecko { ESPERAS_GECKO.len() + 1 } else { TENTATIVAS };
         let mut espera = 1.0;
         for vez in 1.. {
             self.gastar(peso); // cada tentativa conta no limite da corretora
@@ -432,12 +560,7 @@ impl<T: Transporte> Fonte for Cliente<T> {
 
     fn rpc(&mut self, metodo: &str, params: Value) -> Resposta<Value> {
         self.ultimo_rpc = Some(self.espacar(self.ultimo_rpc, ENTRE_RPC));
-        let corpo = json!({"jsonrpc": "2.0", "id": 1, "method": metodo, "params": params});
-        let mut r = self.tentar(URL_BASE, Some(&corpo), &format!("RPC {metodo}"), 0.0)?;
-        if r["error"].is_object() {
-            return Err(Erro(format!("RPC {metodo}: {}", cortar(&r["error"]["message"], 200))));
-        }
-        Ok(r["result"].take())
+        self.json_rpc(URL_BASE, metodo, &params, TENTATIVAS)
     }
 
     fn gecko(&mut self, caminho: &str) -> Resposta<Value> {
@@ -501,10 +624,63 @@ impl<T: Transporte> Fonte for Cliente<T> {
             Casa::Kalshi => ("https://api.elections.kalshi.com/trade-api/v2", "Kalshi"),
             Casa::Manifold => ("https://api.manifold.markets/v0", "Manifold"),
         };
-        let agora = self.espacar(self.ultimo_previsao.get(casa.nome()).copied(), ENTRE_PREVISOES);
-        self.ultimo_previsao.insert(casa.nome(), agora);
+        self.espacar_de(casa.nome(), ENTRE_PREVISOES);
         let rotulo = format!("{nome} {}", sem_consulta(caminho));
         ler_json(&self.insistir(&format!("{base}{caminho}"), &rotulo, 3, None, None)?, &rotulo)
+    }
+
+    fn lancamentos(&mut self, segundos: i64, maximo: usize) -> Resposta<Vec<Value>> {
+        self.pedidos += 1;
+        let assinaturas = [r#"{"method": "subscribeNewToken"}"#, r#"{"method": "subscribeMigration"}"#];
+        let textos = self.rede.ouvir(URL_PUMPPORTAL, &assinaturas, segundos, maximo).map_err(|e| match e {
+            Falha::Http(c, _) => Erro(format!("PumpPortal: HTTP {c}")),
+            Falha::Rede(e) => Erro(format!("PumpPortal: {e}")),
+        })?;
+        let mensagem = |(ms, texto): (i64, String)| {
+            let mut m: Map<String, Value> = serde_json::from_str(&texto).ok()?;
+            // qualquer um escolhe o nome, inclusive ofensivo: não passa daqui
+            m.retain(|k, _| k != "name" && k != "symbol");
+            m.insert("_t".into(), ms.into());
+            Some(Value::Object(m))
+        };
+        Ok(textos.into_iter().filter_map(mensagem).collect())
+    }
+
+    fn dexscreener(&mut self, caminho: &str) -> Resposta<Value> {
+        self.espacar_de("dex", 1.1);
+        let rotulo = "DexScreener tokens";
+        ler_json(&self.insistir(&format!("{URL_DEX}{caminho}"), rotulo, 3, None, None)?, rotulo)
+    }
+
+    fn rugcheck(&mut self, token: &str) -> Resposta<Value> {
+        self.espacar_de("rugcheck", 1.1);
+        let url = format!("{URL_RUGCHECK}/{token}/report/summary");
+        ler_json(&self.insistir(&url, "RugCheck", 3, None, None)?, "RugCheck")
+    }
+
+    fn metadados(&mut self, url: &str) -> Resposta<Value> {
+        self.espacar_de("ipfs", 0.5);
+        self.pedidos += 1;
+        let rotulo = "metadados (IPFS)";
+        // uma vez só: o que não abre de primeira fica sem dados
+        let bytes = self.rede.espiar(url).map_err(|e| match e {
+            Falha::Http(c, _) => Erro(format!("HTTP {c} em {rotulo}")),
+            Falha::Rede(e) => Erro(format!("rede em {rotulo}: {e}")),
+        })?;
+        ler_json(&bytes, rotulo)
+    }
+
+    fn gorjetas(&mut self) -> Resposta<Value> {
+        self.espacar_de("jito", 1.0);
+        let rotulo = "Jito (gorjetas)";
+        ler_json(&self.insistir(URL_JITO, rotulo, 3, None, None)?, rotulo)
+    }
+
+    fn solana(&mut self, metodo: &str, params: Value) -> Resposta<Value> {
+        let oficial = SOLANA_COM_INDICE.contains(&metodo);
+        let (no, url) = if oficial { ("solana_oficial", URL_SOLANA_OFICIAL) } else { ("solana", URL_SOLANA) };
+        self.espacar_de(no, 0.3);
+        self.json_rpc(url, metodo, &params, 3)
     }
 }
 
@@ -602,6 +778,14 @@ mod testes {
                 .pop_front()
                 .map_or_else(|| Ok(Baixado { bytes: b"{\"n\": 1}".to_vec(), ..Default::default() }), Err)
         }
+        fn espiar(&mut self, url: &str) -> Result<Vec<u8>, Falha> {
+            self.baixar(url, None).map(|b| b.bytes)
+        }
+        fn ouvir(&mut self, url: &str, _: &[&str], _: i64, _: usize) -> Result<Vec<(i64, String)>, Falha> {
+            self.corpos.push(json!(url));
+            let textos = [r#"{"txType": "create", "mint": "abc", "name": "Feio", "symbol": "F"}"#, "[1]", "ruído"];
+            Ok(textos.iter().zip(5..).map(|(x, ms)| (ms, x.to_string())).collect())
+        }
         fn agora(&self) -> f64 {
             self.t
         }
@@ -662,6 +846,48 @@ mod testes {
         c.rede.falhas = [Falha::Http(404, Value::Null)].into();
         let e = c.arquivo("https://x/y.csv").unwrap_err();
         assert_eq!((e.0.as_str(), e.codigo()), ("HTTP 404 em https://x/y.csv", Some(404)));
+    }
+
+    #[test]
+    fn as_fontes_das_memecoins() {
+        let mut c = cliente(0, &[]);
+        assert_eq!(c.lancamentos(360, 3000).unwrap(), [json!({"txType": "create", "mint": "abc", "_t": 5})]);
+        c.rede.falhas = vec![Falha::Http(429, Value::Null); 4].into();
+        assert_eq!(c.rugcheck("abc").unwrap_err().0, "HTTP 429 em RugCheck"); // 3 tentativas
+        assert_eq!(c.metadados("https://x/ipfs/y").unwrap_err().0, "HTTP 429 em metadados (IPFS)"); // uma só
+        assert_eq!((c.pedidos, c.rede.falhas.len()), (5, 0));
+        c.rede.falhas = [Falha::Rede("caiu".into())].into();
+        assert!(c.dexscreener("/tokens/v1/solana/abc").is_ok());
+        let t = c.rede.t;
+        c.dexscreener("/tokens/v1/solana/abc").unwrap();
+        assert!(
+            c.rede.t - t < 1.1
+                && c.rede.corpos.last() == Some(&json!("https://api.dexscreener.com/tokens/v1/solana/abc"))
+        );
+    }
+
+    #[test]
+    fn ouve_o_websocket_ate_o_tempo_acabar() {
+        let porta = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let endereco = porta.local_addr().unwrap();
+        let servidor = std::thread::spawn(move || {
+            let mut ws = tungstenite::accept(porta.accept().unwrap().0).unwrap();
+            let pedido = ws.read().unwrap().to_string();
+            for m in [Message::text("um"), Message::Ping("x".into()), Message::text("dois")] {
+                ws.send(m).unwrap();
+            }
+            assert!(matches!(ws.read(), Ok(Message::Pong(_))));
+            let _ = ws.read(); // espera o cliente se despedir
+            pedido
+        });
+        let tcp = TcpStream::connect(endereco).unwrap();
+        let conexao = tcp.try_clone().unwrap();
+        let (ws, _) = tungstenite::client(format!("ws://{endereco}/x"), tcp).unwrap();
+        let fim = Instant::now() + Duration::from_millis(300);
+        let ouvidos = juntar_textos(ws, &conexao, &["assinar"], fim, 10).unwrap();
+        assert_eq!(ouvidos.iter().map(|x| x.1.as_str()).collect::<Vec<_>>(), ["um", "dois"]);
+        assert!(ouvidos[0].0 > 1_700_000_000_000 && Instant::now() >= fim);
+        assert_eq!(servidor.join().unwrap(), "assinar");
     }
 
     #[test]

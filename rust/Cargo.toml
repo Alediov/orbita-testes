@@ -18,6 +18,8 @@ regex = "1"
 sha2 = "0.10"
 unicode-normalization = "0.1"
 ureq = { version = "3", default-features = false, features = ["rustls", "gzip"] }
+# o websocket dos lançamentos do pump.fun
+tungstenite = { version = "0.30", default-features = false, features = ["handshake", "rustls-tls-webpki-roots"] }
 
 [profile.release]
 debug = 1

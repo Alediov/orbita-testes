@@ -67,6 +67,37 @@ jobs:
           name: fitas-${{ matrix.variante }}
           path: ${{ runner.temp }}/fitas
           retention-days: 7
+  # à parte: cada rodada ouve os lançamentos por 6 min e o GeckoTerminal só deixa passar ~5 pedidos por minuto. As fitas
+  # têm os nomes dos tokens (que nunca são guardados), então não viram artefato: as diferenças ficam no log
+  memecoins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            rust/target
+          key: rust-${{ hashFiles('rust/Cargo.lock') }}
+      - name: Compilar
+        run: rustup update stable --no-self-update && cargo build --release --locked --manifest-path rust/Cargo.toml
+      - name: Cópia dos dados do ramo papel
+        run: |
+          mkdir -p "$RUNNER_TEMP/dados"
+          git fetch -q --depth=1 origin papel
+          git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/dados"
+          cp -r "$RUNNER_TEMP/dados" "$RUNNER_TEMP/dados-rust"
+      - name: Rodada do Python (gravada)
+        run: python3 tools/papel/gravar_reais.py "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fitas" memes
+      - name: A mesma rodada no Rust
+        run: rust/target/release/conferir $(find "$RUNNER_TEMP/fitas" -name '*.json.gz' | sort) | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: A volta (o Python continua do estado do Rust)
+        run: python3 tools/papel/conferir_volta.py rust/target/release/forma $(find "$RUNNER_TEMP/fitas" -name '*.json.gz' | sort) | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Uma rodada inteira no Rust, com a rede dele
+        run: |
+          python3 -I tools/papel/papel.py --dados "$RUNNER_TEMP/dados-rust" --prazo 25 --formas memes --rust rust/target/release/forma
+          jq -e '.observatorio.esperando > 0' "$RUNNER_TEMP/dados-rust/memes.json"
   copy-trading:
     runs-on: ubuntu-latest
     timeout-minutes: 75

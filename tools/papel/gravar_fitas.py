@@ -13,6 +13,7 @@ import random
 import shutil
 import sys
 import tempfile
+import time
 from types import SimpleNamespace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -50,6 +51,7 @@ def antes_do_mundo(moeda, ini, velas, passo):
 class ComFalhas(falso.ClientePapelFalso):
     """O cliente de mentira em que uma parte dos pedidos falha, sempre os mesmos (sorteio com semente)."""
     chance, sorte = 0.0, random.Random(22)
+    gasto = 0   # segundos que os pedidos das memecoins teriam demorado
     extremos, longo = False, None   # `longo`: o tamanho das velas que existem também antes do mundo de mentira
 
     def _talvez(self, nome, erro=hl.Erro):
@@ -165,9 +167,10 @@ class ComFalhas(falso.ClientePapelFalso):
         return p * ((1, 1, 0.82, 0.8, 0.8, 0.78, 1.1, 1.25)[dia % 8] if sim == "WETH" else (1, 0.93, 1.12)[dia % 3])
 
     def gecko(self, caminho):
+        self.gasto += 9
         self._talvez("gecko", rede.Erro)
         dia = self.agora // DIA
-        if self.extremos and "/ohlcv/" in caminho:   # um pool que some, outro que despenca e volume que seca
+        if self.extremos and "/networks/base/" in caminho and "/ohlcv/" in caminho:   # um pool que some, outro que despenca e volume que seca
             if dia % 9 == 4 and "a1a1" in caminho:
                 raise rede.Erro("HTTP 404 em GeckoTerminal", 404)
             r = super().gecko(caminho)
@@ -323,6 +326,97 @@ class ComFalhas(falso.ClientePapelFalso):
         self._talvez("HTTP 500 em Manifold", rede.Erro)
         return super().manifold(caminho)
 
+    # ------------------------------------------------------------------ as memecoins
+    def pumpportal_ouvir(self, *a):
+        self._talvez("PumpPortal", rede.Erro)
+        r = super().pumpportal_ouvir(*a)
+        for i, m in enumerate(r[1:] if self.extremos else ()):   # mensagens com buracos e a hora em segundos
+            if i % 9 == 2:
+                m["timestamp"] = m["_t"] / 1000
+            elif i % 9 == 4:
+                m.update(m.get("txType") and {"traderPublicKey": None}, uri=None)
+            elif i % 9 == 6:
+                del m["pool"], m["bondingCurveKey"]
+            elif i % 9 == 8:
+                m.update(vSolInBondingCurve=0) if i % 2 else m.update(uri="ipfs://" + m["uri"][-46:])
+        if self.extremos:   # três já se formaram enquanto ouvíamos
+            r += [{"txType": "migrate", "mint": m["mint"], "_t": m["_t"] + 60_000} for m in r[1:20:7]]
+        return r
+
+    def dexscreener(self, caminho):
+        self._talvez("HTTP 429 em DexScreener", rede.Erro)
+        r = super().dexscreener(caminho)
+        if self.extremos:
+            for i, p in enumerate(r):
+                k = i % 13
+                if k == 3:   # um pool da PumpSwap que não é o da graduação, e um em outra moeda
+                    p.update(dexId="pumpswap", pairCreatedAt=None if i % 2 else p["pairCreatedAt"])
+                elif k == 5:
+                    p.update(priceNative=None, liquidity=None)
+                elif k == 7:
+                    p["priceNative"] = str(float(p["priceNative"]) * 3000)
+            return {"pairs": r + r[:3] + [None]}
+        return r
+
+    def _gecko_memes(self, caminho):
+        r = super()._gecko_memes(caminho)
+        if self.extremos and "/ohlcv/" in caminho:
+            lst, k = r["data"]["attributes"]["ohlcv_list"], FA.semente(caminho.split("/")[4]) % 11
+            if k == 1:   # em outra unidade
+                r["data"]["attributes"]["ohlcv_list"] = [x[:1] + [v * 1e6 for v in x[1:5]] for x in lst]
+            elif k == 2:   # com buracos, repetidas e valores que faltam
+                r["data"]["attributes"]["ohlcv_list"] = lst[::3] + lst[:4] + [[1, None, 1, 1, 1, 1], [2, 1]]
+            elif k == 3:   # dispara (sai no alvo e passa dos 60 SOL)
+                r["data"]["attributes"]["ohlcv_list"] = [x[:2] + [x[2] * 30, x[3]] + x[4:] if x[0] % 420 == 0 else x for x in lst]
+        return r
+
+    def rugcheck(self, mint):
+        self._talvez("HTTP 429 em RugCheck", rede.Erro)
+        r = super().rugcheck(mint)
+        return r if not self.extremos else [r, {"risks": None}, {"risks": [None, {"level": "DANGER"}]}][FA.semente(mint) % 3]
+
+    def jito(self):
+        self._talvez("rede em Jito (gorjetas): timed out", rede.Erro)
+        r = super().jito()
+        return r if not self.extremos else (r[0], [], [{"landed_tips_50th_percentile": 0.002}])[self.agora // DIA % 3]
+
+    def metadados(self, url):
+        self._talvez("HTTP 504 em metadados (IPFS)", rede.Erro)
+        if "pinata" in url and self.extremos and FA.semente(url) % 3:
+            raise rede.Erro("HTTP 429 em metadados (IPFS)", 429)
+        r = super().metadados(url)
+        if self.extremos and FA.semente(url) % 5 == 0:
+            return [r] if FA.semente(url) % 2 else {"name": "x", "extensions": {"telegram": "https://t.me/x"}}
+        return r
+
+    def solana(self, metodo, params):
+        self.gasto += 1
+        self._talvez("RPC " + metodo, rede.Erro)
+        dia = self.agora // DIA
+        if self.extremos and dia % 7 == 3 and metodo in rede.SOLANA_COM_INDICE:
+            raise rede.Erro(f"RPC {metodo}: Indexed requests require a personal token", 403)
+        r = super().solana(metodo, params)
+        if not self.extremos or not r:
+            return r
+        k = FA.semente(json.dumps(params)) % 7
+        if metodo == "getSignaturesForAddress":
+            for i, x in enumerate(r):
+                x["err"] = {"InstructionError": [2, "x"]} if i % 5 == 1 else None
+            if k == 1:
+                r[-1]["blockTime"] = None
+        elif metodo == "getTransaction":
+            if k == 2:
+                r["transaction"]["message"]["accountKeys"] = [{"pubkey": x} for x in r["transaction"]["message"]["accountKeys"]]
+            elif k == 3:
+                r["meta"]["err"] = {"x": 1}
+            elif k == 4:
+                r["meta"].update(preTokenBalances=r["meta"]["postTokenBalances"], preBalances=None)
+        elif metodo == "getTokenLargestAccounts" and k == 5:
+            return {"value": []}
+        elif metodo == "getRecentPrioritizationFees" and dia % 2:
+            return []
+        return r
+
 
 ARBITROS = ["A Taylor", "M Oliver", "Anthony Taylor", "R. Claus", "Wilton Pereira Sampaio", "José María Sánchez",
             "S Attwell", "Çakır C.", "Raphael Claus Junior", "D O'Brien", "K Friend"]
@@ -366,6 +460,9 @@ def gravar(pasta, nome, forma):
     papel.gravar_json(os.path.join(dados, "estado.json"), {"v": papel.V, "formas": {}, "ref": {"btc": {}, "cdi": cdi()}})
     cli, log = ComFalhas(), papel.Log(quieto=True)
     cli.extremos = nome == "extremos"
+    relogio = papel.time
+    if nome == "pouco-tempo" and forma == "memes":   # os pedidos demoram: as amostras são vistas aos pedaços
+        prazo, papel.time = 20.0, SimpleNamespace(time=time.time, monotonic=lambda: time.monotonic() + cli.gasto)
     if nome == "pouco-tempo":   # as apostas sem a chave das odds: só o passado, os cartões e o ranking
         cli.chave = None
     os.environ["FOOTBALLDATA_KEY"] = "de mentira" if nome in ("extremos", "falhas", "fixados") else ""
@@ -386,6 +483,7 @@ def gravar(pasta, nome, forma):
             d = json.load(f)
         print(f"{forma} {nome}: {len(tempos)} rodadas; {len(d.get('itens') or [])} itens e {len(d['eventos'])} eventos no fim")
     finally:
+        papel.time = relogio
         shutil.rmtree(dados, ignore_errors=True)
 
 

@@ -48,7 +48,7 @@ Para desligar: tirar o `--rust`. O `papel.py` vai para o Rust no fim, quando tod
 | 4 | **Copy trading** (`tools/mercado`: a cópia, as escolhas, ao contrário, agregadas, fora da amostra e a Evolução) | pronto; falta ligar (no `mercado.yml`) |
 | 5 | **Looping**, **Opções** e **Pools** | pronto, falta ligar |
 | 6 | **Apostas** (as contas, o Theo, o ranking e a Evolução), **cartões** e o **robô do intervalo** | pronto, falta ligar (o robô, no `intervalo.yml`: `intervalo.py --rust`) |
-| 7 | **Previsão** e Memecoins | Previsão pronta, falta ligar |
+| 7 | **Previsão** e **Memecoins** | pronto, falta ligar (as Memecoins, no `memes.yml`) |
 | 8 | Ideias, o resumo do app e o vigia | |
 
 `espelho/` não entra: são cópias, e a fonte é o repositório do app.
@@ -183,6 +183,27 @@ Bloco 7, Mercados de previsão (22/12/2026), nos dois códigos:
 
 Visto e **não** mudado na Previsão: em "Seguir os melhores", as vendas de uma carteira que saiu da lista da semana não são
 mais vistas (a posição fica até a resolução); e o teste no passado e a Evolução não descontam a taxa.
+
+Bloco 7, Memecoins (22/12/2026), nos dois códigos:
+
+- **Nada era ouvido desde 18/12**: a rodada analisava primeiro as amostras de 24 h, o GeckoTerminal passou a deixar só ~5
+  pedidos por minuto e o tempo acabava antes de ouvir. Agora ouvir vem primeiro, a amostra cabe no limite (40 tokens em 6
+  min) e o que a análise não alcança fica para a próxima rodada, em vez de virar "sem dados".
+- **Ganhos de 47.000 vezes que nunca existiram**: valiam as velas de qualquer par, também dos cotados em outra moeda. Só
+  contam a curva do pump.fun e o pool da PumpSwap, os dois em SOL.
+- **Graduações falsas**: qualquer pool numa corretora contava. Nos dados guardados, 23 tokens fora de escala e 19
+  graduações foram desfeitos: os que se formam caem de 4,8% para 3,3%, e os que chegam a 10×, de 4,2% para 3,4%.
+- **Site ou redes nunca foi medido**: o ipfs.io não respondia, e as esperas (8 × 60 s) tiravam o tempo dos outros sinais:
+  ~60% dos tokens ficavam sem RugCheck. Agora é a Pinata primeiro, com 8 s de prazo e um freio por gateway.
+- **Os 10 maiores donos e "o criador vendeu" nunca foram medidos**: o nó público passou a pedir chave para esses dois
+  pedidos. Vão para o nó oficial da Solana.
+- **Criador que não comprou nada contava como "não vendeu"** no medidor de golpe, e o que vendeu antes de a checagem fazer
+  3 s de vida era perguntado de novo.
+- **Um token por pedido** na busca de pares do GeckoTerminal: agora 30.
+- **O último dia repetido** na série de uma versão da Evolução.
+
+Visto e **não** mudado nas Memecoins: o "preço de 24 h" é o da hora da análise, que pode ser até 3 dias depois. As
+apostas já fechadas nas contas ficam como estão.
 
 Visto e **não** mudado nas Apostas: a justa das planilhas vem da média das casas em 38% dos jogos (as que não trazem a
 Pinnacle), e o total de escanteios da ESPN pode contar a prorrogação.
