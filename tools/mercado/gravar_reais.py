@@ -54,8 +54,6 @@ def preparar(dados, variante):
         (ev["lab"] or {})["dia"] = ""
         if ev["liga"]:
             ev["liga"]["semana"] -= 1
-            for i in ev["liga"]["pop"] + [ev["liga"]["controle"]]:
-                i["marco"]["em"] -= 7 * DIA
         passado_curto(est)
         mercado.gravar_json(arq, est)
 
