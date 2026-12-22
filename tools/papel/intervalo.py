@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
-import json
 import os
 import re
 import sys
@@ -22,6 +21,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 
 import odds  # noqa: E402
+import papel  # noqa: E402
 import theodds as T  # noqa: E402
 from apostas import mesmo_time  # noqa: E402
 
@@ -232,14 +232,6 @@ def rodar(ctx):
     return R.saida()
 
 
-def ler(caminho, padrao):
-    try:
-        with open(caminho, encoding="utf-8") as f:
-            return json.load(f)
-    except (OSError, ValueError):
-        return padrao
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dados", required=True)
@@ -254,21 +246,18 @@ def main():
         s = f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} {x}"
         print(s)
         linhas.append(s)
-    E = ler(os.path.join(a.dados, "estado.json"), {})
+    E = papel.ler_estado(os.path.join(a.dados, "estado.json"))
     if not chave:
         log("sem a chave ODDSAPI_KEY")
         return 0
     ctx = SimpleNamespace(est=E, antigo=None, cli=Fonte(chave), agora=agora, exemplo=False, ref={"cdi": {}, "btc": {}},
                           restante=lambda: 240.0, log=log)
     if a.rust:
-        import papel
         saida = papel.rodar_no_rust([a.rust, "rodar"], "intervalo", sys.modules[__name__], ctx)
     else:
         saida = rodar(ctx)
-    with open(os.path.join(a.dados, "estado.json"), "w", encoding="utf-8") as f:
-        json.dump(ctx.est, f, ensure_ascii=False, separators=(",", ":"))
-    with open(os.path.join(a.dados, "intervalo.json"), "w", encoding="utf-8") as f:
-        json.dump(saida, f, ensure_ascii=False, separators=(",", ":"))
+    papel.gravar_json(os.path.join(a.dados, "estado.json"), ctx.est)
+    papel.gravar_json(os.path.join(a.dados, "intervalo.json"), saida)
     velho = []
     try:
         with open(os.path.join(a.dados, "log.txt"), encoding="utf-8") as f:

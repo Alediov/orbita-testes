@@ -31,7 +31,6 @@ import re
 import sys
 import time
 import traceback
-import urllib.request
 from types import SimpleNamespace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -47,18 +46,9 @@ from sim import (Conta, Mercado, Patrimonio, Velas, dia_de, operacoes_da_carteir
 
 # as métricas comuns de todas as formas (tools/papel/conta.py); no fim do caminho, para não esconder o falso.py daqui
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "papel"))
-try:
-    import publicar  # noqa: E402
-except ImportError:  # pragma: no cover (checkout sem tools/papel)
-    class publicar:  # noqa: N801
-        emagrecer_resumo = staticmethod(lambda r, cfg=None: r)
-try:
-    from conta import cdi_ano_da_serie, metricas  # noqa: E402
-except ImportError:  # pragma: no cover (checkout sem tools/papel)
-    metricas = None
-
-    def cdi_ano_da_serie(cdi, padrao):
-        return padrao
+import publicar  # noqa: E402
+import fita as FITA  # noqa: E402
+from conta import cdi_ano_da_serie, metricas, serie_do_bc  # noqa: E402
 import evolucao_copia as EV  # noqa: E402 (usa a genética de tools/papel/genetica.py)
 
 MIN = 60_000
@@ -583,25 +573,16 @@ def escolher(cli, est, agora, inicio_vivo, log, prazo):
 
 
 # ---------------------------------------------------------------------------------------------- referências
-def ler_cdi(cdi, inicio, agora, log, cdi_ano):
+def ler_cdi(cdi, inicio, agora, log, cdi_ano, fita):
     """A série 12 do Banco Central entra no `cdi` guardado {dia: taxa}. Devolve a fonte: "bcb" ou "fixa"."""
     de, ate = (dt.date.fromisoformat(dia_de(t)).strftime("%d/%m/%Y") for t in ((inicio or agora) - (JANELA_HIST + 5) * DIA, agora))
-    url = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial={de}&dataFinal={ate}"
-    for tentativa in range(3):  # o BC às vezes responde 304 sem corpo ou cai por segundos
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "orbita-testes/1", "Cache-Control": "no-cache",
-                                                       "Pragma": "no-cache"})
-            with urllib.request.urlopen(req, timeout=20) as r:
-                for x in json.loads(r.read().decode()):
-                    d, m, y = x["data"].split("/")
-                    cdi[f"{y}-{m}-{d}"] = float(x["valor"]) / 100
-            return "bcb"
-        except Exception as e:  # noqa: BLE001
-            erro = e
-            time.sleep(2 * (tentativa + 1))
-    log(f"  CDI do Banco Central: {erro}; ficam os dias já guardados e, depois deles, "
-        f"{cdi_ano_da_serie(cdi, cdi_ano) * 100:.2f}% ao ano")
-    return "fixa"
+    try:
+        cdi.update(fita.pedir("cdi", serie_do_bc, de, ate))
+        return "bcb"
+    except Exception as erro:  # noqa: BLE001
+        log(f"  CDI do Banco Central: {erro}; ficam os dias já guardados e, depois deles, "
+            f"{cdi_ano_da_serie(cdi, cdi_ano) * 100:.2f}% ao ano")
+        return "fixa"
 
 
 def ler_btc(cli, est, agora, log):
@@ -648,7 +629,7 @@ def montar_resumo(est, agora, cdi, evolucao=None):
     taxa_cdi = cdi_ano_da_serie(cdi, CDI_ANO)
 
     def metricas_de(conta):
-        if not metricas or not conta or not conta.get("serie"):
+        if not conta or not conta.get("serie"):
             return None
         try:
             return metricas(conta, cdi, taxa_cdi)
@@ -658,9 +639,8 @@ def montar_resumo(est, agora, cdi, evolucao=None):
     for e, c in est["carteiras"].items():
         l, md = c.get("ranking") or {}, c.get("medidas") or {}
         res = c.get("resumo") or {k: Conta.de_json(x).resumo(None, c["desde"]) for k, x in c["contas"].items()}
-        if metricas:
-            res = {k: ({**x, "metricas": metricas({**x, "inicio": c["desde"]}, cdi, taxa_cdi)}
-                       if isinstance(x, dict) and x.get("serie") else x) for k, x in res.items()}
+        res = {k: ({**x, "metricas": metricas({**x, "inicio": c["desde"]}, cdi, taxa_cdi)}
+                   if isinstance(x, dict) and x.get("serie") else x) for k, x in res.items()}
         cart.append({
             "endereco": e, "curto": curto(e), "desde": c["desde"], "situacao": "seguindo", "motivos": c.get("motivos") or [],
             "conta": round(l.get("conta", 0)), "pnlMes": round((l.get("mes") or {}).get("pnl", 0)),
@@ -750,9 +730,11 @@ def rodada(cli, pasta, agora=None, forcar_escolha=False, exemplo=False, prazo_mi
     relogio = time.monotonic
     t0 = relogio()
     agora = int(agora or time.time() * 1000)
+    da_rodada = FITA.DaRodada(fita, "mercado", pasta, agora=agora, escolher=bool(forcar_escolha), exemplo=bool(exemplo),
+                              buscar_cdi=buscar_cdi) if fita else FITA.SemFita()
     est = carregar(pasta)
     log(f"rodada {iso(agora)} · {len(est['carteiras'])} carteiras seguidas")
-    fonte = ler_cdi(est["cdi"], est["inicio"], agora, log, CDI_ANO) if buscar_cdi else "fixa"
+    fonte = ler_cdi(est["cdi"], est["inicio"], agora, log, CDI_ANO, da_rodada) if buscar_cdi else "fixa"
     if forcar_escolha:
         est["ultimaEscolha"] = None
     ctx = SimpleNamespace(cli=cli, agora=agora, est=est, antigo=None, log=log, exemplo=exemplo,
@@ -762,7 +744,6 @@ def rodada(cli, pasta, agora=None, forcar_escolha=False, exemplo=False, prazo_mi
         import papel
         resumo, est = papel.rodar_no_rust(rust, "mercado", este, ctx), ctx.est
     elif fita:
-        import fita as FITA
         with FITA.Gravador(fita, "mercado", este, ctx) as g:
             resumo = rodar(ctx)
         g.guardar({**resumo, "rodada": {"erros": resumo["erros"]}})
@@ -787,6 +768,8 @@ def rodada(cli, pasta, agora=None, forcar_escolha=False, exemplo=False, prazo_mi
         pass
     with open(os.path.join(pasta, "log.txt"), "w") as f:
         f.write("\n".join(antigo + log.linhas) + "\n")
+    da_rodada.forma("mercado", cli.pedidos)
+    da_rodada.guardar()
     return resumo, est
 
 

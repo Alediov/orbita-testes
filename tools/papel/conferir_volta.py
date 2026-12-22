@@ -115,7 +115,7 @@ def rodar(f, estado):
 
 
 def main():
-    programa, caminhos = sys.argv[1], sys.argv[2:]
+    programa, caminhos = sys.argv[1], [c for c in sys.argv[2:] if not c.endswith(fita.DA_RODADA)]
     iguais = ruins = 0
     ultima = {}   # forma → (o caminho, a fita) da rodada anterior dela
     for caminho in caminhos:

@@ -33,7 +33,6 @@ import subprocess
 import sys
 import time
 import traceback
-import urllib.request
 from types import SimpleNamespace
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -41,7 +40,7 @@ sys.path.insert(0, os.path.join(AQUI, "..", "mercado"))
 sys.path.insert(0, AQUI)  # antes do mercado: os dois têm um falso.py
 
 import hl  # noqa: E402
-from conta import DIA, cdi_ano_da_serie, com_metricas, dia_de  # noqa: E402
+from conta import DIA, cdi_ano_da_serie, com_metricas, dia_de, serie_do_bc  # noqa: E402
 import fita as FITA  # noqa: E402
 import publicar  # noqa: E402
 
@@ -95,13 +94,13 @@ def gravar_json(caminho, dados):
     os.replace(tmp, caminho)
 
 
-def referencias(cli, ref, agora, log, buscar_cdi=True):
+def referencias(cli, ref, agora, log, buscar_cdi=True, fita=FITA.SemFita()):
     """Bitcoin (velas diárias da HL) e CDI (série 12 do BC) desde REF_DIAS atrás; guarda em `ref` (o estado)."""
     ini = agora - REF_DIAS * DIA
     ultimo_btc = max(ref["btc"]) if ref["btc"] else None
     try:
         a = ini if not ultimo_btc else int(dt.datetime.fromisoformat(ultimo_btc).replace(tzinfo=dt.timezone.utc).timestamp() * 1000) - 2 * DIA
-        for c in cli.velas("BTC", "1d", max(ini, a), agora):
+        for c in fita.pedir("btc", cli.velas, "BTC", "1d", max(ini, a), agora):
             ref["btc"][dia_de(int(c["T"]))] = float(c["c"])
     except hl.Erro as e:
         log(f"  bitcoin: {e}")
@@ -109,23 +108,10 @@ def referencias(cli, ref, agora, log, buscar_cdi=True):
     if buscar_cdi:
         de = dt.datetime.fromtimestamp((agora - CDI_DIAS * DIA) / 1000).strftime("%d/%m/%Y")
         ate = dt.datetime.fromtimestamp(agora / 1000).strftime("%d/%m/%Y")
-        url = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial={de}&dataFinal={ate}"
-        erro = None
-        # o BC às vezes responde 304 (sem corpo) ou cai por alguns segundos: tenta 3 vezes, pedindo sem cache
-        for tentativa in range(3):
-            try:
-                req = urllib.request.Request(url, headers={"User-Agent": "orbita-testes/1", "Cache-Control": "no-cache",
-                                                           "Pragma": "no-cache"})
-                with urllib.request.urlopen(req, timeout=20) as r:
-                    for x in json.loads(r.read().decode()):
-                        d, m, y = x["data"].split("/")
-                        ref["cdi"][f"{y}-{m}-{d}"] = float(x["valor"]) / 100
-                fonte, erro = "bcb", None
-                break
-            except Exception as e:  # noqa: BLE001
-                erro = e
-                time.sleep(2 * (tentativa + 1))
-        if erro is not None:
+        try:
+            ref["cdi"].update(fita.pedir("cdi", serie_do_bc, de, ate))
+            fonte = "bcb"
+        except Exception as erro:  # noqa: BLE001
             taxa = cdi_ano_da_serie(ref["cdi"], CDI_ANO)
             log(f"  CDI do Banco Central: {erro}; ficam os {len(ref['cdi'])} dias já guardados e, depois deles, "
                 f"{taxa * 100:.2f}% ao ano")
@@ -186,6 +172,8 @@ def rodada(cli, pasta, agora=None, formas=None, prazo_min=20.0, exemplo=False, b
     t0 = time.monotonic()
     agora = int(agora or time.time() * 1000)
     os.makedirs(pasta, exist_ok=True)
+    da_rodada = FITA.DaRodada(fita, "papel", pasta, agora=agora, formas_pedidas=formas or FORMAS, exemplo=bool(exemplo),
+                              buscar_cdi=buscar_cdi) if fita else FITA.SemFita()
     est = ler_estado(os.path.join(pasta, "estado.json"))
     if est.get("v") != V:
         est = {"v": V, "formas": {}, "ref": {"btc": {}, "cdi": {}}}
@@ -194,7 +182,7 @@ def rodada(cli, pasta, agora=None, formas=None, prazo_min=20.0, exemplo=False, b
     indice = ler_json(os.path.join(pasta, "indice.json"), {}) or {}
     ind_formas = dict(indice.get("formas") or {})
     log(f"rodada {dt.datetime.fromtimestamp(agora / 1000, dt.timezone.utc):%Y-%m-%d %H:%M}Z")
-    fonte = referencias(cli, est["ref"], agora, log, buscar_cdi)
+    fonte = referencias(cli, est["ref"], agora, log, buscar_cdi, da_rodada)
 
     for nome in formas or FORMAS:
         p0, peso0 = getattr(cli, "pedidos", 0), time.monotonic()
@@ -241,8 +229,10 @@ def rodada(cli, pasta, agora=None, formas=None, prazo_min=20.0, exemplo=False, b
                     gravador.guardar({**saida, "_arquivos": arquivos} if arquivos else saida)
                 except Exception as e:  # noqa: BLE001
                     log(f"  {nome}: a fita não foi gravada ({e})")
+            da_rodada.forma(nome, saida["rodada"]["pedidos"])
             log(f"  {nome}: ok ({len(saida.get('versoes') or [])} versões, {saida['rodada']['pedidos']} pedidos, {saida['rodada']['segundos']} s)")
         except Exception as e:  # noqa: BLE001
+            da_rodada.forma(nome, 0, str(e))
             log(f"  {nome}: ERRO {e}")
             log("    " + traceback.format_exc().strip().replace("\n", "\n    ")[-1500:])
             velho = ind_formas.get(nome) or {}
@@ -269,6 +259,7 @@ def rodada(cli, pasta, agora=None, formas=None, prazo_min=20.0, exemplo=False, b
         pass
     with open(os.path.join(pasta, "log.txt"), "w") as f:
         f.write("\n".join((antigo_log + log.linhas)[-MAX_LOG:]) + "\n")
+    da_rodada.guardar()
     return indice
 
 
