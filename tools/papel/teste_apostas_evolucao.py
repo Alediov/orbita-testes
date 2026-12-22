@@ -102,7 +102,7 @@ def teste_contas_a_mao():
     ok(AE.simular(D, dict(g, mercados="ou"), ini, fim)["ops"] == 1)
     ok(AE.simular(D, dict(g, mercados="1x2"), ini, fim)["ops"] == 0)
     # a faixa sempre aberta
-    r = AE._reparar(dict(g, de=3.0, ate=2.2))
+    r = AE.reparar(AE.ESP, dict(g, de=3.0, ate=2.2))
     ok(r["ate"] == 4.0, r)
     ok(AE.Definicao().descrever(g) == "Valor ≥ 3% · odd 1,50 a 4,00 · R$ 10", AE.Definicao().descrever(g))
 

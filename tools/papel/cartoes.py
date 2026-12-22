@@ -24,10 +24,8 @@ Outras fontes, todas gratuitas, preenchem o nome (`completar_arbitros`, a ordem 
    antes, sem contar duas vezes o mesmo jogo);
 3. a football-data.org (chave grátis no segredo `FOOTBALLDATA_KEY`, cabeçalho `X-Auth-Token`; 10 pedidos por minuto):
    `referees` dos jogos do Brasileirão A e das ligas grandes da Europa, até 10 dias por pedido;
-4. a API-Football (chave grátis no segredo `APIFOOTBALL_KEY`, cabeçalho `x-apisports-key`; 100 pedidos por dia):
-   `fixture.referee` de todos os jogos de um dia num pedido só. O plano grátis só abre de ontem a amanhã: pede ontem e
-   hoje a cada rodada enquanto faltar árbitro (os dias mais velhos ficam com a football-data.org).
-As chaves só por variável de ambiente (papel.yml), nunca em arquivo, URL ou log. O casamento com os jogos da ESPN é pela
+A chave só por variável de ambiente (papel.yml), nunca em arquivo, URL ou log. (A API-Football, a 4ª fonte, suspendeu a conta em
+26/11/2026.) O casamento com os jogos da ESPN é pela
 data (±36 h) e pelos dois times (`apostas.mesmo_time`); o nome vira uma chave "inicial + sobrenome" (`chave_arbitro`),
 porque a planilha escreve "A Taylor" e as APIs "Anthony Taylor".
 
@@ -116,10 +114,6 @@ URL_FDORG = "https://api.football-data.org/v4/matches?competitions={comps}&dateF
 FDORG_COMP = {"bra": "BSA", "eng": "PL", "esp": "PD", "ita": "SA", "ger": "BL1", "fra": "FL1", "ucl": "CL"}
 FDORG_DIAS = 10              # o máximo de dias por pedido
 FDORG_RODADA = 3
-URL_APIF = "https://v3.football.api-sports.io/fixtures?date={dia}&timezone=UTC"
-APIF_RODADA = 2              # dias por rodada (ontem e hoje)
-APIF_VOLTA = 2               # o plano grátis só abre de ontem a amanhã
-APIF_DIA = 90                # pedidos por dia (o limite grátis é 100)
 CHAVE_PAUSA = 7 * DIA        # fonte com chave que recusou (plano, chave errada): tenta de novo em 7 dias
 CASAR_JANELA = 36 * HORA
 # escanteios (22/11/2026)
@@ -713,22 +707,6 @@ def ler_fdorg(r):
     return out
 
 
-def ler_apif(r):
-    """[(ms, casa, fora, árbitro, None)] de /fixtures da API-Football ("Anthony Taylor, England" vira o nome)."""
-    out = []
-    for x in (r or {}).get("response") or []:
-        try:
-            fx, tm = x.get("fixture") or {}, x.get("teams") or {}
-            ref = str(fx.get("referee") or "").split(",")[0].strip()
-            ms = _ms(fx.get("date")) or (int(fx["timestamp"]) * 1000 if fx.get("timestamp") else None)
-            casa, fora = (tm.get("home") or {}).get("name"), (tm.get("away") or {}).get("name")
-            if ref and ms and casa and fora:
-                out.append((ms, casa, fora, ref, None))
-        except (AttributeError, TypeError, ValueError):
-            continue
-    return out
-
-
 def casar(C, achados, ligas=None):
     """Põe o árbitro de `achados` [(ms, casa, fora, árbitro, _)] nos jogos guardados sem ele (mesmos times, ±36 h).
     Devolve quantos preencheu."""
@@ -760,10 +738,12 @@ def _contar_fonte(A, nome, n):
 
 
 def completar_arbitros(fonte, C, agora, restante, log, erros, env=None):
-    """As fontes 2 a 4 do começo do arquivo. Nada aqui derruba a coleta."""
+    """As fontes 2 e 3 do começo do arquivo. Nada aqui derruba a coleta."""
     env = os.environ if env is None else env
     A = C.setdefault("arb", {})
     A.setdefault("fontes", {})
+    for k in ("dia", "hoje", "motivo"):   # sobras da API-Football (só quantos ela preencheu ainda aparece)
+        A["fontes"].get("apif", {}).pop(k, None)
     # 2. as planilhas (1×/dia): o árbitro e o histórico dele (só as inglesas têm Referee) e o histórico dos escanteios
     F = A["fontes"].setdefault("planilha", {})
     if (agora - int(F.get("em") or 0) >= DIA or "escHist" not in C) and restante() >= TEMPO_MIN:
@@ -827,50 +807,6 @@ def completar_arbitros(fonte, C, agora, restante, log, erros, env=None):
             falta = [ms for ms in falta if ms >= fim]
         corte = (dt.datetime.fromtimestamp(agora / 1000, dt.timezone.utc) - dt.timedelta(days=GUARDA_DIAS + 2)).date().isoformat()
         F["tentados"] = sorted(x for x in tentados if x >= corte)
-    # 4. API-Football (chave grátis): um dia por pedido, todos os campeonatos. O plano grátis só abre de ontem a amanhã
-    # (a 1ª resposta de verdade, 22/11/2026: "Free plans do not have access to this date, try from 2026-11-21 to
-    # 2026-11-23"): pede só ontem e hoje, a cada rodada enquanto faltar árbitro (ele aparece algumas horas depois)
-    chave = (env.get("APIFOOTBALL_KEY") or "").strip()
-    F = A["fontes"].setdefault("apif", {})
-    F.pop("tentados", None)
-    if re.search(r"access to this date", str(F.get("motivo") or ""), re.I):  # a parada de 7 dias da 1ª versão
-        F.pop("pausa", None)
-        F.pop("motivo", None)
-    # 22/11/2026: as apostas rodam a cada hora; a API-Football dos árbitros só a cada 3 h (o robô e o Theo usam o resto)
-    if chave and agora >= int(F.get("pausa") or 0) and agora - int(F.get("em") or 0) >= 3 * HORA:
-        F["em"] = agora
-        hoje = dia_de(agora)
-        if F.get("dia") != hoje:
-            F["dia"], F["hoje"] = hoje, 0
-        janela = {_dia_espn(agora - k * DIA) for k in range(APIF_VOLTA)}
-        dias = sorted({_dia_espn(j[0]) for j in _faltam(C)} & janela, reverse=True)
-        feitos = 0
-        for d in dias:
-            if feitos >= APIF_RODADA or F["hoje"] >= APIF_DIA or restante() < TEMPO_MIN:
-                break
-            iso = f"{d[:4]}-{d[4:6]}-{d[6:]}"
-            feitos += 1
-            F["hoje"] += 1
-            try:
-                r = fonte.json_chave(URL_APIF.format(dia=iso), "apif", "x-apisports-key", chave)
-            except Exception as e:  # noqa: BLE001
-                erros.append(f"cartões: API-Football: {e}")
-                break
-            errs = (r or {}).get("errors")
-            if errs:  # 200 com o motivo em `errors`: a data fora do plano passa; chave ou limite param 1 dia
-                F["motivo"] = str(errs)[:200]
-                if re.search(r"access to this date|try from", F["motivo"], re.I):
-                    log(f"  cartões: a API-Football não abre {iso} no plano grátis")
-                    continue
-                F["pausa"] = agora + DIA
-                log(f"  cartões: a API-Football recusou: {F['motivo']}; tenta de novo amanhã")
-                break
-            if not F.get("viu"):
-                log(f"  cartões: formato da API-Football: {estrutura(((r or {}).get('response') or [{}])[0], 3)}")
-                F["viu"] = True
-            n = casar(C, ler_apif(r))
-            _contar_fonte(A, "apif", n)
-            log(f"  cartões: API-Football {iso}: {n} árbitros")
 
 
 # ---------------------------------------------------------------------------------------------------- as contas

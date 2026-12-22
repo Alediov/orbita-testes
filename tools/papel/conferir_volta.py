@@ -13,6 +13,7 @@ import gzip
 import importlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -31,7 +32,12 @@ DE_FORA = {"mercado": ("rodadas", "cdi")}
 
 
 class Falha(hl.Erro, rede.Erro):
-    """A fita não diz de qual cliente veio o erro: vale para quem espera um ou outro."""
+    """A fita não diz de qual cliente veio o erro: vale para quem espera um ou outro (e o código sai do texto)."""
+
+    def __init__(self, texto):
+        super().__init__(texto)
+        codigo = re.match(r"HTTP (\d+) ", texto)
+        self.status = int(codigo.group(1)) if codigo else None
 
 
 class Toca:
@@ -43,13 +49,15 @@ class Toca:
             self.respostas[json.dumps([metodo, args])].append(r)
         self.mono = collections.deque(f["relogio"]["mono"])
         self.restante = collections.deque(f["relogio"]["restante"])
+        self.chave = "da fita" if "ODDSPAPI_KEY" in f.get("chaves", ()) else None
+        self.bdm = lambda: f.get("bdm", [])
 
     def __getattr__(self, metodo):
-        if metodo.startswith("_") or metodo == "pedidos":
+        if metodo.startswith("_") or metodo in ("pedidos", "contagem"):
             raise AttributeError(metodo)
 
         def pedir(*args, **kw):
-            fila = self.respostas[json.dumps([metodo, list(args) + [kw[k] for k in sorted(kw)]])]
+            fila = self.respostas[json.dumps([metodo, fita.argumentos(metodo, args, kw)])]
             if not fila:
                 raise RuntimeError(f"pedido fora da fita: {metodo}{args}")
             r = fila.popleft()
@@ -93,6 +101,7 @@ def rodar(f, estado):
     modulos = [importlib.import_module(m) for m in fita.FORMAS[f["forma"]][0]]
     if "fixos" in f:
         mod.ler_fixos = lambda: f["fixos"]
+    os.environ["FOOTBALLDATA_KEY"] = "da fita" if "FOOTBALLDATA_KEY" in f.get("chaves", ()) else ""
     for m in modulos:
         m.time = SimpleNamespace(monotonic=toca.mono.popleft, sleep=time.sleep)
     try:
@@ -117,9 +126,11 @@ def main():
             r = subprocess.run([programa, "fita", antes[0]], stdout=subprocess.PIPE, check=True)
             try:
                 saida = rodar(f, {**json.loads(r.stdout)["estado"], **de_fora})
-                erros = f["saida"]["rodada"]["erros"]
-                esperada = {**{k: v for k, v in f["saida"].items() if k not in COMUNS}, "erros": erros}
-                problema = diferenca(sem_metricas(esperada), sem_metricas({"erros": [], **saida}))
+                esperada = f["saida"]
+                if "rodada" in esperada:   # uma forma do papel.py
+                    erros = esperada["rodada"]["erros"]
+                    esperada = {**{k: v for k, v in esperada.items() if k not in COMUNS}, "erros": erros}
+                problema = diferenca(sem_metricas(esperada), sem_metricas(saida))
             except Exception as e:  # noqa: BLE001
                 problema = f"{type(e).__name__}: {e}"
             iguais, ruins = iguais + (not problema), ruins + bool(problema)

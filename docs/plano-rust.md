@@ -13,10 +13,12 @@ corrigindo os problemas do código antigo. O Python continua rodando os testes a
    `sorte.rs`, conferidas contra valores dele.
 3. **No mercado de mentira**: `python3 tools/papel/gravar_fitas.py <pasta> <forma>` (centenas de rodadas:
    seguidas, com fixados, com buracos de dias, com falhas de rede, com preços e taxas extremos, com pouco tempo, sem
-   tempo, com a Evolução inteira). O copy trading: `python3 tools/mercado/gravar_fitas.py <pasta>`.
+   tempo, com a Evolução inteira). O copy trading: `python3 tools/mercado/gravar_fitas.py <pasta>`. O robô do intervalo é a
+   forma `intervalo` (voltas de 7 em 7 min com jogos rolando).
 4. **Com dados reais**: `rust.yml` (2 vezes por dia) roda o Python numa cópia dos dados do ramo `papel` e confere, em 3
    variantes: a rodada de agora, a de uma segunda-feira (escolha e testes no passado refeitos) e do zero. Só lê. O copy
-   trading tem o job dele, com os dados do ramo `mercado` (`tools/mercado/gravar_reais.py`).
+   trading tem o job dele, com os dados do ramo `mercado` (`tools/mercado/gravar_reais.py`). As APIs com cota (a OddsPapi
+   e a The Odds API) nunca são pedidas ali: recusam tudo, e o resto segue.
 5. **O cliente da corretora** (`rust/src/hl.rs`): no mesmo `rust.yml`, os dois clientes fazem os mesmos pedidos
    (`conferir_cliente.py`) e o Rust faz uma rodada inteira com a rede dele, que não é guardada.
 6. **A volta** (`conferir_volta.py`): o Python continua do estado que o Rust deixou e a rodada seguinte tem de dar o
@@ -45,7 +47,7 @@ Para desligar: tirar o `--rust`. O `papel.py` vai para o Rust no fim, quando tod
 | 3 | **Funding** (PR 13), **Robôs** (PR 14) e a **Evolução** deles (PR 15) | pronto; falta ligar (a Evolução, no `evolucao.yml`) |
 | 4 | **Copy trading** (`tools/mercado`: a cópia, as escolhas, ao contrário, agregadas, fora da amostra e a Evolução) | pronto; falta ligar (no `mercado.yml`) |
 | 5 | **Looping**, **Opções** e **Pools** | pronto, falta ligar |
-| 6 | Apostas, intervalo e cartões | |
+| 6 | **Apostas** (as contas, o Theo, o ranking e a Evolução), **cartões** e o **robô do intervalo** | pronto, falta ligar (o robô, no `intervalo.yml`: `intervalo.py --rust`) |
 | 7 | Previsão e Memecoins | |
 | 8 | Ideias, o resumo do app e o vigia | |
 
@@ -149,6 +151,25 @@ Bloco 5, Pools (22/12/2026), nos dois códigos:
   Agora são dias do calendário.
 - **Arrojadas, volume de hoje pela metade**: o dia em curso entrava na conta do volume constante.
 - **Arrojadas zeradas à toa**: um erro qualquer num pool com "404" no endereço valia por "o pool sumiu".
+
+Bloco 6, Apostas, cartões e o robô do intervalo (22/12/2026), nos dois códigos:
+
+- **Um terço dos pedidos do mês sobrava**: a cota de cada dia da OddsPapi era dividida também pelos campeonatos europeus,
+  que quase nunca pedem a lista de jogos. Agora, só pelos de sempre: mais jogos com odds por dia, no mesmo limite.
+- **Prorrogação e pênaltis**: o placar da ESPN vem com eles, e as apostas valem os 90 minutos. Um 1×1 decidido na
+  prorrogação era pago como vitória. Agora valem os dois tempos; sem eles, a aposta é anulada.
+- **Versão que nunca apostaria**: na Evolução, uma filha podia nascer com a faixa de odd ao contrário (de 3 até 2) e
+  ocupar uma vaga da liga sem nunca apostar. Agora a faixa sempre abre.
+- **O robô do intervalo podia parar para sempre**: quando os créditos do mês chegavam ao mínimo, ele não pedia mais, e
+  por isso nunca via que o mês seguinte tinha renovado. Agora o saldo de um mês não vale no outro.
+- **O registro do robô cheio de linhas iguais**: depois do 1º crédito do dia, cada volta de 5 min escrevia a mesma linha,
+  e as capturas sumiam das 400 guardadas. Agora só escreve a volta que fez algo.
+- **O handicap de quartos** aparecia com uma casa só (−1,25 como "−1,3" ou "−1,2").
+- **O time nas planilhas**: quando dois nomes serviam, a escolha dependia da ordem de um conjunto. Agora é fixa.
+- **A API-Football**, suspensa desde 26/11/2026, ainda ocupava umas 500 linhas e campos do estado. Saiu.
+
+Visto e **não** mudado nas Apostas: a justa das planilhas vem da média das casas em 38% dos jogos (as que não trazem a
+Pinnacle), e o total de escanteios da ESPN pode contar a prorrogação.
 
 Visto e **não** mudado: a Constância olha 90 dias, mas dos cofres mais velhos só os últimos 30 têm pontos finos; os
 outros 60 vêm de pontos espaçados, que escondem parte da oscilação e favorecem esses cofres. Mudar isso muda a regra.

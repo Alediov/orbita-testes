@@ -50,25 +50,28 @@ def ms_de(iso):
         return None
 
 
+def creditos(x):
+    try:
+        return int(float(x))
+    except (TypeError, ValueError):
+        return None
+
+
 class Cliente:
-    """A The Odds API de verdade: pedir(caminho, **q) → (json, créditos restantes ou None)."""
+    """A The Odds API de verdade."""
 
     def __init__(self, chave):
-        self.chave, self.ultimo = chave, None
+        self.chave = chave
 
-    def pedir(self, caminho, **q):
+    def theodds(self, caminho, **q):
+        """(o json, os créditos que restam no mês, os que este pedido gastou); None = a resposta não disse."""
         q["apiKey"] = self.chave
         url = BASE + caminho + "?" + urllib.parse.urlencode(q)
         req = urllib.request.Request(url, headers={"User-Agent": "orbita-testes"})
         try:
             with urllib.request.urlopen(req, timeout=40) as r:
-                resto = r.headers.get("x-requests-remaining")
-                try:
-                    self.ultimo = int(float(r.headers.get("x-requests-last") or 0))
-                except ValueError:
-                    self.ultimo = None
-                return (json.loads(r.read().decode("utf-8", "replace")),
-                        int(float(resto)) if resto not in (None, "") else None)
+                resto, gastou = (creditos(r.headers.get(f"x-requests-{k}")) for k in ("remaining", "last"))
+                return json.loads(r.read().decode("utf-8", "replace")), resto, gastou
         except urllib.error.HTTPError as e:
             corpo = e.read().decode("utf-8", "replace")[:200]
             raise RuntimeError(f"HTTP {e.code}: {corpo}".replace(self.chave, "***")) from None

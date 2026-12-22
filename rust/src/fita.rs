@@ -1,7 +1,7 @@
 //! A fita de uma rodada do Python (tools/papel/fita.py): as respostas da rede e as leituras do relógio, na ordem em que
 //! ele as recebeu, e o que ele devolveu. Repetir a rodada por ela não usa rede.
 
-use crate::fonte::{EXECUCOES_MAX, Erro, Fonte, Relogio, Resposta};
+use crate::fonte::{ComCreditos, EXECUCOES_MAX, Erro, Fonte, Relogio, Resposta};
 use crate::formas::Pedido;
 use flate2::read::GzDecoder;
 use serde::Deserialize;
@@ -20,6 +20,10 @@ pub struct Fita {
     estado: Value,
     #[serde(default)]
     fixos: Vec<String>,
+    #[serde(default)]
+    bdm: Vec<Value>,
+    #[serde(default)]
+    chaves: Vec<String>,
     chamadas: Vec<(String, Value, Value)>,
     relogio: Leituras,
     pub log: Vec<String>,
@@ -30,6 +34,7 @@ pub struct Fita {
 
 #[derive(Deserialize)]
 struct Referencias {
+    #[serde(default)]
     cdi: crate::conta::Cdi,
     #[serde(default)]
     btc: BTreeMap<String, f64>,
@@ -58,6 +63,8 @@ impl Fita {
             cdi: std::mem::take(&mut self.referencias.cdi),
             btc: std::mem::take(&mut self.referencias.btc),
             fixos: std::mem::take(&mut self.fixos),
+            bdm: std::mem::take(&mut self.bdm),
+            chaves: std::mem::take(&mut self.chaves),
         }
     }
 
@@ -176,6 +183,27 @@ impl Fonte for Toca {
     }
     fn gecko(&mut self, caminho: &str) -> Resposta<Value> {
         self.pedir("gecko", json!([caminho]))
+    }
+    fn arquivo(&mut self, url: &str) -> Resposta<String> {
+        Ok(self.pedir("texto", json!([url]))?.as_str().unwrap_or_default().into())
+    }
+    fn json(&mut self, url: &str) -> Resposta<Value> {
+        self.pedir("json_url", json!([url]))
+    }
+    fn oddspapi(&mut self, caminho: &str, params: &[(&str, Value)]) -> (Resposta<Value>, i64) {
+        let mut campos = params.to_vec();
+        campos.sort_by_key(|x| x.0);
+        let args = std::iter::once(json!(caminho)).chain(campos.into_iter().map(|x| x.1));
+        (self.pedir("oddspapi", args.collect()), 1)
+    }
+    fn theodds(&mut self, caminho: &str, params: &[(&str, &str)]) -> Resposta<ComCreditos> {
+        let mut campos = params.to_vec();
+        campos.sort_unstable();
+        let r = self.pedir("theodds", std::iter::once(caminho).chain(campos.into_iter().map(|x| x.1)).collect())?;
+        ComCreditos::deserialize(r).map_err(|e| Erro(e.to_string()))
+    }
+    fn fdorg(&mut self, url: &str) -> Resposta<Value> {
+        self.pedir("json_chave", json!([url]))
     }
 }
 

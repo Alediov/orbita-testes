@@ -445,10 +445,9 @@ Futebol, só no papel (`apostas.py`). Diferenças das outras formas:
   da ESPN (`/officials` do jogo, sem chave; para 14 dias se 12 jogos seguidos vêm vazios), as planilhas inglesas do
   football-data.co.uk (`Referee` e HY+AY+HR+AR, 1×/dia, a temporada atual e a anterior; também o histórico `arb.hist`
   {chave: [[início, cartões]]}), a football-data.org (`FOOTBALLDATA_KEY`, cabeçalho `X-Auth-Token`; 10 dias por pedido,
-  até 3 por rodada; os dias de 2 ou mais dias atrás só uma vez) e a API-Football (`APIFOOTBALL_KEY`, cabeçalho
-  `x-apisports-key`; um dia por pedido; o plano grátis só abre de ontem a amanhã, então pede ontem e hoje a cada rodada
-  enquanto faltar árbitro, até 90 por dia; outro `errors` na resposta, como a chave, para 1 dia). Os segredos
-  ficam só no `papel.yml` (variável de ambiente), nunca na URL, no estado ou no log (`odds.Cliente.json_chave`). O
+  até 3 por rodada; os dias de 2 ou mais dias atrás só uma vez). (A API-Football foi a 4ª até suspender a conta, em
+  26/11/2026: `apif` são os jogos que ela preencheu.) A chave
+  fica só no `papel.yml` (variável de ambiente), nunca na URL, no estado ou no log (`odds.Cliente.json_chave`). O
   casamento é pela data (±36 h) e pelos dois times; o nome vira `chave_arbitro` (inicial + último sobrenome: "A Taylor"
   = "Anthony Taylor"). O árbitro com histórico nas planilhas tem a média só por ele (os jogos de antes, sem contar o
   mesmo jogo duas vezes); os outros, pelos jogos vistos aqui. `filtro.fontes` {planilha, fdorg, apif, espnCore: jogos
@@ -478,11 +477,9 @@ Futebol, só no papel (`apostas.py`). Diferenças das outras formas:
 
 - **As contas do intervalo** (22/11/2026, pedido do Alediov): o robô do intervalo (`intervalo.py`, `intervalo.yml`:
   como o agendamento do GitHub pula rodadas, um LAÇO de uma volta a cada 5 min por ~5h40 que dispara a si mesmo no fim,
-  com o cron de 6 em 6 h só de reserva; ramo órfão `intervalo`) lê a API-Football (`af.py`, chave grátis `APIFOOTBALL_KEY`):
-  a lista de jogos do dia (a cada 6 h) e, só quando algum jogo acompanhado (`af.LIGA_AF`) pode estar no intervalo (40 a
-  72 min depois do início) ou perto dos 75' (82 a 108 min), um `/odds/live` (todos os jogos num pedido). Guarda no
-  intervalo `ht` {t, gols, m} e perto dos 75' (minuto 70 a 86) `m75` {t, min, gols, m}, com m = {mercado: [[over/under,
-  linha, odd]]} (só cartões, escanteios e gols). No máximo 55 pedidos por dia (as apostas usam até 30 e os árbitros até ~10, dos 100) e nunca com menos de 12 restantes na API.
+  com o cron de 6 em 6 h só de reserva; ramo órfão `intervalo`) lê o placar da ESPN e as odds ao vivo da The Odds API
+  (os detalhes estão em "O robô do intervalo pela The Odds API"). Guarda no intervalo `ht` {t, gols, m} e perto dos 75'
+  (minuto 70 a 86) `m75` {t, min, gols, m}, com m = {mercado: [[over/under, linha, odd]]} (só cartões, escanteios e gols).
   As apostas leem o `intervalo.json` pelo raw do GitHub e `cartoes.contas_intervalo` abre uma aposta de R$ 20 por jogo e
   conta (`C["int"]["ap"]`, liquidada pelos dados da ESPN do jogo terminado; o mercado é o do jogo inteiro, sem time,
   tempo nem handicap): `cartL` e `escL` (o "mais" da linha principal da casa, a de odd mais perto de 2,0, só linhas
@@ -492,17 +489,6 @@ Futebol, só no papel (`apostas.py`). Diferenças das outras formas:
   `cartoes.intervalo` {valor, robo (a hora da última rodada do robô), capturas, m75, mercados [[nome, n]], contas [{id,
   nome, quando, apostas, ganhas, acerto, lo, hi, empate, oddMedia, lucro, apostado, roi, ultimas [{jogo, liga, inicio,
   odd, ganhou}]}]}. O mundo de mentira tem o robô em `falso_apostas.robo_falso`. Teste: `teste_intervalo.py`.
-
-- **Os palpites do Theo pela API-Football** (22/11/2026, pedido do Alediov): `Vivo.af_theo` liga cada palpite a um jogo
-  da lista do dia da API-Football (`af.achar`, os dois times e o início ±3 h; o plano grátis só abre de ontem a amanhã) e
-  tira uma foto das odds de antes do jogo (Pinnacle e a casa comum, na ordem `af.SOFTS_AF`, Betano primeiro) a cada 3 h
-  até o início (no máximo 3; o robô do intervalo tira a do fechamento, até 40 min antes, em `theo`). No fim do jogo,
-  `af_precificar` monta as séries (`af.series`: uma casa só, a que mais aparece) e chama o MESMO `bdm_apostar` (a odd a
-  partir da hora em que o palpite foi visto, os gatilhos, o histórico, o controle e o CLV pela última foto antes do
-  início); o jogo não gasta a OddsPapi (`fonte` "API-Football"), e as versões de valor também apostam nele pelas fotos.
-  Palpite de um jogo que a OddsPapi não acompanha vira o jogo `af:<id>` (liga "outra" fora da lista; o placar dos 90
-  minutos vem da lista do dia). Sem foto que sirva, vale a OddsPapi como antes. Até 30 pedidos por dia e 12 por rodada
-  (`V["af"]`). Teste: `teste_bdm_api_football` (com e sem a OddsPapi).
 
 - **Sem a API-Football, os europeus e o ambas marcam pela OddsPapi** (26/11/2026): a API-Football suspendeu a conta
   grátis (os endereços do GitHub Actions são compartilhados, e a proteção contra várias contas grátis suspende sozinha;
@@ -517,13 +503,13 @@ Futebol, só no papel (`apostas.py`). Diferenças das outras formas:
   jogo não começou voltam a esperar (`bttsV`). As versões de valor continuam só no 1X2 e no mais/menos.
 
 - **O robô do intervalo pela The Odds API** (26/11/2026, a chave grátis no segredo `ODDSAPI_KEY` do `intervalo.yml`;
-  500 créditos por mês): `theodds.py` + `RoboTOA` do `intervalo.py` (usado quando não há a chave da API-Football). O
+  500 créditos por mês): `theodds.py` + `RoboTOA` do `intervalo.py` (o único desde 22/12/2026: o código da API-Football saiu). O
   placar, o intervalo e o minuto vêm do placar da ESPN (grátis: a agenda de cada campeonato de `theodds.LIGAS` de hora
   em hora e, com jogo entre 40 e 125 min do início, a cada volta). No intervalo, as odds ao vivo do evento
   (`/events/{id}/odds`, região eu): `alternate_totals_cards` (a Pinnacle; atenção: a Pinnacle conta "bookings", conferir
   se vermelho vale 2), `alternate_totals_corners` (a LeoVegas) e, só no 0 × 0, `alternate_totals`; perto dos 75' só se
   estiver empatado, `alternate_totals`. Cada mercado que volta gasta 1 crédito; freio de `LIMITE_TOA_DIA` (14) por dia e
-  `FOLGA_TOA` (25) no mês. A saída é a mesma `cap` (chave "e" + id da ESPN, `fonte` "theodds"); os mercados viram
+  `FOLGA_TOA` (25) no mês; o que restava num mês não vale no seguinte (`toa.mes`). A saída é a mesma `cap` (chave "e" + id da ESPN, `fonte` "theodds"); os mercados viram
   "Cards Over/Under · pinnacle", "Corners Over/Under · leovegas" e "Goals Over/Under · casa", a Pinnacle primeiro, que o
   Observatório já reconhece. O fechamento dos palpites do Theo não usa a The Odds API (a OddsPapi já cobre quase todos).
   Sondas à mão: `sonda.yml` com `qual` = theodds (as ligas, as casas e os mercados de um jogo, ~5 créditos) ou espn
@@ -564,9 +550,7 @@ vivo) e as réguas `sorteio` e `azarao`. A conta de fundo: um palpite com chance
 
 Aave v3 na Base (`looping.py`): juros diários do GraphQL do Aave (`supplyAPYHistory`/`borrowAPYHistory`, 365 dias), o
 staking do Lido pela DefiLlama, limites de liquidação pelo `getReserveData` (RPC) e o e-mode pelo GraphQL; o ether pelas
-velas da HL (1 h ao vivo, 1 dia no teste no passado, que é `aproximado: true`). Desde 22/11/2026, cada palpite que espera ganha `agora` {odd, casa, justa, valor, em}: a última foto da
-  API-Football antes do início (as da rodada e as do robô do intervalo, `odd_agora`), na casa comum, com a justa pela
-  Pinnacle sem a margem; None sem foto. As apostas rodam a cada hora, então o theo.json chega ao app até 1 h depois.
+velas da HL (1 h ao vivo, 1 dia no teste no passado, que é `aproximado: true`). 
 - **Versões** (`grupo` "wstETH × ETH", "ETH × USDC" ou "Referência"; `alav` até 6): `wst3` (padrão), `wst6`, `eth15`, `eth2`,
   `eth2def` (desalavanca quando o fator de saúde cai a 1,3), e as réguas (desde 09/11/2026, `grupo` "Referência"):
   `wst1` (só wstETH, sem empréstimo: o staking sozinho, medido em ether), `eth1` (só ether, sem empréstimo: o preço
@@ -1214,8 +1198,7 @@ recebe a sua cópia, só com as horas antes de onde parou).
   (a Betano quase nunca paga mais que a Pinnacle sem a margem). `valor3m` e `valor5m` (grupo "Valor", só ao vivo,
   `MELHOR_CASA`) usam a MAIOR odd, a cada instante, entre as casas comuns que já vêm de graça: Betano e Bet365 na
   mesma resposta da OddsPapi (o `/historical-odds` aceita no máximo 3 casas por pedido, e são pinnacle + as duas; nenhum
-  pedido a mais) e, nos jogos do Theo, todas as casas comuns da API-Football (`odds_prejogo` guarda `todas` nas fotos;
-  `af.series_por_casa`). `melhor_das_casas` junta as séries e guarda de quem é cada ponto; a aposta leva no `c` a casa
+  pedido a mais). `melhor_das_casas` junta as séries e guarda de quem é cada ponto; a aposta leva no `c` a casa
   que pagava (`casa_em`). As outras versões continuam com uma casa só.
 
 

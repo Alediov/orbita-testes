@@ -83,26 +83,18 @@ ESP = {
 }
 
 
-def _reparar(genes):
-    """A faixa de odd sempre aberta: `ate` sobe até passar de `de`."""
-    g = reparar(ESP, genes)
-    if g["ate"] <= g["de"]:
-        g["ate"] = next(x for x in ESP["genes"][2]["opcoes"] if x > g["de"])
-    return g
-
-
 class Definicao:
     """A espécie como o motor comum espera."""
     versao, nome_controle, da_liga, rotulo, esp = VERSAO, "Valor 3%", "do valor", "apostas", ESP
 
     def genes_controle(self):
         """"Valor 3%": 3% de valor, odd de 1,50 a 4,00, os dois mercados, R$ 10 por aposta, na Bet365."""
-        return _reparar({g["k"]: g["neutro"] for g in ESP["genes"]})
+        return reparar(ESP, {g["k"]: g["neutro"] for g in ESP["genes"]})
 
     def sementes(self):
         """As outras versões de valor que a forma já roda."""
         b = self.genes_controle()
-        return [(de, _reparar({**b, **m})) for de, m in (
+        return [(de, reparar(ESP, {**b, **m})) for de, m in (
             ("valor5", {"limiar": 0.05}), ("valor8", {"limiar": 0.08}), ("kelly", {"stake": "kelly"}),
             ("favoritos", {"ate": 2.2}), ("azaroes", {"de": 3.0, "ate": 6.0}), ("valor3m", {"casa": "melhor"}),
             ("valor5m", {"limiar": 0.05, "casa": "melhor"}))]

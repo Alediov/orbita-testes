@@ -1,7 +1,7 @@
 //! Roda UMA forma em Rust. O papel.py (que ainda cuida do estado de todas, do CDI e dos arquivos) chama este programa
 //! com `--rust` para as formas já reescritas. O que der errado sai em texto no erro padrão, com código diferente de 0.
 //!
-//! - `forma rodar`: lê da entrada o pedido ({forma, estado, agora, exemplo, cdi, btc, fixos}, o `prazo` em segundos e o
+//! - `forma rodar`: lê da entrada o pedido ({forma, estado, agora, exemplo, cdi, btc, fixos, bdm, chaves}, o `prazo` em segundos e o
 //!   `livre`, o peso que ainda dá para gastar na corretora) e escreve {saida, estado, log, pedidos, livre}.
 //! - `forma fita <fita.json.gz>`: o mesmo resultado pela fita de uma rodada, sem rede (os testes do papel.py).
 //! - `forma pedir <método> <argumentos em JSON>`: um pedido só à corretora (tools/papel/conferir_cliente.py).
@@ -43,6 +43,8 @@ fn atender(args: &[&str]) -> Result<Value, Box<dyn Error>> {
             let r: Rodada = serde_json::from_reader(stdin().lock())?;
             let mut relogio = Prazo::novo(r.prazo);
             let mut cli = Cliente::novo(Rede::default(), r.livre);
+            let chave = |nome: &String| Some((nome.clone(), std::env::var(nome).ok()?.trim().to_string()));
+            cli.chaves = r.pedido.chaves.iter().filter_map(chave).collect();
             let feita = formas::rodar(r.pedido, &mut cli, &mut relogio)?;
             Ok(em_json(feita, cli.pedidos, cli.livre()))
         }
@@ -88,6 +90,8 @@ fn pedir(metodo: &str, args: &Value) -> Result<Value, Box<dyn Error>> {
         "deribit" => cli.deribit(texto(0)?, args[1].clone()),
         "rpc" => cli.rpc(texto(0)?, args[1].clone()),
         "gecko" => cli.gecko(texto(0)?),
+        "texto" => cli.arquivo(texto(0)?).map(Value::from),
+        "json_url" => cli.json(texto(0)?),
         _ => return Err(format!("pedido desconhecido: {metodo}").into()),
     }?)
 }

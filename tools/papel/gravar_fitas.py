@@ -13,14 +13,20 @@ import random
 import shutil
 import sys
 import tempfile
+from types import SimpleNamespace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import papel  # noqa: E402  (põe tools/mercado no caminho)
 import cofres  # noqa: E402
 import falso  # noqa: E402
+import falso_apostas as FA  # noqa: E402
 import falso_cofres as FC  # noqa: E402
+import falso_intervalo  # noqa: E402
+import fita as FITA  # noqa: E402
 import hl  # noqa: E402
+import intervalo  # noqa: E402
+import odds  # noqa: E402
 import pools as PL  # noqa: E402
 import rede  # noqa: E402
 
@@ -179,6 +185,85 @@ class ComFalhas(falso.ClientePapelFalso):
         return r
 
 
+    def texto(self, url, tipo="csv"):
+        self._talvez(url, odds.Erro)
+        out = super().texto(url, tipo)
+        if not self.extremos or "/mmz4281/" not in url or "/E" not in url:
+            return out
+        linhas = out.splitlines()   # as inglesas com o árbitro e os cartões, e linhas com buracos
+        linhas[0] += ",Referee,HY,AY,HR,AR"
+        for i, x in enumerate(linhas[1:], 1):
+            campos = x.split(",")
+            if i % 31 == 0:
+                campos[5 + i % 40] = ""
+            linhas[i] = ",".join(campos) + ("" if i % 17 == 0 else f",{ARBITROS[i * i % 11]},{i % 4},{i % 5},{i % 7 == 0:d},0")
+        return "\n".join(linhas) + "\n"
+
+    def json_url(self, url, tipo="espn"):
+        self._talvez("HTTP 503 em ESPN", odds.Erro)
+        if not self.extremos:
+            return super().json_url(url, tipo)
+        if "sports.core.api.espn.com" in url:   # dois campeonatos sem ninguém, os outros com os endereços ou os nomes
+            k = FA.semente(url) % 11
+            if "/officials/" in url:
+                return {"fullName": ARBITROS[k], "position": {"name": "Referee"}, "order": 1}
+            if "bra.1" in url or "eng.1" in url:
+                return {"count": 0, "items": []}
+            if k % 2:
+                return {"items": [{"displayName": ARBITROS[k], "position": {"name": "Referee"}}]}
+            return {"items": [{"$ref": url.replace("https://", "http://") + "/1"}, {"$ref": url + "/2"}]}
+        r = super().json_url(url, tipo)
+        if "/summary" in url and FA.semente(url) % 5:   # como a ESPN de verdade: sem a arbitragem
+            r.pop("gameInfo", None)
+        for e in r.get("events", ()) if "/scoreboard" in url else ():   # prorrogação, pênaltis, adiados
+            k, lados = FA.semente(e["id"]) % 13, e["competitions"][0]["competitors"]
+            if k < 3 and e["status"]["type"]["completed"]:
+                e["status"]["type"]["name"] = ("STATUS_FINAL_AET", "STATUS_FINAL_PEN", "STATUS_FULL_TIME")[k]
+                for c in lados if k else ():
+                    c["linescores"] = [{"value": 0.0}, {"displayValue": c["score"]}, {"value": 1.0}]
+                    c["score"] = str(int(c["score"]) + 1)
+            if k == 3:
+                e["status"]["type"].update(completed=False, state="pre", name="STATUS_POSTPONED")
+        return r
+
+    def json_chave(self, url, tipo, cabecalho, chave):
+        self._talvez("HTTP 503 em football-data.org", odds.Erro)
+        dia = self.agora // DIA
+        if self.extremos and dia % 13 == 5:
+            raise odds.Erro("HTTP 403 em https://api.football-data.org/v4/matches", 403)
+        ini, fim = (FA._data_param(url.split(k)[1][:10]) for k in ("dateFrom=", "dateTo="))
+        jogos = [j for liga in ("bra", "eng", "esp", "ita", "ger", "fra") for j in self.futebol.entre(liga, ini, fim + DIA)]
+        return {"matches": [{"utcDate": FA._iso(j["inicio"]), "homeTeam": {"name": j["casa"] + " FC"},
+                             "awayTeam": {"shortName": j["fora"]}, "referees": [
+                                 {"name": "Fulano", "type": "ASSISTANT_REFEREE_N1"},
+                                 {"name": ARBITROS[FA.semente(j["id"]) % 11], "type": "REFEREE"}][:FA.semente(j["id"]) % 3]}
+                            for j in jogos if j["inicio"] < self.agora]}
+
+    def oddspapi(self, caminho, **params):
+        self._talvez("HTTP 500 em OddsPapi", odds.Erro)
+        r = super().oddspapi(caminho, **params)
+        if not self.extremos or caminho != "/historical-odds":
+            return r
+        casas, k = r["bookmakers"], FA.semente(params["fixtureId"]) % 4
+        if k == 1:   # a casa comum paga muito mais a partir do 2º preço: os gatilhos do Theo e as apostas de valor
+            for casa, x in casas.items():
+                for m in x.get("markets", {}).values() if casa != "pinnacle" else ():
+                    for o in m["outcomes"].values():
+                        for preco in o["players"]["0"][1:]:
+                            preco["price"] = round(preco["price"] * 1.3, 2)
+        if k == 0:   # sem uma das casas, ou com um mercado pela metade
+            if self.agora // DIA % 2:
+                casas.pop(next(iter(casas)))
+            else:
+                for c in casas.values():
+                    c.get("markets", {}).get("101", {"outcomes": {}})["outcomes"].pop("102", None)
+        return r
+
+
+ARBITROS = ["A Taylor", "M Oliver", "Anthony Taylor", "R. Claus", "Wilton Pereira Sampaio", "José María Sánchez",
+            "S Attwell", "Çakır C.", "Raphael Claus Junior", "D O'Brien", "K Friend"]
+
+
 def seguidas(n, passo=6 * HORA, de=0):
     return [de + k * passo for k in range(n)]
 
@@ -196,6 +281,8 @@ CENARIOS = {
     "sem-tempo": (seguidas(20, 20 * HORA), 0.0, 1.0, True, {}),
     "inteira": (seguidas(27, 24 * HORA), 0.0, 20.0, False, {}),
 }
+# o robô do intervalo: cenário → (dias, chance de falha, créditos no começo, a resposta diz quanto gastou?)
+DO_INTERVALO = {"seguidas": (6, 0.0, 500, True), "falhas": (6, 0.15, 500, True), "sem-creditos": (12, 0.0, 60, False)}
 
 
 def cdi():
@@ -215,6 +302,9 @@ def gravar(pasta, nome, forma):
     papel.gravar_json(os.path.join(dados, "estado.json"), {"v": papel.V, "formas": {}, "ref": {"btc": {}, "cdi": cdi()}})
     cli, log = ComFalhas(), papel.Log(quieto=True)
     cli.extremos = nome == "extremos"
+    if nome == "pouco-tempo":   # as apostas sem a chave das odds: só o passado, os cartões e o ranking
+        cli.chave = None
+    os.environ["FOOTBALLDATA_KEY"] = "de mentira" if nome in ("extremos", "falhas", "fixados") else ""
     if nome in ("extremos", "falhas", "inteira"):   # a história que o mundo de mentira não tem
         cli.longo = {"looping": "1d", "opcoes": "1h"}.get(forma)
     try:
@@ -235,7 +325,26 @@ def gravar(pasta, nome, forma):
         shutil.rmtree(dados, ignore_errors=True)
 
 
+def gravar_intervalo(pasta, nome):
+    dias, chance, resto, diz = DO_INTERVALO[nome]
+    fonte, est, n = falso_intervalo.Fonte(chance, resto, diz), {}, 0
+    t, fim = FC.A0, FC.A0 + dias * DIA
+    while t < fim:
+        fonte.agora, t = t, t + (7 * HORA // 60 if (t // HORA) % 24 > 10 else HORA)   # de noite não há jogo
+        ctx = SimpleNamespace(est=est, antigo=None, cli=fonte, agora=fonte.agora, exemplo=True, ref={},
+                              restante=lambda: 240.0, log=lambda _: None)
+        with FITA.Gravador(os.path.join(pasta, nome, f"{n:04}"), "intervalo", intervalo, ctx) as g:
+            saida = intervalo.rodar(ctx)
+        g.guardar(saida)
+        est, n = json.loads(json.dumps(ctx.est)), n + 1
+    print(f"intervalo {nome}: {n} voltas, {len(est['cap'])} jogos guardados, {fonte.resto} créditos no fim")
+
+
 if __name__ == "__main__":
     pasta, forma = sys.argv[1:3]
+    if forma == "intervalo":
+        for cenario in sys.argv[3:] or DO_INTERVALO:
+            gravar_intervalo(pasta, cenario)
+        sys.exit()
     for cenario in sys.argv[3:] or CENARIOS:
         gravar(pasta, cenario, forma)

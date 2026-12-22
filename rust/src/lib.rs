@@ -5,9 +5,12 @@
 //! resultado é comparado campo a campo (`comparar`).
 
 pub mod aave;
+pub mod apostas;
+pub mod cartoes;
 pub mod cofres;
 pub mod comparar;
 pub mod conta;
+pub mod espn;
 pub mod evolucao_series;
 pub mod fita;
 pub mod fonte;
@@ -15,6 +18,7 @@ pub mod formas;
 pub mod funding;
 pub mod genetica;
 pub mod hl;
+pub mod intervalo;
 pub mod janelas;
 pub mod liga;
 pub mod linhagem;

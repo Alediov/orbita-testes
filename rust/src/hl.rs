@@ -4,9 +4,9 @@
 //! O limite é de 1.200 de peso por minuto por IP: o balde leva a conta, com folga, e espera quando precisa. Um 429 ou um
 //! erro de rede espera e tenta de novo. As respostas por intervalo de tempo vêm em páginas.
 
-use crate::fonte::{Erro, Fonte, Relogio, Resposta, inteiro, lista};
+use crate::fonte::{ComCreditos, Erro, Fonte, Relogio, Resposta, inteiro, lista};
 use serde_json::{Value, json};
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::time::{Duration, Instant};
 
 const URL_INFO: &str = "https://api.hyperliquid.xyz/info";
@@ -25,6 +25,10 @@ const URL_GECKO: &str = "https://api.geckoterminal.com/api/v2";
 /// O GeckoTerminal conta os pedidos de todo mundo que divide o IP do Actions: pouca pressa e muita espera.
 const ENTRE_GECKO: f64 = 2.5;
 const ESPERAS_GECKO: [f64; 3] = [30.0, 60.0, 90.0];
+const URL_THEODDS: &str = "https://api.the-odds-api.com/v4";
+const URL_ODDSPAPI: &str = "https://api.oddspapi.io/v4";
+/// A OddsPapi gratuita recusa um pedido logo depois do outro (e a recusa também gasta o mês).
+const ENTRE_ODDSPAPI: f64 = 6.0;
 const PRAZO: Duration = Duration::from_secs(40);
 const CORPO_MAX: u64 = 200 << 20;
 const TENTATIVAS: usize = 5;
@@ -44,9 +48,18 @@ pub enum Falha {
     Rede(String),
 }
 
+/// Os bytes de um endereço e os cabeçalhos em texto da resposta.
+#[derive(Default)]
+pub struct Baixado {
+    pub bytes: Vec<u8>,
+    pub cabecalhos: HashMap<String, String>,
+}
+
 /// A rede e o relógio, trocados nos testes.
 pub trait Transporte {
     fn http(&mut self, url: &str, corpo: Option<&Value>) -> Result<Value, Falha>;
+    /// Um endereço, com um cabeçalho a mais no pedido.
+    fn baixar(&mut self, url: &str, cabecalho: Option<(&str, &str)>) -> Result<Baixado, Falha>;
     /// Segundos de um relógio que só anda para a frente.
     fn agora(&self) -> f64;
     fn dormir(&mut self, segundos: f64);
@@ -89,6 +102,23 @@ impl Transporte for Rede {
         serde_json::from_str(&texto).map_err(|e| Falha::Rede(format!("resposta ilegível: {e}")))
     }
 
+    fn baixar(&mut self, url: &str, cabecalho: Option<(&str, &str)>) -> Result<Baixado, Falha> {
+        let rede = |e: ureq::Error| Falha::Rede(e.to_string());
+        let pedido = self.agente.get(url);
+        let pedido = if let Some((nome, valor)) = cabecalho { pedido.header(nome, valor) } else { pedido };
+        let mut r = pedido.call().map_err(rede)?;
+        if !r.status().is_success() {
+            let corpo = r.body_mut().read_to_string().unwrap_or_default();
+            return Err(Falha::Http(r.status().as_u16(), corpo.into()));
+        }
+        let texto = |(k, v): (&ureq::http::HeaderName, &ureq::http::HeaderValue)| {
+            Some((k.to_string(), v.to_str().ok()?.to_string()))
+        };
+        let cabecalhos = r.headers().iter().filter_map(texto).collect();
+        let bytes = r.body_mut().with_config().limit(CORPO_MAX).read_to_vec().map_err(rede)?;
+        Ok(Baixado { bytes, cabecalhos })
+    }
+
     fn agora(&self) -> f64 {
         self.inicio.elapsed().as_secs_f64()
     }
@@ -106,13 +136,25 @@ pub struct Cliente<T> {
     t: f64,
     ultimo_rpc: Option<f64>,
     ultimo_gecko: Option<f64>,
+    ultimo_odds: Option<f64>,
+    /// as chaves gratuitas das apostas, pelo nome da variável de ambiente: nunca vão para o log nem para um erro
+    pub chaves: HashMap<String, String>,
 }
 
 impl<T: Transporte> Cliente<T> {
     /// `livre`: o peso que o resto da rodada ainda não gastou (o limite é do IP, não do programa).
     pub fn novo(rede: T, livre: f64) -> Self {
         let t = rede.agora();
-        Cliente { rede, pedidos: 0, tem: livre.min(PESO_POR_MINUTO), t, ultimo_rpc: None, ultimo_gecko: None }
+        Cliente {
+            rede,
+            pedidos: 0,
+            tem: livre.min(PESO_POR_MINUTO),
+            t,
+            ultimo_rpc: None,
+            ultimo_gecko: None,
+            ultimo_odds: None,
+            chaves: HashMap::new(),
+        }
     }
 
     /// O peso livre agora, para quem continuar a rodada.
@@ -178,6 +220,41 @@ impl<T: Transporte> Cliente<T> {
                 return Err(Erro(erro));
             }
             eprintln!("  {erro}; espera {segundos} s");
+            self.rede.dormir(segundos);
+            espera *= 2.0;
+        }
+        unreachable!("o laço só acaba com a resposta ou o erro")
+    }
+
+    /// Um erro sem as chaves: ele vai para o log, que é público.
+    fn sem_chaves(&self, erro: &str) -> Erro {
+        Erro(self.chaves.values().fold(erro.into(), |e, chave| e.replace(chave, "***")))
+    }
+
+    /// Os bytes de um endereço das apostas (tools/papel/odds.py). `pausa`: quanto esperar depois de um 429.
+    fn insistir(
+        &mut self,
+        url: &str,
+        rotulo: &str,
+        vezes: usize,
+        cabecalho: Option<(&str, &str)>,
+        pausa: Option<f64>,
+    ) -> Resposta<Vec<u8>> {
+        let mut espera = 1.0;
+        for vez in 1.. {
+            self.pedidos += 1;
+            let (segundos, erro) = match self.rede.baixar(url, cabecalho) {
+                Ok(v) => return Ok(v.bytes),
+                Err(Falha::Http(c @ (429 | 500 | 502 | 503 | 504), _)) => {
+                    let pausa = pausa.filter(|_| c == 429);
+                    (pausa.unwrap_or(f64::min(60.0, 5.0 * espera)), format!("HTTP {c} em {rotulo}"))
+                }
+                Err(Falha::Http(c, _)) => return Err(Erro(format!("HTTP {c} em {rotulo}"))),
+                Err(Falha::Rede(e)) => (f64::min(30.0, 3.0 * espera), format!("rede em {rotulo}: {e}")),
+            };
+            if vez >= vezes {
+                return Err(self.sem_chaves(&erro));
+            }
             self.rede.dormir(segundos);
             espera *= 2.0;
         }
@@ -358,6 +435,87 @@ impl<T: Transporte> Fonte for Cliente<T> {
         let sem_consulta: String = caminho.chars().take_while(|c| *c != '?').take(60).collect();
         self.tentar(&format!("{URL_GECKO}{caminho}"), None, &format!("GeckoTerminal {sem_consulta}"), 0.0)
     }
+
+    fn arquivo(&mut self, url: &str) -> Resposta<String> {
+        Ok(decodificar(self.insistir(url, url, 3, None, None)?))
+    }
+
+    fn json(&mut self, url: &str) -> Resposta<Value> {
+        let rotulo = sem_consulta(url);
+        ler_json(&self.insistir(url, rotulo, 3, None, None)?, rotulo)
+    }
+
+    fn oddspapi(&mut self, caminho: &str, params: &[(&str, Value)]) -> (Resposta<Value>, i64) {
+        let Some(chave) = self.chaves.get("ODDSPAPI_KEY") else {
+            return (Err(Erro("falta a chave da OddsPapi".into())), 1);
+        };
+        let mut consulta: String = params
+            .iter()
+            .map(|(k, v)| format!("{k}={}&", na_url(&v.as_str().map_or(v.to_string(), Into::into))))
+            .collect();
+        consulta.push_str(&format!("apiKey={}", na_url(chave)));
+        self.espacar(self.ultimo_odds, ENTRE_ODDSPAPI);
+        let (antes, rotulo) = (self.pedidos, format!("OddsPapi {caminho}"));
+        // só 2 tentativas: cada uma gasta um pedido do mês
+        let r = self
+            .insistir(&format!("{URL_ODDSPAPI}{caminho}?{consulta}"), &rotulo, 2, None, Some(2.0 * ENTRE_ODDSPAPI))
+            .and_then(|x| ler_json(&x, &rotulo));
+        self.ultimo_odds = Some(self.rede.agora());
+        (r, (self.pedidos - antes) as i64)
+    }
+
+    fn theodds(&mut self, caminho: &str, params: &[(&str, &str)]) -> Resposta<ComCreditos> {
+        let chave = self.chaves.get("ODDSAPI_KEY").ok_or(Erro("falta a chave da The Odds API".into()))?;
+        let consulta: String = params.iter().map(|(k, v)| format!("{k}={}&", na_url(v))).collect();
+        let url = format!("{URL_THEODDS}{caminho}?{consulta}apiKey={}", na_url(chave));
+        self.pedidos += 1;
+        // uma vez só: cada pedido pode gastar créditos
+        let r = self.rede.baixar(&url, None).map_err(|e| match e {
+            Falha::Http(c, corpo) => self.sem_chaves(&format!("HTTP {c}: {}", cortar(&corpo, 200))),
+            Falha::Rede(e) => self.sem_chaves(&e),
+        })?;
+        let creditos = |k: &str| Some(r.cabecalhos.get(k)?.trim().parse::<f64>().ok()? as i64);
+        Ok(ComCreditos(ler_json(&r.bytes, caminho)?, creditos("x-requests-remaining"), creditos("x-requests-last")))
+    }
+
+    fn fdorg(&mut self, url: &str) -> Resposta<Value> {
+        let (chave, rotulo) = (self.chaves.get("FOOTBALLDATA_KEY").cloned().unwrap_or_default(), sem_consulta(url));
+        ler_json(&self.insistir(url, rotulo, 2, Some(("X-Auth-Token", &chave)), None)?, rotulo)
+    }
+}
+
+fn sem_consulta(url: &str) -> &str {
+    url.split('?').next().unwrap_or(url)
+}
+
+fn ler_json(dados: &[u8], rotulo: &str) -> Resposta<Value> {
+    serde_json::from_slice(dados).map_err(|_| Erro(format!("JSON inválido em {rotulo}")))
+}
+
+/// Um valor dentro da consulta de um endereço.
+fn na_url(x: &str) -> String {
+    let comum = |b: u8| b.is_ascii_alphanumeric() || b"-._~".contains(&b);
+    x.bytes().map(|b| if comum(b) { char::from(b).to_string() } else { format!("%{b:02X}") }).collect()
+}
+
+/// As planilhas do football-data vêm em UTF-8 (às vezes com BOM), em cp1252 ou em latin-1.
+fn decodificar(dados: Vec<u8>) -> String {
+    const CP1252: [char; 32] = [
+        '€', '\0', '‚', 'ƒ', '„', '…', '†', '‡', 'ˆ', '‰', 'Š', '‹', 'Œ', '\0', 'Ž', '\0', '\0', '‘', '’', '“', '”',
+        '•', '–', '—', '˜', '™', 'š', '›', 'œ', '\0', 'ž', 'Ÿ',
+    ];
+    match String::from_utf8(dados) {
+        Ok(s) => s.strip_prefix('\u{feff}').map(Into::into).unwrap_or(s),
+        Err(e) => {
+            let dados = e.into_bytes();
+            let latin1 = dados.iter().any(|b| [0x81, 0x8d, 0x8f, 0x90, 0x9d].contains(b));
+            let letra = |b: &u8| match b {
+                0x80..=0x9f if !latin1 => CP1252[usize::from(b - 0x80)],
+                _ => char::from(*b),
+            };
+            dados.iter().map(letra).collect()
+        }
+    }
 }
 
 /// O começo de um texto que veio de fora.
@@ -414,6 +572,12 @@ mod testes {
             let todos = (0..self.itens).map(|k| (k, k * 60_000)).filter(|x| (de..=ate).contains(&x.1));
             Ok(todos.take(500).map(|(k, t)| json!({campo: t, "tid": k})).collect())
         }
+        fn baixar(&mut self, url: &str, _: Option<(&str, &str)>) -> Result<Baixado, Falha> {
+            self.corpos.push(json!(url));
+            self.falhas
+                .pop_front()
+                .map_or_else(|| Ok(Baixado { bytes: b"{\"n\": 1}".to_vec(), ..Default::default() }), Err)
+        }
         fn agora(&self) -> f64 {
             self.t
         }
@@ -458,6 +622,29 @@ mod testes {
         let mut c = cliente(3, &vec![Falha::Rede("caiu".into()); 5]);
         assert_eq!(c.financiamento("BTC", 0, 1).unwrap_err().0, "rede: caiu");
         assert_eq!(c.pedidos, 5);
+    }
+
+    #[test]
+    fn a_oddspapi_espera_conta_e_esconde_a_chave() {
+        let mut c = cliente(0, &[]);
+        assert_eq!(c.oddspapi("/sports", &[]).0.unwrap_err().0, "falta a chave da OddsPapi");
+        c.chaves.insert("ODDSPAPI_KEY".into(), "segredo".into());
+        assert_eq!(c.oddspapi("/fixtures", &[("to", json!("2026-11-01T00:00:00Z"))]), (Ok(json!({"n": 1})), 1));
+        assert_eq!(c.rede.corpos[0], "https://api.oddspapi.io/v4/fixtures?to=2026-11-01T00%3A00%3A00Z&apiKey=segredo");
+        c.rede.falhas = [Falha::Http(429, Value::Null), Falha::Rede("em ?apiKey=segredo".into())].into();
+        let (r, gasto) = c.oddspapi("/fixtures", &[]);
+        assert_eq!(r.unwrap_err().0, "rede em OddsPapi /fixtures: em ?apiKey=***");
+        assert_eq!((gasto, c.rede.t), (2, 6.0 + 12.0));
+        c.rede.falhas = [Falha::Http(404, Value::Null)].into();
+        let e = c.arquivo("https://x/y.csv").unwrap_err();
+        assert_eq!((e.0.as_str(), e.codigo()), ("HTTP 404 em https://x/y.csv", Some(404)));
+    }
+
+    #[test]
+    fn as_planilhas_em_qualquer_codigo() {
+        let ler = |b: &[u8]| decodificar(b.to_vec());
+        assert_eq!(ler("\u{feff}Grêmio".as_bytes()), "Grêmio");
+        assert_eq!((ler(b"Gr\xeamio \x96"), ler(b"\x81\xea")), ("Grêmio –".into(), "\u{81}ê".into()));
     }
 
     #[test]
