@@ -797,8 +797,8 @@ dias, o mais novo primeiro: {`dia`, `nome`, `pool`, `apr`, `preFiltro`, `filtro`
 ## Memecoins (`memes.json`)
 
 O observatório do pump.fun (`memes.py`, job `memes.yml`, 3 vezes por dia desde 09/11/2026: 03h41, 11h41 e 19h41 UTC):
-todos os lançamentos do pump.fun ouvidos numa janela de 10 min (~68; acima de `AMOSTRA` = 80, sorteio simples sem
-reposição), analisados 24 h depois e os vivos de novo 7 dias depois. **Os nomes, símbolos e links dos tokens não
+todos os lançamentos do pump.fun ouvidos numa janela de 6 min (~40; acima de `AMOSTRA` = 40, sorteio simples sem
+reposição; eram 10 min e 80 até 22/12/2026), analisados 24 h depois e os vivos de novo 7 dias depois. **Os nomes, símbolos e links dos tokens não
 aparecem** (só o endereço encurtado). `historico` é sempre null. **Recomeçou do zero em 09/11/2026** (`VERSAO` 2): a 1ª
 rodada real mostrou lançamentos de outras plataformas no PumpPortal (curva diferente; um deles saiu "28.904×" por erro de
 unidade) e que a DexScreener não lista a maioria dos tokens pequenos (viravam "sem negócios"). Agora a amostra é só do
@@ -817,12 +817,12 @@ ouvidas depois dela, e o app esconde as seções sem eles):
    criador já lançou outro que o observatório ouviu (contagens por endereço, até 4.000 criadores); a carteira do criador
    com menos de 10 transações; RugCheck alto. A comparação com/sem só vale (`ok`) com **20 tokens de cada lado**
    (`MIN_SINAL`), com o intervalo de Wilson.
-3. **Amostra maior**: de ~48 para ~200 por dia (3 rodadas × ~68). Pedidos por rodada com ~70 tokens (o freio de
-   `rede.py` entre parênteses): PumpPortal 1 conexão de 10 min; RugCheck ~70 (1,1 s); IPFS ~70 (0,5 s); RPC da Solana
-   ~450 a 650 (0,3 s; `getSignaturesForAddress` 1 a 3 + `getTransaction` até 4 + 1 + 1 + 1 por token, e 1 por token na
-   análise; nenhum limite publicado: depois de 8 falhas seguidas o RPC sai da rodada e os sinais ficam sem dados); Jito
-   1; DexScreener ~3 (até 30 tokens por pedido; limite de 300/min); GeckoTerminal ~80 a 120 (2,5 s; 30/min públicos, o
-   IP do Actions é dividido); Hyperliquid 2. O viés que sobra é o do horário (3 janelas fixas).
+3. **Amostra**: até ~120 por dia (3 rodadas × 40; de 09/11 a 22/12/2026, ~200). Pedidos por rodada com 40 tokens (o
+   freio de `rede.py` entre parênteses): PumpPortal 1 conexão de 6 min; RugCheck ~40 (1,1 s); IPFS ~40 (0,5 s); RPC da
+   Solana ~300 (0,3 s; `getSignaturesForAddress` 1 a 3 + `getTransaction` até 4 + 1 + 1 + 1 por token, e 1 por token na
+   análise; depois de 8 falhas seguidas o nó sai da rodada e os sinais dele ficam sem dados); Jito 1; DexScreener ~2
+   (até 30 tokens por pedido; limite de 300/min); GeckoTerminal ~40 (2,5 s, mas sem chave ele só deixa passar ~5 por
+   minuto: é ele que limita a amostra); Hyperliquid 2. O viés que sobra é o do horário (3 janelas fixas).
 4. **Custos de verdade**: taxa do pump.fun 1% por lado na curva e 0,30% no pool (0,25% + 0,05% do criador); rede = taxa
    base (5.000 lamports) + a prioridade (mediana de `getRecentPrioritizationFees` × 100 mil unidades) + a gorjeta da
    Jito (mediana do `tip_floor`; sem ela, 0,001 SOL); deslize pela própria curva (x·y = k) com a aposta de US$ 10, e no
@@ -1185,6 +1185,14 @@ recebe a sua cópia, só com as horas antes de onde parou).
   cotado em outra moeda (lido como SOL por token). Agora `ler_pares` só usa o `priceNative` de par em SOL (`SOL_MINT`);
   nos outros, o `priceUsd` ÷ o SOL do dia; a saída de 24 h leva no máximo `LIQ_SAIDA` (metade) da liquidez em US$ do
   par (`tok.liq24`); e `corrigir_segura_2411` tirou a aposta da conta uma vez (marca `corrigido2411` no estado).
+
+- **Memecoins, 22/12/2026** (na reescrita em Rust; `corrigir_2212` conserta as contagens guardadas, uma vez): a amostra
+  nova vem PRIMEIRO na rodada (a análise antiga comia o tempo todo e nada era ouvido desde 18/12), e os tokens que a
+  análise não alcançar ficam para a próxima (depois de 3 dias, são descartados com aviso); só contam a curva do pump.fun
+  em SOL e o pool da PumpSwap em SOL (outro pool não é graduação nem dá preço: token só com outros = `semDados`); os
+  pares que faltam na DexScreener vêm em lotes de 30 do GeckoTerminal; os metadados, pelo gateway da Pinata e, se
+  falhar, o ipfs.io (8 s cada); `getTokenLargestAccounts` e `getTokenAccountsByOwner`, pelo nó oficial da Solana. No
+  medidor de golpe, criador que não comprou nada fica fora de "o criador vendeu tudo".
 
 - **Apostas, a melhor casa (24/11/2026, pedido do Alediov)**: em 21 dias as versões de valor não fizeram nenhuma aposta
   (a Betano quase nunca paga mais que a Pinnacle sem a margem). `valor3m` e `valor5m` (grupo "Valor", só ao vivo,
