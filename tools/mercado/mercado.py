@@ -755,8 +755,8 @@ def rodada(cli, pasta, agora=None, forcar_escolha=False, exemplo=False, prazo_mi
     fonte = ler_cdi(est["cdi"], est["inicio"], agora, log, CDI_ANO) if buscar_cdi else "fixa"
     if forcar_escolha:
         est["ultimaEscolha"] = None
-    ctx = SimpleNamespace(cli=cli, agora=agora, est=est, antigo=None, log=log, exemplo=exemplo, ref={"cdi": est["cdi"]},
-                          restante=lambda: prazo_min * 60 - (relogio() - t0))
+    ctx = SimpleNamespace(cli=cli, agora=agora, est=est, antigo=None, log=log, exemplo=exemplo,
+                          ref={"cdi": est["cdi"], "btc": {}}, restante=lambda: prazo_min * 60 - (relogio() - t0))
     este = sys.modules[__name__]
     if rust:
         import papel

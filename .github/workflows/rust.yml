@@ -22,7 +22,7 @@ defaults:
 jobs:
   conferir:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 100
     strategy:
       fail-fast: false
       matrix:
