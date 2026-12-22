@@ -45,17 +45,25 @@ def main():
         # os números destes mudam a cada segundo: só os nomes
         ("meta_e_contextos", [], lambda r: [u["name"] for u in r[0]["universe"]]),
         ("spot_meta_e_contextos", [], lambda r: [[u["name"], u["tokens"]] for u in r[0]["universe"]]),
+        ("ranking", [], lambda l: sorted(x["ethAddress"] for x in l)),
+        ("meta", [], lambda r: [u["name"] for u in r["universe"]]),
+        ("papel", [HLP], None),
+        ("estado", [HLP], sorted),
+        ("portfolio", [HLP], lambda p: dict(p)["allTime"]["pnlHistory"][:-1]),
         ("funding_previsto", [], lambda r: sorted([m, sorted(c[0] for c in cs)] for m, cs in r)),
         ("aave", [LP.Q_HIST % ("supplyAPYHistory", LP.POOL, LP.ENDERECOS["USDC"], LP.CHAIN)],
          lambda d: d["supplyAPYHistory"][2:-2]),
     ]
     diferentes = 0
     for metodo, args, limpar in pedidos:
-        a = getattr(cli if hasattr(cli, metodo) else fora, metodo)(*args)
-        r = subprocess.run([programa, "pedir", metodo, json.dumps(args)], stdout=subprocess.PIPE, check=True)
-        b = json.loads(r.stdout)
-        if limpar:
-            a, b = limpar(a), limpar(b)
+        for _ in range(2):   # a corretora pode atualizar a resposta entre um pedido e o outro
+            a = getattr(cli if hasattr(cli, metodo) else fora, metodo)(*args)
+            r = subprocess.run([programa, "pedir", metodo, json.dumps(args)], stdout=subprocess.PIPE, check=True)
+            b = json.loads(r.stdout)
+            if limpar:
+                a, b = limpar(a), limpar(b)
+            if a == b:
+                break
         diferentes += a != b
         print(f"{'IGUAL' if a == b else 'DIFERENTE'} {metodo} {args}: {len(a)} no Python, {len(b)} no Rust", flush=True)
         if not a:

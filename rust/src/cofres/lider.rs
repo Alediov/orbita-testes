@@ -7,9 +7,7 @@ use super::rodada::Rodada;
 use crate::conta::{CAPITAL, Resumo};
 use crate::fonte::{Erro, Resposta, inteiro, lista, numero};
 use crate::num::{arred, maior, menor, soma};
-use crate::sim::{
-    Conta, Mercado, Patrimonio, ResumoCopia, Velas, dono, operacoes, simular, taxas_da_api, ultima_execucao,
-};
+use crate::sim::{Conta, Execucao, Mercado, Patrimonio, ResumoCopia, Velas, dono, operacoes, simular, taxas_da_api};
 use crate::tempo::{dia_de, dia_num, iso, ordinal};
 use crate::texto::curto;
 use serde_json::{Value, json};
@@ -50,7 +48,7 @@ fn conta_papel(r: ResumoCopia, inicio: i64) -> Resumo {
         taxas: r.taxas,
         liquidacoes: liq.iter().map(|l| json!(l)).collect(),
         n_liq: r.n_liq as i64,
-        extra: Some(json!({"financiamento": r.financiamento, "posicoes": r.posicoes})),
+        extra: Some(json!({"financiamento": r.funding, "posicoes": r.posicoes.len()})),
         acerto: r.acerto,
         ..Default::default()
     }
@@ -159,18 +157,18 @@ impl Rodada<'_> {
     fn andar_copia(&mut self, a: &str, x: &mut Copia, precos: &mut Precos) -> Resposta<()> {
         let agora = self.agora;
         let fills = match self.fonte.execucoes_entre(a, x.cursor + 1, agora, MAX_FILLS) {
-            Ok(f) => f,
+            Ok(f) => Execucao::ler_todas(&f).map_err(Erro)?,
             Err(e) => {
                 self.erros.push(format!("execuções do cofre {}: {e}", curto(a)));
                 return Ok(());
             }
         };
-        let mut ops = operacoes(&fills).map_err(Erro)?;
+        let mut ops = operacoes(&fills);
         ops.retain(|o| o.t > x.cursor && o.t + ATRASO <= agora);
         let muitas = fills.len() >= MAX_FILLS;
         x.muitas = Some(muitas);
         // veio só uma parte das execuções: a cópia anda até a última que veio e o resto entra na próxima rodada
-        let ultima = ultima_execucao(&fills).filter(|_| muitas).unwrap_or(agora - ATRASO);
+        let ultima = fills.iter().map(|f| f.t).max().filter(|_| muitas).unwrap_or(agora - ATRASO);
         let fim = agora.min(ultima + ATRASO);
         let moedas: BTreeSet<&str> =
             ops.iter().map(|o| o.moeda.as_str()).chain(x.conta.pos.keys().map(String::as_str)).collect();
@@ -200,7 +198,7 @@ impl Rodada<'_> {
         }
         simular(&ops, &Patrimonio(patrimonio), &precos.mercado, &mut x.conta, fim);
         x.cursor = x.cursor.max(fim - ATRASO);
-        x.resumo = Some(conta_papel(x.conta.resumo(&precos.mercado, fim), x.desde));
+        x.resumo = Some(conta_papel(x.conta.resumo(Some(&precos.mercado), fim), x.desde));
         x.ops = Some(x.conta.ops);
         x.em = Some(agora);
         x.lider = det.and_then(|d| dono(&d["leader"])).or(x.lider.take());

@@ -12,11 +12,15 @@ use std::time::{Duration, Instant};
 const URL_INFO: &str = "https://api.hyperliquid.xyz/info";
 /// Todos os cofres (~14 MB): o arquivo do próprio site, não documentado.
 const URL_COFRES: &str = "https://stats-data.hyperliquid.xyz/Mainnet/vaults";
+/// O ranking (~30 MB): também o arquivo do próprio site.
+const URL_RANKING: &str = "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard";
 const URL_AAVE: &str = "https://api.v3.aave.com/graphql";
 const PRAZO: Duration = Duration::from_secs(40);
 const CORPO_MAX: u64 = 200 << 20;
 const TENTATIVAS: u32 = 5;
 const PESO: f64 = 20.0;
+const PESO_ESTADO: f64 = 2.0;
+const PESO_PAPEL: f64 = 60.0;
 pub const PESO_POR_MINUTO: f64 = 1100.0;
 /// Menos itens que isso numa página: era a última.
 const PAGINA: usize = 500;
@@ -114,6 +118,11 @@ impl<T: Transporte> Cliente<T> {
 
     fn pedir(&mut self, url: &str, corpo: Option<&Value>) -> Resposta<Value> {
         self.tentar(url, corpo, corpo.and_then(|c| c["type"].as_str()).unwrap_or(url), PESO)
+    }
+
+    /// O que a corretora diz de uma conta.
+    fn da_conta(&mut self, tipo: &str, conta: &str, peso: f64) -> Resposta<Value> {
+        self.tentar(URL_INFO, Some(&json!({"type": tipo, "user": conta})), tipo, peso)
     }
 
     /// `peso`: quanto gasta do limite da corretora (0 nas outras fontes).
@@ -247,6 +256,29 @@ impl<T: Transporte> Fonte for Cliente<T> {
 
     fn funding_previsto(&mut self) -> Resposta<Value> {
         self.pedir(URL_INFO, Some(&json!({"type": "predictedFundings"})))
+    }
+
+    fn ranking(&mut self) -> Resposta<Vec<Value>> {
+        Ok(match self.pedir(URL_RANKING, None)?["leaderboardRows"].take() {
+            Value::Array(l) => l,
+            _ => vec![],
+        })
+    }
+
+    fn meta(&mut self) -> Resposta<Value> {
+        self.pedir(URL_INFO, Some(&json!({"type": "meta"})))
+    }
+
+    fn papel(&mut self, conta: &str) -> Resposta<Option<String>> {
+        Ok(self.da_conta("userRole", conta, PESO_PAPEL)?["role"].as_str().map(Into::into))
+    }
+
+    fn estado(&mut self, conta: &str) -> Resposta<Value> {
+        self.da_conta("clearinghouseState", conta, PESO_ESTADO)
+    }
+
+    fn portfolio(&mut self, conta: &str) -> Resposta<Value> {
+        self.da_conta("portfolio", conta, PESO)
     }
 
     fn aave(&mut self, consulta: &str) -> Resposta<Value> {

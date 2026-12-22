@@ -1,0 +1,181 @@
+{
+ "id": "carteiras",
+ "nome": "Carteira de carteiras",
+ "icone": "🧺",
+ "prefixo": "c",
+ "controle": "top5",
+ "frase": "Toda troca, o dinheiro é dividido entre as carteiras da regra: o jeito de copiar, quem copiar, quantas, a troca e a hora de largar evoluem.",
+ "genes": [
+  {
+   "k": "lado",
+   "nome": "Lado",
+   "tipo": "op",
+   "opcoes": [
+    "normal",
+    "contrario"
+   ],
+   "rotulos": {
+    "normal": "Normal",
+    "contrario": "Ao contrário"
+   },
+   "neutro": "normal"
+  },
+  {
+   "k": "jeito",
+   "nome": "Jeito de copiar",
+   "tipo": "op",
+   "opcoes": [
+    "1x1",
+    "3x1",
+    "5x1",
+    "3x5",
+    "3x1s",
+    "5x1s",
+    "3x1l",
+    "5x1l",
+    "3x1m",
+    "5x1m",
+    "5x1a2",
+    "5x1a3",
+    "2x1f",
+    "5x1f",
+    "3x1p20",
+    "3x1p25",
+    "5x1p25",
+    "3x1p30"
+   ],
+   "rotulos": {
+    "1x1": "1×",
+    "3x1": "3×",
+    "5x1": "5×",
+    "3x5": "3× · 5 min de atraso",
+    "3x1s": "3× · saídas de segurança",
+    "5x1s": "5× · saídas de segurança",
+    "3x1l": "3× · ordem limite",
+    "5x1l": "5× · ordem limite",
+    "3x1m": "3× · só as moedas boas",
+    "5x1m": "5× · só as moedas boas",
+    "5x1a2": "5× · amplificada × 2",
+    "5x1a3": "5× · amplificada × 3",
+    "2x1f": "2× · entrada fixa de US$ 50",
+    "5x1f": "5× · entrada fixa de US$ 50",
+    "3x1p20": "3× · para ao cair 20%",
+    "3x1p25": "3× · para ao cair 25%",
+    "5x1p25": "5× · para ao cair 25%",
+    "3x1p30": "3× · para ao cair 30%"
+   },
+   "neutro": "3x1",
+   "so": {
+    "lado": "normal"
+   }
+  },
+  {
+   "k": "alavC",
+   "nome": "Alavancagem do contrário",
+   "tipo": "op",
+   "opcoes": [
+    "i1",
+    "i3"
+   ],
+   "rotulos": {
+    "i1": "1×",
+    "i3": "3×"
+   },
+   "neutro": "i1",
+   "so": {
+    "lado": "contrario"
+   }
+  },
+  {
+   "k": "quem",
+   "nome": "Quem copiar",
+   "tipo": "op",
+   "opcoes": [
+    "top",
+    "robos",
+    "humanos",
+    "todas"
+   ],
+   "rotulos": {
+    "top": "As melhores",
+    "robos": "Só robôs",
+    "humanos": "Só pessoas",
+    "todas": "Todas"
+   },
+   "neutro": "top"
+  },
+  {
+   "k": "n",
+   "nome": "Quantas",
+   "tipo": "int",
+   "min": 1,
+   "max": 8,
+   "passo": 1,
+   "neutro": 5,
+   "so": {
+    "quem": "top"
+   }
+  },
+  {
+   "k": "minDias",
+   "nome": "Com pelo menos",
+   "tipo": "int",
+   "min": 3,
+   "max": 21,
+   "passo": 1,
+   "un": "d",
+   "neutro": 7,
+   "so": {
+    "quem": "top"
+   }
+  },
+  {
+   "k": "olhar",
+   "nome": "Olhando para trás",
+   "tipo": "op",
+   "opcoes": [
+    0,
+    7,
+    14,
+    30
+   ],
+   "un": "d",
+   "rotulos": {
+    "0": "Desde o começo"
+   },
+   "neutro": 0,
+   "so": {
+    "quem": "top"
+   }
+  },
+  {
+   "k": "troca",
+   "nome": "Troca a cada",
+   "tipo": "op",
+   "opcoes": [
+    3,
+    7,
+    14
+   ],
+   "un": "d",
+   "neutro": 7
+  },
+  {
+   "k": "largar",
+   "nome": "Larga quem cai",
+   "tipo": "op",
+   "opcoes": [
+    0,
+    0.1,
+    0.15,
+    0.2,
+    0.3
+   ],
+   "un": "%",
+   "rotulos": {
+    "0": "Não"
+   },
+   "neutro": 0
+  }
+ ]
+}

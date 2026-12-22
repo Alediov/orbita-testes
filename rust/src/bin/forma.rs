@@ -77,6 +77,11 @@ fn pedir(metodo: &str, args: &Value) -> Result<Value, Box<dyn Error>> {
         "meta_e_contextos" => cli.meta_e_contextos(),
         "spot_meta_e_contextos" => cli.spot_meta_e_contextos(),
         "funding_previsto" => cli.funding_previsto(),
+        "ranking" => lista(cli.ranking()),
+        "meta" => cli.meta(),
+        "papel" => cli.papel(texto(0)?).map(Value::from),
+        "estado" => cli.estado(texto(0)?),
+        "portfolio" => cli.portfolio(texto(0)?),
         "aave" => cli.aave(texto(0)?),
         _ => return Err(format!("pedido desconhecido: {metodo}").into()),
     }?)

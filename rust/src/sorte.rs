@@ -116,6 +116,14 @@ impl Sorte {
         0.0 + z * sigma
     }
 
+    /// `shuffle(xs)`
+    pub fn embaralhar<T>(&mut self, xs: &mut [T]) {
+        for i in (1..xs.len()).rev() {
+            let j = self.abaixo(i + 1);
+            xs.swap(i, j);
+        }
+    }
+
     /// `sample(xs, k)`: `k` diferentes, na ordem do sorteio.
     pub fn amostra<T: Clone>(&mut self, xs: &[T], k: usize) -> Vec<T> {
         let n = xs.len();
@@ -152,6 +160,14 @@ impl Sorte {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    /// `random.Random("2026-11-20").shuffle(range(12))`
+    #[test]
+    fn embaralha_como_o_python() {
+        let mut l: Vec<i32> = (0..12).collect();
+        Sorte::de_texto("2026-11-20").embaralhar(&mut l);
+        assert_eq!(l, [3, 6, 5, 8, 0, 9, 1, 11, 10, 4, 2, 7]);
+    }
 
     /// Números tirados do Python 3.13 (`random.Random(…)`).
     #[test]
