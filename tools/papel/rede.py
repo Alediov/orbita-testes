@@ -16,14 +16,15 @@ odonto-quest/docs/plano-testes-mercado-2.md; as amostras das respostas estão an
   Actions é dividido com outros (de 25 pedidos seguidos só 6 passaram): um pedido a cada `INTERVALO["gecko"]` e, no 429,
   espera de 30 s, 60 s e 90 s;
 - DexScreener (`api.dexscreener.com`): os pares de até 30 tokens por pedido; RugCheck (`api.rugcheck.xyz`): os riscos
-  de um token; RPC público da Solana (`solana-rpc.publicnode.com`): a taxa de prioridade;
+  de um token; RPC público da Solana (`solana-rpc.publicnode.com` e, para o que ele só dá com chave, o nó oficial,
+  `api.mainnet-beta.solana.com`): os sinais do lançamento e a taxa de prioridade;
 - PumpPortal (`wss://pumpportal.fun/api/data`): os lançamentos do pump.fun (grátis; as negociações por token são pagas
   e não são usadas), por um cliente de websocket mínimo (`ws.py`, só biblioteca padrão);
 - Jito (`bundles.jito.wtf/api/v1/bundles/tip_floor`, público, sem chave): as gorjetas que entraram nos últimos blocos
   (percentis, em SOL), para o custo de cada operação dos memecoins;
-- gateway IPFS público (`ipfs.io`): os metadados de um token (só para saber SE tem site ou redes; o link nunca é
+- gateways IPFS públicos (o da Pinata e, se falhar, o `ipfs.io`): os metadados de um token (só para saber SE tem site ou redes; o link nunca é
   guardado), lidos até `LIMITE_META` bytes. O endereço vem do próprio lançamento e só é aberto quando aponta para um
-  CID do IPFS (pedido sempre ao ipfs.io) ou para o arweave.net.
+  CID do IPFS (pedido sempre a eles) ou para o arweave.net.
 - Polymarket (mercados de previsão, `previsao.py`; desde 09/11/2026, sem chave): a Gamma API
   (`gamma-api.polymarket.com`: mercados, eventos e a resolução), o CLOB (`clob.polymarket.com`: livro),
   a Data API (`data-api.polymarket.com`: negociações públicas, `prices-history` e o ranking) e, de reserva para o
@@ -54,9 +55,11 @@ URL = {
     "dex": "https://api.dexscreener.com",
     "rugcheck": "https://api.rugcheck.xyz/v1",
     "solana": "https://solana-rpc.publicnode.com",
+    "solana_oficial": "https://api.mainnet-beta.solana.com",
     "pumpportal": "wss://pumpportal.fun/api/data",
     "jito": "https://bundles.jito.wtf/api/v1/bundles/tip_floor",
     "ipfs": "https://ipfs.io/ipfs/",
+    "pinata": "https://gateway.pinata.cloud/ipfs/",
     "gamma": "https://gamma-api.polymarket.com",
     "clob": "https://clob.polymarket.com",
     "pmdata": "https://data-api.polymarket.com",
@@ -66,9 +69,12 @@ URL = {
 }
 REPETIR = (429, 500, 502, 503, 504)
 # intervalo mínimo entre dois pedidos à mesma fonte (s): o freio contra o 429
-INTERVALO = {"base": 0.12, "gecko": 2.5, "dex": 1.1, "rugcheck": 1.1, "solana": 0.3, "jito": 1.0, "ipfs": 0.5,
+INTERVALO = {"base": 0.12, "gecko": 2.5, "dex": 1.1, "rugcheck": 1.1, "solana": 0.3, "solana_oficial": 0.3, "jito": 1.0, "ipfs": 0.5,
              "gamma": 0.25, "clob": 0.2, "pmdata": 0.3, "pmlb": 0.5, "kalshi": 0.5, "manifold": 0.3}
 DIZ_O_ERRO = {"gamma", "clob", "pmdata", "kalshi", "manifold"}  # o 4xx leva o começo do corpo na mensagem
+PRAZO_META = 8        # s: um metadado que demora mais que isso fica sem dados
+# o publicnode pede chave para estes (precisam de índice): vão para o nó oficial (40 pedidos por 10 s de cada um)
+SOLANA_COM_INDICE = ("getTokenLargestAccounts", "getTokenAccountsByOwner")
 LIMITE_META = 32_768  # bytes lidos dos metadados de um token (um JSON pequeno; o resto é cortado)
 # espera no 429 (s), por tentativa; as outras fontes usam 5 × 2^k
 ESPERA_429 = {"gecko": [30, 60, 90]}
@@ -193,7 +199,7 @@ class Cliente:
         return (j or {}).get("result")
 
     def solana(self, metodo, params):
-        return self.rpc(metodo, params, rede="solana")
+        return self.rpc(metodo, params, rede="solana_oficial" if metodo in SOLANA_COM_INDICE else "solana")
 
     def gecko(self, caminho):
         """GET no GeckoTerminal, ex.: "/networks/base/pools/0x…" (com o freio do IP dividido do Actions)."""
@@ -214,11 +220,12 @@ class Cliente:
 
     def metadados(self, url):
         """O JSON de metadados de um token (só os primeiros `LIMITE_META` bytes; o endereço já vem conferido)."""
-        tentativas, self.tentativas = self.tentativas, 1  # metadado que não abre de primeira fica sem dados
+        antes = self.tentativas, self.prazo
+        self.tentativas, self.prazo = 1, PRAZO_META  # metadado que não abre de primeira fica sem dados
         try:
             return self._http(url, "ipfs", "metadados (IPFS)", limite=LIMITE_META)
         finally:
-            self.tentativas = tentativas
+            self.tentativas, self.prazo = antes
 
     # mercados de previsão (previsao.py): `caminho` com a consulta, ex.: "/markets?closed=true&limit=100"
     def gamma(self, caminho):
@@ -257,6 +264,8 @@ class Cliente:
             except ValueError:
                 continue
             if isinstance(j, dict):
+                for k in ("name", "symbol"):  # qualquer um escolhe o nome, inclusive ofensivo: não passa daqui
+                    j.pop(k, None)
                 j["_t"] = ms  # a hora da chegada (as mensagens de criação não trazem a hora)
                 out.append(j)
         return out

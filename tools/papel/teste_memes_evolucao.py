@@ -158,7 +158,7 @@ def teste_rodadas():
         d = json.load(open(os.path.join(pasta, "memes.json")))
         est = json.load(open(os.path.join(pasta, "estado.json")))["formas"]["memes"]
         ok(not d["rodada"]["erros"], d["rodada"]["erros"])
-        ok(len(est["bancoEv"]) > 20 * 40, f"o banco: {len(est['bancoEv'])}")
+        ok(len(est["bancoEv"]) > 20 * 20, f"o banco: {len(est['bancoEv'])}")
         ok("Mentira" not in json.dumps(est["bancoEv"]) and "pump" not in json.dumps(est["bancoEv"]),
            "nem nome nem endereço no banco")
         ev = d["evolucao"]

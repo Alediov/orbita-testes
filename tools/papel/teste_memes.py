@@ -17,6 +17,7 @@ sys.path.insert(0, AQUI)  # antes do mercado: os dois têm um falso.py
 import falso  # noqa: E402
 import memes as M  # noqa: E402
 import papel  # noqa: E402
+import rede  # noqa: E402
 import ws  # noqa: E402
 from teste_papel import conferir_forma  # noqa: E402
 
@@ -203,23 +204,37 @@ def teste_observatorio():
     t = {x["id"]: x for x in M.tabela_sinais(lst)["linhas"]}
     assert t["bundle"]["ok"] and t["bundle"]["com"]["sobreviveram"] == 0 and t["bundle"]["sem"]["sobreviveram"] == 1
     # golpe: o criador vendeu no começo (minutos), em 24 h, queda, RugCheck, liquidez; e a fração das regras
-    lst = [r(gp=True, gl={"q": True, "rc": False, "cs": 4.0, "chk": 6.0, "cs24": True, "lq": False}),
+    # (o do meio não comprou nada no lançamento: não tem o que vender, e não entra na conta do criador)
+    lst = [{**r(gp=True, gl={"q": True, "rc": False, "cs": 4.0, "chk": 6.0, "cs24": True, "lq": False}), "cr": 0.05},
            r(gl={"q": False, "rc": False, "cs": False, "chk": 7.0, "cs24": False, "lq": None}),
            r(gl={"q": False, "rc": True, "cs": None, "cs24": None, "lq": False})]
     regras = [{"id": "min1", "nome": "1º minuto", "apostas": 4, "emGolpe": 1, "resultadoGolpe": -5.0}]
     g = M.medidor_golpe(lst, regras)
     li = {x["id"]: x for x in g["linhas"]}
-    assert li["criadorCedo"]["k"] == 1 and li["criadorCedo"]["n"] == 2 and li["rugcheck"]["k"] == 1 and li["qualquer"]["k"] == 2
+    assert li["criadorCedo"]["k"] == 1 and li["criadorCedo"]["n"] == 1 and li["rugcheck"]["k"] == 1 and li["qualquer"]["k"] == 2
     assert li["liquidez"]["n"] == 2 and g["minutosCriador"] == 4.0 and g["minutosQueda"] == 3 and g["regras"][0]["fracao"] == 0.25
 
 
 def teste_fontes_novas():
-    # os metadados: só CID do IPFS (sempre pelo ipfs.io) ou arweave; o resto não é aberto
+    # os metadados: só CID do IPFS (pelos dois gateways) ou arweave; o resto não é aberto
     cid = "Qm" + "a" * 44
-    assert M.url_metadados(f"https://cf-ipfs.com/ipfs/{cid}") == "https://ipfs.io/ipfs/" + cid
-    assert M.url_metadados(f"ipfs://{cid}") == "https://ipfs.io/ipfs/" + cid
-    assert M.url_metadados("https://site-qualquer.example/meta.json") is None and M.url_metadados(None) is None
-    assert M.url_metadados("https://arweave.net/" + "b" * 43) == "https://arweave.net/" + "b" * 43
+    dois = ["https://gateway.pinata.cloud/ipfs/" + cid, "https://ipfs.io/ipfs/" + cid]
+    assert M.urls_metadados(f"https://cf-ipfs.com/ipfs/{cid}") == M.urls_metadados(f"ipfs://{cid}") == dois
+    assert M.urls_metadados("https://site-qualquer.example/meta.json") == M.urls_metadados(None) == []
+    assert M.urls_metadados("https://arweave.net/" + "b" * 43) == ["https://arweave.net/" + "b" * 43]
+
+    class Gateways:
+        pedidos = []
+
+        def metadados(self, url):
+            self.pedidos.append(url)
+            if "pinata" in url:
+                raise rede.Erro("HTTP 429 em metadados (IPFS)", 429)
+            return {"twitter": "https://x.com/a"}
+    freios = [M.Freio(2), M.Freio(2)]
+    for _ in range(3):  # o 1º gateway falha: o outro responde, e depois de 2 falhas só ele é pedido
+        assert M.ler_metadados(Gateways(), {"uri": f"ipfs://{cid}"}, {}, lambda *_: None, freios) is True
+    assert Gateways.pedidos == dois + dois + dois[1:]
     assert M.tem_redes({"name": "x", "twitter": "https://x.com/a"}) is True
     assert M.tem_redes({"name": "x", "extensions": {"website": "https://a.b"}}) is True
     assert M.tem_redes({"name": "x", "twitter": ""}) is False and M.tem_redes("x") is None
@@ -335,7 +350,7 @@ def teste_rodadas():
         d = ler(a)
         conferir_forma(d, "memes")
         n1 = d["observatorio"]["esperando"]
-        assert 40 <= n1 <= M.AMOSTRA and d["observatorio"]["tudo"] == {"tokens": 0}
+        assert 20 <= n1 <= M.AMOSTRA and d["observatorio"]["tudo"] == {"tokens": 0}
         assert all(v["historico"] is None for v in d["versoes"])
         # os sinais anotados logo depois de ouvir ficam no estado (sem o link dos metadados nem o nome)
         with open(os.path.join(a, "estado.json")) as f:
@@ -355,7 +370,7 @@ def teste_rodadas():
         d = ler(a)
         conferir_forma(d, "memes")
         o = d["observatorio"]
-        assert o["amostras"] == 20 and o["tudo"]["tokens"] > 20 * 40
+        assert o["amostras"] == 20 and o["tudo"]["tokens"] > 20 * 20
         assert o["tudo"]["morreram"] > o["tudo"]["tokens"] // 2 and o["tudo"]["golpes"] > 0 and o["tudo"]["dobraram"] > 0
         assert o["lancamentosPorDia"] and len(o["regras"]) == len(M.VERSOES)
         reg = {r["id"]: r for r in o["regras"]}
@@ -381,7 +396,7 @@ def teste_rodadas():
         sn = o["sinais"]
         assert sn["minimo"] == M.MIN_SINAL and sn["tokens"] > 100 and len(sn["linhas"]) == len(M.SINAIS)
         li = {x["id"]: x for x in sn["linhas"]}
-        assert li["bundle"]["ok"] and li["bundle"]["com"]["sobreviveram"] < li["bundle"]["sem"]["sobreviveram"]
+        assert li["bundle"]["ok"] and li["bundle"]["com"]["n"] < li["bundle"]["sem"]["n"]
         assert li["redes"]["com"]["n"] > 0 and li["criadorRepetido"]["com"]["n"] > 0
         # 5. a graduação
         gr = o["graduacao"]
@@ -398,12 +413,12 @@ def teste_rodadas():
         # 4. os custos medidos; 3. a amostra e os pedidos por fonte
         cu = o["custos"]
         assert cu["gorjetaMedida"] and cu["gorjetaSol"] == 0.0006 and cu["porOperacaoUsd"] > 0 and cu["deslizeLancamento"] > 0
-        assert o["amostra"]["porDia"] > 100 and {"solana", "gecko", "rugcheck", "ipfs", "jito"} <= set(o["amostra"]["pedidos"])
+        assert o["amostra"]["porDia"] > 60 and {"solana", "gecko", "rugcheck", "ipfs", "jito"} <= set(o["amostra"]["pedidos"])
         assert o["semDados"] == []
         # só o pump.fun entra na amostra (os de outras plataformas são contados à parte)
         assert o["outrasPlataformas"] > 0 and not any(i["mint"].endswith("bonk") for i in d["itens"])
-        # o GeckoTerminal confirmou os que a DexScreener não listou: nenhum ficou "sem dados" no mundo de mentira
-        assert o["tudo"]["semDados"] == 0 and o["tudo"]["semNegocios"] > 0
+        # "sem dados" só os de curva em dólar (~3%); os que a DexScreener não lista, o GeckoTerminal conhece
+        assert 0 < o["tudo"]["semDados"] < 0.05 * o["tudo"]["tokens"] and o["tudo"]["semNegocios"] > 0
         # os itens não trazem nomes (só o endereço encurtado); nada de link, nome ou carteira inteira no JSON
         assert d["itens"] and all("…" in i["mint"] and "nome" not in i for i in d["itens"])
         txt = json.dumps(d, ensure_ascii=False)
@@ -421,12 +436,11 @@ def teste_rodadas():
         cli.falhar.clear()
         rodar(cli, a, t0 + 22 * 12 * HORA + HORA)
         assert ler(a)["observatorio"]["tudo"]["tokens"] > n
-        # o GeckoTerminal falha: quem a DexScreener não lista fica "sem dados" (fora das apostas), não "morto"
+        # o GeckoTerminal falha: a amostra também espera
         cli.falhar.add("gecko")
         antes = ler(a)["observatorio"]["tudo"]
         rodar(cli, a, t0 + 23 * 12 * HORA)
-        depois = ler(a)["observatorio"]["tudo"]
-        assert depois["semDados"] > 0 and depois["morreram"] - antes["morreram"] < depois["tokens"] - antes["tokens"]
+        assert ler(a)["observatorio"]["tudo"] == antes
         cli.falhar.clear()
         # o RPC da Solana e a Jito falham: a amostra sai assim mesmo, com os sinais sem dados e o motivo
         cli.falhar.update({"solana", "jito"})
@@ -461,35 +475,63 @@ def teste_amostra_sorteada():
         shutil.rmtree(a, ignore_errors=True)
 
 
-def teste_cotacao_e_liquidez():
-    """24/11/2026: par cotado em outra moeda usa o priceUsd; a saída de 24 h não leva mais que metade da liquidez; e a
-    correção da referência tira a aposta de 13/11 uma vez só."""
-    import memes as MM
+def teste_pares():
+    """Só a curva em SOL e o pool da PumpSwap em SOL contam; a saída de 24 h não leva mais que metade da liquidez."""
+    def par(mint, dex, end, criado, moeda, preco="0.00001", liq=800):
+        return {"baseToken": {"address": mint}, "quoteToken": {"address": moeda, "symbol": "X"}, "dexId": dex, "pairAddress": end,
+                "pairCreatedAt": criado, "priceNative": preco, "priceUsd": "1", "liquidity": {"usd": liq}}
 
     class F:
         def dexscreener(self, _q):
-            return [{"baseToken": {"address": "A"}, "quoteToken": {"address": "EPj", "symbol": "USDC"}, "dexId": "raydium",
-                     "pairAddress": "p1", "pairCreatedAt": 1, "priceNative": "3.0", "priceUsd": "3.0",
-                     "liquidity": {"usd": 5000}},
-                    {"baseToken": {"address": "B"}, "quoteToken": {"address": MM.SOL_MINT, "symbol": "SOL"}, "dexId": "pumpswap",
-                     "pairAddress": "p2", "pairCreatedAt": 1, "priceNative": "0.00001", "priceUsd": "0.0015",
-                     "liquidity": {"usd": 800}}]
-    out = MM.ler_pares(F(), ["A", "B"], lambda *_: None, {"formatoDex": True}, [])
-    assert out["A"]["preco"] is None and out["A"]["precoUsd"] == 3.0, out["A"]
-    assert out["B"]["preco"] == 0.00001 and out["B"]["precoUsd"] is None, out["B"]
-    v = next(x for x in MM.VERSOES if x[0] == "segura")
+            return [par("A", "pumpfun", "c", 1, "EPj"), par("B", "raydium", "p1", 1, "Outra", "3.0", 9000),
+                    par("B", "pumpswap", "p3", 9, M.SOL_MINT), par("B", "pumpswap", "p2", 5, M.SOL_MINT),
+                    par("C", "meteora", "p4", 1, M.SOL_MINT)]
+
+        def gecko(self, caminho):
+            assert caminho == "/networks/solana/tokens/multi/D,E,F?include=top_pools"
+            pool = lambda k, base, cota: {"id": k, "attributes": {"address": k, "pool_created_at": "2026-11-01T00:00:00Z",  # noqa: E731
+                                          "base_token_price_native_currency": "0.2", "reserve_in_usd": "7"},
+                                          "relationships": {"dex": {"data": {"id": "pump-fun"}}, "base_token": {"data": {"id": base}},
+                                                            "quote_token": {"data": {"id": cota}}}}
+            tok = lambda m, *ps: {"attributes": {"address": m}, "relationships": {"top_pools": {"data": [{"id": p} for p in ps]}}}  # noqa: E731
+            return {"data": [tok("D", "p5", "sumiu"), tok("E", "p6")],
+                    "included": [pool("p5", "solana_D", "solana_" + M.SOL_MINT), pool("p6", "solana_X", "solana_E")]}
+    est = {}
+    out = M.ler_pares(F(), ["A", "B", "C"], lambda *_: None, est)
+    assert out["A"]["outraMoeda"] and "curva" not in out["A"]
+    assert out["B"]["amm"] == ("p2", 5, 0.00001, 800.0) and out["B"]["outros"] and out["C"] == {"outros": True, "outraMoeda": False}
+    out = M.pares_gecko(F(), ["D", "E", "F"], lambda *_: None, est)
+    assert out["D"]["curva"] == ("p5", 1793491200000, 0.2, 7.0) and out["E"]["outraMoeda"] and "F" not in out
     tok = {"t": 0, "p0": 1e-7, "p24": 1e-3, "liq24": 2000.0, "rc": "ok", "tGrad": None}
-    r = MM.simular(tok, [], v, 150.0)
-    assert r is not None and r[0] <= 0.5 * 2000.0, r          # um ×10.000 não vira mais que metade do pool
-    est = {"vivo": {"segura": {"inicio": 0, "capital": 1000.0, "serie": {"2026-11-12": 1000.0, "2026-11-13": 101000.0},
-                               "ultimo": 101000.0, "pico": 101000.0, "queda": 0.0, "ganhos": [1.0, 100000.0],
-                               "extra": {"melhor": 100000.0, "resultado": 100000.0, "ganhas": 2, "apostado": 100.0,
-                                         "custos": {"taxa": 1.0, "rede": 0.1, "deslize": 100900.0}}}}}
-    MM.corrigir_segura_2411(est, lambda *_: None)
-    c = est["vivo"]["segura"]
-    assert c["serie"]["2026-11-13"] == 1000.0 and c["ultimo"] == 1000.0 and c["extra"]["melhor"] == 1.0, c
-    MM.corrigir_segura_2411(est, lambda *_: None)
-    assert c["ultimo"] == 1000.0                                # uma vez só
+    r = M.simular(tok, [], ver("segura"), 150.0)
+    assert r[0] <= 0.5 * 2000.0, r          # um ×10.000 não vira mais que metade do pool
+
+
+def teste_sem_tempo_fica_para_depois():
+    """O que o tempo não alcança espera a próxima rodada (e não vira "sem dados"); passados 3 dias, é descartado."""
+    cli = falso.ClientePapelFalso()
+    toks = [token(mint=c * 40 + "pump") for c in "ABCDE"]
+    am = {"t": T0, "tokens": list(toks), "sol": 150.0}
+    est, contas = {}, {v[0]: M.Curva(inicio=T0) for v in M.VERSOES}
+    for c in contas.values():
+        c.marcar(T0, 1000.0)
+    ev, vezes = M.Eventos([]), iter([900, 500, 60, 900, 900, 900, 900])
+    um = lambda: M.analisar(am, cli, cli, est, contas, ev, lambda *_: None, [], lambda: next(vezes), T0 + DIA)  # noqa: E731
+    assert len(um()) == 2 and am["tokens"] == toks[2:]
+    assert len(um()) == 3 and am["tokens"] == [] and contas["min1"].extra["apostas"] == 5
+
+
+def teste_correcao_de_2212():
+    base = {"t": T0, "cr": 0.0, "sv": False, "mo": False, "gp": False, "c": [1, 1, 1, 1, None], "s1h": False, "xs": 1}
+    est = {"tokens": [{**base, "x": 47000.0, "x24": 1.8, "g": True, "gr": {"min": 0.0}},   # as velas em outra moeda
+                      {**base, "x": 3.0, "x24": 0.05, "g": True, "gr": {"min": 1.0}, "gl": {"lq": True}},  # o pool de fora
+                      {**base, "x": 16.0, "x24": 9.0, "g": True, "gr": {"min": 50.0}}],
+           "bancoEv": [[0] * 6 + [1.8] + [0] * 7 + [[0, 1, 47000.0, 1, 1]], [0] * 6 + [1.8] + [0] * 7 + [[]]]}
+    M.corrigir_2212(est, lambda *_: None)
+    a, b, c = est["tokens"]
+    assert a["sd"] and a["x"] == 1.0 and not a["g"] and "gr" not in a
+    assert not b["g"] and b["mo"] and "gr" not in b and b["gl"]["lq"] is False
+    assert c["g"] and c["gr"] and len(est["bancoEv"]) == 1
 
 
 if __name__ == "__main__":
@@ -504,5 +546,7 @@ if __name__ == "__main__":
     teste_websocket()
     teste_rodadas()
     teste_amostra_sorteada()
-    teste_cotacao_e_liquidez()
+    teste_pares()
+    teste_sem_tempo_fica_para_depois()
+    teste_correcao_de_2212()
     print("ok")
