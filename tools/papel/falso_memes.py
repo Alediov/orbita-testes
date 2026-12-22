@@ -106,6 +106,7 @@ class Falso:
                 elif rd.random() < 0.3:
                     info["vende"] = t + int(rd.uniform(60, 900) * MIN)
             self._memes[mint] = info
+            info.update(emDolar=rd.random() < 0.03, poolDeFora=rd.random() < 0.05, soGecko=rd.random() < 0.1)
             info["cid"] = "Qm" + "".join(rd.choice(LETRAS) for _ in range(44))
             uri = "https://ipfs.io/ipfs/" + info["cid"] if rd.random() < 0.9 else "https://exemplo.invalid/meta.json"
             msgs.append({"signature": "x" * 20, "mint": mint, "traderPublicKey": criador, "txType": "create",
@@ -124,38 +125,47 @@ class Falso:
         out = []
         for mint in m.group(1).split(","):
             i = self._info(mint)
-            if not i or i["destino"] == "morto":
+            if not i or i["destino"] == "morto" or i["soGecko"]:
                 continue
             p = self._preco(i, self.agora)
             pares = [("pumpfun", "c" + mint[1:36], i["t"] + MIN)]
             tg = self._t_grad(i)
             if tg and tg <= self.agora:
                 pares.append(("pumpswap", "s" + mint[1:36], tg))
+            q = "USDC" if i["emDolar"] else "SOL"
+            if i["poolDeFora"]:  # qualquer um abre um pool do token contra outra moeda: não é a graduação
+                out.append({"chainId": "solana", "dexId": "meteora", "pairAddress": "f" + mint[1:36], "pairCreatedAt": i["t"] + MIN,
+                            "baseToken": {"address": mint}, "quoteToken": {"address": "Outra", "symbol": "OUTRA"},
+                            "priceNative": "0.5", "priceUsd": "0.1", "liquidity": {"usd": 90000.0}})
             for dex, end, criado in pares:
                 fim = tg if (dex == "pumpfun" and tg and tg <= self.agora) else None
                 preco = (self._preco(i, fim - MIN) if fim else p) or i["p0"] * 0.01
                 liq = (50.0 if i["liqBaixa"] else 5000.0) if dex == "pumpswap" else 800.0
                 out.append({"chainId": "solana", "dexId": dex, "pairAddress": end, "pairCreatedAt": criado,
                             "baseToken": {"address": mint, "name": "Nome de Mentira", "symbol": "MENT"},
-                            "quoteToken": {"symbol": "SOL"}, "priceNative": f"{preco:.12g}", "priceUsd": f"{preco * 150:.12g}",
+                            "quoteToken": {"address": M.SOL_MINT if q == "SOL" else q, "symbol": q}, "priceNative": f"{preco:.12g}", "priceUsd": f"{preco * 150:.12g}",
                             "liquidity": {"usd": liq}})
         return out
 
     def _gecko_memes(self, caminho):
         self.contagem["gecko"] += 1
-        m = re.match(r"^/networks/solana/tokens/([^/?]+)/pools", caminho)
+        m = re.match(r"^/networks/solana/tokens/multi/([^?]+)\?include=top_pools$", caminho)
         if m:
-            # os tokens "mortos" não aparecem na DexScreener: o GeckoTerminal confirma (404 = ninguém negociou); de
+            # os tokens "mortos" não aparecem na DexScreener: o GeckoTerminal confirma (não vêm = ninguém negociou); de
             # alguns, o GeckoTerminal conhece o par da curva (a DexScreener não listou)
-            mint = m.group(1)
-            i = self._info(mint)
-            if not i or i["destino"] == "morto":
+            mints = [x for x in m.group(1).split(",") if self._info(x) and self._info(x)["destino"] != "morto"]
+            if not mints:
                 raise rede.Erro("HTTP 404 em GeckoTerminal", 404)
-            return {"data": [{"id": "solana_c" + mint[1:36], "type": "pool",
-                              "attributes": {"address": "c" + mint[1:36], "name": "MENT / SOL",
-                                             "base_token_price_native_currency": f"{i['p0']:.12g}", "reserve_in_usd": "800",
-                                             "pool_created_at": "2026-11-01T00:00:00Z"},
-                              "relationships": {"dex": {"data": {"id": "pump-fun", "type": "dex"}}}}]}
+            return {"data": [{"id": "solana_" + x, "type": "token", "attributes": {"address": x, "name": "Nome de Mentira"},
+                              "relationships": {"top_pools": {"data": [{"id": "solana_c" + x[1:36], "type": "pool"}]}}}
+                             for x in mints],
+                    "included": [{"id": "solana_c" + x[1:36], "type": "pool",
+                                  "attributes": {"base_token_price_native_currency": f"{self._info(x)['p0']:.12g}",
+                                                 "address": "c" + x[1:36], "name": "MENT / SOL", "reserve_in_usd": "800",
+                                                 "pool_created_at": "2026-11-01T00:00:00Z"},
+                                  "relationships": {"base_token": {"data": {"id": "solana_" + x, "type": "token"}},
+                                                    "quote_token": {"data": {"id": "solana_" + M.SOL_MINT, "type": "token"}},
+                                                    "dex": {"data": {"id": "pump-fun", "type": "dex"}}}} for x in mints]}
         m = re.match(r"^/networks/solana/pools/([^/]+)/ohlcv/(minute|hour)\?(.*)$", caminho)
         if not m:
             raise rede.Erro("HTTP 404 em GeckoTerminal", 404)

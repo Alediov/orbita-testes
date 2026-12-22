@@ -260,8 +260,8 @@ def simular(D, g, inicio, hoje):
         pico = max(pico, saldo)
         queda = max(queda, 1 - saldo / pico if pico > 0 else 0.0)
     serie = [[d, round(v, 2)] for d, v in sorted(por_dia.items())]
-    if serie[-1][0] < hoje and D.dias and D.dias[min(i1, len(D.dias)) - 1] >= inicio:
-        serie.append([min(hoje, D.dias[i1 - 1]) if i1 else hoje, round(saldo, 2)])
+    if i1 and D.dias[i1 - 1] > serie[-1][0]:  # o último dia com amostra
+        serie.append([D.dias[i1 - 1], round(saldo, 2)])
     return {"serie": serie, "retorno": round(saldo / CAPITAL - 1, 5), "piorQueda": round(queda, 4), "ops": n,
             "montou": n >= D.min_apostas, "apostas": n, "acertos": int(ac), "custos": round(custos, 2)}
 
