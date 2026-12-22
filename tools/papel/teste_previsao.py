@@ -168,7 +168,7 @@ def teste_rodadas():
     assert "Apelido" not in s and len(d["seguir"]["carteiras"]) == P.SEG_N
     assert all(len(x["carteira"]) < 15 for x in d["seguir"]["carteiras"])
     # a estrutura de cada fonte ficou no log da 1ª rodada; nada de vírgula decimal em ponto nos eventos
-    for r in ("gamma /markets (abertos)", "clob /book", "clob /prices-history", "kalshi /markets", "pmdata /trades",
+    for r in ("gamma /markets (abertos)", "clob /book", "pmdata /prices-history", "kalshi /markets", "pmdata /trades",
               "manifold /search-markets"):
         assert f"estrutura de {r}" in log, r
     assert not any(" centavos" in e["texto"] and "." in e["texto"].split(" centavos")[0][-5:] for e in d["eventos"])
@@ -192,7 +192,7 @@ def teste_historico_reserva():
             est = json.load(f)
         assert d["calibracao"]["mercados"] > 50, d["calibracao"]["andamento"]
         assert est["formas"]["previsao"]["histJeito"] >= 2
-        assert not any(x["fonte"] == "clob" for x in d["semDados"])
+        assert not any(x["fonte"] in ("clob", "pmdata") for x in d["semDados"])
     finally:
         shutil.rmtree(pasta, ignore_errors=True)
 

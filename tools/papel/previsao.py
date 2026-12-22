@@ -5,9 +5,10 @@ ordem, carteira nem chave de verdade. Só dados públicos e gratuitos, lidos pel
 - Polymarket Gamma (`gamma-api.polymarket.com/markets`): os mercados abertos (preço, melhor compra/venda, volume,
   liquidez, fim) e os encerrados (a resolução: `outcomePrices` vira ["1","0"] ou ["0","1"]);
 - Polymarket CLOB (`clob.polymarket.com`): o livro de cada lado (`/book?token_id=`), para o preço de entrada com o
-  deslize, e o histórico de preços (`/prices-history?market=<token>&startTs&endTs&fidelity`);
+  deslize (o histórico de preços saiu daqui: aposentado com HTTP 410, visto em 22/12/2026);
 - Polymarket Data (`data-api.polymarket.com`): o ranking da semana (`/v1/leaderboard`; reserva `lb-api…/profit`) e as
-  negociações públicas de cada carteira (`/trades?user=`);
+  negociações públicas de cada carteira (`/trades?user=`) e o histórico de preços
+  (`/v2/prices-history?token_id=<token>&start&end&bucket_seconds`);
 - Kalshi (`api.elections.kalshi.com/trade-api/v2/markets`, a lista pública) e Manifold (`api.manifold.markets/v0`,
   dinheiro de mentira) só como referência de preço no mesmo evento.
 
@@ -97,12 +98,13 @@ JANELA_DIAS, JANELA_PASSO = 30, 7
 MAX_EVENTOS_RODADA = 25
 ITENS_MAX = 80
 SEMANA_MS = 7 * DIA
-# os jeitos de pedir o prices-history, em ordem (startTs/endTs OU interval; fidelity em minutos)
+# os jeitos de pedir o prices-history da Data API v2, em ordem (start/end OU interval; a API quer bucket_seconds de 60 a
+# 86400; aqui `f` vem em minutos)
 HIST_JEITOS = [
-    lambda a, b, f: f"startTs={a}&endTs={b}&fidelity={f}",
-    lambda a, b, f: f"startTs={a}&endTs={b}",
-    lambda a, b, f: f"interval=max&fidelity={max(f, 720) if b - a > 7 * 86400 else max(f, 60)}",
-    lambda a, b, f: "interval=1w&fidelity=60" if b - a <= 7 * 86400 else "interval=1m&fidelity=720",
+    lambda a, b, f: f"start={a}&end={b}&bucket_seconds={f * 60}",
+    lambda a, b, f: f"start={a}&end={b}",
+    lambda a, b, f: f"interval=max&bucket_seconds={60 * (max(f, 720) if b - a > 7 * 86400 else max(f, 60))}",
+    lambda a, b, f: "interval=1w&bucket_seconds=3600" if b - a <= 7 * 86400 else "interval=1m&bucket_seconds=43200",
 ]
 PMDATA = "/v2"                # a Data API v1 foi aposentada (HTTP 410 com "migration": ".../v2/") na 2ª rodada real
 RANK_MERCADOS = 15            # mercados resolvidos na semana anterior lidos para montar o ranking
@@ -647,10 +649,10 @@ class Rodada:
         return asks
 
     def historico(self, tok, ini, fim, fidelidade):
-        """O histórico do token do CLOB (o id de `clobTokenIds`, nunca o conditionId) entre `ini` e `fim`. A API aceita
-        `startTs`/`endTs` OU `interval`, e `fidelity` em minutos; a 1ª rodada real deu HTTP 400 no 1º jeito, então há
-        jeitos de reserva (`HIST_JEITOS`), e o que funcionou fica guardado (`est.histJeito`). Os pontos fora de
-        [ini, fim] saem aqui. None se nenhum jeito respondeu (ou a fonte já falhou nesta rodada)."""
+        """O histórico do token do CLOB (o id de `clobTokenIds`, nunca o conditionId) entre `ini` e `fim`, pela Data API
+        v2 (o do CLOB foi aposentado). A API aceita `start`/`end` OU `interval`; no CLOB, a 1ª rodada real deu HTTP 400 no
+        1º jeito, então há jeitos de reserva (`HIST_JEITOS`), e o que funcionou fica guardado (`est.histJeito`). Os
+        pontos fora de [ini, fim] saem aqui. None se nenhum jeito respondeu (ou a fonte já falhou nesta rodada)."""
         if getattr(self, "hist_fora", False):
             return None
         est = self.ctx.est
@@ -659,10 +661,11 @@ class Rodada:
         if isinstance(j0, int) and 0 <= j0 < len(ordem):
             ordem.remove(j0)
             ordem.insert(0, j0)
+        fim = max(min(fim, self.ctx.agora), ini + 60_000)  # nunca pede o futuro (a cópia pede 3 h a partir da negociação)
         r = None
         for j in ordem:
             q = HIST_JEITOS[j](ini // 1000, fim // 1000, fidelidade)
-            r = self.pedir("clob", f"/prices-history?market={urllib.parse.quote(str(tok))}&{q}", "clob /prices-history")
+            r = self.pedir("pmdata", f"{PMDATA}/prices-history?token_id={urllib.parse.quote(str(tok))}&{q}", "pmdata /prices-history")
             if r is not None:
                 if est.get("histJeito") != j:
                     self.log(f"  previsão: prices-history respondeu do jeito {j} ({q.split('&')[0]}…)")
@@ -674,13 +677,13 @@ class Rodada:
             self.hist_falhas = getattr(self, "hist_falhas", 0) + 1
             if self.hist_falhas >= 2:  # dois mercados sem histórico: para nesta rodada (o motivo fica no log)
                 self.hist_fora = True
-                self.sem.setdefault("clob", "o histórico de preços (prices-history) não respondeu em nenhum jeito")
+                self.sem.setdefault("pmdata", "o histórico de preços (prices-history) não respondeu em nenhum jeito")
             return None
         self.hist_falhas = 0
         pts = []
-        for x in self.lista(r, "history", "data"):
+        for x in self.lista(r, "data"):
             if isinstance(x, dict):
-                t, p = ms_de(x.get("t")), _f(x.get("p"))
+                t, p = ms_de(x.get("timestamp")), _f(x.get("price"))
             elif isinstance(x, (list, tuple)) and len(x) >= 2:
                 t, p = ms_de(x[0]), _f(x[1])
             else:

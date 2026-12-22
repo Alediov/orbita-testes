@@ -25,8 +25,8 @@ odonto-quest/docs/plano-testes-mercado-2.md; as amostras das respostas estão an
   guardado), lidos até `LIMITE_META` bytes. O endereço vem do próprio lançamento e só é aberto quando aponta para um
   CID do IPFS (pedido sempre ao ipfs.io) ou para o arweave.net.
 - Polymarket (mercados de previsão, `previsao.py`; desde 09/11/2026, sem chave): a Gamma API
-  (`gamma-api.polymarket.com`: mercados, eventos e a resolução), o CLOB (`clob.polymarket.com`: livro e
-  `prices-history`), a Data API (`data-api.polymarket.com`: negociações públicas e o ranking) e, de reserva para o
+  (`gamma-api.polymarket.com`: mercados, eventos e a resolução), o CLOB (`clob.polymarket.com`: livro),
+  a Data API (`data-api.polymarket.com`: negociações públicas, `prices-history` e o ranking) e, de reserva para o
   ranking, o `lb-api.polymarket.com`; a Kalshi (`api.elections.kalshi.com/trade-api/v2`, a lista pública de mercados) e
   a Manifold (`api.manifold.markets/v0`, dinheiro de mentira) como referência de preço. Os nomes dos campos foram
   escritos sem acesso a elas daqui: a 1ª rodada de verdade registra a estrutura de cada resposta no log.

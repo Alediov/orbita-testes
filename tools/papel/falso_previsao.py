@@ -176,28 +176,8 @@ class Falso:
             asks = [{"price": f"{min(0.999, a + d):.3f}", "size": f"{s}"} for d, s in ((0.02, 2000), (0.01, 400), (0, 120))]
             bids = [{"price": f"{max(0.001, b - d):.3f}", "size": f"{s}"} for d, s in ((0.02, 2000), (0.01, 300), (0, 12))]
             return {"market": m["cond"], "asset_id": m["toks"][k], "bids": bids, "asks": asks, "timestamp": str(self.agora)}
-        if u.path == "/prices-history":
-            if "market" not in q or q["market"][0] not in self._por_tok:
-                raise rede.Erro("HTTP 400 em CLOB de mentira: market", 400)
-            if ("interval" in q) == ("startTs" in q):  # um OU outro, como a API
-                raise rede.Erro("HTTP 400 em CLOB de mentira: interval ou startTs/endTs", 400)
-            if "startTs" in q and getattr(self, "pv_so_intervalo", False):  # a reserva: só o interval funciona
-                raise rede.Erro("HTTP 400 em CLOB de mentira: startTs", 400)
-            m, k = self._por_tok[q["market"][0]]
-            fim_ = min(self.agora, m["fim"])
-            if "interval" in q:
-                dur = {"max": 10 ** 13, "1m": 30 * DIA, "1w": 7 * DIA, "1d": DIA}[q["interval"][0]]
-                a, b = max(m["ini"], fim_ - dur), fim_
-            else:
-                a = max(int(q["startTs"][0]) * 1000, m["ini"])
-                b = min(int(q["endTs"][0]) * 1000, fim_)
-            f = max(1, int(q.get("fidelity", ["60"])[0])) * 60_000
-            out, t = [], (a // f) * f + f
-            while t <= b and len(out) < 1500:
-                p = self._p(m, t)
-                out.append({"t": t // 1000, "p": round(p if k == 0 else 1 - p, 4)})
-                t += f
-            return {"history": out}
+        if u.path == "/prices-history":  # aposentado (como na rodada real de 22/12/2026)
+            raise rede.Erro('HTTP 410 em CLOB de mentira: {"error":"CLOB price history has been retired"}', 410)
         raise rede.Erro(f"CLOB de mentira: {u.path}")
 
     # ------------------------------------------------------------------ Data API
@@ -249,6 +229,31 @@ class Falso:
             raise rede.Erro('HTTP 410 em Data API de mentira: {"error":"Data API v1 has been retired"}', 410)
         if getattr(self, "pv_v2_chave", False):
             raise rede.Erro("HTTP 401 em Data API de mentira: unauthorized", 401)
+        if u.path == "/v2/prices-history":
+            if "token_id" not in q or q["token_id"][0] not in self._por_tok:
+                raise rede.Erro("HTTP 400 em Data API de mentira: token_id", 400)
+            if ("interval" in q) == ("start" in q):  # um OU outro, como a API
+                raise rede.Erro("HTTP 400 em Data API de mentira: interval ou start/end", 400)
+            if "start" in q and getattr(self, "pv_so_intervalo", False):  # a reserva: só o interval funciona
+                raise rede.Erro("HTTP 400 em Data API de mentira: start", 400)
+            m, k = self._por_tok[q["token_id"][0]]
+            fim_ = min(self.agora, m["fim"])
+            if "interval" in q:
+                dur = {"max": 10 ** 13, "1m": 30 * DIA, "1w": 7 * DIA, "1d": DIA}[q["interval"][0]]
+                a, b = max(m["ini"], fim_ - dur), fim_
+            else:
+                a = max(int(q["start"][0]) * 1000, m["ini"])
+                b = min(int(q["end"][0]) * 1000, fim_)
+            seg = int(q.get("bucket_seconds", ["3600"])[0])
+            if not 60 <= seg <= 86400:
+                raise rede.Erro("HTTP 400 em Data API de mentira: bucket_seconds", 400)
+            f = seg * 1000
+            out, t = [], (a // f) * f + f
+            while t <= b and len(out) < 1500:
+                p = self._p(m, t)
+                out.append({"timestamp": t // 1000, "price": round(p if k == 0 else 1 - p, 4), "resolution_seconds": seg})
+                t += f
+            return {"data": out, "pagination": {"has_more": False, "next_cursor": None}}
         if u.path == "/v2/trades" and "market" in q:  # como a v2 de verdade: o conditionId vai em `condition`
             raise rede.Erro("HTTP 400 em Data API de mentira: 'market' is not a query param on this API", 400)
         if u.path == "/v2/trades" and "condition" in q:
