@@ -1,0 +1,110 @@
+"""A volta: o Python continua do estado que o RUST deixou, e a rodada seguinte dá o mesmo resultado. É o que permite
+desligar o Rust a qualquer momento sem perder histórico (docs/plano-rust.md).
+
+Para cada par de fitas seguidas da mesma forma: o Rust repete a 1ª, e o Python, com o estado dele no lugar do seu, repete
+a 2ª (as respostas e o relógio da fita, sem rede).
+
+Uso: python3 tools/papel/conferir_volta.py rust/target/release/forma <fitas em ordem>…
+"""
+from __future__ import annotations
+
+import collections
+import gzip
+import importlib
+import json
+import os
+import subprocess
+import sys
+import time
+from types import SimpleNamespace
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import papel  # noqa: E402  (põe tools/mercado no caminho)
+import fita  # noqa: E402
+import hl  # noqa: E402
+
+COMUNS = ("v", "forma", "nome", "agora", "rodada", "exemplo")
+
+
+class Toca:
+    """O cliente e o relógio da fita."""
+
+    def __init__(self, f):
+        self.respostas = collections.defaultdict(collections.deque)
+        for metodo, args, r in f["chamadas"]:
+            self.respostas[json.dumps([metodo, args])].append(r)
+        self.mono = collections.deque(f["relogio"]["mono"])
+        self.restante = collections.deque(f["relogio"]["restante"])
+
+    def __getattr__(self, metodo):
+        if metodo not in ("cofres", "cofre", "execucoes_entre", "velas", "financiamento"):
+            raise AttributeError(metodo)
+
+        def pedir(*args, **kw):
+            fila = self.respostas[json.dumps([metodo, list(args) + [kw[k] for k in sorted(kw)]])]
+            if not fila:
+                raise RuntimeError(f"pedido fora da fita: {metodo}{args}")
+            r = fila.popleft()
+            if "erro" in r:
+                raise hl.Erro(r["erro"])
+            return r["ok"]
+        return pedir
+
+
+def abrir(caminho):
+    with gzip.open(caminho, "rt", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def sem_metricas(x):
+    """As métricas são do papel.py, postas depois da forma."""
+    if isinstance(x, dict):
+        return {k: sem_metricas(v) for k, v in x.items() if k != "metricas"}
+    return [sem_metricas(v) for v in x] if isinstance(x, list) else x
+
+
+def rodar(f, estado):
+    """A rodada da fita no Python, a partir de `estado`. Devolve a saída."""
+    mod, toca = importlib.import_module(f["forma"]), Toca(f)
+    ctx = SimpleNamespace(cli=toca, agora=f["agora"], est=estado, antigo=None, log=lambda _: None, exemplo=f["exemplo"],
+                          ref=f["ref"], restante=toca.restante.popleft)
+    modulos = [importlib.import_module(m) for m in fita.FORMAS[f["forma"]][0]]
+    mod.ler_fixos = lambda: f["fixos"]
+    for m in modulos:
+        m.time = SimpleNamespace(monotonic=toca.mono.popleft, sleep=time.sleep)
+    try:
+        saida = mod.rodar(ctx)
+    finally:
+        for m in modulos:
+            m.time = time
+    if toca.mono or toca.restante or any(toca.respostas.values()):
+        raise RuntimeError("sobraram pedidos ou leituras do relógio")
+    return json.loads(json.dumps(saida))
+
+
+def main():
+    programa, caminhos = sys.argv[1], sys.argv[2:]
+    iguais = ruins = 0
+    antes = None
+    for caminho in caminhos:
+        f = abrir(caminho)
+        if antes and antes[1]["estadoDepois"] == f["estado"]:   # é a rodada seguinte
+            r = subprocess.run([programa, "fita", antes[0]], stdout=subprocess.PIPE, check=True)
+            try:
+                saida = rodar(f, json.loads(r.stdout)["estado"])
+                erros = f["saida"]["rodada"]["erros"]
+                esperada = {**{k: v for k, v in f["saida"].items() if k not in COMUNS}, "erros": erros}
+                problema = None if sem_metricas(esperada) == sem_metricas({"erros": [], **saida}) else "saída diferente"
+            except Exception as e:  # noqa: BLE001
+                problema = f"{type(e).__name__}: {e}"
+            iguais, ruins = iguais + (not problema), ruins + bool(problema)
+            if problema:
+                print(f"DIFERENTE {caminho}: {problema}")
+        antes = (caminho, f)
+    print(f"a volta ao Python: {iguais} rodadas iguais, {ruins} diferentes")
+    sys.exit(bool(ruins))
+
+
+if __name__ == "__main__":
+    main()

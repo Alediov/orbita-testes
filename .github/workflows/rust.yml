@@ -1,6 +1,7 @@
 # A conferência da reescrita em Rust com o mercado de verdade (docs/plano-rust.md): cada variante faz uma rodada do
 # Python numa CÓPIA dos dados do ramo `papel`, gravando tudo o que ele recebeu, e o Rust repete a mesma rodada sem rede.
-# Os dois resultados são comparados campo a campo. Só lê: não grava ramo nenhum e não tem segredo. Roda no Actions
+# Os dois resultados são comparados campo a campo. Depois, o cliente da corretora em Rust faz os mesmos pedidos que o do
+# Python e uma rodada inteira. Só lê: não grava ramo nenhum e não tem segredo. Roda no Actions
 # porque é daqui que se alcança a API da corretora. Sai quando todas as formas estiverem em Rust.
 name: Conferir o Rust com o Python (dados reais)
 on:
@@ -41,10 +42,21 @@ jobs:
           mkdir -p "$RUNNER_TEMP/dados"
           git fetch -q --depth=1 origin papel
           git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/dados"
+          cp -r "$RUNNER_TEMP/dados" "$RUNNER_TEMP/dados-rust"
       - name: Rodada do Python (gravada)
         run: python3 tools/papel/gravar_reais.py "$RUNNER_TEMP/dados" "$RUNNER_TEMP/fitas" ${{ matrix.variante }}
       - name: A mesma rodada no Rust
         run: rust/target/release/conferir $(find "$RUNNER_TEMP/fitas" -name '*.json.gz' | sort) | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: A volta (o Python continua do estado do Rust)
+        run: python3 tools/papel/conferir_volta.py rust/target/release/forma $(find "$RUNNER_TEMP/fitas" -name '*.json.gz' | sort) | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Os dois clientes da corretora, os mesmos pedidos
+        if: matrix.variante == 'normal'
+        run: python3 tools/papel/conferir_cliente.py rust/target/release/forma | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Uma rodada inteira no Rust, com a rede dele
+        if: matrix.variante == 'normal'
+        run: |
+          python3 -I tools/papel/papel.py --dados "$RUNNER_TEMP/dados-rust" --prazo 16 --formas cofres --rust rust/target/release/forma
+          jq -e '.formas.cofres.ok' "$RUNNER_TEMP/dados-rust/indice.json"
       - name: Guardar as fitas que deram diferença
         if: failure()
         uses: actions/upload-artifact@v4

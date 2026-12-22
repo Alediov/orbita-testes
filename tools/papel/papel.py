@@ -18,6 +18,7 @@ As formas que leem outras fontes além da Hyperliquid (Deribit, Aave, RPC da Bas
 Uma forma que levanta exceção fica `ok: false` no índice e mantém o <forma>.json da rodada anterior; as outras seguem.
 
 Uso: python3 tools/papel/papel.py --dados <pasta do ramo> [--formas cofres,funding] [--prazo 20] [--exemplos]
+     [--rust rust/target/release/forma]
 """
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ import importlib
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import traceback
@@ -47,6 +49,8 @@ FORMAS = ["cofres", "funding", "robos", "apostas", "looping", "opcoes", "pools",
 # as que só rodam quando pedidas (`--formas`): os memecoins têm o job próprio, 3 vezes por dia (`memes.yml`), e a
 # Evolução (as versões que evoluem sozinhas), 1 vez por dia (`evolucao.yml`)
 FORMAS_A_PARTE = ["memes", "evolucao"]
+# as formas já reescritas em Rust (docs/plano-rust.md): com `--rust <programa>` rodam nele; sem, aqui mesmo
+EM_RUST = ["cofres"]
 V = 1
 CDI_ANO = 0.149
 REF_DIAS = 400
@@ -149,9 +153,35 @@ def indice_cdi(cdi, de, ate, cdi_ano=CDI_ANO):
     return out
 
 
-def rodada(cli, pasta, agora=None, formas=None, prazo_min=20.0, exemplo=False, buscar_cdi=True, log=None, fita=None):
+def rodar_no_rust(comando, nome, mod, ctx):
+    """A rodada de uma forma no programa em Rust (rust/src/bin/forma.rs), no lugar de `mod.rodar(ctx)`. O limite da
+    corretora é um só para a rodada inteira: o peso livre vai e volta."""
+    balde = getattr(ctx.cli, "balde", None)
+    if balde:
+        balde.gastar(0)   # põe a conta em dia
+    prazo = ctx.restante()
+    pedido = {"forma": nome, "estado": ctx.est, "agora": ctx.agora, "exemplo": bool(ctx.exemplo), "cdi": ctx.ref["cdi"],
+              "prazo": prazo, "livre": balde.tem if balde else 0, **FITA.FORMAS[nome][1](mod)}
+    # as chaves das outras formas não passam para o programa
+    ambiente = {k: v for k, v in os.environ.items() if not k.endswith(("_KEY", "_TOKEN"))}
+    r = subprocess.run(comando, input=json.dumps(pedido), capture_output=True, text=True, encoding="utf-8", env=ambiente,
+                       timeout=max(prazo, 0) + 180)
+    if r.returncode:
+        raise RuntimeError(f"Rust: {r.stderr.strip()[-600:] or f'saiu com {r.returncode}'}")
+    d = json.loads(r.stdout)
+    for linha in r.stderr.splitlines() + d["log"]:
+        ctx.log(linha)
+    if balde:
+        balde.tem, balde.t = d["livre"], balde.relogio()
+        ctx.cli.pedidos += d["pedidos"]
+    ctx.est = d["estado"]
+    return d["saida"]
+
+
+def rodada(cli, pasta, agora=None, formas=None, prazo_min=20.0, exemplo=False, buscar_cdi=True, log=None, fita=None,
+           rust=None):
     """Uma rodada de todas as formas pedidas. Devolve o índice. `fita`: a pasta em que cada forma de `fita.FORMAS`
-    grava o que recebeu e devolveu (a conferência do Rust)."""
+    grava o que recebeu e devolveu (a conferência do Rust). `rust`: o comando que roda as formas de `EM_RUST`."""
     log = log or Log()
     t0 = time.monotonic()
     agora = int(agora or time.time() * 1000)
@@ -181,14 +211,15 @@ def rodada(cli, pasta, agora=None, formas=None, prazo_min=20.0, exemplo=False, b
         ctx = SimpleNamespace(cli=cli, agora=agora, est=guardado, antigo=antigo, log=log, exemplo=exemplo,
                               ref=est["ref"], restante=lambda: prazo_min * 60 - (time.monotonic() - t0))
         gravador = None
-        if fita and nome in FITA.FORMAS:
+        no_rust = rust and nome in EM_RUST
+        if fita and not no_rust and nome in FITA.FORMAS:
             try:
                 gravador = FITA.Gravador(fita, nome, mod, ctx)
             except Exception as e:  # noqa: BLE001 (a fita nunca derruba a rodada)
                 log(f"  {nome}: sem fita ({e})")
         try:
             with gravador or contextlib.nullcontext():
-                saida = mod.rodar(ctx)
+                saida = rodar_no_rust(rust, nome, mod, ctx) if no_rust else mod.rodar(ctx)
             saida.update({"v": V, "forma": nome, "nome": mod.NOME, "agora": agora,
                           "rodada": {"pedidos": getattr(cli, "pedidos", 0) - p0,
                                      "segundos": round(time.monotonic() - peso0, 1), "erros": saida.get("erros", [])}})
@@ -247,13 +278,15 @@ def main():
     ap.add_argument("--prazo", type=float, default=20.0, help="minutos")
     ap.add_argument("--exemplos", action="store_true", help="mercado de mentira (sem rede)")
     ap.add_argument("--fita", help="pasta em que as formas gravam a fita da rodada (conferência do Rust)")
+    ap.add_argument("--rust", help="o programa `forma`: as formas já reescritas rodam nele")
     a = ap.parse_args()
     if a.exemplos:
         import falso
         cli = falso.ClientePapelFalso()
         rodada(cli, a.dados, cli.agora, a.formas.split(","), a.prazo, exemplo=True, buscar_cdi=False, fita=a.fita)
     else:
-        rodada(hl.Cliente(), a.dados, None, a.formas.split(","), a.prazo, fita=a.fita)
+        rodada(hl.Cliente(), a.dados, None, a.formas.split(","), a.prazo, fita=a.fita,
+               rust=a.rust and [a.rust, "rodar"])
 
 
 if __name__ == "__main__":

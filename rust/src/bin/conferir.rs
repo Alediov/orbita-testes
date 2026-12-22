@@ -2,9 +2,9 @@
 //!
 //! Uso: conferir <fita.json.gz>…   (sai com 1 se alguma rodada for diferente)
 
-use orbita_testes::cofres;
 use orbita_testes::comparar::{Diferencas, comparar};
 use orbita_testes::fita::Fita;
+use orbita_testes::formas;
 use serde_json::{Value, json};
 use std::error::Error;
 use std::time::Instant;
@@ -34,25 +34,15 @@ fn main() -> Result<(), Box<dyn Error>> {
 
 fn conferir(caminho: &str) -> Result<Diferencas, Box<dyn Error>> {
     let mut fita = Fita::abrir(caminho)?;
-    if fita.forma != "cofres" {
-        return Err(format!("a forma {:?} ainda não foi reescrita", fita.forma).into());
-    }
     let (mut toca, mut ponteiro) = fita.tocar();
-    let entrada = cofres::Entrada {
-        estado: serde_json::from_value(fita.estado.take())?,
-        agora: fita.agora,
-        exemplo: fita.exemplo,
-        cdi: &fita.referencias.cdi,
-        fixos: fita.fixos,
-    };
-    let r = cofres::rodar(entrada, &mut toca, &mut ponteiro)?;
+    let r = formas::rodar(fita.pedido(), &mut toca, &mut ponteiro)?;
     if let Some(saida) = fita.saida.as_object_mut() {
         let erros = saida.get("rodada").map_or(json!([]), |r| r["erros"].clone());
         saida.insert("erros".into(), erros);
         saida.retain(|k, _| !COMUNS.contains(&k.as_str()));
     }
     let mut d = comparar("saida", &fita.saida, &r.saida, false);
-    d.somar(comparar("estado", &fita.estado_depois, &serde_json::to_value(&r.estado)?, true));
+    d.somar(comparar("estado", &fita.estado_depois, &r.estado, true));
     d.somar(comparar("log", &json!(fita.log), &json!(r.log), false));
     let mut sobras = ponteiro.sobras();
     sobras.extend(toca.sobras());

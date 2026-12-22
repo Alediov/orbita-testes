@@ -228,7 +228,7 @@ struct Versao {
     tipo: String,
     pais: Vec<String>,
     origem: Origem,
-    #[serde(skip_serializing_if = "Option::is_none")]
+    // o Python lê `g` e `notas` sem perguntar se existem: vão sempre, para dar para voltar a ele
     g: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     de: Option<String>,
@@ -249,7 +249,6 @@ struct Versao {
     #[serde(skip_serializing_if = "Option::is_none")]
     semana: Option<i64>,
     /// semana → (nota, retorno, queda)
-    #[serde(skip_serializing_if = "IndexMap::is_empty")]
     notas: IndexMap<String, (f64, f64, f64)>,
     #[serde(skip_serializing_if = "Option::is_none")]
     lab: Option<ProvaDoLab>,
