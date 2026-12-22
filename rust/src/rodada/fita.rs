@@ -53,6 +53,8 @@ impl<T> Gravada<T> {
 struct DaForma {
     pedidos: usize,
     erro: Option<String>,
+    /// o que uma forma que falhou já tinha escrito no log (o Rust só escreve o erro)
+    log: Vec<String>,
 }
 
 /// O mundo de uma rodada gravada.
@@ -146,30 +148,41 @@ pub fn conferir(caminho: &str) -> Result<Diferencas, Box<dyn Error>> {
         let do_python = fita.depois.get(&nome).or(fita.antes.get(&nome)).map_or("", String::as_str);
         if do_rust == do_python {
             d.iguais += 1;
+        } else if !nome.ends_with(".json") {
+            let (mut python, rust) = (do_log(do_python), do_log(&do_rust));
+            for l in fita.formas.values().flat_map(|f| do_log(&f.log.join("\n"))) {
+                python.iter().rposition(|x| *x == l).map(|k| python.remove(k));
+            }
+            // as esperas do Python empurram para fora do arquivo linhas antigas que no do Rust ainda cabem
+            let n = python.len().min(rust.len());
+            let fim = |l: &[String]| json!(l[l.len() - n..]);
+            d.somar(comparar(&nome, &fim(&python), &fim(&rust), false));
         } else {
-            d.somar(comparar(&nome, &legivel(&nome, do_python), &legivel(&nome, &do_rust), nome == "estado.json"));
+            d.somar(comparar(&nome, &sem_gastos(do_python), &sem_gastos(&do_rust), nome == "estado.json"));
         }
     }
     Ok(d)
 }
 
-/// Um arquivo sem o que muda de uma execução para outra: o tempo e os pedidos.
-fn legivel(nome: &str, texto: &str) -> Value {
-    if !nome.ends_with(".json") {
-        let gastos = Regex::new(r"[\d.]+ s\b|\d+ pedidos|peso \d+").expect("expressão válida");
-        // o Python escreve também a pilha de um erro
-        let linhas = texto.lines().filter(|l| !l.starts_with("    "));
-        return linhas.map(|l| gastos.replace_all(l, "#")).collect();
-    }
+/// As linhas do log sem o tempo e os pedidos, que mudam de uma execução para outra. O Python escreve também a pilha de um
+/// erro e cada espera por uma fonte (que no Rust fica só na tela).
+fn do_log(texto: &str) -> Vec<String> {
+    let gastos = Regex::new(r"[\d.]+ s\b|\d+ pedidos|peso \d+").expect("expressão válida");
+    let linhas = texto.lines().filter(|l| !l.starts_with("    ") && !l.contains("; espera "));
+    linhas.map(|l| gastos.replace_all(l, "#").into()).collect()
+}
+
+/// Um JSON sem o tempo e os pedidos.
+fn sem_gastos(texto: &str) -> Value {
     let mut x: Value = serde_json::from_str(texto).unwrap_or_default();
     let ultima = x.get_mut("rodadas").and_then(Value::as_array_mut).and_then(|l| l.last_mut());
-    let sem_gastos = |r: &mut Value| {
-        r.as_object_mut()
-            .into_iter()
-            .for_each(|r| r.retain(|k, _| !["pedidos", "peso", "segundos"].contains(&k.as_str())));
+    let tirar = |r: &mut Value| {
+        for campo in ["pedidos", "peso", "segundos"] {
+            r.as_object_mut().map(|r| r.shift_remove(campo));
+        }
     };
-    ultima.into_iter().for_each(sem_gastos);
-    x.get_mut("rodada").into_iter().for_each(sem_gastos);
+    ultima.into_iter().for_each(tirar);
+    x.get_mut("rodada").into_iter().for_each(tirar);
     x
 }
 
@@ -179,9 +192,9 @@ mod testes {
 
     #[test]
     fn so_o_tempo_e_os_pedidos_ficam_de_fora() {
-        let x = legivel("x.json", r#"{"rodada":{"pedidos":3,"segundos":1.5,"erros":["a"]},"pedidos":7}"#);
+        let x = sem_gastos(r#"{"rodada":{"pedidos":3,"segundos":1.5,"erros":["a"]},"pedidos":7}"#);
         assert_eq!(x, json!({"rodada": {"erros": ["a"]}, "pedidos": 7}));
-        let log = legivel("log.txt", "  cofres: ok (9 versões, 12 pedidos, 3.4 s)\n    File x\nfim: 3 pedidos, 8 s\n");
-        assert_eq!(log, json!(["  cofres: ok (9 versões, #, #)", "fim: #, #"]));
+        let log = "  HTTP 429 em x; espera 30s\n  cofres: ok (9 versões, 12 pedidos, 3.4 s)\n    File x\nfim: 3 pedidos, 8 s\n";
+        assert_eq!(do_log(log), ["  cofres: ok (9 versões, #, #)", "fim: #, #"]);
     }
 }

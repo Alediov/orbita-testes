@@ -185,7 +185,7 @@ def rodada(cli, pasta, agora=None, formas=None, prazo_min=20.0, exemplo=False, b
     fonte = referencias(cli, est["ref"], agora, log, buscar_cdi, da_rodada)
 
     for nome in formas or FORMAS:
-        p0, peso0 = getattr(cli, "pedidos", 0), time.monotonic()
+        p0, peso0, n_log = getattr(cli, "pedidos", 0), time.monotonic(), len(log.linhas)
         try:
             mod = importlib.import_module(nome)
         except ImportError as e:
@@ -232,7 +232,7 @@ def rodada(cli, pasta, agora=None, formas=None, prazo_min=20.0, exemplo=False, b
             da_rodada.forma(nome, saida["rodada"]["pedidos"])
             log(f"  {nome}: ok ({len(saida.get('versoes') or [])} versões, {saida['rodada']['pedidos']} pedidos, {saida['rodada']['segundos']} s)")
         except Exception as e:  # noqa: BLE001
-            da_rodada.forma(nome, 0, str(e))
+            da_rodada.forma(nome, 0, str(e), log.linhas[n_log:])
             log(f"  {nome}: ERRO {e}")
             log("    " + traceback.format_exc().strip().replace("\n", "\n    ")[-1500:])
             velho = ind_formas.get(nome) or {}

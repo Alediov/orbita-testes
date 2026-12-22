@@ -117,6 +117,8 @@ def teste_contas():
     c = CE.simular(D, ctrl, dia(100), dia(119))
     ok(len(c["membros"]) == 5 and 1000 < c["serie"][-1][1] < 1000 * 1.003 ** 19 + 1 + 150, c["serie"][-1])
     ok(ES.nota_lab(CE.simular(D, ctrl, dia(100), dia(N))) is not None)
+    ok(ES.nota_janela([1000, 370_000], 5) == ES.MES_MAX and round(ES.nota_janela([1000, 1100], 30), 6) == 0.1,
+       "uma sorte só não vira uma nota de trilhões")
 
 
 def teste_banco():

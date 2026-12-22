@@ -71,6 +71,8 @@ Bloco 9 (22/12/2026):
   apagaria os créditos gastos e as odds guardadas. Agora a volta para, como nas formas. Os arquivos dele passaram a ser
   gravados ao lado e trocados, para uma volta interrompida não deixar um pela metade.
 - **Estado de outra versão recomeçava tudo** (só no Rust): a forma falha e diz a versão, em vez de começar do zero.
+- **Uma sorte só mandava no laboratório das Memecoins** (nos dois): o retorno de poucos dias levado ao mês dava uma nota
+  de trilhões, e nenhuma outra versão contava. Agora o mês vai até +1.000% (vale para todas as Evoluções por séries).
 - **O CDI pela metade** (nos dois): uma linha ilegível no meio da série deixava a primeira parte dela guardada.
 
 Bloco 1 (22/12/2026), nos dois códigos:

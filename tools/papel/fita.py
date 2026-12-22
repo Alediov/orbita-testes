@@ -174,8 +174,9 @@ class DaRodada:
         self.fita[nome] = {"args": args, "ok": json.loads(_json(r))}
         return r
 
-    def forma(self, nome, pedidos, erro=None):
-        self.fita["formas"][nome] = {"pedidos": pedidos, "erro": erro}
+    def forma(self, nome, pedidos, erro=None, log=()):
+        """`log`: o que uma forma que falhou já tinha escrito (no Rust só fica o erro)."""
+        self.fita["formas"][nome] = {"pedidos": pedidos, "erro": erro, "log": list(log)}
 
     def guardar(self):
         os.makedirs(os.path.dirname(self.caminho), exist_ok=True)

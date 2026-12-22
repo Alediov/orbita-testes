@@ -458,7 +458,7 @@ def gravar(pasta, nome, forma):
     dados = tempfile.mkdtemp()
     arq = cofres.ARQ_FIXOS = os.path.join(dados, "fixos.json")
     papel.gravar_json(os.path.join(dados, "estado.json"), {"v": papel.V, "formas": {}, "ref": {"btc": {}, "cdi": cdi()}})
-    cli, log = ComFalhas(), papel.Log(quieto=True)
+    cli = ComFalhas()
     cli.extremos = nome == "extremos"
     relogio = papel.time
     if nome == "pouco-tempo" and forma == "memes":   # os pedidos demoram: as amostras são vistas aos pedaços
@@ -478,7 +478,7 @@ def gravar(pasta, nome, forma):
                 papel.gravar_json(os.path.join(dados, "estado.json"), est)
             cli.agora, cli.chance = FC.A0 + t, chance if k else 0.0
             papel.rodada(cli, dados, cli.agora, formas=[forma], prazo_min=prazo, exemplo=exemplo, buscar_cdi=False,
-                         log=log, fita=os.path.join(pasta, nome, f"{k:03}"))
+                         log=papel.Log(quieto=True), fita=os.path.join(pasta, nome, f"{k:03}"))
         with open(os.path.join(dados, f"{forma}.json")) as f:
             d = json.load(f)
         print(f"{forma} {nome}: {len(tempos)} rodadas; {len(d.get('itens') or [])} itens e {len(d['eventos'])} eventos no fim")
