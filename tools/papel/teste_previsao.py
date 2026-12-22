@@ -191,10 +191,27 @@ def teste_historico_reserva():
         with open(os.path.join(pasta, "estado.json")) as f:
             est = json.load(f)
         assert d["calibracao"]["mercados"] > 50, d["calibracao"]["andamento"]
-        assert est["formas"]["previsao"]["histJeito"] >= 2
+        assert est["formas"]["previsao"]["histJeitoV2"] >= 2
         assert not any(x["fonte"] in ("clob", "pmdata") for x in d["semDados"])
     finally:
         shutil.rmtree(pasta, ignore_errors=True)
+
+
+def teste_historico_em_pedacos():
+    """start/end aceita no máximo 15 dias (visto no site em 22/12/2026): 31 dias vão em 3 pedidos, e a janela curta segue
+    de minuto em minuto, sem cair no `interval`."""
+    import types
+    import falso
+    cli = falso.ClientePapelFalso()
+    pedidos, pmdata = [], cli.pmdata
+    cli.pmdata = lambda c: (pedidos.append(c), pmdata(c))[1]
+    m = next(m for m in cli._pm if m["fim"] - m["ini"] > 35 * P.DIA and m["fim"] < cli.agora)
+    R = P.Rodada(types.SimpleNamespace(agora=cli.agora, est={"histJeito": 2}, log=lambda s: None), cli, 60)
+    pts = R.historico(m["toks"][0], m["fim"] - 31 * P.DIA, m["fim"], 720)
+    ts = [t for t, _ in pts]
+    assert len(pedidos) == 3 and 60 <= len(pts) <= 63 and ts == sorted(set(ts)), (len(pedidos), len(pts))
+    pts = R.historico(m["toks"][0], m["fim"] - 5 * P.HORA, m["fim"] - 2 * P.HORA, 1)
+    assert len(pedidos) == 4 and len(pts) >= 175 and R.ctx.est == {"estruturas": [], "histJeitoV2": 0}, (len(pts), R.ctx.est)
 
 
 def teste_ranking_pelas_negociacoes():
@@ -202,7 +219,7 @@ def teste_ranking_pelas_negociacoes():
     _, d, log = rodadas(2)
     # um 401 da v2 (se ela pedir chave): o seguir fica em semDados com o motivo, o resto continua
     assert d["seguir"]["mercadosLidos"] and len(d["seguir"]["carteiras"]) == P.SEG_N, d["seguir"]
-    assert "leaderboard" not in log and "estrutura de pmdata /trades (mercado)" in log and "410" not in log
+    assert "leaderboard" not in log and "estrutura de pmdata /trades (mercado)" in log and "HTTP 410" not in log
 
 
 def teste_v2_pede_chave():

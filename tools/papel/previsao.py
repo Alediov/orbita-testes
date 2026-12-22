@@ -106,6 +106,7 @@ HIST_JEITOS = [
     lambda a, b, f: f"interval=max&bucket_seconds={60 * (max(f, 720) if b - a > 7 * 86400 else max(f, 60))}",
     lambda a, b, f: "interval=1w&bucket_seconds=3600" if b - a <= 7 * 86400 else "interval=1m&bucket_seconds=43200",
 ]
+HIST_JANELA_S = 15 * 86400    # start/end: no máximo 15 dias por pedido (HTTP 400 visto em 22/12/2026); mais que isso, em pedaços
 PMDATA = "/v2"                # a Data API v1 foi aposentada (HTTP 410 com "migration": ".../v2/") na 2ª rodada real
 RANK_MERCADOS = 15            # mercados resolvidos na semana anterior lidos para montar o ranking
 RANK_MIN_NEGOCIOS = 3
@@ -651,25 +652,34 @@ class Rodada:
     def historico(self, tok, ini, fim, fidelidade):
         """O histórico do token do CLOB (o id de `clobTokenIds`, nunca o conditionId) entre `ini` e `fim`, pela Data API
         v2 (o do CLOB foi aposentado). A API aceita `start`/`end` OU `interval`; no CLOB, a 1ª rodada real deu HTTP 400 no
-        1º jeito, então há jeitos de reserva (`HIST_JEITOS`), e o que funcionou fica guardado (`est.histJeito`). Os
+        1º jeito, então há jeitos de reserva (`HIST_JEITOS`), e o que funcionou fica guardado (`est.histJeitoV2`). Os
         pontos fora de [ini, fim] saem aqui. None se nenhum jeito respondeu (ou a fonte já falhou nesta rodada)."""
         if getattr(self, "hist_fora", False):
             return None
         est = self.ctx.est
         ordem = list(range(len(HIST_JEITOS)))
-        j0 = est.get("histJeito")
+        j0 = est.get("histJeitoV2")  # o "histJeito" antigo era do CLOB
+        est.pop("histJeito", None)
         if isinstance(j0, int) and 0 <= j0 < len(ordem):
             ordem.remove(j0)
             ordem.insert(0, j0)
         fim = max(min(fim, self.ctx.agora), ini + 60_000)  # nunca pede o futuro (a cópia pede 3 h a partir da negociação)
         r = None
+        a, b = ini // 1000, -(-fim // 1000)
         for j in ordem:
-            q = HIST_JEITOS[j](ini // 1000, fim // 1000, fidelidade)
-            r = self.pedir("pmdata", f"{PMDATA}/prices-history?token_id={urllib.parse.quote(str(tok))}&{q}", "pmdata /prices-history")
+            # start/end em pedaços de até 15 dias; o interval é um pedido só
+            passo = HIST_JANELA_S if j < 2 else b - a
+            partes, r = [], None
+            for x in range(a, b, passo):
+                q = HIST_JEITOS[j](x, min(x + passo, b), fidelidade)
+                r = self.pedir("pmdata", f"{PMDATA}/prices-history?token_id={urllib.parse.quote(str(tok))}&{q}", "pmdata /prices-history")
+                if r is None:
+                    break
+                partes += self.lista(r, "data")
             if r is not None:
-                if est.get("histJeito") != j:
+                if est.get("histJeitoV2") != j:
                     self.log(f"  previsão: prices-history respondeu do jeito {j} ({q.split('&')[0]}…)")
-                est["histJeito"] = j
+                est["histJeitoV2"] = j
                 break
             if self.ultimo_status != 400:
                 break
@@ -681,7 +691,7 @@ class Rodada:
             return None
         self.hist_falhas = 0
         pts = []
-        for x in self.lista(r, "data"):
+        for x in partes:
             if isinstance(x, dict):
                 t, p = ms_de(x.get("timestamp")), _f(x.get("price"))
             elif isinstance(x, (list, tuple)) and len(x) >= 2:

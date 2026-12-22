@@ -236,6 +236,8 @@ class Falso:
                 raise rede.Erro("HTTP 400 em Data API de mentira: interval ou start/end", 400)
             if "start" in q and getattr(self, "pv_so_intervalo", False):  # a reserva: só o interval funciona
                 raise rede.Erro("HTTP 400 em Data API de mentira: start", 400)
+            if "start" in q and int(q["end"][0]) - int(q["start"][0]) > 15 * 86400:
+                raise rede.Erro("HTTP 400 em Data API de mentira: 'start' to 'end' must span at most 15 days", 400)
             m, k = self._por_tok[q["token_id"][0]]
             fim_ = min(self.agora, m["fim"])
             if "interval" in q:
@@ -249,7 +251,7 @@ class Falso:
                 raise rede.Erro("HTTP 400 em Data API de mentira: bucket_seconds", 400)
             f = seg * 1000
             out, t = [], (a // f) * f + f
-            while t <= b and len(out) < 1500:
+            while (t <= b if "interval" in q else t < b) and len(out) < 1500:
                 p = self._p(m, t)
                 out.append({"timestamp": t // 1000, "price": round(p if k == 0 else 1 - p, 4), "resolution_seconds": seg})
                 t += f
