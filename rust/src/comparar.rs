@@ -34,9 +34,11 @@ fn vazio(v: &Value) -> bool {
     }
 }
 
-/// A chave de um item (um endereço, um dia, o id de um jogo), e não o nome de um campo.
+/// A chave de um item (um endereço, o id de um jogo ou de uma aposta), e não o nome de um campo. Os dias e os instantes
+/// ficam de fora: o Rust os guarda sempre em ordem.
 fn de_item(k: &str) -> bool {
-    k.starts_with("0x") || k.bytes().filter(u8::is_ascii_digit).count() >= 4
+    let quantos = |de: fn(&u8) -> bool| k.bytes().filter(de).count();
+    k.starts_with("0x") || (quantos(u8::is_ascii_digit) >= 4 && quantos(u8::is_ascii_alphabetic) > 0)
 }
 
 fn mostrar(v: &Value) -> String {
