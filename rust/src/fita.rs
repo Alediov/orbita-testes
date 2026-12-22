@@ -1,7 +1,7 @@
 //! A fita de uma rodada do Python (tools/papel/fita.py): as respostas da rede e as leituras do relógio, na ordem em que
 //! ele as recebeu, e o que ele devolveu. Repetir a rodada por ela não usa rede.
 
-use crate::fonte::{ComCreditos, EXECUCOES_MAX, Erro, Fonte, Relogio, Resposta};
+use crate::fonte::{Casa, ComCreditos, EXECUCOES_MAX, Erro, Fonte, Relogio, Resposta};
 use crate::formas::Pedido;
 use flate2::read::GzDecoder;
 use serde::Deserialize;
@@ -204,6 +204,9 @@ impl Fonte for Toca {
     }
     fn fdorg(&mut self, url: &str) -> Resposta<Value> {
         self.pedir("json_chave", json!([url]))
+    }
+    fn previsao(&mut self, casa: Casa, caminho: &str) -> Resposta<Value> {
+        self.pedir(casa.nome(), json!([caminho]))
     }
 }
 

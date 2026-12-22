@@ -69,7 +69,7 @@ def preparar(dados, variante):
         for p in pl["pools"].values():
             p.update(conferido=1, pool=None)
         pl["arrojadas"]["dia"] = None
-        for e in [*(lp.get("evolucoes") or {}).values(), *(pl.get("evolucoes") or {}).values(), est["formas"]["opcoes"]]:
+        for e in [*(lp.get("evolucoes") or {}).values(), *(pl.get("evolucoes") or {}).values(), est["formas"]["opcoes"], est["formas"]["previsao"]]:
             if (e.get("evolucao") or {}).get("liga"):
                 e["evolucao"]["liga"]["semana"] -= 1
         for e in est["formas"]["evolucao"]["esp"].values():

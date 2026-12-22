@@ -41,6 +41,7 @@ FORMAS = {
     "opcoes": ((), lambda mod, ctx: {}),
     "pools": ((), lambda mod, ctx: {}),
     "apostas": (("cartoes",), das_apostas),
+    "previsao": (("previsao",), lambda mod, ctx: {}),
     "intervalo": ((), lambda mod, ctx: {"chaves": ["ODDSAPI_KEY"]}),   # o robô do intervalo (intervalo.py)
     "mercado": (("mercado", "contrario", "passado"), lambda mod, ctx: {}),   # o copy trading (tools/mercado/mercado.py)
 }

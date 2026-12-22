@@ -22,7 +22,16 @@ def teste_livro_e_taxa():
     assert abs(cotas * preco - 20) < 1e-9
     assert P.comprar_no_livro([{"price": "0.5", "size": "10"}], 20) is None  # livro curto: não entra
     assert P.taxa(0.9, 100, 0) == 0
-    assert abs(P.taxa(0.9, 100, 100) - 0.01 * 0.1 * 100) < 1e-12  # base × min(p, 1 − p) × cotas
+    assert abs(P.taxa(0.9, 100, 0.05) - 100 * 0.05 * 0.9 * 0.1) < 1e-12  # cotas × taxa × p × (1 − p)
+    assert P.taxa_de({"feesEnabled": True, "takerBaseFee": 1000, "feeSchedule": {"exponent": 1, "rate": 0.04}}) == 0.04
+    assert P.taxa_de({"feesEnabled": False, "takerBaseFee": 1000, "feeSchedule": {"rate": 0.04}}) == 0
+    assert P.taxa_de({"takerBaseFee": 1000}) == P.TAXA_PADRAO and P.taxa_de({"takerBaseFee": 0}) == P.taxa_de({}) == 0
+    c = P.Carteira(0)  # quem vende também paga; quem espera a resolução, não
+    for k, resolveu in (("a", False), ("b", True)):
+        c.comprar(k, {}, 40, 0.5, 0.5, 0, 0.05)
+        antes = c.caixa
+        c.fechar(k, 0.5, resolveu)
+        assert abs(c.caixa - antes - 20 + (0 if resolveu else 40 * 0.05 * 0.25)) < 1e-9
 
 
 def teste_wilson_e_categoria():
@@ -44,6 +53,10 @@ def teste_casar():
     assert P.casar("Will Bitcoin reach $100k by December?", 10 * d, "Will Bitcoin not reach $100k by December?", 10 * d) == 0
     assert P.casar("Will Bitcoin reach $100k by December?", 10 * d, "Bitcoin reach $100k by December?", 20 * d) == 0
     assert P.casar("Will the Fed cut rates in December?", None, "Will Brazil win the World Cup?", None) == 0
+    # a grandeza só conta com a palavra inteira
+    assert P._palavras("reach $5 million")[1] == P._palavras("reach $5m")[1] == {"5m"}
+    assert P._palavras("win 5 medals")[:2] == ({"win", "medals"}, {"5"})
+    assert P.casar("Will gas hit $1.25 by the end of March?", None, "Will gas hit $1.50 by the end of March?", None) == 0
     # nome com número grudado não vira número solto
     assert P.casar("Will TESTCOIN12 hit $5k?", None, "Will TESTCOIN13 hit $5k?", None) == 0
 
@@ -95,6 +108,22 @@ def teste_lados():
     for m in merc.values():
         m["o"] = 0
     assert P.conferir_lado(merc)["fracao"] == 0.0
+
+
+def teste_observatorio_cheio():
+    """Com o limite de mercados cheio, a busca para trás para, e o alcance é o do mais velho que ficou."""
+    import types
+    import falso
+    cli, maximo = falso.ClientePapelFalso(), P.CAL_MAX
+    R = P.Rodada(types.SimpleNamespace(agora=cli.agora, est={}, log=lambda s: None), cli, 600)
+    cal, P.CAL_MAX = {}, 39
+    try:
+        P.coletar_calibracao(R, cal, cli.agora, [])
+        assert len(cal["mercados"]) == 39 and cal["velho"] == min(m["fim"] for m in cal["mercados"].values())
+        feitos = cli.pedidos
+        assert P.coletar_calibracao(R, cal, cli.agora, [])["listados"] == 0 and cli.pedidos == feitos
+    finally:
+        P.CAL_MAX = maximo
 
 
 def teste_tabela():
@@ -211,7 +240,7 @@ def teste_historico_em_pedacos():
     ts = [t for t, _ in pts]
     assert len(pedidos) == 3 and 60 <= len(pts) <= 63 and ts == sorted(set(ts)), (len(pedidos), len(pts))
     pts = R.historico(m["toks"][0], m["fim"] - 5 * P.HORA, m["fim"] - 2 * P.HORA, 1)
-    assert len(pedidos) == 4 and len(pts) >= 175 and R.ctx.est == {"estruturas": [], "histJeitoV2": 0}, (len(pts), R.ctx.est)
+    assert len(pedidos) == 4 and len(pts) >= 175 and R.ctx.est == {"histJeito": 2, "estruturas": [], "histJeitoV2": 0}, (len(pts), R.ctx.est)
 
 
 def teste_ranking_pelas_negociacoes():

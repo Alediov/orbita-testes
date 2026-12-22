@@ -899,8 +899,8 @@ ranking), `motivo` }] e a forma segue. Tempo máximo por rodada: `ORCAMENTO_S` (
 ~130 pedidos na 1ª rodada, ~40 depois, mais os históricos do observatório, até 80 por rodada).
 
 - **Versões** (`alav` 1; US$ 20 por posição; entrada = melhor oferta de venda do livro + o deslize de andar pelo livro
-  com os US$ 20, `comprar_no_livro`; taxa da Polymarket só nos mercados que cobram, `takerBaseFee` × min(preço, 1 −
-  preço) × cotas, a conferir; marcadas pela melhor oferta de compra; saem pela resolução oficial, anulado = 50
+  com os US$ 20, `comprar_no_livro`; taxa da Polymarket só nos mercados que cobram, cotas × `feeSchedule.rate` × preço ×
+  (1 − preço), na compra e na venda; marcadas pela melhor oferta de compra; saem pela resolução oficial, anulado = 50
   centavos): `fav90` (padrão) e `fav95` (`grupo` "Favorito perto do fim": o lado a ≥ 90%/95% e ≤ 99% faltando até 7
   dias), `azarao` ("Azarão": o lado entre 2% e 10% faltando até 30 dias), `difK` e `difM` ("Diferença entre casas":
   compra na Polymarket o lado 5 pontos ou mais mais barato que na Kalshi/Manifold, já com o deslize; casamento
@@ -924,7 +924,7 @@ ranking), `motivo` }] e a forma segue. Tempo máximo por rodada: `ORCAMENTO_S` (
   "n", "brier", "porCategoria": [{ "cat", "n", "brier" }], "faixas": [{ "de", "ate", "n", "previsto" (preço médio),
   "real" (fração que aconteceu), "sim", "ic" [baixo, alto] (Wilson 95%) }] (10) }] }`. Mercados de sim ou não
   encerrados com resultado, volume ≥ US$ 5 mil, abertos por 2 dias ou mais; o fim é o `closedTime` (ou o `endDate`);
-  lidos 80 por rodada, os novos primeiro e, para trás, até 180 dias; no máximo 3.000 guardados.
+  lidos 80 por rodada, os novos primeiro e, para trás, até 180 dias; no máximo 3.000 guardados (cheio, só lê os novos).
   Desde 10/11/2026 (a 2ª rodada real deu Brier 0,27 a 24 h com 80 mercados, quase todos linhas de poucos jogos): a
   tabela e o teste no passado usam **um mercado por evento** (`events[0].id`, o de maior volume; as linhas de um jogo e os
   candidatos de um evento neg_risk andam juntos), `calibracao.eventos` = quantos sobraram e `calibracao.conferenciaLado`
@@ -960,7 +960,7 @@ ranking), `motivo` }] e a forma segue. Tempo máximo por rodada: `ORCAMENTO_S` (
 - **itens**: as posições abertas (até 80, a que acaba primeiro antes): `{ "versao", "mercado" (id), "pergunta" (até 90
   caracteres; mercados são públicos), "lado" ("Yes"/"No" ou o nome), "preco" (entrada), "agora" (melhor compra), "valor",
   "em", "fim", "cat" }` + `outra`/`outraPreco` (dif) ou `carteira` (seguir).
-- **abertos** { `lidos`, `porCategoria` }; **config**: `frequencia`, `moeda` "US$", `aposta`, `bloqueio`,
+- **abertos** { `lidos` (até 1.000, em 10 páginas de 100, o máximo da Gamma), `porCategoria` }; **config**: `frequencia`, `moeda` "US$", `aposta`, `bloqueio`,
   `soObservacao: true`, `fav`, `azarao`, `dif`, `filtros`, `taxas`, `janelas`.
 - **eventos** (`entrou`, `ganhou`, `perdeu`, `anulou`, `saiu`, `trocou`, `aviso`): até 25 por rodada.
 

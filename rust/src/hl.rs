@@ -4,7 +4,7 @@
 //! O limite é de 1.200 de peso por minuto por IP: o balde leva a conta, com folga, e espera quando precisa. Um 429 ou um
 //! erro de rede espera e tenta de novo. As respostas por intervalo de tempo vêm em páginas.
 
-use crate::fonte::{ComCreditos, Erro, Fonte, Relogio, Resposta, inteiro, lista};
+use crate::fonte::{Casa, ComCreditos, Erro, Fonte, Relogio, Resposta, inteiro, lista};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::time::{Duration, Instant};
@@ -29,6 +29,8 @@ const URL_THEODDS: &str = "https://api.the-odds-api.com/v4";
 const URL_ODDSPAPI: &str = "https://api.oddspapi.io/v4";
 /// A OddsPapi gratuita recusa um pedido logo depois do outro (e a recusa também gasta o mês).
 const ENTRE_ODDSPAPI: f64 = 6.0;
+/// Segundos entre dois pedidos à mesma casa de previsões.
+const ENTRE_PREVISOES: f64 = 0.3;
 const PRAZO: Duration = Duration::from_secs(40);
 const CORPO_MAX: u64 = 200 << 20;
 const TENTATIVAS: usize = 5;
@@ -137,6 +139,7 @@ pub struct Cliente<T> {
     ultimo_rpc: Option<f64>,
     ultimo_gecko: Option<f64>,
     ultimo_odds: Option<f64>,
+    ultimo_previsao: HashMap<&'static str, f64>,
     /// as chaves gratuitas das apostas, pelo nome da variável de ambiente: nunca vão para o log nem para um erro
     pub chaves: HashMap<String, String>,
 }
@@ -153,6 +156,7 @@ impl<T: Transporte> Cliente<T> {
             ultimo_rpc: None,
             ultimo_gecko: None,
             ultimo_odds: None,
+            ultimo_previsao: HashMap::new(),
             chaves: HashMap::new(),
         }
     }
@@ -249,7 +253,13 @@ impl<T: Transporte> Cliente<T> {
                     let pausa = pausa.filter(|_| c == 429);
                     (pausa.unwrap_or(f64::min(60.0, 5.0 * espera)), format!("HTTP {c} em {rotulo}"))
                 }
-                Err(Falha::Http(c, _)) => return Err(Erro(format!("HTTP {c} em {rotulo}"))),
+                Err(Falha::Http(c, corpo)) => {
+                    // as APIs dizem em JSON o que está errado no pedido
+                    let motivo = corpo.as_str().filter(|x| x.starts_with('{')).unwrap_or_default().replace('\n', " ");
+                    let motivo: String = motivo.chars().take(160).collect();
+                    let separa = if motivo.is_empty() { "" } else { ": " };
+                    return Err(self.sem_chaves(&format!("HTTP {c} em {rotulo}{separa}{motivo}")));
+                }
                 Err(Falha::Rede(e)) => (f64::min(30.0, 3.0 * espera), format!("rede em {rotulo}: {e}")),
             };
             if vez >= vezes {
@@ -481,6 +491,20 @@ impl<T: Transporte> Fonte for Cliente<T> {
     fn fdorg(&mut self, url: &str) -> Resposta<Value> {
         let (chave, rotulo) = (self.chaves.get("FOOTBALLDATA_KEY").cloned().unwrap_or_default(), sem_consulta(url));
         ler_json(&self.insistir(url, rotulo, 2, Some(("X-Auth-Token", &chave)), None)?, rotulo)
+    }
+
+    fn previsao(&mut self, casa: Casa, caminho: &str) -> Resposta<Value> {
+        let (base, nome) = match casa {
+            Casa::Gamma => ("https://gamma-api.polymarket.com", "Polymarket Gamma"),
+            Casa::Clob => ("https://clob.polymarket.com", "Polymarket CLOB"),
+            Casa::PmData => ("https://data-api.polymarket.com", "Polymarket Data"),
+            Casa::Kalshi => ("https://api.elections.kalshi.com/trade-api/v2", "Kalshi"),
+            Casa::Manifold => ("https://api.manifold.markets/v0", "Manifold"),
+        };
+        let agora = self.espacar(self.ultimo_previsao.get(casa.nome()).copied(), ENTRE_PREVISOES);
+        self.ultimo_previsao.insert(casa.nome(), agora);
+        let rotulo = format!("{nome} {}", sem_consulta(caminho));
+        ler_json(&self.insistir(&format!("{base}{caminho}"), &rotulo, 3, None, None)?, &rotulo)
     }
 }
 
