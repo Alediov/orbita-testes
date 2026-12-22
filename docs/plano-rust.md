@@ -15,21 +15,30 @@ corrigindo os problemas do código antigo. O Python continua rodando os testes a
    fixados, com buracos de dias, com falhas de rede, com pouco tempo, sem tempo, com a Evolução inteira).
 4. **Com dados reais**: `rust.yml` (2 vezes por dia) roda o Python numa cópia dos dados do ramo `papel` e confere, em 3
    variantes: a rodada de agora, a de uma segunda-feira (escolha e testes no passado refeitos) e do zero. Só lê.
+5. **O cliente da corretora** (`rust/src/hl.rs`): no mesmo `rust.yml`, os dois clientes fazem os mesmos pedidos
+   (`conferir_cliente.py`) e o Rust faz uma rodada inteira com a rede dele, que não é guardada.
+6. **A volta** (`conferir_volta.py`): o Python continua do estado que o Rust deixou e a rodada seguinte tem de dar o
+   mesmo. É o que permite desligar o Rust a qualquer momento.
 
 Um defeito do código antigo é corrigido **nos dois**, para a comparação continuar exata, e entra na lista abaixo.
 
 ## A troca
 
-Um bloco passa a rodar em Rust de verdade depois de dias seguidos iguais nos dados reais. Falta para isso o cliente da
-API da corretora em Rust (os pedidos, os limites e as novas tentativas de `tools/mercado/hl.py`). O estado tem o mesmo
-formato nos dois, então dá para trocar e voltar sem perder nada.
+O `papel.py` continua cuidando do estado, do CDI, dos arquivos e do índice; com `--rust rust/target/release/forma`, as
+formas da lista `EM_RUST` rodam no programa em Rust (`rust/src/bin/forma.rs`), que recebe o estado e devolve a saída. Se
+ele falhar, vale a regra de sempre: a forma fica `ok: false` e o que estava guardado não muda. As chaves das outras formas
+não passam para ele.
+
+**Ainda desligado no `papel.yml`.** Um bloco só passa a rodar em Rust de verdade depois de dias seguidos iguais nos dados
+reais. Para ligar: compilar no `papel.yml` (como no `rust.yml`, com a pasta `rust` no `sparse-checkout`) e pôr o `--rust`.
+Para desligar: tirar o `--rust`. O `papel.py` vai para o Rust no fim, quando todas as formas estiverem nele.
 
 ## Os blocos
 
 | Bloco | O que é | Estado |
 |---|---|---|
-| 1 | A base e os **Cofres** (escolha, versões, testes no passado, cofre × líder, Evolução) | escrito, em conferência |
-| 2 | O cliente da corretora, o `papel.py` e a troca dos Cofres | |
+| 1 | A base e os **Cofres** (escolha, versões, testes no passado, cofre × líder, Evolução) | pronto, conferindo todo dia (PR 11) |
+| 2 | O cliente da corretora, a ligação com o `papel.py` e a troca dos Cofres | escrito; falta ligar |
 | 3 | Funding, Robôs e a Evolução deles | |
 | 4 | Copy trading (`tools/mercado`) | |
 | 5 | Looping, Opções e Pools | |
@@ -54,6 +63,9 @@ Bloco 1 (22/12/2026), nos dois códigos:
 - **Escolha interrompida**: um cofre sem histórico, mas com pontos na semana, derrubava a escolha da segunda-feira.
 - **Pedidos repetidos**: um cofre que sumiu era pedido uma vez por lista em que estava, e a lista inteira (14 MB) podia
   ser baixada duas vezes na mesma rodada.
+
+Bloco 2 (22/12/2026), só no cliente em Rust: cada nova tentativa conta no limite por minuto (o do Python contava só a
+primeira), e uma resposta cortada no meio é pedida de novo em vez de derrubar a forma.
 
 Visto e **não** mudado: a Constância olha 90 dias, mas dos cofres mais velhos só os últimos 30 têm pontos finos; os
 outros 60 vêm de pontos espaçados, que escondem parte da oscilação e favorecem esses cofres. Mudar isso muda a regra.

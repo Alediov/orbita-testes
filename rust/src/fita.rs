@@ -2,6 +2,7 @@
 //! ele as recebeu, e o que ele devolveu. Repetir a rodada por ela não usa rede.
 
 use crate::fonte::{Erro, Fonte, Relogio, Resposta};
+use crate::formas::Pedido;
 use flate2::read::GzDecoder;
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -10,15 +11,15 @@ use std::io::Read;
 
 #[derive(Deserialize)]
 pub struct Fita {
-    pub forma: String,
-    pub agora: i64,
+    forma: String,
+    agora: i64,
     #[serde(default)]
-    pub exemplo: bool,
+    exemplo: bool,
     #[serde(rename = "ref")]
-    pub referencias: Referencias,
-    pub estado: Value,
+    referencias: Referencias,
+    estado: Value,
     #[serde(default)]
-    pub fixos: Vec<String>,
+    fixos: Vec<String>,
     chamadas: Vec<(String, Value, Value)>,
     relogio: Leituras,
     pub log: Vec<String>,
@@ -28,8 +29,8 @@ pub struct Fita {
 }
 
 #[derive(Deserialize)]
-pub struct Referencias {
-    pub cdi: crate::conta::Cdi,
+struct Referencias {
+    cdi: crate::conta::Cdi,
 }
 
 #[derive(Deserialize)]
@@ -43,6 +44,18 @@ impl Fita {
         let mut texto = String::new();
         GzDecoder::new(std::fs::File::open(caminho)?).read_to_string(&mut texto)?;
         Ok(serde_json::from_str(&texto)?)
+    }
+
+    /// A entrada da rodada, tirada da fita.
+    pub fn pedido(&mut self) -> Pedido {
+        Pedido {
+            forma: self.forma.clone(),
+            estado: self.estado.take(),
+            agora: self.agora,
+            exemplo: self.exemplo,
+            cdi: std::mem::take(&mut self.referencias.cdi),
+            fixos: std::mem::take(&mut self.fixos),
+        }
     }
 
     /// Separa as respostas e o relógio (para a rodada consumir) do resto.
