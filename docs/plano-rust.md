@@ -44,7 +44,7 @@ Para desligar: tirar o `--rust`. O `papel.py` vai para o Rust no fim, quando tod
 | 2 | O cliente da corretora, a ligação com o `papel.py` e a troca dos Cofres | pronto (PR 12); falta ligar |
 | 3 | **Funding** (PR 13), **Robôs** (PR 14) e a **Evolução** deles (PR 15) | pronto; falta ligar (a Evolução, no `evolucao.yml`) |
 | 4 | **Copy trading** (`tools/mercado`: a cópia, as escolhas, ao contrário, agregadas, fora da amostra e a Evolução) | pronto; falta ligar (no `mercado.yml`) |
-| 5 | Looping, Opções e Pools | |
+| 5 | **Looping**, **Opções** e Pools | Looping e Opções prontos, falta ligar; Pools por fazer |
 | 6 | Apostas, intervalo e cartões | |
 | 7 | Previsão e Memecoins | |
 | 8 | Ideias, o resumo do app e o vigia | |
@@ -97,6 +97,32 @@ Bloco 4, Copy trading (22/12/2026), nos dois códigos:
 - **Teste no passado com os preços de outra carteira**: o de uma conta nova reaproveitava a janela de velas de quem veio
   antes, às vezes mais curta.
 - **Estado ilegível recomeçava tudo**, como nos Cofres. Agora a rodada para.
+
+Bloco 5, Looping (22/12/2026), nos dois códigos:
+
+- **O dólar na Morpho rendia 0%**: a API da Morpho mudou e recusava o pedido; a reserva (DefiLlama) escolhia um pool
+  vazio. A régua ficou 43 dias parada. Agora lê a API nova, a reserva só aceita pools de US$ 1 milhão ou mais, e a conta
+  parada recomeça.
+- **A taxa de amanhã**: o dia que acaba à meia-noite usava os juros do dia seguinte. No teste no passado isso era ver o
+  futuro, e a decisão de montar o laço também usava a taxa que ainda não existia.
+- **Taxa velha de uma semana**: a pool de ether usava como "de agora" a taxa da lista semanal; agora, a do último dia.
+- **Regras do Aave perdidas**: uma falha de rede no dia de reler o limite de liquidação trocava os valores lidos pelos
+  padrões por uma semana. Agora ficam os de antes, e a próxima rodada tenta de novo.
+- **Liquidação do bitcoin**: vendia a garantia pela mínima do dia, e não no preço em que o limite é atingido (como o
+  ether já fazia), e não contava no número de liquidações.
+- **Teste no passado sumia**: a régua sem taxa no dia de refazer ficava sem o teste; agora fica o de ontem.
+- **O texto da liquidação** dizia "em parte" e "metade da dívida" também quando era toda.
+
+Bloco 5, Opções (22/12/2026), nos dois códigos:
+
+- **A volatilidade de daqui a uma hora**: o DVOL vem com a hora em que a vela começa, e o valor é o do fim dela. O teste
+  no passado e a Evolução decidiam e cotavam com uma hora de adiantamento. O banco da Evolução é semeado de novo.
+- **O juro de um dia que não acabou**: o dólar na Aave rendia, no passado, a taxa média do dia ainda em curso.
+- **Teste no passado com dados pela metade**: uma falha de rede no dia de refazer trocava o teste bom por um incompleto, e
+  ele ficava assim por uma semana. Agora fica o de antes, e a próxima rodada tenta de novo.
+- **Evolução sem semente**: se a 1ª rodada não tivesse tempo de baixar os 180 dias, o banco começava com 31 e nunca mais
+  aceitava os dias de antes: a Evolução só começaria semanas depois.
+- **Sem o DVOL, a ordem importava**: a volatilidade de reserva de cada dia dependia de qual versão perguntava primeiro.
 
 Visto e **não** mudado: a Constância olha 90 dias, mas dos cofres mais velhos só os últimos 30 têm pontos finos; os
 outros 60 vêm de pontos espaçados, que escondem parte da oscilação e favorecem esses cofres. Mudar isso muda a regra.

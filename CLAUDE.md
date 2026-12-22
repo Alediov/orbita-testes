@@ -27,8 +27,8 @@ acabavam; aqui os executores padrão não têm limite.
 
 - `rust/` + `docs/plano-rust.md` + `rust.yml`: **a reescrita em Rust** (pedido do Alediov, 22/12/2026: tudo, em blocos,
   conferindo os dois resultados e corrigindo os defeitos do antigo). O Python segue valendo até a troca de cada bloco.
-  Já em Rust (só na conferência): os Cofres, o Funding, os Robôs, a Evolução deles e o Copy trading. **Mudou uma regra deles? Mudar nos dois** e conferir:
-  `python3 tools/papel/gravar_fitas.py /tmp/fitas cofres` (ou `funding`, `robos`, `evolucao`; o copy trading é o
+  Já em Rust (só na conferência): os Cofres, o Funding, os Robôs, a Evolução deles, o Copy trading, o Looping e as Opções. **Mudou uma regra deles? Mudar nos dois** e conferir:
+  `python3 tools/papel/gravar_fitas.py /tmp/fitas cofres` (ou `funding`, `robos`, `looping`, `opcoes`, `evolucao`; o copy trading é o
   `tools/mercado/gravar_fitas.py /tmp/fitas`), `cargo build --release` em `rust/` e
   `rust/target/release/conferir $(find /tmp/fitas -name '*.gz')`. O `rust.yml` confere com dados reais 2×/dia, sem
   gravar nada. `papel.py --rust rust/target/release/forma` roda no Rust as formas de `EM_RUST` (ainda desligado no
@@ -248,7 +248,7 @@ acabavam; aqui os executores padrão não têm limite.
 - **Looping revisto** (pedido do Alediov, 09/11/2026; detalhes no começo do `looping.py` e no `FORMATO.md`, "Looping"):
   o 1×/3×/6× iguais no passado NÃO era defeito (taxas de cada dia; o staking pagou ~0,14 ponto a mais que o juro do
   ether no ano, e cada × a mais custa ~0,13% para montar); versões `wstAuto3`/`wstAuto6` (laço só quando compensa, com
-  `motivo` nos eventos), `eth2tend` (2× só acima da média de 50 dias, senão USDC no Aave) e as réguas `morpho` (blue-api,
+  `motivo` nos eventos), `eth2tend` (2× só acima da média de 50 dias, senão USDC no Aave) e as réguas `morpho` (API da Morpho,
   reserva DefiLlama) e `moonwell` (DefiLlama), com `semDados` se a fonte falhar; `estresse` por versão de laço,
   `extra.empate`, `extra.porDentro`, `extra.dolar` (wstETH em dólar), `historico.janelas` contra a régua certa (`contra`:
   "wst1", "ether" ou "cdi") e `dolar` no topo. O teste no passado é refeito pelo `HIST_V`.

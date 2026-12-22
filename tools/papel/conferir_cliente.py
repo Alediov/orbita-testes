@@ -53,11 +53,22 @@ def main():
         ("funding_previsto", [], lambda r: sorted([m, sorted(c[0] for c in cs)] for m, cs in r)),
         ("aave", [LP.Q_HIST % ("supplyAPYHistory", LP.POOL, LP.ENDERECOS["USDC"], LP.CHAIN)],
          lambda d: d["supplyAPYHistory"][2:-2]),
+        ("morpho", [f"/v0/vaults-v1/{LP.CHAIN}:{next(iter(LP.MORPHO_COFRES))}/apy/history?lookback=one_year"],
+         lambda r: [x["timestamp"] for x in r["data"][2:-2]]),
+        ("llama", [f"/chart/{LP.LIDO_LLAMA}"], lambda r: r["data"][:-2]),
+        ("deribit", ["get_volatility_index_data", {"currency": "BTC", "start_timestamp": ate - 5 * DIA,
+                                                   "end_timestamp": ate - 1, "resolution": 3600}], lambda r: r["data"]),
+        ("deribit", ["get_delivery_prices", {"index_name": "eth_usd", "count": 14}], lambda r: r["data"][1:-1]),
+        ("deribit", ["get_book_summary_by_currency", {"currency": "BTC", "kind": "option"}],
+         lambda l: sorted(x["instrument_name"] for x in l)),
+        ("rpc", ["eth_call", [{"to": LP.POOL, "data": "0x35ea6a75" + LP.ENDERECOS["USDC"][2:].lower().rjust(64, "0")},
+                              "latest"]], LP.config_reserva),
     ]
     diferentes = 0
     for metodo, args, limpar in pedidos:
         for _ in range(2):   # a corretora pode atualizar a resposta entre um pedido e o outro
-            a = getattr(cli if hasattr(cli, metodo) else fora, metodo)(*args)
+            pedir = getattr(cli if hasattr(cli, metodo) else fora, metodo)
+            a = pedir(args[0], **args[1]) if metodo == "deribit" else pedir(*args)
             r = subprocess.run([programa, "pedir", metodo, json.dumps(args)], stdout=subprocess.PIPE, check=True)
             b = json.loads(r.stdout)
             if limpar:

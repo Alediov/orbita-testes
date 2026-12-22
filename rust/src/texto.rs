@@ -19,12 +19,16 @@ pub fn num_br(v: f64, casas: usize) -> String {
 }
 
 pub fn moeda_br(v: f64) -> String {
-    format!("{}US$ {}", if v < 0.0 { "−" } else { "" }, num_br(v.abs(), 2))
+    moeda_casas(v, 2)
+}
+
+pub fn moeda_casas(v: f64, casas: usize) -> String {
+    format!("{}US$ {}", if v < 0.0 { "−" } else { "" }, num_br(v.abs(), casas))
 }
 
 /// Um preço: sem centavos a partir de US$ 1.000.
 pub fn preco_br(v: f64) -> String {
-    format!("{}US$ {}", if v < 0.0 { "−" } else { "" }, num_br(v.abs(), if v >= 1000.0 { 0 } else { 2 }))
+    moeda_casas(v, if v >= 1000.0 { 0 } else { 2 })
 }
 
 pub fn pct_br(v: f64, casas: usize) -> String {

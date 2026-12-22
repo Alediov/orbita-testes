@@ -5,7 +5,7 @@ odonto-quest/docs/plano-testes-mercado-2.md; as amostras das respostas estão an
 
 - Deribit pública (`www.deribit.com/api/v2/public/<método>`): cadeia de opções, índice, DVOL e preços de entrega;
 - API GraphQL do Aave (`api.v3.aave.com/graphql`): mercados da Base e o histórico diário de juros;
-- API GraphQL da Morpho (`blue-api.morpho.org/graphql`, pública, sem chave): os cofres de USDC na Base e o histórico
+- API de leitura da Morpho (`api.morpho.org`, pública, sem chave): os cofres de USDC na Base e o histórico
   diário da taxa (looping, régua "Só USDC na Morpho"; os nomes dos campos não foram conferidos daqui);
 - DefiLlama (`yields.llama.fi`): o histórico diário do rendimento do staking (Lido) e, pelo `/pools` e `/chart`, o
   depósito de USDC da Moonwell na Base (e a reserva da Morpho);
@@ -47,7 +47,7 @@ UA = "orbita-testes/1"
 URL = {
     "deribit": "https://www.deribit.com/api/v2/public/",
     "aave": "https://api.v3.aave.com/graphql",
-    "morpho": "https://blue-api.morpho.org/graphql",
+    "morpho": "https://api.morpho.org",
     "llama": "https://yields.llama.fi",
     "base": "https://base-rpc.publicnode.com",
     "gecko": "https://api.geckoterminal.com/api/v2",
@@ -176,15 +176,9 @@ class Cliente:
             raise Erro(f"Aave GraphQL: {msgs}")
         return j.get("data") or {}
 
-    def morpho(self, query):
-        """POST na API GraphQL pública da Morpho; devolve o `data` (erros do GraphQL viram Erro com as mensagens)."""
-        j = self._http(URL["morpho"], "morpho", "Morpho GraphQL", {"query": query})
-        if not isinstance(j, dict):
-            raise Erro("Morpho GraphQL: resposta sem objeto")
-        if j.get("errors"):
-            msgs = "; ".join(str((e or {}).get("message"))[:160] for e in j["errors"][:3])
-            raise Erro(f"Morpho GraphQL: {msgs}")
-        return j.get("data") or {}
+    def morpho(self, caminho):
+        """GET na API de leitura da Morpho, ex.: "/v0/vaults-v1/8453:0x…/state"."""
+        return self._http(URL["morpho"] + caminho, "morpho", "Morpho")
 
     def llama(self, caminho):
         """GET na DefiLlama (yields), ex.: "/chart/<id do pool>"."""

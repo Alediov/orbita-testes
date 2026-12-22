@@ -1,0 +1,107 @@
+{
+ "id": "premio",
+ "nome": "Venda de prêmio",
+ "icone": "🛡️",
+ "prefixo": "o",
+ "controle": "put15",
+ "frase": "Vende o seguro contra a queda (put) ou contra a alta (call) e fica com o prêmio: a moeda, o tipo, a distância do preço, o prazo, a recompra, o filtro do prêmio caro e a Aave evoluem.",
+ "genes": [
+  {
+   "k": "moeda",
+   "nome": "Moeda",
+   "tipo": "op",
+   "opcoes": [
+    "BTC",
+    "ETH"
+   ],
+   "neutro": "BTC"
+  },
+  {
+   "k": "tipo",
+   "nome": "Vende",
+   "tipo": "op",
+   "opcoes": [
+    "put",
+    "call",
+    "strangle",
+    "roda"
+   ],
+   "rotulos": {
+    "put": "Put",
+    "call": "Call coberta",
+    "strangle": "Strangle coberto",
+    "roda": "A roda"
+   },
+   "neutro": "put"
+  },
+  {
+   "k": "delta",
+   "nome": "Delta",
+   "tipo": "op",
+   "opcoes": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.4
+   ],
+   "neutro": 0.15
+  },
+  {
+   "k": "prazo",
+   "nome": "Prazo",
+   "tipo": "op",
+   "opcoes": [
+    "semana",
+    "mes"
+   ],
+   "rotulos": {
+    "semana": "Da semana",
+    "mes": "Do mês"
+   },
+   "neutro": "semana"
+  },
+  {
+   "k": "stop",
+   "nome": "Recompra com",
+   "tipo": "op",
+   "opcoes": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "un": "×",
+   "neutro": 0,
+   "rotulos": {
+    "0": "Nunca"
+   },
+   "so": {
+    "prazo": "semana"
+   }
+  },
+  {
+   "k": "caro",
+   "nome": "Só vende caro acima de",
+   "tipo": "op",
+   "opcoes": [
+    0,
+    1.1,
+    1.2,
+    1.35
+   ],
+   "un": "×",
+   "neutro": 0,
+   "rotulos": {
+    "0": "Sempre vende"
+   }
+  },
+  {
+   "k": "caixa",
+   "nome": "Garantia na Aave",
+   "tipo": "bool",
+   "neutro": false
+  }
+ ]
+}

@@ -92,7 +92,7 @@ except ImportError:  # pragma: no cover
 
 NOME = "Opções"
 VERSAO = 1
-HIST_V = 2                # subir refaz o teste no passado (2: sorriso, spread, versões novas; 09/11/2026)
+HIST_V = 3                # subir refaz o teste no passado (3: o DVOL e o juro só de horas já acabadas, 22/12/2026)
 
 MOEDAS = ["BTC", "ETH"]
 ANO_MS = 365 * DIA
@@ -490,7 +490,7 @@ class MercadoHist(_Base):
         # sem o DVOL: a volatilidade realizada de 30 dias × 1,1 (guardada por dia)
         dia = h // DIA
         if (m, dia) not in self._iv:
-            r = vol_realizada(self.precos.get(m, {}), h, 30)
+            r = vol_realizada(self.precos.get(m, {}), dia * DIA, 30)  # até o começo do dia: não importa quem pergunta antes
             self._iv[(m, dia)] = 1.1 * r if r else 0.55
         return self._iv[(m, dia)]
 
@@ -700,7 +700,7 @@ class Conta:
     # ------------------------------------------------------------------ a Aave
     def _juros(self, mk, t):
         if self.na_aave and self.caixa > 0 and self.t and t > self.t:
-            j = self.caixa * ((1 + mk.juro(t)) ** ((t - self.t) / ANO_MS) - 1)
+            j = self.caixa * ((1 + mk.juro(t - 1)) ** ((t - self.t) / ANO_MS) - 1)  # o do dia que acabou
             self.caixa += j
             self.acc["juros"] += j
         self.t = int(t)
@@ -1157,7 +1157,8 @@ def ler_cadeias(fonte, log, erros, est):
 
 
 def ler_dvol(fonte, m, ini, fim, log, erros):
-    """{hora ms: fração} do DVOL (fechamento de cada hora), em pedaços de 30 dias."""
+    """{hora ms do fim da vela: fração} do DVOL (fechamento de cada hora), em pedaços de 30 dias. A vela vem com a hora
+    em que começa."""
     out, a = {}, int(ini)
     while a < fim:
         b = min(int(fim), a + DVOL_PEDACO)
@@ -1169,7 +1170,7 @@ def ler_dvol(fonte, m, ini, fim, log, erros):
             return out
         for x in r.get("data") or []:
             if isinstance(x, list) and len(x) >= 5 and _f(x[4]):
-                out[(int(x[0]) // HORA) * HORA] = float(x[4]) / 100
+                out[(int(x[0]) // HORA) * HORA + HORA] = float(x[4]) / 100
         a = b
     return out
 
@@ -1273,16 +1274,20 @@ def rodar(ctx):
         if refazer:
             fim = (agora // HORA) * HORA
             ini = fim - HIST_DIAS * DIA
+            antes = len(erros)
             precos = {m: velas_1h(ctx.cli, m, ini - (VRP_DIAS + 2) * DIA, agora, erros) for m in MOEDAS}
             dvol = {m: ler_dvol(fonte, m, ini, agora, log, erros) for m in MOEDAS}
             fonte_iv = "dvol" if all(dvol.values()) else "realizada"
-            if any(precos.values()):
+            falhou = len(erros) > antes
+            if falhou and hist.get("hv") == HIST_V:
+                log("  opções: faltaram dados para o teste no passado; fica o de antes, e a próxima rodada tenta de novo")
+            elif any(precos.values()):
                 primeira = max(min(p) for p in precos.values() if p)
                 t0 = max(ini, primeira + 25 * DIA if fonte_iv == "realizada" else primeira)
                 versoes_h = [c for c in VERSOES if c[0] not in sem_dados]
                 res, _ = teste_no_passado(MercadoHist(precos, dvol, sorriso={m: s for m, s in sorriso.items() if s},
                                                       aave=aave), t0, fim, versoes_h)
-                hist = {"v": VERSAO, "hv": HIST_V, "em": agora, "de": t0, "ate": fim, "versoes": res, "iv": fonte_iv,
+                hist = {"v": VERSAO, "hv": HIST_V, "em": 0 if falhou else agora, "de": t0, "ate": fim, "versoes": res, "iv": fonte_iv,
                         "sorriso": "cadeia" if any(sorriso.values()) else "padrao"}
                 est["hist"] = hist
                 log(f"  opções: teste no passado refeito ({dia_de(t0)} a {dia_de(fim)}, volatilidade: {fonte_iv}, "

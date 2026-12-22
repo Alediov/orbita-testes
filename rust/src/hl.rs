@@ -15,6 +15,12 @@ const URL_COFRES: &str = "https://stats-data.hyperliquid.xyz/Mainnet/vaults";
 /// O ranking (~30 MB): também o arquivo do próprio site.
 const URL_RANKING: &str = "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard";
 const URL_AAVE: &str = "https://api.v3.aave.com/graphql";
+const URL_MORPHO: &str = "https://api.morpho.org";
+const URL_LLAMA: &str = "https://yields.llama.fi";
+const URL_DERIBIT: &str = "https://www.deribit.com/api/v2/public";
+const URL_BASE: &str = "https://base-rpc.publicnode.com";
+/// Segundos entre dois pedidos ao nó da Base.
+const ENTRE_RPC: f64 = 0.12;
 const PRAZO: Duration = Duration::from_secs(40);
 const CORPO_MAX: u64 = 200 << 20;
 const TENTATIVAS: u32 = 5;
@@ -88,13 +94,14 @@ pub struct Cliente<T> {
     /// o peso que ainda dá para gastar neste minuto, e desde quando
     tem: f64,
     t: f64,
+    ultimo_rpc: Option<f64>,
 }
 
 impl<T: Transporte> Cliente<T> {
     /// `livre`: o peso que o resto da rodada ainda não gastou (o limite é do IP, não do programa).
     pub fn novo(rede: T, livre: f64) -> Self {
         let t = rede.agora();
-        Cliente { rede, pedidos: 0, tem: livre.min(PESO_POR_MINUTO), t }
+        Cliente { rede, pedidos: 0, tem: livre.min(PESO_POR_MINUTO), t, ultimo_rpc: None }
     }
 
     /// O peso livre agora, para quem continuar a rodada.
@@ -289,6 +296,37 @@ impl<T: Transporte> Fonte for Cliente<T> {
             return Err(Erro(format!("Aave GraphQL: {}", textos.join("; "))));
         }
         Ok(r["data"].take())
+    }
+
+    fn morpho(&mut self, caminho: &str) -> Resposta<Value> {
+        self.tentar(&format!("{URL_MORPHO}{caminho}"), None, "Morpho", 0.0)
+    }
+
+    fn llama(&mut self, caminho: &str) -> Resposta<Value> {
+        let nome = format!("DefiLlama {}", caminho.split('/').nth(1).unwrap_or(caminho));
+        self.tentar(&format!("{URL_LLAMA}{caminho}"), None, &nome, 0.0)
+    }
+
+    fn deribit(&mut self, metodo: &str, params: Value) -> Resposta<Value> {
+        let campos = params.as_object().into_iter().flatten();
+        let consulta: Vec<String> =
+            campos.map(|(k, v)| format!("{k}={}", v.as_str().map_or(v.to_string(), Into::into))).collect();
+        let url = format!("{URL_DERIBIT}/{metodo}?{}", consulta.join("&"));
+        Ok(self.tentar(&url, None, &format!("Deribit {metodo}"), 0.0)?["result"].take())
+    }
+
+    fn rpc(&mut self, metodo: &str, params: Value) -> Resposta<Value> {
+        let falta = self.ultimo_rpc.map_or(0.0, |u| u + ENTRE_RPC - self.rede.agora());
+        if falta > 0.0 {
+            self.rede.dormir(falta);
+        }
+        self.ultimo_rpc = Some(self.rede.agora());
+        let corpo = json!({"jsonrpc": "2.0", "id": 1, "method": metodo, "params": params});
+        let mut r = self.tentar(URL_BASE, Some(&corpo), &format!("RPC {metodo}"), 0.0)?;
+        if r["error"].is_object() {
+            return Err(Erro(format!("RPC {metodo}: {}", cortar(&r["error"]["message"], 200))));
+        }
+        Ok(r["result"].take())
     }
 }
 

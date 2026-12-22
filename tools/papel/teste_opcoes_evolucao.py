@@ -48,6 +48,12 @@ def teste_banco():
     # um buraco de 3 horas fica com o preço de antes
     OE.atualizar_banco(est, {"BTC": {u + 5 * HORA: 3.0}}, {}, AGORA + 6 * HORA)
     ok(bm["p"][-4:] == [2.0, 2.0, 2.0, 3.0], bm["p"][-4:])
+    # um banco curto (a 1ª rodada sem tempo de semear) aceita a semente que chega depois
+    curto = {}
+    OE.atualizar_banco(curto, *mercado(dias=20), AGORA)
+    ok(OE.precisa_semear(curto))
+    OE.atualizar_banco(curto, pr, dv, AGORA)
+    ok(not OE.precisa_semear(curto) and len(curto["bancoEv"]["moedas"]["BTC"]["p"]) == 60 * 24)
     # o corte em MAX_HORAS
     est2 = {}
     pr, dv = mercado(dias=210)

@@ -157,6 +157,20 @@ impl Fonte for Toca {
     fn aave(&mut self, consulta: &str) -> Resposta<Value> {
         self.pedir("aave", json!([consulta]))
     }
+    fn morpho(&mut self, caminho: &str) -> Resposta<Value> {
+        self.pedir("morpho", json!([caminho]))
+    }
+    fn llama(&mut self, caminho: &str) -> Resposta<Value> {
+        self.pedir("llama", json!([caminho]))
+    }
+    fn deribit(&mut self, metodo: &str, mut params: Value) -> Resposta<Value> {
+        params.sort_all_objects(); // o Python anota os valores pela ordem dos nomes
+        let valores = params.as_object().into_iter().flat_map(|p| p.values().cloned());
+        self.pedir("deribit", std::iter::once(json!(metodo)).chain(valores).collect())
+    }
+    fn rpc(&mut self, metodo: &str, params: Value) -> Resposta<Value> {
+        self.pedir("rpc", json!([metodo, params]))
+    }
 }
 
 /// O relógio da fita.
