@@ -48,7 +48,7 @@ Para desligar: tirar o `--rust`. O `papel.py` vai para o Rust no fim, quando tod
 | 4 | **Copy trading** (`tools/mercado`: a cópia, as escolhas, ao contrário, agregadas, fora da amostra e a Evolução) | pronto; falta ligar (no `mercado.yml`) |
 | 5 | **Looping**, **Opções** e **Pools** | pronto, falta ligar |
 | 6 | **Apostas** (as contas, o Theo, o ranking e a Evolução), **cartões** e o **robô do intervalo** | pronto, falta ligar (o robô, no `intervalo.yml`: `intervalo.py --rust`) |
-| 7 | Previsão e Memecoins | |
+| 7 | **Previsão** e Memecoins | Previsão pronta, falta ligar |
 | 8 | Ideias, o resumo do app e o vigia | |
 
 `espelho/` não entra: são cópias, e a fonte é o repositório do app.
@@ -167,6 +167,22 @@ Bloco 6, Apostas, cartões e o robô do intervalo (22/12/2026), nos dois código
 - **O handicap de quartos** aparecia com uma casa só (−1,25 como "−1,3" ou "−1,2").
 - **O time nas planilhas**: quando dois nomes serviam, a escolha dependia da ordem de um conjunto. Agora é fixa.
 - **A API-Football**, suspensa desde 26/11/2026, ainda ocupava umas 500 linhas e campos do estado. Saiu.
+
+Bloco 7, Mercados de previsão (22/12/2026), nos dois códigos:
+
+- **"Diferença entre casas" nunca comparou quase nada**: a Polymarket entrega no máximo 100 mercados por pedido; o código
+  pedia 500, recebia 100 e parava. Agora lê até 10 páginas.
+- **A taxa errada**: usava o teto (10%) no lugar da taxa de cada mercado, e sobre a menor ponta do preço. Agora é a
+  fórmula da Polymarket (cotas × taxa × preço × (1 − preço)). As posições abertas antes ficam com o que já pagaram.
+- **Vender era de graça**: "Seguir os melhores" não pagava a taxa na venda.
+- **"$1.25" e "$1.50" eram a mesma pergunta**, e "5 maio" virava 5 milhões: o casamento entre casas separava os números no
+  ponto e lia a letra seguinte como grandeza.
+- **O observatório cheio relia mercados velhos** a cada rodada para descartá-los em seguida.
+- **Buscas diferentes a cada execução**: a ordem de um conjunto decidia as palavras da busca na Manifold.
+- **Um mercado sem preços derrubava a forma.**
+
+Visto e **não** mudado na Previsão: em "Seguir os melhores", as vendas de uma carteira que saiu da lista da semana não são
+mais vistas (a posição fica até a resolução); e o teste no passado e a Evolução não descontam a taxa.
 
 Visto e **não** mudado nas Apostas: a justa das planilhas vem da média das casas em 38% dos jogos (as que não trazem a
 Pinnacle), e o total de escanteios da ESPN pode contar a prorrogação.

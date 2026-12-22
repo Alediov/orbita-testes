@@ -27,6 +27,29 @@ impl Erro {
 
 pub type Resposta<T> = Result<T, Erro>;
 
+/// As casas dos mercados de previsão.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Casa {
+    /// os mercados, os livros e as negociações da Polymarket
+    Gamma,
+    Clob,
+    PmData,
+    Kalshi,
+    Manifold,
+}
+
+impl Casa {
+    pub fn nome(self) -> &'static str {
+        match self {
+            Casa::Gamma => "gamma",
+            Casa::Clob => "clob",
+            Casa::PmData => "pmdata",
+            Casa::Kalshi => "kalshi",
+            Casa::Manifold => "manifold",
+        }
+    }
+}
+
 /// As APIs públicas de leitura: a da Hyperliquid (tools/mercado/hl.py) e as outras (tools/papel/rede.py).
 pub trait Fonte {
     /// Todos os cofres (o arquivo do site, ~14 MB).
@@ -75,6 +98,8 @@ pub trait Fonte {
     fn theodds(&mut self, caminho: &str, params: &[(&str, &str)]) -> Resposta<ComCreditos>;
     /// Um endereço da football-data.org (a chave vai no cabeçalho).
     fn fdorg(&mut self, url: &str) -> Resposta<Value>;
+    /// Um caminho da API pública de uma casa de previsões, ex.: "/markets?closed=true".
+    fn previsao(&mut self, casa: Casa, caminho: &str) -> Resposta<Value>;
 }
 
 /// Uma resposta da The Odds API, com os créditos que restam no mês e os que o pedido gastou (se ela disse).

@@ -3,7 +3,7 @@
 use crate::conta::Cdi;
 use crate::fonte::{Fonte, Relogio};
 use crate::robos::evolucao;
-use crate::{apostas, cofres, funding, intervalo, looping, mercado, opcoes, pools, robos};
+use crate::{apostas, cofres, funding, intervalo, looping, mercado, opcoes, pools, previsao, robos};
 use serde::Deserialize;
 use serde_json::Value;
 use std::collections::BTreeMap;
@@ -82,6 +82,11 @@ pub fn rodar(p: Pedido, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio) -> Res
         "apostas" => {
             let estado = serde_json::from_value(estado)?;
             let r = apostas::rodar(apostas::Entrada { estado, agora, exemplo, cdi, bdm, chaves }, fonte, relogio)?;
+            Ok(Resultado { saida: r.saida, estado: serde_json::to_value(r.estado)?, log: r.log })
+        }
+        "previsao" => {
+            let estado = serde_json::from_value(estado)?;
+            let r = previsao::rodar(previsao::Entrada { estado, agora, exemplo, cdi }, fonte, relogio);
             Ok(Resultado { saida: r.saida, estado: serde_json::to_value(r.estado)?, log: r.log })
         }
         "intervalo" => {

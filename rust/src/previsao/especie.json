@@ -1,0 +1,144 @@
+{
+ "id": "colheita",
+ "nome": "Colheita",
+ "icone": "🌽",
+ "prefixo": "p",
+ "controle": "fav90",
+ "frase": "Compra um lado perto do fim e espera a resolução: o lado (favorito ou azarão), a faixa de preço, quanto falta para o fim, a categoria, o volume e o tamanho das apostas evoluem.",
+ "genes": [
+  {
+   "k": "lado",
+   "nome": "Lado",
+   "tipo": "op",
+   "opcoes": [
+    "fav",
+    "az"
+   ],
+   "rotulos": {
+    "fav": "Favorito",
+    "az": "Azarão"
+   },
+   "neutro": "fav"
+  },
+  {
+   "k": "piso",
+   "nome": "Compra a partir de",
+   "tipo": "op",
+   "opcoes": [
+    0.8,
+    0.85,
+    0.9,
+    0.93,
+    0.95,
+    0.97
+   ],
+   "un": "%",
+   "neutro": 0.9,
+   "so": {
+    "lado": "fav"
+   }
+  },
+  {
+   "k": "teto",
+   "nome": "Até",
+   "tipo": "op",
+   "opcoes": [
+    0.97,
+    0.98,
+    0.99
+   ],
+   "un": "%",
+   "neutro": 0.99,
+   "so": {
+    "lado": "fav"
+   }
+  },
+  {
+   "k": "faixa",
+   "nome": "Faixa do azarão",
+   "tipo": "op",
+   "opcoes": [
+    "2-10",
+    "5-15",
+    "10-25"
+   ],
+   "rotulos": {
+    "2-10": "2% a 10%",
+    "5-15": "5% a 15%",
+    "10-25": "10% a 25%"
+   },
+   "neutro": "2-10",
+   "so": {
+    "lado": "az"
+   }
+  },
+  {
+   "k": "dias",
+   "nome": "Faltando até",
+   "tipo": "op",
+   "opcoes": [
+    1,
+    3,
+    7,
+    14,
+    30
+   ],
+   "un": "d",
+   "neutro": 7
+  },
+  {
+   "k": "cat",
+   "nome": "Categoria",
+   "tipo": "op",
+   "opcoes": [
+    "todas",
+    "Esportes",
+    "Política",
+    "Cripto",
+    "Economia",
+    "Cultura",
+    "Ciência e tecnologia",
+    "Outros"
+   ],
+   "rotulos": {
+    "todas": "Todas"
+   },
+   "neutro": "todas"
+  },
+  {
+   "k": "vol",
+   "nome": "Volume mínimo",
+   "tipo": "op",
+   "opcoes": [
+    5000,
+    20000,
+    100000
+   ],
+   "un": "US$",
+   "neutro": 5000
+  },
+  {
+   "k": "aposta",
+   "nome": "Por aposta",
+   "tipo": "op",
+   "opcoes": [
+    10,
+    20,
+    40
+   ],
+   "un": "US$",
+   "neutro": 20
+  },
+  {
+   "k": "max",
+   "nome": "Abertas no máximo",
+   "tipo": "op",
+   "opcoes": [
+    10,
+    25,
+    50
+   ],
+   "neutro": 50
+  }
+ ]
+}

@@ -85,7 +85,7 @@ if __name__ == "__main__":
     if not os.path.exists(FORMA):
         sys.exit("falta compilar: cargo build --release --manifest-path rust/Cargo.toml")
     for f, args in ((teste_os_mesmos_arquivos, ("cofres", "funding")), (teste_os_mesmos_arquivos, ("funding", "cofres")),
-                    (teste_os_mesmos_arquivos, ("apostas", "cofres")),
+                    (teste_os_mesmos_arquivos, ("apostas", "cofres")), (teste_os_mesmos_arquivos, ("previsao", "cofres")),
                     (teste_o_copy_trading, ()), (teste_se_o_rust_falha_nada_se_perde, ())):
         with tempfile.TemporaryDirectory() as t:
             f(t, *args)

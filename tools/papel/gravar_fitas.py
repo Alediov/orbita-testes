@@ -260,6 +260,70 @@ class ComFalhas(falso.ClientePapelFalso):
         return r
 
 
+    # ------------------------------------------------------------------ os mercados de previsão
+    def gamma(self, caminho):
+        self._talvez("HTTP 503 em Gamma", rede.Erro)
+        r = super().gamma(caminho)
+        for m in r if self.extremos else ():   # o que a lista de verdade tem de estranho
+            k, dia = int(m["id"]) % 23, self.agora // DIA
+            if k == 1:   # ao contrário, em lista e com nomes de times
+                for c in ("outcomes", "outcomePrices", "clobTokenIds"):
+                    m[c] = json.loads(m[c])[::-1]
+            elif k == 2:
+                m.update(outcomes='["Time A", "Time B"]', events=[], groupItemTitle="Jogo", question=f"Alfa vs. Beta {m['id']}")
+            elif k == 3 and m["closed"]:   # ainda em disputa, ou anulado
+                m.update(umaResolutionStatus="disputed") if dia % 3 else m.update(outcomePrices='["0.5", "0.5"]')
+            elif k == 4:
+                m.update(outcomePrices=None, bestBid=None, endDate=None if dia % 2 else m["endDate"])
+            elif k == 5:
+                m.update(id=int(m["id"]), volumeNum=None, volume=str(m["volumeNum"]), tags=[{"label": "NBA"}, "Sports"],
+                         category=None, question="Quem  vence?\n" + m["question"] * 3)
+            elif k == 6:
+                m.update(outcomes='["A", "B", "C"]')
+            elif k == 7:
+                m.update(events=[{"slug": "um-evento", "tags": [{"slug": "elections"}], "category": ""}], enableOrderBook=dia % 2 > 0)
+            elif k == 8 and m["closed"]:   # muitos acabando no mesmo instante
+                m["endDate"] = m["closedTime"] = m["endDate"][:10]
+        return {"data": r} if self.extremos and self.agora // DIA % 5 == 0 else r
+
+    def clob(self, caminho):
+        self._talvez("HTTP 404 em CLOB", rede.Erro)
+        r = super().clob(caminho)
+        if self.extremos:   # livros em listas, vazios ou rasos
+            k = int(r["asset_id"]) % 7
+            r["asks"] = [[x["price"], x["size"]] for x in r["asks"]] if k < 3 else r["asks"][-1:] if k == 3 else r["asks"]
+            if k == 4:
+                del r["asks"]
+        return r
+
+    def pmdata(self, caminho):
+        self._talvez("HTTP 500 em Data API", rede.Erro)
+        semana = self.agora // (7 * DIA)
+        self.pv_so_intervalo, self.pv_v2_chave = self.extremos and semana % 3 == 1, self.extremos and self.agora // DIA % 10 == 9
+        if self.extremos and "prices-history" in caminho and FA.semente(caminho.split("&")[0]) % 29 == 0:
+            raise rede.Erro("HTTP 422 em Data API de mentira")
+        r = super().pmdata(caminho)
+        if self.extremos and "/trades" in caminho and self.agora // DIA % 2:   # os nomes da v1
+            nomes = {"proxy_wallet": "proxyWallet", "token_id": "asset", "condition_id": "conditionId", "outcome_index": "outcomeIndex"}
+            r = [{nomes.get(k, k): v for k, v in x.items()} for x in (r if isinstance(r, list) else r["data"])]
+        return r
+
+    def kalshi(self, caminho):
+        self._talvez("HTTP 503 em Kalshi", rede.Erro)
+        r = super().kalshi(caminho)
+        if self.extremos:   # em dólares, com o subtítulo, em duas páginas
+            for i, m in enumerate(r["markets"]):
+                m.update(yes_bid_dollars=f"{m.pop('yes_bid') / 100:.4f}", yes_ask_dollars=f"{m.pop('yes_ask') / 100:.4f}")
+                m.update(yes_sub_title=("", "Yes", m["title"][:8].upper())[i % 3], subtitle="Sim")
+            meio = len(r["markets"]) // 2
+            return {"markets": r["markets"][meio:]} if "cursor=" in caminho else {"markets": r["markets"][:meio], "cursor": "a/b=="}
+        return r
+
+    def manifold(self, caminho):
+        self._talvez("HTTP 500 em Manifold", rede.Erro)
+        return super().manifold(caminho)
+
+
 ARBITROS = ["A Taylor", "M Oliver", "Anthony Taylor", "R. Claus", "Wilton Pereira Sampaio", "José María Sánchez",
             "S Attwell", "Çakır C.", "Raphael Claus Junior", "D O'Brien", "K Friend"]
 

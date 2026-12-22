@@ -45,6 +45,7 @@ com o preço de cada dia antes do fim (o histórico de 12 em 12 h) e 1 centavo d
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import json
 import math
 import re
@@ -53,7 +54,7 @@ import unicodedata
 import urllib.parse
 
 import rede
-from conta import CAPITAL, DIA, HORA, Curva, Eventos, _cdi_do_dia, cdi_ano_da_serie, dia_de, moeda_br, pct_br
+from conta import CAPITAL, DIA, HORA, Curva, Eventos, _cdi_do_dia, cdi_ano_da_serie, dia_de, moeda_br
 
 try:  # o falso da Hyperliquid levanta hl.Erro quando um pedido "falha" nos testes
     import hl
@@ -76,9 +77,12 @@ DIF_SPREAD_MAX = 0.10         # a referência só vale com compra e venda a até
 MANIFOLD_MIN_APOSTADORES = 20
 MANIFOLD_BUSCAS = 25          # perguntas da Polymarket procuradas na Manifold por rodada
 KALSHI_PAGINAS = 3
+TAXA_PADRAO = 0.05            # a taxa dos mercados que cobram sem dizer quanto (a mais comum da tabela da Polymarket)
 LIQ_MIN, VOL24_MIN = 5000.0, 1000.0
 MAX_NOVAS = 8                 # posições novas por versão por rodada
-ABERTOS_PAGINAS = 2
+# a Gamma corta a página em 100, peça-se quanto pedir (até 22/12/2026 pedíamos 500, vinham 100 e a leitura parava ali: a
+# diferença entre casas nunca achou um par)
+PAGINA, ABERTOS_PAGINAS = 100, 10
 SEG_N = 10
 SEG_ATRASO = 5 * 60_000       # a cópia entra 5 min depois da carteira
 SEG_DESLIZE = 0.01            # 1 centavo estimado (o livro daquela hora não existe mais)
@@ -192,15 +196,12 @@ AVISOS = [
     "Favorito perto do fim parece ganhar sempre até o dia em que o improvável acontece: olhe a cauda, não o acerto.",
     "Seguir os melhores copia pelo preço do histórico 5 min depois, com 1 centavo estimado de deslize: é aproximado.",
     "Os casamentos entre casas podem errar o evento (regras de resolução diferentes): a regra é conservadora e casa pouco.",
-    "Taxas: a fórmula usada é a das taxas da Polymarket (base × min(preço, 1 − preço) × cotas), só nos mercados que cobram.",
+    "Taxas: a fórmula da Polymarket (cotas × taxa × preço × (1 − preço)), com a taxa de cada mercado; até 22/12/2026 "
+    "esta conta cobrava várias vezes mais do que a casa cobra.",
 ]
 
 
 # ---------------------------------------------------------------------------------------------------- utilidades
-def estrutura(x, prof=3):
-    return rede.estrutura(x, prof)
-
-
 def _f(x, padrao=None):
     try:
         if x is None or x == "":
@@ -317,6 +318,16 @@ def categoria(m):
 
 
 # ---------------------------------------------------------------------------------------------------- mercados
+def taxa_de(m):
+    """A taxa do mercado para quem compra ou vende na hora (`feeSchedule.rate`; 0 = não cobra). O `takerBaseFee` é só o
+    teto que a ordem aceita (1000 = 10%), não o que se paga: até 22/12/2026 era ele que se cobrava aqui."""
+    if m.get("feesEnabled") is False:
+        return 0.0
+    tabela = m.get("feeSchedule")
+    r = _f(tabela.get("rate")) if isinstance(tabela, dict) else None
+    return r if r is not None else TAXA_PADRAO if _f(m.get("takerBaseFee"), 0.0) else 0.0
+
+
 def mercado_de(m):
     """Um mercado da Gamma num dicionário curto. None se não for de sim ou não, ou faltar o essencial."""
     if not isinstance(m, dict):
@@ -324,13 +335,13 @@ def mercado_de(m):
     nomes = _lista_json(m.get("outcomes"))
     toks = [str(t) for t in _lista_json(m.get("clobTokenIds"))]
     precos = [_f(p) for p in _lista_json(m.get("outcomePrices"))]
+    precos = precos if len(precos) == 2 else [None, None]
     if len(nomes) != 2 or len(toks) != 2:
         return None
     # o lado 0 é sempre o 1º de `outcomes` (a ordem de `clobTokenIds` e de `outcomePrices` segue a dele); se vier
     # ["No", "Yes"], troca para o "Sim" ser o lado 0. Outcomes com nome (times, pessoas) ficam na ordem da fonte.
     if [str(x).strip().lower() for x in nomes] == ["no", "yes"]:
-        nomes, toks = nomes[::-1], toks[::-1]
-        precos = precos[::-1] if len(precos) == 2 else precos
+        nomes, toks, precos = nomes[::-1], toks[::-1], precos[::-1]
     mid = str(m.get("id") or m.get("conditionId") or "")
     if not mid:
         return None
@@ -339,7 +350,7 @@ def mercado_de(m):
     ini = ms_de(m.get("startDate") or m.get("createdAt") or m.get("start_date_iso"))
     fechado = bool(m.get("closed"))
     resultado = None
-    if fechado and len(precos) == 2 and None not in precos:
+    if fechado and None not in precos:
         if precos[0] >= 0.99 and precos[1] <= 0.01:
             resultado = 1.0
         elif precos[1] >= 0.99 and precos[0] <= 0.01:
@@ -362,7 +373,7 @@ def mercado_de(m):
                       or m.get("eventSlug") or m.get("groupItemTitle") or "") if isinstance(m.get("events"), list) else
                   str(m.get("eventSlug") or ""),
         "negRisk": bool(m.get("negRisk") or m.get("neg_risk")),
-        "taxaBps": _f(m.get("takerBaseFee"), 0.0) if m.get("feesEnabled", True) is not False else 0.0,
+        "taxa": taxa_de(m),
         "livro": m.get("enableOrderBook") is not False,
         "aberto": (not fechado) and m.get("active", True) is not False and m.get("acceptingOrders", True) is not False,
     }
@@ -377,7 +388,7 @@ def marca(mk, lado):
         return mk["bid"]
     if lado == 1 and mk.get("ask") is not None:
         return 1 - mk["ask"]
-    p = (mk.get("precos") or [None, None])[lado]
+    p = mk["precos"][lado]
     return p if p is not None else 0.0
 
 
@@ -388,11 +399,10 @@ def ask_lado(mk, lado):
     return None if mk.get("bid") is None else 1 - mk["bid"]
 
 
-def taxa(preco, cotas, bps):
-    """Taxa da Polymarket nos mercados que cobram: base (bps) × min(preço, 1 − preço) × cotas (conferir na fonte)."""
-    if not bps:
-        return 0.0
-    return bps / 10_000 * min(preco, 1 - preco) * cotas
+def taxa(preco, cotas, tx):
+    """O que a Polymarket cobra de quem negocia na hora: cotas × taxa × preço × (1 − preço), em US$ (a página "Fees" da
+    documentação, lida em 22/12/2026)."""
+    return cotas * tx * preco * (1 - preco)
 
 
 def comprar_no_livro(asks, valor):
@@ -425,10 +435,16 @@ def comprar_no_livro(asks, valor):
     return cotas, valor / cotas, nivs[0][0]
 
 
+# um número solto e a grandeza dele ("$5 million" = "5m"; o "m" de "5 medals" não é grandeza)
+_NUMERO = re.compile(r"(?<![a-z0-9])\$?(\d[\d,]*(?:\.\d+)?)(?:\s*(%|(?:k|m|b|thousand|million|billion)(?![a-z0-9])))?", re.ASCII)
+
+
+@functools.lru_cache(maxsize=None)
 def _palavras(q):
     t = _sem_acento(q)
-    t = re.sub(r"(?<![a-z0-9])\$?(\d[\d,]*(?:\.\d+)?)\s*([km%])?", lambda m: " #" + m.group(1).replace(",", "") + (m.group(2) or "") + " ", t)
-    t = re.sub(r"[^a-z0-9# ]+", " ", t)
+    grandeza = lambda g: "k" if g == "thousand" else (g or "")[:1]  # noqa: E731
+    t = _NUMERO.sub(lambda m: " #" + m.group(1).replace(",", "").replace(".", "_") + grandeza(m.group(2)) + " ", t)
+    t = re.sub(r"[^a-z0-9#_ ]+", " ", t)
     ws = t.split()
     nums = {w[1:] for w in ws if w.startswith("#")}
     neg = {w for w in ws if w in NEGACOES}
@@ -472,14 +488,14 @@ class Carteira:
             v += p["sh"] * marcas.get(p["k"], p.get("ult", p["ent"]))
         return v
 
-    def comprar(self, chave, info, cotas, preco, melhor, t, bps):
-        tx = taxa(preco, cotas, bps)
+    def comprar(self, chave, info, cotas, preco, melhor, t, tx_mercado):
+        tx = taxa(preco, cotas, tx_mercado)
         desl = max(0.0, (preco - melhor) * cotas) if melhor else 0.0
         if self.caixa < APOSTA + tx:
             return None
         self.caixa -= APOSTA + tx
         self.pos[chave] = {**info, "k": chave, "sh": round(cotas, 6), "ent": round(preco, 5), "custo": APOSTA,
-                           "tx": round(tx, 6), "em": int(t), "ult": round(preco, 5)}
+                           "tx": round(tx, 6), "taxa": tx_mercado, "em": int(t), "ult": round(preco, 5)}
         self.ac["entradas"] += 1
         self.ac["apostado"] += APOSTA
         self.ac["taxas"] += tx
@@ -490,9 +506,10 @@ class Carteira:
         self.curva.operou(taxa=tx + desl)
         return self.pos[chave]
 
-    def fechar(self, chave, preco, t, resolveu=True, bps=0.0):
+    def fechar(self, chave, preco, resolveu=True):
+        """A resolução não paga taxa; a venda paga (a posição de antes de 22/12/2026 não sabe a taxa do mercado dela)."""
         p = self.pos.pop(chave)
-        tx = 0.0 if resolveu else taxa(preco, p["sh"], bps)
+        tx = 0.0 if resolveu else taxa(preco, p["sh"], p.get("taxa", TAXA_PADRAO))
         recebe = p["sh"] * preco - tx
         pnl = recebe - p["custo"] - p.get("tx", 0.0)
         self.caixa += recebe
@@ -586,7 +603,7 @@ class Rodada:
             return None
         if rotulo not in self.vistas:
             self.vistas.add(rotulo)
-            self.log(f"  previsão: estrutura de {rotulo}: {json.dumps(estrutura(r), ensure_ascii=False)[:700]}")
+            self.log(f"  previsão: estrutura de {rotulo}: {str(rede.estrutura(r))[:700]}")
         return r
 
     def lista(self, r, *chaves):
@@ -604,7 +621,7 @@ class Rodada:
         for pg in range(ABERTOS_PAGINAS):
             if not self.tempo(120):
                 break
-            r = self.pedir("gamma", f"/markets?active=true&closed=false&limit=500&offset={pg * 500}&order=volume24hr"
+            r = self.pedir("gamma", f"/markets?active=true&closed=false&limit={PAGINA}&offset={pg * PAGINA}&order=volume24hr"
                                     f"&ascending=false&liquidity_num_min={int(LIQ_MIN)}", "gamma /markets (abertos)", "gamma")
             xs = self.lista(r, "data", "markets")
             for m in xs:
@@ -612,7 +629,7 @@ class Rodada:
                 if mk and mk["id"] not in vistos and mk["aberto"] and mk["livro"]:
                     vistos.add(mk["id"])
                     out.append(mk)
-            if len(xs) < 500:
+            if len(xs) < PAGINA:
                 break
         return out
 
@@ -658,8 +675,7 @@ class Rodada:
             return None
         est = self.ctx.est
         ordem = list(range(len(HIST_JEITOS)))
-        j0 = est.get("histJeitoV2")  # o "histJeito" antigo era do CLOB
-        est.pop("histJeito", None)
+        j0 = est.get("histJeitoV2")
         if isinstance(j0, int) and 0 <= j0 < len(ordem):
             ordem.remove(j0)
             ordem.insert(0, j0)
@@ -678,7 +694,7 @@ class Rodada:
                 partes += self.lista(r, "data")
             if r is not None:
                 if est.get("histJeitoV2") != j:
-                    self.log(f"  previsão: prices-history respondeu do jeito {j} ({q.split('&')[0]}…)")
+                    self.log(f"  previsão: prices-history respondeu do jeito {j}")
                 est["histJeitoV2"] = j
                 break
             if self.ultimo_status != 400:
@@ -719,7 +735,7 @@ def entrar(R, conta, mk, lado, agora, vid, ev, extra=None, faixa=None, n=None):
         return None
     info = {"mid": mk["id"], "lado": lado, "nome": mk["nomes"][lado], "q": curta(mk["q"]), "cat": mk["cat"],
             "fim": mk["fim"], "tok": mk["toks"][lado], **(extra or {})}
-    p = conta.comprar(chave, info, cotas, preco, melhor, agora, mk.get("taxaBps") or 0)
+    p = conta.comprar(chave, info, cotas, preco, melhor, agora, mk["taxa"])
     if p and (n is None or n[0] < MAX_EVENTOS_RODADA):
         ev.add(agora, "entrou", f"Comprou “{mk['nomes'][lado]}” a {cent(preco)} centavos em “{curta(mk['q'], 70)}” "
                                 f"({moeda_br(APOSTA)}).", vid)
@@ -796,7 +812,7 @@ def manifold_mercados(R, perguntas):
         if not R.tempo(90) or falhou >= 3:
             break
         # a busca casa TODAS as palavras: com 5 ela voltava vazia na 1ª rodada real; 3 palavras distintivas e, sem nada, 2
-        palavras = [w for w in sorted(_palavras(q)[0], key=len, reverse=True) if not w.isdigit()]
+        palavras = sorted(_palavras(q)[0], key=lambda w: (-len(w), w))
         achou = []
         for n in (3, 2):
             termo = " ".join(palavras[:n])
@@ -987,10 +1003,6 @@ CAL_JANELAS_RODADA = 40           # pedidos de janela por rodada, em cada sentid
 
 def coletar_calibracao(R, cal, agora, erros):
     """Lê os mercados encerrados novos (e, para trás, até 180 dias) e guarda o preço de cada dia antes do fim."""
-    if any("ev" not in m for m in (cal.get("mercados") or {}).values()):
-        # lidos antes de 10/11/2026, sem o evento nem o último preço: lê de novo (a tabela passou a ser um por evento)
-        R.log(f"  previsão: o observatório recomeça ({len(cal.get('mercados') or {})} mercados sem o evento)")
-        cal.clear()
     merc = cal.setdefault("mercados", {})
     pulados = cal.setdefault("pulados", [])
     ps = set(pulados)
@@ -1077,7 +1089,8 @@ def coletar_calibracao(R, cal, agora, erros):
                 break
     # para trás, na mesma janela
     for _ in range(CAL_JANELAS_RODADA):
-        if cal["velho"] <= limite_velho or not R.tempo(60) or feitos >= CAL_POR_RODADA:
+        # cheio: um mais velho entraria e sairia logo abaixo, no limite de tamanho (gastava os pedidos da rodada à toa)
+        if len(merc) >= CAL_MAX or cal["velho"] <= limite_velho or not R.tempo(60) or feitos >= CAL_POR_RODADA:
             break
         de = max(limite_velho, cal["velho"] - CAL_JANELA * DIA)
         xs = buscar(de, cal["velho"], False, cal.get("velhoPular", 0))
@@ -1099,9 +1112,11 @@ def coletar_calibracao(R, cal, agora, erros):
             cal["velho"] = de if completo and len(xs) < 100 else ult
             if not completo:
                 break
-    # o limite de tamanho: fica com os mais novos
-    for k in sorted(merc, key=lambda k: merc[k]["fim"])[:-CAL_MAX] if len(merc) > CAL_MAX else []:
-        del merc[k]
+    # o limite de tamanho: fica com os mais novos (e a busca para trás recomeça de onde ele cortou)
+    if len(merc) > CAL_MAX:
+        for k in sorted(merc, key=lambda k: merc[k]["fim"])[:-CAL_MAX]:
+            del merc[k]
+        cal["velho"], cal["velhoPular"] = max(cal["velho"], min(m["fim"] for m in merc.values())), 0
     for k in [k for k, m in merc.items() if m["fim"] < limite_velho]:
         del merc[k]
     del pulados[:-CAL_PULADOS_MAX]
@@ -1148,7 +1163,7 @@ def simular_passado(merc, regra, limiar, cdi, cdi_ano):
         for ch in [ch for ch, p in c.pos.items() if merc[p["mid"]]["fim"] <= dia]:
             p = c.pos[ch]
             o = merc[p["mid"]]["o"]
-            c.fechar(ch, float(o if p["lado"] == 0 else 1 - o), dia)
+            c.fechar(ch, float(o if p["lado"] == 0 else 1 - o))
         while pend and pend[0][0] <= dia:
             t, mid, lado, preco, _ = pend.pop(0)
             if c.caixa >= APOSTA:
@@ -1190,6 +1205,7 @@ def indice_cdi(cdi, de_ms, ate_ms, cdi_ano):
 # ---------------------------------------------------------------------------------------------------- rodar
 def rodar(ctx):
     est, agora = ctx.est, ctx.agora
+    est.pop("histJeito", None)  # o do CLOB, aposentado
     fonte = rede.fonte_de(ctx, "gamma")
     antes = getattr(fonte, "pedidos", 0)
     R = Rodada(ctx, fonte, min(ORCAMENTO_S, max(30.0, ctx.restante() - 60)))
@@ -1211,11 +1227,10 @@ def rodar(ctx):
     # 1. os abertos e as posições de cada versão
     abertos = R.abertos()
     por_id = {mk["id"]: mk for mk in abertos}
-    precisa = {p["mid"] for c in contas.values() for p in c.pos.values()}
+    precisa = dict.fromkeys(p["mid"] for c in contas.values() for p in c.pos.values())
     faltam = [m for m in precisa if m not in por_id]
     if faltam and R.tempo(60):
         por_id.update(R.por_ids(faltam))
-    marcas_glob = {}
     for vid, c in contas.items():
         for ch in list(c.pos):
             p = c.pos[ch]
@@ -1224,7 +1239,7 @@ def rodar(ctx):
                 continue
             if mk["resultado"] is not None:
                 pr = mk["resultado"] if p["lado"] == 0 else 1 - mk["resultado"]
-                _, pnl = c.fechar(ch, pr, agora)
+                _, pnl = c.fechar(ch, pr)
                 if p.get("de"):
                     sc = est.setdefault("seguir", {}).setdefault("contas", {}).setdefault(p["de"], {"copiadas": 0, "ganhas": 0, "fechadas": 0})
                     sc["fechadas"] += 1
@@ -1235,7 +1250,6 @@ def rodar(ctx):
                        f"({moeda_br(pnl)}).", vid)
             else:
                 p["ult"] = round(marca(mk, p["lado"]), 5)
-                marcas_glob[ch] = p["ult"]
 
     n_ev = [0]
     # 2. favorito perto do fim e azarão
@@ -1350,7 +1364,7 @@ def rodar(ctx):
                 px = preco_em(pts or [], t + SEG_ATRASO) or preco_c
                 if px is not None:
                     pv = max(0.001, px - SEG_DESLIZE)
-                    p, pnl = conta_s.fechar(ch, pv, agora, resolveu=False)
+                    p, pnl = conta_s.fechar(ch, pv, resolveu=False)
                     sc = seg["contas"].setdefault(end, {"copiadas": 0, "ganhas": 0, "fechadas": 0})
                     sc["fechadas"] += 1
                     sc["ganhas"] += 1 if pnl > 0 else 0
@@ -1371,10 +1385,8 @@ def rodar(ctx):
                         pe = min(0.999, px + SEG_DESLIZE)
                         info = {"mid": mk["id"], "lado": lado, "nome": mk["nomes"][lado], "q": curta(mk["q"]), "cat": mk["cat"],
                                 "fim": mk["fim"], "tok": asset, "de": end, "carteira": carteira_curta(end)}
-                        if conta_s.comprar(f"{mk['id']}:{lado}", info, APOSTA / pe, pe, px, agora, mk.get("taxaBps") or 0):
-                            por_id[mk["id"]] = mk
-                            marcas_glob[f"{mk['id']}:{lado}"] = round(marca(mk, lado), 5)
-                            conta_s.pos[f"{mk['id']}:{lado}"]["ult"] = marcas_glob[f"{mk['id']}:{lado}"]
+                        if conta_s.comprar(f"{mk['id']}:{lado}", info, APOSTA / pe, pe, px, agora, mk["taxa"]):
+                            conta_s.pos[f"{mk['id']}:{lado}"]["ult"] = round(marca(mk, lado), 5)
                             sc = seg["contas"].setdefault(end, {"copiadas": 0, "ganhas": 0, "fechadas": 0})
                             sc["copiadas"] += 1
                             seg["porDia"][f"{end}|{dia_de(t)}"] = seg["porDia"].get(f"{end}|{dia_de(t)}", 0) + 1
@@ -1487,7 +1499,7 @@ def rodar(ctx):
                    "azarao": {"min": AZ_MIN, "max": AZ_MAX, "dias": AZ_DIAS},
                    "dif": {"min": DIF_MIN, "fimDias": DIF_FIM_DIAS, "palavras": DIF_JACCARD},
                    "filtros": {"liquidezMin": LIQ_MIN, "volume24hMin": VOL24_MIN, "maxNovas": MAX_NOVAS},
-                   "taxas": {"formula": "base × min(preço, 1 − preço) × cotas", "fonte": "takerBaseFee do mercado (conferir)"},
+                   "taxas": {"formula": "cotas × taxa × preço × (1 − preço)", "fonte": "feeSchedule.rate do mercado"},
                    "janelas": {"dias": JANELA_DIAS, "passo": JANELA_PASSO}},
         "erros": R.erros,
     }

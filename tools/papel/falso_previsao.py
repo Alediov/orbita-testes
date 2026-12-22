@@ -5,7 +5,7 @@ moedas e carteiras são inventados.
 - ~700 mercados de sim ou não entre 200 dias antes e 120 dias depois do começo do mundo de mentira (20/09/2026), cada
   um com o preço inicial, o resultado (com um viés do azarão: os de 10% ou menos acontecem menos do que o preço diz) e
   um caminho em logit que anda para o resultado perto do fim (com ruído de 12 em 12 h);
-- livro de cada lado em volta do preço (3 níveis, o 1º pequeno para haver deslize); taxa só nos de Cripto;
+- livro de cada lado em volta do preço (3 níveis, o 1º pequeno para haver deslize); taxa só nos de Cripto (alguns sem dizer quanto);
 - 40 carteiras no ranking da semana e as negociações de cada uma (compras a cada ~9 h, as melhores acertam mais);
 - a Kalshi tem 1 de cada 4 mercados (fora os esportes) com a pergunta reescrita e alguns com 7 pontos de diferença, e
   mercados "parecidos" com outro número (que o casamento conservador NÃO deve casar); a Manifold, 1 de cada 3.
@@ -120,7 +120,9 @@ class Falso:
              "bestAsk": None if fechado else round(min(0.999, p + 0.005), 3),
              "events": [{"id": str(90000 + (m["i"] // 2 if m["cat"] == "Esportes" else m["i"])), "title": m["q"],
                          "slug": f"evento-{m['i']}"}],
-             "takerBaseFee": 100 if m["cat"] == "Cripto" else 0}
+             "feesEnabled": m["cat"] in ("Cripto", "Economia"), "takerBaseFee": 1000 if m["cat"] == "Cripto" else 0}
+        if m["cat"] == "Cripto" and m["i"] % 5:
+            d["feeSchedule"] = {"exponent": 1, "rate": 0.07, "takerOnly": True, "rebateRate": 0.2}
         if EN[m["cat"]] and m["i"] % 2 == 0:
             d["category"] = EN[m["cat"]]
         if fechado:
@@ -159,7 +161,7 @@ class Falso:
             xs = [m for m in xs if m["vol"] / 4 >= float(um("liquidity_num_min"))]
         chave = {"volume24hr": lambda m: m["vol"], "volumeNum": lambda m: m["vol"], "endDate": lambda m: m["fim"]}.get(um("order"), lambda m: m["i"])
         xs.sort(key=chave, reverse=um("ascending") == "false")
-        off, lim = int(um("offset", 0)), int(um("limit", 100))
+        off, lim = int(um("offset", 0)), min(100, int(um("limit", 100)))  # como a de verdade
         return [self._gamma_json(m) for m in xs[off:off + lim]]
 
     # ------------------------------------------------------------------ CLOB
