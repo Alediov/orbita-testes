@@ -3,7 +3,7 @@
 use crate::conta::Cdi;
 use crate::fonte::{Fonte, Relogio};
 use crate::robos::evolucao;
-use crate::{cofres, funding, looping, mercado, opcoes, pools, robos};
+use crate::{apostas, cofres, funding, intervalo, looping, mercado, opcoes, pools, robos};
 use serde::Deserialize;
 use serde_json::Value;
 use std::collections::BTreeMap;
@@ -25,6 +25,12 @@ pub struct Pedido {
     /// os cofres fixados à mão
     #[serde(default)]
     pub fixos: Vec<String>,
+    /// os arquivos de config/bdm/ (os palpites do Theo)
+    #[serde(default)]
+    pub bdm: Vec<Value>,
+    /// os nomes das chaves gratuitas que a rodada tem
+    #[serde(default)]
+    pub chaves: Vec<String>,
 }
 
 pub struct Resultado {
@@ -35,7 +41,7 @@ pub struct Resultado {
 }
 
 pub fn rodar(p: Pedido, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio) -> Result<Resultado, Box<dyn Error>> {
-    let Pedido { forma, estado, agora, exemplo, cdi, btc, fixos } = p;
+    let Pedido { forma, estado, agora, exemplo, cdi, btc, fixos, bdm, chaves } = p;
     let cdi = &cdi;
     match forma.as_str() {
         "cofres" => {
@@ -72,6 +78,16 @@ pub fn rodar(p: Pedido, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio) -> Res
             let estado = serde_json::from_value(estado)?;
             let r = pools::rodar(pools::Entrada { estado, agora, exemplo, cdi, btc: &btc }, fonte, relogio)?;
             Ok(Resultado { saida: r.saida, estado: serde_json::to_value(r.estado)?, log: r.log })
+        }
+        "apostas" => {
+            let estado = serde_json::from_value(estado)?;
+            let r = apostas::rodar(apostas::Entrada { estado, agora, exemplo, cdi, bdm, chaves }, fonte, relogio)?;
+            Ok(Resultado { saida: r.saida, estado: serde_json::to_value(r.estado)?, log: r.log })
+        }
+        "intervalo" => {
+            let mut estado = serde_json::from_value(estado)?;
+            let (saida, log) = intervalo::rodar(&mut estado, agora, fonte);
+            Ok(Resultado { saida, estado: serde_json::to_value(estado)?, log })
         }
         "mercado" => {
             let estado = serde_json::from_value(estado)?;

@@ -96,6 +96,9 @@ def reparar(esp, genes):
             out["lenta"] = _snap(gl, out["rapida"] + 4)
         if not out.get("stop"):
             out["stop"] = 0.01
+    if esp["id"] == "valor" and out["ate"] <= out["de"]:
+        # a faixa de odd sempre aberta: o fim sobe até passar do começo (senão a versão nunca aposta)
+        out["ate"] = next(x for g in esp["genes"] if g["k"] == "ate" for x in g["opcoes"] if x > out["de"])
     return out
 
 

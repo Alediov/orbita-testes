@@ -133,6 +133,7 @@ impl Especie {
         match self.id.as_str() {
             "tendencia" => self.afastar_a_lenta(&mut out),
             "indicadores" if out["regra"] == "mmalvo" => self.medias_com_alvo(&mut out),
+            "valor" => self.abrir_a_faixa(&mut out),
             _ => {}
         }
         out
@@ -160,6 +161,17 @@ impl Especie {
         }
         if genes["stop"].as_f64() == Some(0.0) {
             genes.insert("stop".into(), Value::from(0.01));
+        }
+    }
+
+    /// O fim da faixa de odd sobe até passar do começo (senão a versão nunca aposta).
+    fn abrir_a_faixa(&self, genes: &mut Genes) {
+        let de = genes["de"].as_f64();
+        let Tipo::Op { opcoes } = &self.gene("ate").tipo else { return };
+        if genes["ate"].as_f64() <= de
+            && let Some(ate) = opcoes.iter().find(|x| x.as_f64() > de)
+        {
+            genes.insert("ate".into(), ate.clone());
         }
     }
 

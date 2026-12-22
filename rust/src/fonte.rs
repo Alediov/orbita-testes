@@ -18,6 +18,13 @@ impl std::fmt::Display for Erro {
 
 impl std::error::Error for Erro {}
 
+impl Erro {
+    /// O código de um pedido que o servidor recusou ("HTTP 404 em …").
+    pub fn codigo(&self) -> Option<u16> {
+        self.0.strip_prefix("HTTP ")?.split(' ').next()?.parse().ok()
+    }
+}
+
 pub type Resposta<T> = Result<T, Erro>;
 
 /// As APIs públicas de leitura: a da Hyperliquid (tools/mercado/hl.py) e as outras (tools/papel/rede.py).
@@ -58,7 +65,21 @@ pub trait Fonte {
     fn rpc(&mut self, metodo: &str, params: Value) -> Resposta<Value>;
     /// Um caminho da API pública do GeckoTerminal, ex.: "/networks/base/pools/0x…".
     fn gecko(&mut self, caminho: &str) -> Resposta<Value>;
+    /// Um arquivo de texto (as planilhas do football-data.co.uk).
+    fn arquivo(&mut self, url: &str) -> Resposta<String>;
+    /// O JSON de um endereço público sem chave (os placares da ESPN).
+    fn json(&mut self, url: &str) -> Resposta<Value>;
+    /// Um caminho da OddsPapi, ex.: "/fixtures" (a chave é de quem faz o pedido), e quantos pedidos do mês ele gastou.
+    fn oddspapi(&mut self, caminho: &str, params: &[(&str, Value)]) -> (Resposta<Value>, i64);
+    /// Um caminho da The Odds API (a chave é de quem faz o pedido).
+    fn theodds(&mut self, caminho: &str, params: &[(&str, &str)]) -> Resposta<ComCreditos>;
+    /// Um endereço da football-data.org (a chave vai no cabeçalho).
+    fn fdorg(&mut self, url: &str) -> Resposta<Value>;
 }
+
+/// Uma resposta da The Odds API, com os créditos que restam no mês e os que o pedido gastou (se ela disse).
+#[derive(Clone, Debug, Default, Deserialize)]
+pub struct ComCreditos(pub Value, pub Option<i64>, pub Option<i64>);
 
 pub trait Relogio {
     /// Segundos até o prazo da rodada.

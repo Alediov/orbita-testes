@@ -27,8 +27,8 @@ acabavam; aqui os executores padrão não têm limite.
 
 - `rust/` + `docs/plano-rust.md` + `rust.yml`: **a reescrita em Rust** (pedido do Alediov, 22/12/2026: tudo, em blocos,
   conferindo os dois resultados e corrigindo os defeitos do antigo). O Python segue valendo até a troca de cada bloco.
-  Já em Rust (só na conferência): os Cofres, o Funding, os Robôs, a Evolução deles, o Copy trading, o Looping, as Opções e as Pools. **Mudou uma regra deles? Mudar nos dois** e conferir:
-  `python3 tools/papel/gravar_fitas.py /tmp/fitas cofres` (ou `funding`, `robos`, `looping`, `opcoes`, `pools`, `evolucao`; o copy trading é o
+  Já em Rust (só na conferência): os Cofres, o Funding, os Robôs, a Evolução deles, o Copy trading, o Looping, as Opções, as Pools, as Apostas (com os cartões e a Evolução) e o robô do intervalo. **Mudou uma regra deles? Mudar nos dois** e conferir:
+  `python3 tools/papel/gravar_fitas.py /tmp/fitas cofres` (ou `funding`, `robos`, `looping`, `opcoes`, `pools`, `apostas`, `intervalo`, `evolucao`; o copy trading é o
   `tools/mercado/gravar_fitas.py /tmp/fitas`), `cargo build --release` em `rust/` e
   `rust/target/release/conferir $(find /tmp/fitas -name '*.gz')`. O `rust.yml` confere com dados reais 2×/dia, sem
   gravar nada. `papel.py --rust rust/target/release/forma` roda no Rust as formas de `EM_RUST` (ainda desligado no
@@ -132,10 +132,10 @@ acabavam; aqui os executores padrão não têm limite.
   em 40 h em 21–22/11): as odds ao vivo da API-Football no intervalo e perto dos 75' viram as contas de R$ 20
   do Observatório (`cartoes.intervalo`), e as fotos de antes do jogo da API-Football (Pinnacle e Betano) precificam os
   palpites do Theo sem gastar a OddsPapi (FORMATO.md, "As contas do intervalo" e "Os palpites do Theo pela
-  API-Football"). A sonda à mão dos mercados: `sonda_odds.py` + `sonda.yml`. Desde 22/11 as apostas rodam também a cada
+  API-Football"). A sonda à mão dos mercados: `sonda_theodds.py` + `sonda.yml`. Desde 22/11 as apostas rodam também a cada
   hora (`papel.yml`, cron "53 * * * *" = só as apostas) e o theo.json leva a odd de antes do jogo (`agora`).
 - **Sem a API-Football** (26/11/2026): a conta grátis foi suspensa (endereços compartilhados do GitHub Actions); a
-  chave saiu do `papel.yml` e do `intervalo.yml`. Os palpites do Theo na Champions, Europa League e Conference vêm pela
+  chave saiu do `papel.yml` e do `intervalo.yml`, e o código dela (`af.py` e a sonda) em 22/12/2026. Os palpites do Theo na Champions, Europa League e Conference vêm pela
   OddsPapi (`LIGAS_THEO`, só os jogos dos palpites) e o ambas marcam entrou no teste. FORMATO.md, "Sem a API-Football".
   No mesmo dia o robô do intervalo passou para a **The Odds API** (chave grátis no segredo `ODDSAPI_KEY`, 500 créditos
   por mês, até 14 por dia; o placar e o minuto pela ESPN): FORMATO.md, "O robô do intervalo pela The Odds API".

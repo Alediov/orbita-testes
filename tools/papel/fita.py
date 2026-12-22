@@ -2,8 +2,8 @@
 num arquivo só. É a prova da reescrita em Rust (docs/plano-rust.md): o Rust repete a MESMA rodada a partir da fita, sem
 rede, e o programa `conferir` compara o resultado campo a campo com o do Python.
 
-A fita só tem dado público de mercado, como o resto do repositório. Uma forma que recebe chave (as apostas) não pode ser
-gravada enquanto a resposta não for limpa: por isso a lista fechada `FORMAS`.
+A fita só tem dado público de mercado, como o resto do repositório: as chaves gratuitas das apostas ficam fora dos pedidos
+gravados (`SO_O_ENDERECO`; a da OddsPapi nem chega aqui, quem a põe é o odds.py).
 
 Uso: python3 tools/papel/papel.py --dados dados --formas cofres --fita fitas   → fitas/cofres.json.gz
 """
@@ -18,16 +18,31 @@ import time
 import rede
 
 V = 1
-# forma → (módulos dela que leem `time.monotonic`, o que mais ela lê de arquivos do repositório)
+
+
+def das_apostas(mod, ctx):
+    """Os palpites de config/bdm/ e os NOMES das chaves que a rodada tem (os valores nunca)."""
+    fonte = mod.fonte_de(ctx)
+    tem = {"ODDSPAPI_KEY": getattr(fonte, "chave", None), "FOOTBALLDATA_KEY": os.environ.get("FOOTBALLDATA_KEY")}
+    return {"bdm": mod.arquivos_bdm(fonte, ctx.agora), "chaves": [k for k, v in tem.items() if v]}
+
+
+# as chaves gratuitas que uma forma usa: só elas passam para o programa em Rust
+CHAVES = {"apostas": ("ODDSPAPI_KEY", "FOOTBALLDATA_KEY"), "intervalo": ("ODDSAPI_KEY",)}
+# os pedidos que levam mais do que o endereço (o tipo, para a contagem, e a chave): só o endereço vai para a fita
+SO_O_ENDERECO = ("texto", "json_url", "json_chave")
+# forma → (módulos dela que leem `time.monotonic`, o que mais ela lê de fora da rede)
 FORMAS = {
-    "cofres": (("cofres_passado", "cofres_lider"), lambda mod: {"fixos": mod.ler_fixos()}),
-    "funding": ((), lambda mod: {}),
-    "robos": ((), lambda mod: {}),
-    "evolucao": ((), lambda mod: {}),
-    "looping": ((), lambda mod: {}),
-    "opcoes": ((), lambda mod: {}),
-    "pools": ((), lambda mod: {}),
-    "mercado": (("mercado", "contrario", "passado"), lambda mod: {}),   # o copy trading (tools/mercado/mercado.py)
+    "cofres": (("cofres_passado", "cofres_lider"), lambda mod, ctx: {"fixos": mod.ler_fixos()}),
+    "funding": ((), lambda mod, ctx: {}),
+    "robos": ((), lambda mod, ctx: {}),
+    "evolucao": ((), lambda mod, ctx: {}),
+    "looping": ((), lambda mod, ctx: {}),
+    "opcoes": ((), lambda mod, ctx: {}),
+    "pools": ((), lambda mod, ctx: {}),
+    "apostas": (("cartoes",), das_apostas),
+    "intervalo": ((), lambda mod, ctx: {"chaves": ["ODDSAPI_KEY"]}),   # o robô do intervalo (intervalo.py)
+    "mercado": (("mercado", "contrario", "passado"), lambda mod, ctx: {}),   # o copy trading (tools/mercado/mercado.py)
 }
 
 
@@ -50,6 +65,11 @@ class _Relogio:
         return getattr(time, nome)
 
 
+def argumentos(nome, args, kw):
+    """Os argumentos de um pedido como vão na fita."""
+    return list(args[:1]) if nome in SO_O_ENDERECO else list(args) + [kw[k] for k in sorted(kw)]
+
+
 class _Cliente:
     """O cliente da rodada, anotando cada pedido e a resposta (ou o erro). Um método que o cliente não tem continua não
     tendo (`rede.fonte_de` pergunta com hasattr)."""
@@ -59,11 +79,11 @@ class _Cliente:
 
     def __getattr__(self, nome):
         alvo = getattr(self._cli, nome)
-        if not callable(alvo) or nome.startswith("_"):
+        if not callable(alvo) or nome.startswith("_") or nome == "bdm":
             return alvo
 
         def pedir(*args, **kw):
-            pedido = [nome, list(args) + [kw[k] for k in sorted(kw)]]
+            pedido = [nome, argumentos(nome, args, kw)]
             try:
                 r = alvo(*args, **kw)
             except Exception as e:
@@ -86,7 +106,7 @@ class Gravador:
         self.modulos = [mod if m == nome else importlib.import_module(m) for m in modulos]
         self.chamadas, self.mono, self.restante, self.log = [], [], [], []
         self.antes = _json({"v": V, "forma": nome, "versao": mod.VERSAO, "agora": ctx.agora, "exemplo": bool(ctx.exemplo),
-                            "ref": ctx.ref, "estado": ctx.est, "antigo": ctx.antigo, **extra(mod)})
+                            "ref": ctx.ref, "estado": ctx.est, "antigo": ctx.antigo, **extra(mod, ctx)})
         restante, log = ctx.restante, ctx.log
 
         def ler_restante():
@@ -98,6 +118,8 @@ class Gravador:
             log(texto)
         # as fontes fora da corretora (rede.fonte_de) também passam pela fita
         ctx._rede = _Cliente(rede.Cliente(log=log), self.chamadas)
+        if nome == "apostas":
+            ctx._odds = _Cliente(mod.fonte_de(ctx), self.chamadas)
         self._ctx_de_antes = (ctx.cli, restante, log)
         ctx.cli, ctx.restante, ctx.log = _Cliente(ctx.cli, self.chamadas), ler_restante, anotar_log
 

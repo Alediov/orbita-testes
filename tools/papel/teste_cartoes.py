@@ -122,15 +122,11 @@ def teste_arbitros_de_fora():
             "E0,18/08/2025,20:00,Leeds,Everton,1,0,,2,2,0,0\n")
     ls = C.ler_planilha_arbitros(csv_)
     assert [(x[1], x[3], x[4]) for x in ls] == [("Liverpool", "A Taylor", 5), ("Arsenal", "M Oliver", 3)]
-    # football-data.org e API-Football
+    # football-data.org
     fd = {"matches": [{"utcDate": "2026-11-20T19:00:00Z", "homeTeam": {"name": "CR Flamengo"}, "awayTeam": {"name": "SE Palmeiras"},
                        "referees": [{"name": "Fulano Assistente", "type": "ASSISTANT_REFEREE_N1"}, {"name": "Wilton Pereira Sampaio", "type": "REFEREE"}]},
                       {"utcDate": "2026-11-20T21:00:00Z", "homeTeam": {"name": "X"}, "awayTeam": {"name": "Y"}, "referees": []}]}
     assert [(x[1], x[3]) for x in C.ler_fdorg(fd)] == [("CR Flamengo", "Wilton Pereira Sampaio")]
-    af = {"errors": [], "response": [{"fixture": {"date": "2026-11-20T19:00:00+00:00", "referee": "Anthony Taylor, England"},
-                                      "teams": {"home": {"name": "Liverpool"}, "away": {"name": "Everton"}}},
-                                     {"fixture": {"timestamp": 1795300000, "referee": None}, "teams": {"home": {"name": "A"}, "away": {"name": "B"}}}]}
-    assert [(x[1], x[3]) for x in C.ler_apif(af)] == [("Liverpool", "Anthony Taylor")]
     # casar: os mesmos times em ±36 h, sem sobrescrever quem já tem
     ms = C._ms("2026-11-20T19:00:00Z")
     est = {"jogos": {"1": [ms, "bra", "Flamengo", "Palmeiras", 0, 2, 1, 1, None],
@@ -138,7 +134,7 @@ def teste_arbitros_de_fora():
                      "3": [ms + 3 * DIA, "bra", "Flamengo", "Palmeiras", 0, 1, 0, 1, None],
                      "4": [ms, "eng", "Liverpool", "Everton", 1, 2, 2, 1]}}
     assert C.casar(est, C.ler_fdorg(fd)) == 1 and est["jogos"]["1"][8] == "Wilton Pereira Sampaio" and est["jogos"]["3"][8] is None
-    assert C.casar(est, C.ler_apif(af)) == 1 and est["jogos"]["2"][8] == "Outro Nome" and est["jogos"]["4"][8] == "Anthony Taylor"
+    assert C.casar(est, [(ms, "Liverpool", "Everton", "Anthony Taylor", None)]) == 1 and est["jogos"]["2"][8] == "Outro Nome" and est["jogos"]["4"][8] == "Anthony Taylor"
     # o filtro pelo histórico das planilhas: só os jogos de antes, a média dele no lugar da daqui
     hist = {"a taylor": [[ms - 30 * DIA, 6], [ms - 20 * DIA, 5], [ms - 10 * DIA, 4], [ms + DIA, 0]]}
     js = [(f"t{k}", [ms - (10 - k) * DIA, "eng", "Liverpool", "Everton", 1, 3, 2, 2, None]) for k in range(4)]
@@ -151,8 +147,8 @@ def teste_arbitros_de_fora():
 class _SemOficiais:
     """O placar de mentira com o resumo SEM a arbitragem (como a ESPN de verdade) e a API core respondendo."""
 
-    def __init__(self, base, core="ref", apif="plano"):
-        self.base, self.core, self.apif, self.urls, self.chaves = base, core, apif, [], []
+    def __init__(self, base, core="ref"):
+        self.base, self.core, self.urls, self.chaves = base, core, [], []
 
     def __getattr__(self, k):
         return getattr(self.base, k)
@@ -173,16 +169,11 @@ class _SemOficiais:
 
     def json_chave(self, url, tipo, cab, chave):
         self.chaves.append((tipo, cab, chave, url))
-        if tipo == "fdorg":
-            return {"matches": []}
-        if self.apif == "plano":
-            return {"errors": {"plan": "Free plans do not have access to this date, try from 2026-11-21 to 2026-11-23."}, "response": []}
-        if self.apif == "chave":
-            return {"errors": {"token": "Error/Missing application key."}, "response": []}
-        return {"errors": [], "response": []}
+        return {"matches": []}
 
 
 def teste_arbitros_na_coleta():
+    import datetime as dt
     cli = T.Cli()
     base = cli if hasattr(cli, "oddspapi") else falso_apostas.Avulsa(cli)
     # a API core traz (pelo $ref): o árbitro entra no jogo
@@ -203,42 +194,23 @@ def teste_arbitros_na_coleta():
     F = est2["arb"]["fontes"]["espnCore"]
     assert F["achou"] == 0 and F["pausa"] > cli.agora and any("para por 14 dias" in x for x in logs2)
     assert sum(1 for u in f2.urls if "core.api" in u) == C.CORE_DESISTE
-    # as chaves: pelo cabeçalho, nunca no log; a API-Football recusada pelo plano para 7 dias
-    env = {"FOOTBALLDATA_KEY": "fd-segredo", "APIFOOTBALL_KEY": "af-segredo"}
+    # as chaves: pelo cabeçalho, nunca no log
+    env = {"FOOTBALLDATA_KEY": "fd-segredo"}
     f3 = _SemOficiais(base, core="nada")
     est3, logs3, err3 = {}, [], []
     for k in range(4):
         C.coletar(f3, est3, cli.agora + k * 6 * HORA, lambda: 3000, logs3.append, err3)
     C.completar_arbitros(f3, est3, cli.agora, lambda: 3000, logs3.append, err3, env)
-    tipos = {t for t, *_ in f3.chaves}
-    assert tipos == {"fdorg", "apif"}, tipos
-    assert all((t, c) in (("fdorg", "X-Auth-Token"), ("apif", "x-apisports-key")) for t, c, *_ in f3.chaves)
+    assert f3.chaves and all((t, c) == ("fdorg", "X-Auth-Token") for t, c, *_ in f3.chaves)
     assert all("segredo" not in u for *_x, u in f3.chaves) and not any("segredo" in x for x in logs3 + err3)
-    # a API-Football: só ontem e hoje (o plano grátis); a data fora do plano não para a fonte
-    dias_af = {u.split("date=")[1][:10] for t, _c, _k, u in f3.chaves if t == "apif"}
-    import datetime as dt
-    hoje_d = dt.datetime.fromtimestamp(cli.agora / 1000, dt.timezone.utc).date()
-    assert dias_af and dias_af <= {hoje_d.isoformat(), (hoje_d - dt.timedelta(days=1)).isoformat()}, dias_af
-    assert not est3["arb"]["fontes"]["apif"].get("pausa") and any("não abre" in x for x in logs3)
-    n = len(f3.chaves)
-    C.completar_arbitros(f3, est3, cli.agora + HORA, lambda: 3000, logs3.append, err3, env)
-    assert not any(t == "apif" for t, *_ in f3.chaves[n:])           # só a cada 3 h
     n = len(f3.chaves)
     C.completar_arbitros(f3, est3, cli.agora + 3 * HORA, lambda: 3000, logs3.append, err3, env)
-    assert any(t == "apif" for t, *_ in f3.chaves[n:])               # continua pedindo ontem e hoje
-    # a chave recusada: para 1 dia
-    f3.apif = "chave"
-    C.completar_arbitros(f3, est3, cli.agora + 6 * HORA, lambda: 3000, logs3.append, err3, env)
-    assert est3["arb"]["fontes"]["apif"]["pausa"] == cli.agora + 6 * HORA + DIA and any("tenta de novo amanhã" in x for x in logs3)
-    m = len(f3.chaves)
-    C.completar_arbitros(f3, est3, cli.agora + 9 * HORA, lambda: 3000, logs3.append, err3, env)
-    assert not any(t == "apif" for t, *_ in f3.chaves[m:])
     # os dias velhos já pedidos não voltam (os 2 últimos, sim: o grátis chega com atraso)
     limite = (dt.datetime.fromtimestamp(cli.agora / 1000, dt.timezone.utc) - dt.timedelta(days=2)).date().isoformat()
     de = [u.split("dateFrom=")[1][:10] for t, _c, _k, u in f3.chaves[n:] if t == "fdorg"]
     assert all(d >= limite for d in de), (de, limite)
     r = C.resumo(est3, cli.agora)
-    assert set(r["filtro"]["fontes"]) >= {"planilha", "fdorg", "apif", "espnCore"}
+    assert set(r["filtro"]["fontes"]) >= {"planilha", "fdorg", "espnCore"}
     # sem as chaves: nada de pedido com chave
     f4 = _SemOficiais(base, core="nada")
     C.completar_arbitros(f4, {"jogos": dict(est3["jogos"])}, cli.agora, lambda: 3000, [].append, [], {})

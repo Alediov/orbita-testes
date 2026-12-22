@@ -75,6 +75,80 @@ pub fn segunda_da_semana(w: i64) -> Dia {
     w * 7 - 3
 }
 
+/// O dia que o relógio marca em UTC.
+pub fn dia_utc(ms: i64) -> Dia {
+    ms.div_euclid(DIA)
+}
+
+/// (ano, mês, dia)
+pub fn ano_mes_dia(d: Dia) -> (i64, i64, i64) {
+    civil(d)
+}
+
+/// O dia, se ele existe no calendário.
+pub fn dia_valido(ano: i64, mes: i64, dia: i64) -> Option<Dia> {
+    if !(1..=9999).contains(&ano) || !(1..=12).contains(&mes) {
+        return None;
+    }
+    let d = de_civil(ano, mes, dia);
+    (civil(d) == (ano, mes, dia)).then_some(d)
+}
+
+/// "AAAA-MM-DDTHH:MM:SSZ"
+pub fn iso_utc(ms: i64) -> String {
+    let s = ms.rem_euclid(DIA) / 1000;
+    format!("{}T{:02}:{:02}:{:02}Z", iso(dia_utc(ms)), s / 3600, s / 60 % 60, s % 60)
+}
+
+/// O instante (ms) de uma data ISO 8601 com ou sem hora, fração e fuso (sem fuso: UTC).
+pub fn instante_iso(s: &str) -> Option<i64> {
+    let numero = |x: &str| x.bytes().all(|b| b.is_ascii_digit()).then(|| x.parse::<i64>().ok()).flatten();
+    let par = |x: &str| (x.len() == 2).then(|| numero(x)).flatten();
+    let data = s.get(..10)?;
+    let (b, mut campos) = (data.as_bytes(), data.split('-'));
+    if b[4] != b'-' || b[7] != b'-' {
+        return None;
+    }
+    let d = dia_valido(numero(campos.next()?)?, numero(campos.next()?)?, numero(campos.next()?)?)?;
+    let resto = &s[10..];
+    if resto.is_empty() {
+        return Some(d * DIA);
+    }
+    let resto = resto.strip_prefix(['T', 't', ' '])?;
+    let (hora, fuso) = match resto.find(['Z', 'z', '+', '-']) {
+        Some(k) => resto.split_at(k),
+        None => (resto, "Z"),
+    };
+    let segundos_de = |x: &str| {
+        let partes: Vec<i64> = if x.contains(':') {
+            x.split(':').map(par).collect::<Option<_>>()?
+        } else {
+            x.as_bytes().chunks(2).map(|c| par(std::str::from_utf8(c).ok()?)).collect::<Option<_>>()?
+        };
+        let (h, m, s) = match partes[..] {
+            [h] => (h, 0, 0),
+            [h, m] => (h, m, 0),
+            [h, m, s] => (h, m, s),
+            _ => return None,
+        };
+        (h < 24 && m < 60 && s < 60).then_some(h * 3600 + m * 60 + s)
+    };
+    let (inteira, fracao) = hora.split_once(['.', ',']).unwrap_or((hora, "0"));
+    let micros = numero(&format!("{:0<6.6}", fracao))?;
+    let desvio = match fuso {
+        "Z" | "z" => 0,
+        _ => segundos_de(&fuso[1..])? * if fuso.starts_with('-') { -1 } else { 1 },
+    };
+    let total = (d * 86_400 + segundos_de(inteira)? - desvio) * 1_000_000 + micros;
+    Some((total as f64 / 1e6 * 1000.0) as i64)
+}
+
+/// "21/12"
+pub fn dia_mes(ms: i64) -> String {
+    let (_, m, d) = civil(dia_num(ms));
+    format!("{d:02}/{m:02}")
+}
+
 /// "21/12 às 09h"
 pub fn quando_br(ms: i64) -> String {
     let (_, m, d) = civil(dia_num(ms));
@@ -84,6 +158,27 @@ pub fn quando_br(ms: i64) -> String {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn instantes_iso() {
+        let base = 1_795_370_400_000; // 22/11/2026, 18h UTC
+        for s in [
+            "2026-11-22T18:00:00Z",
+            "2026-11-22T18:00Z",
+            "2026-11-22T15:00-03:00",
+            "2026-11-22 18:00:00+00:00",
+            "2026-11-22T18",
+            "2026-11-22T18:00:00.0000001Z",
+        ] {
+            assert_eq!(instante_iso(s), Some(base), "{s}");
+        }
+        assert_eq!(instante_iso("2026-11-22T18:00:00.123456789Z"), Some(base + 123));
+        assert_eq!(instante_iso("2026-11-22"), Some(base - 18 * HORA));
+        for s in ["", "ontem", "2026-13-01", "2026-02-30T10:00Z", "2026-11-22T25:00Z", "2026-11-22T1:00Z"] {
+            assert_eq!(instante_iso(s), None, "{s}");
+        }
+        assert_eq!((iso_utc(base), dia_mes(base)), ("2026-11-22T18:00:00Z".into(), "22/11".into()));
+    }
 
     #[test]
     fn dias() {

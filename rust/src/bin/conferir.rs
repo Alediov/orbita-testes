@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 use std::error::Error;
 use std::time::Instant;
 
-/// Os campos que o papel.py põe em toda forma (os pedidos e os segundos da rodada não se repetem).
+/// Os campos que o papel.py põe em toda forma dele (os pedidos e os segundos da rodada não se repetem).
 const COMUNS: [&str; 6] = ["v", "forma", "nome", "agora", "rodada", "exemplo"];
 
 fn main() -> Result<(), Box<dyn Error>> {
@@ -36,9 +36,10 @@ fn conferir(caminho: &str) -> Result<Diferencas, Box<dyn Error>> {
     let mut fita = Fita::abrir(caminho)?;
     let (mut toca, mut ponteiro) = fita.tocar();
     let r = formas::rodar(fita.pedido(), &mut toca, &mut ponteiro)?;
-    if let Some(saida) = fita.saida.as_object_mut() {
-        let erros = saida.get("rodada").map_or(json!([]), |r| r["erros"].clone());
-        saida.insert("erros".into(), erros);
+    if let Some(saida) = fita.saida.as_object_mut()
+        && let Some(mut rodada) = saida.remove("rodada")
+    {
+        saida.insert("erros".into(), rodada["erros"].take());
         saida.retain(|k, _| !COMUNS.contains(&k.as_str()));
     }
     let mut d = comparar("saida", &fita.saida, &r.saida, false);

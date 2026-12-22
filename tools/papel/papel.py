@@ -50,7 +50,7 @@ FORMAS = ["cofres", "funding", "robos", "apostas", "looping", "opcoes", "pools",
 # Evolução (as versões que evoluem sozinhas), 1 vez por dia (`evolucao.yml`)
 FORMAS_A_PARTE = ["memes", "evolucao"]
 # as formas já reescritas em Rust (docs/plano-rust.md): com `--rust <programa>` rodam nele; sem, aqui mesmo
-EM_RUST = ["cofres", "funding", "robos", "evolucao", "looping", "opcoes", "pools"]
+EM_RUST = ["cofres", "funding", "robos", "evolucao", "looping", "opcoes", "pools", "apostas"]
 V = 1
 CDI_ANO = 0.149
 REF_DIAS = 400
@@ -161,9 +161,9 @@ def rodar_no_rust(comando, nome, mod, ctx):
         balde.gastar(0)   # põe a conta em dia
     prazo = ctx.restante()
     pedido = {"forma": nome, "estado": ctx.est, "agora": ctx.agora, "exemplo": bool(ctx.exemplo), "cdi": ctx.ref["cdi"],
-              "btc": ctx.ref["btc"], "prazo": prazo, "livre": balde.tem if balde else 0, **FITA.FORMAS[nome][1](mod)}
+              "btc": ctx.ref["btc"], "prazo": prazo, "livre": balde.tem if balde else 0, **FITA.FORMAS[nome][1](mod, ctx)}
     # as chaves das outras formas não passam para o programa
-    ambiente = {k: v for k, v in os.environ.items() if not k.endswith(("_KEY", "_TOKEN"))}
+    ambiente = {k: v for k, v in os.environ.items() if not k.endswith(("_KEY", "_TOKEN")) or k in FITA.CHAVES.get(nome, ())}
     r = subprocess.run(comando, input=json.dumps(pedido), capture_output=True, text=True, encoding="utf-8", env=ambiente,
                        timeout=max(prazo, 0) + 180)
     if r.returncode:
@@ -225,7 +225,8 @@ def rodada(cli, pasta, agora=None, formas=None, prazo_min=20.0, exemplo=False, b
                                      "segundos": round(time.monotonic() - peso0, 1), "erros": saida.get("erros", [])}})
             saida.pop("erros", None)
             # arquivos a mais ao lado da forma (22/11/2026: o theo.json das apostas, para o Placar)
-            for n_arq, dados_arq in (saida.pop("_arquivos", None) or {}).items():
+            arquivos = saida.pop("_arquivos", None)
+            for n_arq, dados_arq in (arquivos or {}).items():
                 if re.fullmatch(r"[a-z0-9_-]+\.json", n_arq):
                     gravar_json(os.path.join(pasta, n_arq), dados_arq)
             com_metricas(saida, est["ref"]["cdi"], cdi_ano_da_serie(est["ref"]["cdi"], CDI_ANO))
@@ -237,7 +238,7 @@ def rodada(cli, pasta, agora=None, formas=None, prazo_min=20.0, exemplo=False, b
             ind_formas[nome] = {"arquivo": f"{nome}.json", "agora": agora, "nome": mod.NOME, "ok": True}
             if gravador:
                 try:
-                    gravador.guardar(saida)
+                    gravador.guardar({**saida, "_arquivos": arquivos} if arquivos else saida)
                 except Exception as e:  # noqa: BLE001
                     log(f"  {nome}: a fita não foi gravada ({e})")
             log(f"  {nome}: ok ({len(saida.get('versoes') or [])} versões, {saida['rodada']['pedidos']} pedidos, {saida['rodada']['segundos']} s)")

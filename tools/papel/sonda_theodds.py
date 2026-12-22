@@ -34,12 +34,14 @@ def agenda_espn():
     """O que o robô do intervalo vê na ESPN agora (grátis, sem crédito)."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import intervalo as I
+    import odds
     import theodds as T
+    espn = odds.Cliente()
     agora = int(dt.datetime.now(dt.timezone.utc).timestamp() * 1000)
     for liga, (esp, cod) in T.LIGAS.items():
         for d in sorted({I.dia(agora - 6 * I.HORA), I.dia(agora)}):
             try:
-                js = T.espn(I.json_url(T.URL_ESPN.format(liga=cod, dia=d.replace("-", ""))))
+                js = T.espn(espn.json_url(T.URL_ESPN.format(liga=cod, dia=d.replace("-", ""))))
             except Exception as e:  # noqa: BLE001
                 print("ESPN", cod, d, "erro", e)
                 continue

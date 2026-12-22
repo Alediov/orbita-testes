@@ -45,7 +45,6 @@ import os
 import re
 import unicodedata
 
-import af
 import cartoes
 import odds
 from conta import CAPITAL, DIA, FUSO_MS, HORA, Curva, Eventos, dia_de, num_br, pct_br
@@ -94,7 +93,7 @@ LIGAS_THEO = [
 ]
 COMP_THEO = {"ucl": ("champions",), "uel": ("europa league", "liga europa"), "uecl": ("conference",)}
 NOME_LIGA = {k: n for k, n, _, _ in LIGAS + LIGAS_THEO}
-NOME_LIGA["outra"] = "Outros campeonatos"  # 22/11/2026: os jogos dos palpites que só a API-Football acompanha
+NOME_LIGA["outra"] = "Outros campeonatos"  # os jogos que a API-Football acompanhava até 26/11/2026
 PRIORIDADE = {k: i for i, (k, _, _, _) in enumerate(LIGAS)}
 
 # ---------------------------------------------------------------------------------------------------- football-data
@@ -126,13 +125,7 @@ JUSTA_NOVA = [(PINNACLE, ("PSCH", "PSCD", "PSCA")), (PINNACLE, ("PH", "PD", "PA"
 
 # ---------------------------------------------------------------------------------------------------- OddsPapi
 ORCAMENTO_MES = 250          # pedidos por mês no plano gratuito
-# a API-Football (22/11/2026, af.py): as odds de antes do jogo dos palpites do Theo, de graça, sem gastar a OddsPapi
-AF_DIA = 30                  # pedidos por dia das apostas (o plano grátis tem 100: o robô do intervalo e os árbitros
-AF_RODADA = 12               # usam o resto)
-AF_FOTO_CADA = 3 * HORA      # uma foto das odds de cada jogo com palpite a cada 3 h, até o início
-AF_FOTOS = 3                 # no máximo (a do fechamento vem do robô do intervalo, 30 min antes)
-AF_LISTA_CADA = 6 * HORA     # a lista de jogos de um dia é refeita a cada 6 h
-URL_INTERVALO = "https://raw.githubusercontent.com/{repo}/intervalo/intervalo.json"
+URL_INTERVALO = "https://raw.githubusercontent.com/Alediov/orbita-testes/intervalo/intervalo.json"  # o robô do intervalo
 PARAR_EM = 0.9               # para em 90% (225)
 MAX_POR_DIA = 8              # jogos acompanhados por dia, no máximo
 FX_CADA = 84 * HORA          # lista de jogos de cada campeonato: a cada 3,5 dias…
@@ -218,7 +211,8 @@ VERSOES = [
      "Referência: aposta R$ 10 no time da casa em todo jogo, sem olhar valor; mostra a margem da casa comendo a banca."),
     ("bdm", "Seguir o Theo", "Seguir palpites", "médio", {"tipo": "bdm", "stake": "bdm"},
      "Aposta R$ 20 (2% da banca inicial) em cada palpite do Theo Borges (a Análise de Futebol diária, antes o Bom Dia "
-     "Mercado) que o teste sabe precificar (1X2 e mais/menos de 2,5 gols), na odd da hora em que o palpite apareceu. "
+     "Mercado) que o teste sabe precificar (1X2, dupla chance, empate anula, mais/menos de 2,5 gols e ambas marcam), na "
+     "odd da hora em que o palpite apareceu. "
      "Só ao vivo."),
     # 21/11/2026 (pedido do Alediov, pelo prompt que ele usava no AI Studio): a "Odd Mínima de gatilho" = a odd justa
     # mais um fator de erro de 15 a 20%; abaixo dela, espera a odd subir ou não entra. Aqui a odd justa é a da Pinnacle
@@ -290,7 +284,7 @@ AVISOS = [
     "para firmar que as do teste no passado.",
     "Seguir o Theo: os palpites são lidos da transcrição automática do vídeo, que pode errar o jogo, o mercado ou a "
     "odd; o papel aposta só no que dá para conferir (o jogo achado num dos campeonatos acompanhados, antes do início, "
-    "no 1X2 ou no mais/menos de 2,5 gols) e mostra quantos palpites ficaram de fora e por quê. Nas versões com "
+    "num mercado que o teste sabe precificar) e mostra quantos palpites ficaram de fora e por quê. Nas versões com "
     "gatilho, a odd justa é a da Pinnacle sem a margem, não a frequência histórica: é mais dura, e 15% acima dela "
     "quase nunca aparece nas ligas grandes.",
     "Theo + histórico e Theo + convergência: o histórico vem das planilhas gratuitas do football-data, que não cobrem "
@@ -1018,7 +1012,7 @@ def estrutura(x, prof=3):
     if prof <= 0:
         return "…"
     if isinstance(x, dict):
-        ks = list(x)[:8]
+        ks = list(x)[:10]
         return {str(k): estrutura(x[k], prof - 1) for k in ks}
     if isinstance(x, list):
         return [estrutura(x[0], prof - 1)] if x else []
@@ -1331,14 +1325,24 @@ def mesmo_time(a, b):
     return batem >= min(2, menor) and batem / menor >= 0.5  # "Man City" × "Manchester United" não bate
 
 
+def gols_90(c, prorrogou):
+    """Os gols de um lado nos 90 minutos. Com prorrogação ou pênaltis o `score` da ESPN vai até o fim: valem os dois
+    primeiros tempos de `linescores`, ou None se ela não os traz (a aposta acaba anulada, e não liquidada errado)."""
+    if not prorrogou:
+        return _f(c.get("score"))
+    tempos = [_f(_pega(x, "value", "displayValue")) for x in c.get("linescores") or []][:2]
+    return sum(tempos) if len(tempos) == 2 and None not in tempos else None
+
+
 def jogos_espn(r):
-    """[(ms, casa, fora, gols casa, gols fora, terminou)] do placar da ESPN."""
+    """[(ms, casa, fora, gols casa, gols fora, terminou)] do placar da ESPN, com os gols dos 90 minutos."""
     out = []
     for e in (r or {}).get("events") or []:
         try:
             comp = (e.get("competitions") or [{}])[0]
             st = ((comp.get("status") or e.get("status") or {}).get("type") or {})
             terminou = bool(st.get("completed")) or st.get("state") == "post"
+            prorrogou = str(st.get("name") or "").upper().endswith(("_AET", "_PEN"))
             lados = {c.get("homeAway"): c for c in comp.get("competitors") or []}
             h, a = lados.get("home"), lados.get("away")
             if not h or not a:
@@ -1347,7 +1351,8 @@ def jogos_espn(r):
             def nome(c):
                 tm = c.get("team") or {}
                 return tm.get("displayName") or tm.get("name") or tm.get("shortDisplayName") or ""
-            out.append((_ms(e.get("date") or comp.get("date")), nome(h), nome(a), _f(h.get("score")), _f(a.get("score")), terminou))
+            out.append((_ms(e.get("date") or comp.get("date")), nome(h), nome(a), gols_90(h, prorrogou),
+                        gols_90(a, prorrogou), terminou))
         except (AttributeError, TypeError, IndexError):
             continue
     return out
@@ -1405,12 +1410,17 @@ def ler_bdm(pasta=None, agora=None):
     return out
 
 
+def linha_txt(x):
+    """A linha de um mercado: 2,5; os quartos do handicap com as duas casas (−1,25)."""
+    return num_br(x, 1 if float(x) * 2 == int(float(x) * 2) else 2)
+
+
 def nome_mercado(pk):
     nome = BDM_MERCADOS.get(pk["mk"], ("?",))[0]
     if pk["mk"] == "ou" and pk.get("ln") is not None:
-        nome = f"Mais/menos de {num_br(pk['ln'], 1)} gols"
+        nome = f"Mais/menos de {linha_txt(pk['ln'])} gols"
     elif pk.get("ln") is not None and pk["mk"] in ("ah", "cartoes", "escanteios"):
-        nome += f" ({num_br(pk['ln'], 1)})"
+        nome += f" ({linha_txt(pk['ln'])})"
     return nome
 
 
@@ -1429,10 +1439,10 @@ def texto_selecao(pk):
         return f"{lado} (empate anula)"
     if mk == "btts":
         return "ambas marcam" if sel == "sim" else "não ambas marcam"
-    ln = f" {num_br(pk['ln'], 1)}" if pk.get("ln") is not None else ""
+    ln = f" {linha_txt(pk['ln'])}" if pk.get("ln") is not None else ""
     if mk == "ah" and pk.get("ln") is not None:
         x = pk["ln"]
-        return f"{lado} {'+' if x > 0 else '−' if x < 0 else ''}{num_br(abs(x), 1)} (handicap)"
+        return f"{lado} {'+' if x > 0 else '−' if x < 0 else ''}{linha_txt(abs(x))} (handicap)"
     unid = {"ou": "gols", "cartoes": "cartões", "escanteios": "escanteios"}.get(mk, "")
     if sel in ("mais", "menos"):
         return f"{sel} de{ln} {unid}".replace("  ", " ")
@@ -1557,7 +1567,7 @@ def jogos_historico(lista):
 
 def time_na_liga(nome, jogos):
     """O nome do time nas planilhas que corresponde a `nome` (o da OddsPapi); None se nenhum ou mais de um bate."""
-    nomes = {j[1] for j in jogos} | {j[2] for j in jogos}
+    nomes = sorted({j[1] for j in jogos} | {j[2] for j in jogos})
     n = _norm(nome)
     exatos = [x for x in nomes if _norm(x) == n]
     if exatos:
@@ -1654,45 +1664,7 @@ THEO_DIAS = 21               # dias de palpites no theo.json (o Placar)
 THEO_MAX = 200
 
 
-def _fotos_theo(V, robo):
-    """As fotos de antes do jogo de cada jogo (id da API-Football): as da rodada e as do robô do intervalo."""
-    out = {}
-    for fonte in ((V.get("af") or {}).get("snap") or {}, (robo or {}).get("theo") or {}):
-        for k, v in fonte.items():
-            out.setdefault(str(k), []).extend(v or [])
-    return out
-
-
-def odd_agora(x, fotos):
-    """A odd de agora de um palpite que espera (22/11/2026), pela última foto da API-Football: {odd, casa, justa, valor,
-    em} na casa comum, com a justa pela Pinnacle sem a margem; None sem foto que sirva."""
-    if x.get("st") != "esperando" or not fotos:
-        return None
-    ini = x.get("i") or 9e15
-    fs = [f for f in fotos if f and int(f.get("t") or 0) < ini]
-    if not fs:
-        return None
-    ult = max(fs, key=lambda f: f["t"])
-    pin, soft, casa = af.series([ult], 9e15)
-    mk = x.get("mk")
-    if mk in SINTETICOS:
-        ph, sh = (pin or {}).get("1x2"), serie_sintetica(mk, (soft or {}).get("1x2"))
-    else:
-        ph, sh = (pin or {}).get(mk), (soft or {}).get(mk)
-    if not ph or not sh:
-        return None
-    try:
-        i = indice_bdm(x, x.get("inv"))
-        o = preco_em(sh[i], 9e15)
-        p = justas(mk, [preco_em(h, 9e15) for h in ph])
-    except (IndexError, KeyError, TypeError, ValueError):
-        return None
-    if not o or not p or not p[i]:
-        return None
-    return {"odd": round(o, 3), "casa": casa, "justa": round(1 / p[i], 3), "valor": round(o * p[i] - 1, 4), "em": ult["t"]}
-
-
-def theo_publico(B, contas, agora, fotos=None):
+def theo_publico(B, contas, agora):
     """O theo.json do ramo papel (22/11/2026, pedido do Alediov: "o Placar com mais detalhes do que o Theo escolheu"):
     cada palpite dos últimos THEO_DIAS dias com tudo o que o teste sabe dele, sem pedido a mais; e o resumo das contas
     do Theo. Só campos públicos (os do config/bdm/ e os números do teste)."""
@@ -1722,8 +1694,7 @@ def theo_publico(B, contas, agora, fotos=None):
                     "resultado": x.get("r"), "placar": x.get("pl"),
                     "historico": {"p": h.get("p"), "taxas": h.get("taxas"), "n": h.get("n"), "forte": h.get("forte"),
                                   "base": h.get("base")} if h else None,
-                    "contas": cs,
-                    "agora": odd_agora(x, (fotos or {}).get(str(x.get("af"))) if x.get("af") else None)})
+                    "contas": cs, "agora": None})
     resumo = []
     for cid in BDM_CONTAS:
         c = contas.get(cid) if isinstance(contas, dict) else None
@@ -1735,9 +1706,8 @@ def theo_publico(B, contas, agora, fotos=None):
                        "resultado": round(c.acc["resultado"], 2),
                        "clv": x.get("clvMedio"), "abertas": len(c.abertas)})
     return {"v": 1, "agora": agora, "dias": THEO_DIAS, "palpites": out, "contas": resumo,
-            "nota": "Antes do jogo, a odd de agora na casa comum e a justa pela Pinnacle sem a margem (fotos da "
-                    "API-Football a cada 3 h). Depois do jogo, a conta do teste: a odd da hora em que o palpite apareceu, "
-                    "o fechamento e o CLV."}
+            "nota": "Depois do jogo, a conta do teste: a odd da casa na hora em que o palpite apareceu, a justa pela "
+                    "Pinnacle sem a margem, o fechamento e o CLV."}
 
 
 def resumo_theo(B, cid):
@@ -1764,6 +1734,11 @@ class Esgotado(Exception):
 
 
 PARAR = (401, 402, 403, 429)  # chave recusada, plano ou limite: para o ao vivo nesta rodada
+
+
+def ligas_ativas(V):
+    """Quantos campeonatos de sempre têm jogos agora."""
+    return max(1, sum(1 for k in V.get("torneios") or {} if k in PRIORIDADE and not (V.get("fxVazio") or {}).get(k)))
 
 
 class Orcamento:
@@ -1801,7 +1776,9 @@ class Orcamento:
         return (prox - d).days
 
     def cota_do_dia(self, ligas_ativas):
-        """Jogos que ainda cabem por dia: o que sobra do mês (menos as listas de jogos que ainda virão) ÷ dias."""
+        """Jogos que ainda cabem por dia: o que sobra do mês (menos as listas de jogos que ainda virão) ÷ dias. As ligas
+        ativas são só as de sempre: as europeias do Theo quase nunca pedem a lista (até 22/12/2026 contavam, e o mês
+        acabava com um terço dos pedidos sem usar)."""
         dias = self.dias_restantes()
         reserva = ligas_ativas * math.ceil(dias / (FX_CADA / DIA))
         sobra = self.livre() - reserva
@@ -1826,9 +1803,6 @@ class Vivo:
             V.setdefault(k, copy.deepcopy(pad))
         self.espn_cache, self.espn_pedidos = {}, 0
         self.hist_times = {}
-        # a API-Football (22/11/2026): a chave da variável de ambiente (ou a do mundo de mentira dos testes)
-        self.af_chave = getattr(fonte, "af_chave", None) or os.environ.get("APIFOOTBALL_KEY") or None
-        self.af_rodada, self._robo = 0, None
 
     # ------------------------------------------------------------------ histórico dos times (football-data)
     def historico_liga(self, chave):
@@ -2016,170 +1990,6 @@ class Vivo:
                     self.ev.add(self.agora, "aviso", txt, None)
                     self.log(f"  apostas: {txt}")
 
-    # ------------------------------------------------------------------ API-Football (22/11/2026)
-    def _af(self):
-        A = self.V.setdefault("af", {})
-        for k, pad in (("dias", {}), ("snap", {}), ("uso", {})):
-            A.setdefault(k, pad)
-        return A
-
-    def af_pedir(self, url):
-        """Um pedido à API-Football (a chave no cabeçalho); None se não há chave ou acabou a cota da rodada/do dia."""
-        if not self.af_chave or not hasattr(self.fonte, "json_chave"):
-            return None
-        A = self._af()
-        hoje = dia_de(self.agora)
-        A["uso"] = {hoje: int(A["uso"].get(hoje, 0))}
-        if A["uso"][hoje] >= AF_DIA or self.af_rodada >= AF_RODADA:
-            return None
-        A["uso"][hoje] += 1
-        self.af_rodada += 1
-        r = self.fonte.json_chave(url, "apif", af.CAB, self.af_chave)
-        errs = (r or {}).get("errors")
-        if errs:
-            self.erros.append(f"API-Football: {str(errs)[:200]}")
-            return None
-        return r
-
-    def af_lista(self, d):
-        """Os jogos do dia `d` (AAAA-MM-DD, UTC) na API-Football, guardados; o plano grátis só abre de ontem a amanhã."""
-        A = self._af()
-        hoje = dt.datetime.fromtimestamp(self.agora / 1000, dt.timezone.utc).date()
-        try:
-            dd = dt.date.fromisoformat(d)
-        except ValueError:
-            return []
-        x = A["dias"].get(d)
-        if abs((dd - hoje).days) > 1:
-            return (x or {}).get("j") or []
-        if not x or self.agora - int(x.get("em") or 0) >= AF_LISTA_CADA:
-            r = self.af_pedir(af.url_dia(d))
-            if r is not None:
-                lista = af.jogos_do_dia(r)
-                if lista and not A.get("viuLista"):
-                    self.log(f"  apostas: API-Football, a lista de jogos de {d}: {len(lista)} jogos")
-                    A["viuLista"] = True
-                x = A["dias"][d] = {"em": self.agora, "j": lista}
-        return (x or {}).get("j") or []
-
-    def af_robo(self):
-        """As fotos de fechamento que o robô do intervalo tirou (ramo `intervalo`), uma vez por rodada."""
-        if self._robo is None:
-            self._robo = {}
-            try:
-                repo = os.environ.get("GITHUB_REPOSITORY") or "Alediov/orbita-testes"
-                r = self.fonte.json_url(URL_INTERVALO.format(repo=repo), "raw")
-                self._robo = r if isinstance(r, dict) else {}
-            except Exception:  # noqa: BLE001  (o robô ainda não rodou: sem fotos de fechamento)
-                pass
-        return self._robo
-
-    def af_theo(self):
-        """Liga cada palpite que espera a um jogo da API-Football e tira a foto das odds de antes do jogo (Pinnacle e
-        a casa comum) a cada AF_FOTO_CADA, até o início. Palpite de um jogo que a OddsPapi não acompanha ganha o jogo
-        "af:<id>" (o placar vem da lista de jogos da API-Football ou da ESPN)."""
-        B = self.V.get("bdm")
-        if not B or not self.af_chave:
-            return
-        A = self._af()
-        hoje = dt.datetime.fromtimestamp(self.agora / 1000, dt.timezone.utc).date()
-        fotos_rodada = set()
-        for pk in sorted(B["p"].values(), key=lambda p: p.get("i") or 0):
-            if pk.get("st") != "esperando":
-                continue
-            if not pk.get("af"):
-                if pk.get("i"):
-                    dias = [dt.datetime.fromtimestamp(pk["i"] / 1000, dt.timezone.utc).date()]
-                else:  # sem a hora: o dia do vídeo e o seguinte (jogo depois da meia-noite em UTC)
-                    d0 = dt.date.fromisoformat(pk["dia"])
-                    dias = [d0, d0 + dt.timedelta(days=1)]
-                for d in dias:
-                    if abs((d - hoje).days) > 1:
-                        continue
-                    j, inv = af.achar(self.af_lista(d.isoformat()), pk["m"], pk["v"], pk.get("i"))
-                    if j:
-                        pk["af"], pk["afInv"] = j["id"], inv
-                        pk["afJ"] = {"c": j["casa"], "f": j["fora"], "l": af.LIGA_AF.get(j["liga"]), "ms": j["ms"]}
-                        break
-            if not pk.get("af"):
-                continue
-            aj = pk.get("afJ") or {}
-            if not pk.get("fx"):
-                if aj.get("ms") and aj["ms"] <= pk["visto"]:
-                    self._bdm_fora(pk, "visto depois do início do jogo")
-                    continue
-                fid = f"af:{pk['af']}"
-                l = aj.get("l") if aj.get("l") in PRIORIDADE else "outra"
-                f = self.V["fx"].setdefault(fid, {"id": fid, "l": l, "c": aj.get("c"), "f": aj.get("f"),
-                                                   "i": aj.get("ms"), "st": "novo"})
-                f["bdm"] = True
-                pk["fx"], pk["inv"], pk["i"] = fid, bool(pk.get("afInv")), aj.get("ms")
-            ini = (self.V["fx"].get(pk["fx"]) or {}).get("i") or aj.get("ms")
-            k = str(pk["af"])
-            fs = A["snap"].setdefault(k, [])
-            if k in fotos_rodada or not ini or ini <= self.agora or len(fs) >= AF_FOTOS:
-                continue
-            if fs and self.agora - int(fs[-1]["t"]) < AF_FOTO_CADA:
-                continue
-            fotos_rodada.add(k)
-            r = self.af_pedir(af.url_odds(pk["af"]))
-            if r is None:
-                continue
-            foto = af.odds_prejogo(r)
-            if not A.get("viuOdds"):
-                casas = [b.get("name") for x in (r.get("response") or [])[:1] for b in x.get("bookmakers") or []]
-                self.log(f"  apostas: API-Football, odds de antes do jogo: casas {casas}")
-                A["viuOdds"] = True
-            if foto:
-                fs.append({"t": self.agora, **foto})
-        # os placares dos jogos "af:" que já acabaram (pela lista do dia, que traz o placar dos 90 minutos)
-        for f in self.V["fx"].values():
-            if not str(f["id"]).startswith("af:") or f.get("p") or not f.get("i") or f["i"] + FIM_JOGO > self.agora:
-                continue
-            d = dt.datetime.fromtimestamp(f["i"] / 1000, dt.timezone.utc).date().isoformat()
-            x = A["dias"].get(d)
-            if x and int(x.get("em") or 0) < f["i"] + FIM_JOGO:
-                A["dias"][d]["em"] = 0  # a lista é de antes do fim do jogo: pede de novo
-            j = next((j for j in self.af_lista(d) if f"af:{j['id']}" == f["id"]), None)
-            if j and j.get("placar"):
-                f["p"] = j["placar"]
-        # limpeza: listas de mais de 3 dias e fotos de jogos de mais de 10 dias
-        d0 = (hoje - dt.timedelta(days=3)).isoformat()
-        A["dias"] = {d: x for d, x in A["dias"].items() if d >= d0}
-        A["snap"] = {k: v for k, v in A["snap"].items() if v and v[-1]["t"] >= self.agora - 10 * DIA}
-
-    def af_precificar(self, f):
-        """As apostas do Theo no jogo `f` pelas fotos da API-Football (as da rodada + as do robô); False se não há
-        foto que sirva (aí vale a OddsPapi, como antes)."""
-        B = self.V.get("bdm") or {}
-        ids = {str(pk["af"]) for pk in B.get("p", {}).values() if pk.get("fx") == f["id"] and pk.get("af")}
-        if not ids:
-            return False
-        fotos = []
-        for k in ids:
-            fotos += self._af()["snap"].get(k) or []
-            fotos += ((self.af_robo().get("theo") or {}).get(k) or [])
-        pin, soft, casa = af.series(fotos, f["i"])
-        if not pin or not soft or not pin.get("1x2") or not soft.get("1x2"):
-            return False
-        f["st"], f["fonte"] = "feito", "API-Football"
-        self.bdm_apostar(f, pin, soft, casa)
-        if f.get("l") in PRIORIDADE:
-            j = jogo_vivo(f, pin, soft, casa)
-            if j:
-                for c in self.contas.values():
-                    if not c.gratis and c.regra.get("casas") != "melhor":
-                        for ap in c.decidir(j):
-                            c.abrir(ap)
-            # a melhor casa entre as da API-Football (as fotos de 24/11/2026 em diante trazem todas)
-            por_casa = af.series_por_casa(fotos, f["i"])
-            if por_casa:
-                mel, quem = melhor_das_casas(por_casa)
-                jm = jogo_vivo(f, pin, mel, " ou ".join(por_casa)) if mel.get("1x2") else None
-                if jm:
-                    apostar_melhor(self.contas, jm, quem)
-        return True
-
     # ------------------------------------------------------------------ jogos terminados
     def processar(self):
         V = self.V
@@ -2195,7 +2005,7 @@ class Vivo:
         prontos = [f for f in prontos if f["st"] == "novo"]
         if self.agora < int(V.get("pausaAte") or 0):
             return
-        ativas = max(1, sum(1 for k in (V.get("torneios") or {}) if not V["fxVazio"].get(k)))
+        ativas = ligas_ativas(V)
         dias = {}
         for f in prontos:
             dias.setdefault(dia_de(f["i"]), []).append(f)
@@ -2203,12 +2013,6 @@ class Vivo:
             # os jogos com palpite do BDM primeiro (o limite do dia pode não chegar a todos)
             lista = sorted(dias[d], key=lambda f: (0 if f.get("bdm") else 1, PRIORIDADE.get(f["l"], 99), f["i"]))
             for f in lista:
-                # 22/11/2026: o jogo com palpite do Theo e as fotos da API-Football não gasta a OddsPapi
-                if f.get("bdm") and self.af_precificar(f):
-                    continue
-                if str(f["id"]).startswith("af:"):
-                    f["st"] = "semOdds"
-                    continue
                 feitos = int(V["porDia"].get(d, 0))
                 if feitos >= self.orc.cota_do_dia(ativas):
                     f["st"] = "pulado"
@@ -2661,13 +2465,7 @@ class Vivo:
         return False
 
     def rodar(self):
-        # 22/11/2026: a API-Football (af_theo) roda fora do bloco da OddsPapi, para o limite de uma não parar a outra
         self._bloco(self.bdm_ver, self.torneios, self.jogos, self.bdm_casar)
-        try:
-            self.af_theo()
-        except Exception as e:  # noqa: BLE001
-            self.erros.append(f"API-Football: {type(e).__name__}: {e}")
-            self.log(f"  apostas: API-Football: {type(e).__name__}: {e}")
         self._bloco(self.processar)
         self.gratis_da_semana()
         self.liquidar()
@@ -2686,6 +2484,8 @@ def fonte_de(ctx):
     if getattr(ctx, "exemplo", False):
         import falso_apostas
         return falso_apostas.Avulsa(cli)
+    if getattr(ctx, "_odds", None):  # a fita anota os pedidos (fita.py)
+        return ctx._odds
     return odds.Cliente(chave=os.environ.get("ODDSPAPI_KEY") or None, log=ctx.log)
 
 
@@ -2711,13 +2511,50 @@ def itens_pendentes(contas):
     return sorted(linhas.values(), key=lambda x: x["inicio"])[:40]
 
 
+def esquecer_api_football(V):
+    """O que a API-Football (suspensa em 26/11/2026) tinha deixado no estado."""
+    V.pop("af", None)
+    for pk in ((V.get("bdm") or {}).get("p") or {}).values():
+        for k in ("af", "afInv", "afJ"):
+            pk.pop(k, None)
+
+
+class Contada:
+    """A fonte da rodada, contando os pedidos de cada tipo (as novas tentativas de um pedido não contam)."""
+
+    def __init__(self, fonte):
+        self._fonte, self.feitos = fonte, {}
+
+    def __getattr__(self, nome):
+        return getattr(self._fonte, nome)
+
+    def _contar(self, tipo):
+        self.feitos[tipo] = self.feitos.get(tipo, 0) + 1
+
+    def texto(self, url, tipo="csv"):
+        self._contar(tipo)
+        return self._fonte.texto(url, tipo)
+
+    def json_url(self, url, tipo="espn"):
+        self._contar(tipo)
+        return self._fonte.json_url(url, tipo)
+
+    def json_chave(self, url, tipo, *a):
+        self._contar(tipo)
+        return self._fonte.json_chave(url, tipo, *a)
+
+    def oddspapi(self, caminho, **params):
+        self._contar("oddspapi")
+        return self._fonte.oddspapi(caminho, **params)
+
+
 def rodar(ctx):
     erros = []
     est = copy.deepcopy(ctx.est)  # só volta para ctx.est se a rodada der certo
     agora, log = int(ctx.agora), ctx.log
-    fonte = fonte_de(ctx)
+    original = fonte_de(ctx)
+    fonte = Contada(original)
     tem_chave = bool(getattr(fonte, "chave", None))
-    cont0 = dict(getattr(fonte, "contagem", None) or {})
     ped0 = getattr(fonte, "pedidos", 0)
 
     # ---------------------------------------------------------------- teste no passado
@@ -2758,6 +2595,7 @@ def rodar(ctx):
     ev = Eventos(est.get("eventos"))
     evdia = est.setdefault("evDia", {})
     V = est.setdefault("vivo", {})
+    esquecer_api_football(V)
     contas = None
     if tem_chave:
         V.setdefault("inicio", agora)
@@ -2806,8 +2644,7 @@ def rodar(ctx):
     # 22/11/2026: as contas do intervalo, pelas capturas do robô (ramo `intervalo`)
     robo = {}
     try:
-        repo = os.environ.get("GITHUB_REPOSITORY") or "Alediov/orbita-testes"
-        r = fonte.json_url(URL_INTERVALO.format(repo=repo), "raw")
+        r = fonte.json_url(URL_INTERVALO, "raw")
         robo = r if isinstance(r, dict) else {}
     except Exception:  # noqa: BLE001  (o robô ainda não rodou)
         pass
@@ -2861,13 +2698,12 @@ def rodar(ctx):
         "softDescartadas": sorted((S.get("descartadas") or {}).keys()),
         "orcamento": {"mes": V.get("mes"), "usados": int(V.get("usados") or 0), "limite": ORCAMENTO_MES,
                       "paraEm": int(ORCAMENTO_MES * PARAR_EM), "maxPorDia": MAX_POR_DIA,
-                      "cotaHoje": orc.cota_do_dia(max(1, sum(1 for k in (V.get("torneios") or {}) if not (V.get("fxVazio") or {}).get(k)))) if orc else None,
+                      "cotaHoje": orc.cota_do_dia(ligas_ativas(V)) if orc else None,
                       "puladosPeloLimite": int(V.get("pulados") or 0), "semOdds": int(V.get("semOdds") or 0)},
         "campeonatosAoVivo": {k: t.get("nome") for k, t in (V.get("torneios") or {}).items()},
         "historico": (hist or {}).get("info"),
-        "pedidosRodada": {k: v - cont0.get(k, 0) for k, v in (getattr(fonte, "contagem", None) or {}).items()
-                          if v - cont0.get(k, 0)},
-        "bdm": {"aposta": round(BDM_APOSTA * CAPITAL, 2), "mercados": ["1X2", "mais/menos de 2,5 gols"],
+        "pedidosRodada": fonte.feitos,
+        "bdm": {"aposta": round(BDM_APOSTA * CAPITAL, 2), "mercados": ["1X2", "mais/menos de 2,5 gols", "dupla chance", "empate anula", "ambas marcam"],
                 "fonte": "config/bdm/<data>.json (palpites extraídos no repositório do app)",
                 "desde": (V.get("bdm") or {}).get("desde"),
                 "historico": {"fonte": "football-data.co.uk", "jogosEmCasa": HIST_N, "jogosFora": HIST_N,
@@ -2882,7 +2718,7 @@ def rodar(ctx):
     if info.get("jogos") and info.get("justaPinnacle", 1) < 0.9:
         avisos.append(f"Em {pct_br(1 - info['justaPinnacle'], 0)} dos jogos do teste no passado as planilhas não tinham "
                       "as odds da Pinnacle; neles a chance justa veio da média das casas, que é menos precisa.")
-    if fonte is not ctx.cli and isinstance(getattr(ctx.cli, "pedidos", None), int):
+    if original is not ctx.cli and isinstance(getattr(ctx.cli, "pedidos", None), int):
         ctx.cli.pedidos += getattr(fonte, "pedidos", 0) - ped0  # para o rodada.pedidos e o log contarem estes também
     ctx.est.clear()
     ctx.est.update(est)
@@ -2891,4 +2727,4 @@ def rodar(ctx):
             "config": config, "erros": erros, "cartoes": cartoes.resumo(C, agora, robo), "evolucao": evolucao,
             "concurso": concurso,
             # 22/11/2026: o arquivo pequeno do Placar (papel.py grava os `_arquivos` ao lado do apostas.json)
-            "_arquivos": {"theo.json": theo_publico(V.get("bdm") or {}, contas or {}, agora, _fotos_theo(V, robo))}}
+            "_arquivos": {"theo.json": theo_publico(V.get("bdm") or {}, contas or {}, agora)}}

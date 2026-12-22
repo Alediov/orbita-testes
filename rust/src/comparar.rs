@@ -16,8 +16,9 @@ pub struct Diferencas {
     frouxo: bool,
 }
 
-/// `frouxo` (só o estado): campo ausente, nulo e lista vazia são a mesma coisa, e as `metricas` ficam de fora: o Python
-/// as deixa no estado sem querer (elas são refeitas a cada rodada) e o Rust não as guarda.
+/// `frouxo` (só o estado): campo ausente (ou no fim de uma lista), nulo, lista vazia e objeto só com vazios são a mesma
+/// coisa, e as `metricas` ficam de fora: o Python as deixa no estado sem querer (elas são refeitas a cada rodada) e o
+/// Rust não as guarda.
 pub fn comparar(onde: &str, python: &Value, rust: &Value, frouxo: bool) -> Diferencas {
     let mut d = Diferencas { frouxo, ..Default::default() };
     d.andar(onde, python, rust);
@@ -28,9 +29,14 @@ fn vazio(v: &Value) -> bool {
     match v {
         Value::Null => true,
         Value::Array(a) => a.is_empty(),
-        Value::Object(o) => o.is_empty(),
+        Value::Object(o) => o.values().all(vazio),
         _ => false,
     }
+}
+
+/// A chave de um item (um endereço, um dia, o id de um jogo), e não o nome de um campo.
+fn de_item(k: &str) -> bool {
+    k.starts_with("0x") || k.bytes().filter(u8::is_ascii_digit).count() >= 4
 }
 
 fn mostrar(v: &Value) -> String {
@@ -78,13 +84,15 @@ impl Diferencas {
                 }
                 // a ordem também conta: ela desempata as escolhas da rodada seguinte
                 let comuns = |p: &serde_json::Map<String, Value>, q: &serde_json::Map<String, Value>| -> Vec<String> {
-                    p.keys().filter(|k| k.starts_with("0x") && q.contains_key(*k)).cloned().collect()
+                    p.keys().filter(|k| de_item(k) && q.contains_key(*k)).cloned().collect()
                 };
                 if comuns(x, y) != comuns(y, x) {
                     self.anotar(onde, "(ordem das chaves)", "(outra ordem)");
                 }
             }
             (Value::Array(x), Value::Array(y)) => {
+                let cheios = |l: &[Value]| l.iter().rposition(|v| !vazio(v)).map_or(0, |k| k + 1);
+                let (x, y) = if self.frouxo { (&x[..cheios(x)], &y[..cheios(y)]) } else { (&x[..], &y[..]) };
                 if x.len() != y.len() {
                     self.anotar(onde, &format!("{} itens", x.len()), &format!("{} itens: {}", y.len(), mostrar(b)));
                 }
