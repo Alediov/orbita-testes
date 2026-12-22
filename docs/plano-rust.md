@@ -40,7 +40,7 @@ Para desligar: tirar o `--rust`. O `papel.py` vai para o Rust no fim, quando tod
 |---|---|---|
 | 1 | A base e os **Cofres** (escolha, versões, testes no passado, cofre × líder, Evolução) | pronto, conferindo todo dia (PR 11) |
 | 2 | O cliente da corretora, a ligação com o `papel.py` e a troca dos Cofres | pronto (PR 12); falta ligar |
-| 3 | **Funding** (escrito, em conferência), Robôs e a Evolução deles | em andamento |
+| 3 | **Funding** (pronto, PR 13), **Robôs** (escrito, em conferência) e a Evolução deles | em andamento |
 | 4 | Copy trading (`tools/mercado`) | |
 | 5 | Looping, Opções e Pools | |
 | 6 | Apostas, intervalo e cartões | |
@@ -67,6 +67,20 @@ Bloco 1 (22/12/2026), nos dois códigos:
 
 Bloco 2 (22/12/2026), só no cliente em Rust: cada nova tentativa conta no limite por minuto (o do Python contava só a
 primeira), e uma resposta cortada no meio é pedida de novo em vez de derrubar a forma.
+
+Bloco 3, Robôs e a Evolução deles (22/12/2026), nos dois códigos:
+
+- **DCA na queda parava de comprar**: com o caixa rendendo na Aave, a versão só olhava o dinheiro fora dela e, depois da
+  1ª compra, não comprava mais.
+- **A taxa de entrada fora da conta**: o resultado de cada operação fechada à vista (e o 1º ciclo do DCA com proteção)
+  não descontava a taxa de entrada, então o acerto e o lucro médio saíam melhores que a realidade. O patrimônio já saía
+  certo.
+- **Robô pela metade**: uma falha no meio das velas deixava o robô andado até ali, e a rodada seguinte repetia um
+  pedaço. Agora anda numa cópia, que só vale se chegar ao fim.
+- **Teste no passado esquecido**: se a moeda de uma versão não respondesse no dia de refazer, ela ficava com o teste velho
+  até a semana seguinte. Agora é refeita na próxima rodada (`atrasadas`).
+- **Evolução sem velas**: num dia em que a corretora não respondia por uma moeda, o laboratório apagava as notas de quem a
+  usa e podia aprovar versões sem controle para comparar. Agora valem as notas de ontem.
 
 Visto e **não** mudado: a Constância olha 90 dias, mas dos cofres mais velhos só os últimos 30 têm pontos finos; os
 outros 60 vêm de pontos espaçados, que escondem parte da oscilação e favorecem esses cofres. Mudar isso muda a regra.

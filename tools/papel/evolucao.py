@@ -39,6 +39,7 @@ fica vazia): o app mostra numa aba própria (Testes → Evolução), não entre 
 """
 from __future__ import annotations
 
+import copy
 import datetime as dt
 import math
 import random
@@ -551,10 +552,11 @@ class Especie:
         if k not in cache:
             cache[k] = avaliar(self.esp, ind["genes"], dados, self.P)
         r = cache[k]
+        if r is None:  # sem as velas da moeda dela hoje (a corretora falhou): fica a nota que tinha
+            return ind
         for x in ("nota", "val", "jan", "ret", "queda", "ops", "liq", "morta", "semNota"):
             ind.pop(x, None)
-        if r:
-            ind.update(r)
+        ind.update(r)
         return ind
 
     # -------------------------------------------------------------- laboratório
@@ -655,7 +657,9 @@ class Especie:
     def aprovadas(self, lab):
         """As melhores do laboratório que venceram o controle no treino E na prova (candidatas à liga)."""
         c = lab.get("controle") or {}
-        cn, cv = _n(c.get("nota")), _n(c.get("val"))
+        if "nota" not in c:  # nunca houve velas para o controle: sem ele, ninguém passa
+            return []
+        cn, cv = _n(c["nota"]), _n(c.get("val"))
         ordem = sem_clones(sorted(lab["pop"], key=lambda i: -_n(i.get("nota"))))[:max(6, self.P["DO_LAB"] * 2)]
         boas = [i for i in ordem if i.get("nota") is not None and i.get("val") is not None
                 and i["nota"] > cn and i["val"] > cv]
@@ -675,8 +679,9 @@ class Especie:
                 ind["dia"] = hoje
         c = lab.get("controle") or {}
         if c.get("dia") != hoje:
-            r = avaliar(self.esp, self.controle_genes(), dados, self.P) or {}
-            lab["controle"] = {**r, "dia": hoje}
+            r = avaliar(self.esp, self.controle_genes(), dados, self.P)
+            if r is not None:  # sem velas hoje, vale o de ontem
+                lab["controle"] = {**r, "dia": hoje}
         feitas = 0
         while feitas < cota and lab["hoje"] < self.P["GERACOES_DIA"] and ctx.restante() > SEG_MIN:
             self.geracao(lab, dados, cache)
@@ -859,7 +864,7 @@ class Especie:
             entram.append(ind)
             vistos.add(chave(ind["genes"]))
         for ind in entram:
-            ind["semana"] = w + 1
+            ind["semana"] = R.semana_de(agora)
             liga["pop"].append(self.comecar_vivo(ind, agora, aquecer))
         # ---- o resumo da semana
         notas = [i["notas"][str(w)][0] for i in liga["pop"] + saem if str(w) in i.get("notas", {})]
@@ -973,15 +978,15 @@ def avancar_vivo(ctx, especies, pares, erros, log):
             log(f"  evolucao: {coin} alcançou o atraso com velas de {intervalo}")
         for sp, ind in lista:
             robo = sp.robo(ind)
-            curva = Curva.de_json(ind["c"])
+            s, curva = copy.deepcopy(ind["s"]), Curva.de_json(ind["c"])
             try:
-                R.processar(robo, ind["s"], curva, velas, fund, None)
+                R.processar(robo, s, curva, velas, fund, None)
             except Exception as e:  # noqa: BLE001  (uma versão com defeito não derruba as outras)
                 erros.append(f"evolucao: {ind['id']} ao vivo ({e})")
                 continue
             curva.ganhos = curva.ganhos[-GANHOS:]
             curva.extra = {}
-            ind["c"] = curva.para_json()
+            ind["s"], ind["c"] = s, curva.para_json()
         log(f"  evolucao: {len(lista)} contas ao vivo no {'à vista' if merc == 'spot' else 'perpétuo'} de {moeda} "
             f"({len(velas)} velas de {intervalo})")
 

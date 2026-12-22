@@ -10,12 +10,13 @@ mod posicao;
 mod textos;
 mod versao;
 
+use crate::aave::{self, Aave};
 use crate::conta::{Cdi, Evento, Eventos, Resumo, cdi_ano_da_serie};
 use crate::evolucao_series;
 use crate::fonte::{Fonte, Relogio, Resposta};
 use crate::num::arred;
 use crate::tempo::{DIA, HORA, dia_de};
-use dados::{Aave, Dados, JANELA_MEDIA, MOEDAS, custo_por_lado, custos, deslize, hora_de, horas};
+use dados::{Dados, JANELA_MEDIA, MOEDAS, custo_por_lado, custos, deslize, hora_de, horas};
 use entre::Entre;
 use indexmap::IndexMap;
 use leitura::{Leitor, Pares};
@@ -128,7 +129,7 @@ pub fn rodar(entrada: Entrada, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio)
     let pares = l.pares();
     let contextos = l.contextos();
     let previsto = l.previstos();
-    est.aave = l.aave(est.aave.take(), agora);
+    est.aave = aave::ler(l.fonte, est.aave.take(), agora, &mut l.erros, &mut l.log);
 
     let mut ini_vivo = est.vivo.values().map(|v| v.t).fold(fim, i64::min);
     if ini_vivo < fim - ALCANCE {
@@ -252,8 +253,8 @@ fn config(pares: &Pares, juro_agora: Option<f64>) -> Value {
            "rodizio": {"semanas": 1, "diferencaAno": PADRAO.dif}, "alavMax": ALAV_MAX,
            "entre": {"entra": entre::ENTRA, "sai": entre::SAI, "troca": entre::TROCA, "taxas": taxas_entre,
                      "ponte": entre::PONTE},
-           "caixa": {"juroAgora": juro_agora, "ida": versao::CAIXA_IDA, "volta": versao::CAIXA_VOLTA,
-                     "ponte": versao::PONTE, "folga": versao::CAIXA_FOLGA},
+           "caixa": {"juroAgora": juro_agora, "ida": aave::IDA, "volta": aave::VOLTA,
+                     "ponte": aave::PONTE, "folga": versao::CAIXA_FOLGA},
            "compensa": {"dias": versao::COMPENSA_DIAS, "ficaDias": versao::COMPENSA_FICA / DIA,
                         "previstoHoras": versao::COMPENSA_PREVISTO_H, "entraAno": por_moeda(&entra_ano)},
            "calmo": {"dias": versao::CALMO_DIAS, "pagaDias": versao::CALMO_PAGA_DIAS, "diferencaAno": PADRAO.dif},

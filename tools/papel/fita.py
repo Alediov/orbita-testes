@@ -22,6 +22,7 @@ V = 1
 FORMAS = {
     "cofres": (("cofres_passado", "cofres_lider"), lambda mod: {"fixos": mod.ler_fixos()}),
     "funding": ((), lambda mod: {}),
+    "robos": ((), lambda mod: {}),
 }
 
 

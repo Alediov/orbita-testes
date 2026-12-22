@@ -2,7 +2,7 @@
 //! velas e as taxas, e o observatório das moedas fora da lista.
 
 use super::ao_ano;
-use super::dados::{Aave, DaMoeda, Dados, MOEDAS, Velas, ler_taxas};
+use super::dados::{DaMoeda, Dados, MOEDAS, Velas, ler_taxas};
 use super::entre::Leitura;
 use crate::fonte::{Erro, Fonte, Resposta, inteiro, lista, numero, texto};
 use crate::num::{arred, arred_int, decrescente, soma};
@@ -14,10 +14,6 @@ use std::collections::HashMap;
 /// moeda, o nome do à vista dela na corretora e o par conhecido
 const VISTA: [(&str, &str, &str); 4] =
     [("BTC", "UBTC", "@142"), ("ETH", "UETH", "@151"), ("SOL", "USOL", "@156"), ("HYPE", "HYPE", "@107")];
-const POOL: &str = "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5";
-const USDC: &str = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
-const BASE: i64 = 8453;
-
 // o observatório
 const OBS_VOLUME: f64 = 5_000_000.0;
 const OBS_CANDIDATAS: usize = 12;
@@ -142,52 +138,6 @@ impl Leitor<'_> {
             Some((m.to_string(), lista(&item[1]).iter().filter_map(ano).collect()))
         };
         MOEDAS.into_iter().filter_map(da_moeda).collect()
-    }
-
-    /// O juro de depósito de USDC na Aave v3 da Base (o histórico de 1 ano e o de agora); na falha, o que estava
-    /// guardado.
-    pub fn aave(&mut self, guardado: Option<Aave>, agora: i64) -> Option<Aave> {
-        let consulta = format!(
-            r#"{{ supplyAPYHistory(request:{{market:"{POOL}", underlyingToken:"{USDC}", window: LAST_YEAR, chainId: {BASE}}}) {{ date avgRate {{ value }} }} }}"#
-        );
-        let historico = match self.fonte.aave(&consulta) {
-            Ok(d) => d,
-            Err(e) => {
-                self.erros.push(format!("Aave: {e}"));
-                let fica = if guardado.is_some() { "fica o da rodada anterior" } else { "o caixa rende 0" };
-                self.log.push(format!("  funding: juro da Aave ({e}); {fica}"));
-                return guardado;
-            }
-        };
-        // a taxa vem em fração; acima de 1,5 só pode estar em %
-        let taxa = |v: &Value| numero(v).map(|v| if v > 1.5 { v / 100.0 } else { v });
-        let serie: std::collections::BTreeMap<String, f64> = lista(&historico["supplyAPYHistory"])
-            .iter()
-            .filter_map(|x| Some((texto(&x["date"])?.get(..10)?.to_string(), taxa(&x["avgRate"]["value"])?)))
-            .collect();
-        let consulta = format!(
-            "{{ markets(request:{{chainIds:[{BASE}]}}) {{ name address reserves {{ underlyingToken {{ symbol }} supplyInfo {{ apy {{ value }} }} borrowInfo {{ apy {{ value }} }} }} }} }}"
-        );
-        let atual = match self.fonte.aave(&consulta) {
-            Ok(d) => {
-                let mercados = lista(&d["markets"]);
-                let do_pool = |m: &&Value| m["address"].as_str().is_some_and(|a| a.eq_ignore_ascii_case(POOL));
-                let da_base = |m: &&Value| m["name"].as_str().is_some_and(|n| n.contains("Base"));
-                let m = mercados.iter().find(do_pool).or_else(|| mercados.iter().find(da_base)).or(mercados.first());
-                let reservas = m.map_or(&[][..], |m| lista(&m["reserves"]));
-                let usdc = reservas.iter().rfind(|r| r["underlyingToken"]["symbol"].as_str() == Some("USDC"));
-                usdc.and_then(|r| taxa(&r["supplyInfo"]["apy"]["value"]))
-            }
-            Err(e) => {
-                self.erros.push(format!("Aave agora: {e}"));
-                None
-            }
-        };
-        let Some(ultima) = serie.values().next_back().copied() else {
-            self.erros.push("Aave: histórico do USDC vazio".into());
-            return guardado;
-        };
-        Some(Aave { em: agora, atual: atual.or(Some(ultima)), serie })
     }
 
     /// As velas de 1 h e o financiamento das 4 moedas. Sem o perpétuo ou o financiamento a rodada para; sem o à vista,

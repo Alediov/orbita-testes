@@ -4,6 +4,7 @@ use super::dados::{Dados, JANELA_MEDIA, Precos, custo_por_lado, custos, moeda};
 use super::posicao::Posicao;
 use super::textos::Versao;
 use super::{ANO_H, Limites, Regra, ao_ano};
+use crate::aave;
 use crate::conta::{Curva, Eventos};
 use crate::num::{arred, maior, menor, pot, primeiro_maior, soma};
 use crate::tempo::{DIA, dia_de, dia_num, ms_do_dia, segunda_feira};
@@ -13,10 +14,6 @@ use serde_json::{Value, json};
 use std::collections::BTreeMap;
 
 const SEMANA: i64 = 7 * DIA;
-/// Pôr na Aave: o saque da corretora (US$ 1) e o gás; tirar, só o gás. A ponte cobra uma parte do valor.
-pub const CAIXA_IDA: f64 = 1.05;
-pub const CAIXA_VOLTA: f64 = 0.10;
-pub const PONTE: f64 = 0.0004;
 /// Rodízio com caixa: volta da Aave quando a melhor moeda paga isto a mais que o juro.
 pub const CAIXA_FOLGA: f64 = 0.03;
 /// Só quando compensa: o previsto (a média destas horas) tem de pagar a ida e a volta nestes dias.
@@ -28,10 +25,6 @@ pub const CALMO_DIAS: i64 = 3;
 pub const CALMO_PAGA_DIAS: i64 = 14;
 /// Os dias do ritmo de ganho, na conta por dentro.
 const RITMO_DIAS: usize = 7;
-
-pub fn custo_caixa(valor: f64, ida: bool) -> f64 {
-    (if ida { CAIXA_IDA } else { CAIXA_VOLTA }) + PONTE * maior(0.0, valor)
-}
 
 /// Em quantos dias uma taxa por hora paga um custo (os dois sobre o tamanho de uma perna).
 fn dias_para_pagar(custo: f64, taxa_hora: f64) -> Option<f64> {
@@ -327,7 +320,7 @@ impl<'a> Conta<'a> {
 
     fn mover_caixa(&mut self, ida: bool) -> f64 {
         let v = self.e.pos.caixa;
-        let c = custo_caixa(v, ida);
+        let c = aave::custo(v, ida);
         self.e.pos.caixa = maior(0.0, v - c);
         self.e.acc.gas += c;
         self.e.curva.operou(c);

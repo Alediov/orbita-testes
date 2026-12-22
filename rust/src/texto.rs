@@ -22,6 +22,11 @@ pub fn moeda_br(v: f64) -> String {
     format!("{}US$ {}", if v < 0.0 { "−" } else { "" }, num_br(v.abs(), 2))
 }
 
+/// Um preço: sem centavos a partir de US$ 1.000.
+pub fn preco_br(v: f64) -> String {
+    format!("{}US$ {}", if v < 0.0 { "−" } else { "" }, num_br(v.abs(), if v >= 1000.0 { 0 } else { 2 }))
+}
+
 pub fn pct_br(v: f64, casas: usize) -> String {
     format!("{}%", num_br(v * 100.0, casas))
 }

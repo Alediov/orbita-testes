@@ -1,10 +1,10 @@
 //! A Evolução do Funding (tools/papel/funding_evolucao.py): a espécie "carry", refeita com um passo por dia por um banco
 //! com o financiamento somado e os preços de cada dia, que a forma escreve a cada rodada.
 
-use super::dados::{Aave, Dados as DadosDeHora, MOEDAS, Medias, custos, manutencao, moeda};
+use super::dados::{Dados as DadosDeHora, MOEDAS, Medias, custos, manutencao, moeda};
 use super::posicao::Posicao;
-use super::versao::custo_caixa;
 use super::{ALAV_MAX, ao_ano};
+use crate::aave::{self, Aave};
 use crate::conta::{CAPITAL, Cdi, Resumo, cdi_ano_da_serie};
 use crate::evolucao_series::{ContaRefeita, Dados, Definicao, Estado, Evolucao, Parametros};
 use crate::fonte::numero;
@@ -262,7 +262,7 @@ struct Simulador {
 
 impl Simulador {
     fn mover_caixa(&mut self, ida: bool) {
-        let c = custo_caixa(self.pos.caixa, ida);
+        let c = aave::custo(self.pos.caixa, ida);
         self.pos.caixa = maior(0.0, self.pos.caixa - c);
         self.custos += c;
         self.na_aave = ida;
