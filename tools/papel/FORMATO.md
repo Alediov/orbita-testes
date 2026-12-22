@@ -964,11 +964,12 @@ ranking), `motivo` }] e a forma segue. Tempo máximo por rodada: `ORCAMENTO_S` (
   negociações públicas de cada um (`/trades?market=<conditionId>&takerOnly=false`) e, por carteira com 3 negócios ou
   mais, o resultado se ficou até a resolução (compra = cotas × (pagamento − preço); venda = cotas × (preço −
   pagamento)); as 10 maiores com lucro. Sem nenhuma, `semDados` "ranking" e `seguir.motivo`.
-- **prices-history**: `market` = o id do token do CLOB (de `clobTokenIds`, nunca o conditionId); a API aceita
-  `startTs`/`endTs` OU `interval`, e `fidelity` em minutos. A 1ª rodada real deu HTTP 400 no jeito
-  `startTs&endTs&fidelity`; a rodada tenta em ordem `startTs&endTs&fidelity`, `startTs&endTs`, `interval=max&fidelity`
-  e `interval=1w|1m&fidelity` (só no 400), guarda o que funcionou (`estado.histJeito`) e corta os pontos fora do
-  período. Dois mercados seguidos sem histórico param os pedidos da rodada (`semDados` "clob"). Os 4xx dessas fontes
+- **prices-history**: desde 22/12/2026 pela Data API v2 (`/v2/prices-history`; o do CLOB responde HTTP 410). `token_id` =
+  o id do token do CLOB (de `clobTokenIds`, nunca o conditionId); a API aceita `start`/`end` (no máximo 15 dias por
+  pedido: janela maior vai em pedaços) OU `interval`, e `bucket_seconds` de 60 a 86400. A rodada tenta em ordem
+  `start&end&bucket_seconds`, `start&end`, `interval=max&bucket_seconds` e `interval=1w|1m&bucket_seconds` (só no
+  400), guarda o que funcionou (`estado.histJeitoV2`) e corta os pontos fora do
+  período. Dois mercados seguidos sem histórico param os pedidos da rodada (`semDados` "pmdata"). Os 4xx dessas fontes
   levam o começo do corpo na mensagem do log. A busca da Manifold usa 3 palavras distintivas (e 2, se vier vazia),
   `filter=open&contractType=BINARY&sort=score`: com 5 palavras ela voltava `[]`.
 - **itens**: as posições abertas (até 80, a que acaba primeiro antes): `{ "versao", "mercado" (id), "pergunta" (até 90
