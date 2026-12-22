@@ -7,7 +7,6 @@ pub mod evolucao;
 mod grade;
 mod horas;
 mod indicadores;
-mod janelas;
 mod mercado;
 mod regras;
 mod sinal;
@@ -17,6 +16,7 @@ mod vela;
 use crate::aave::{self, Aave};
 use crate::conta::{CAPITAL, Cdi, Curva, Evento, Eventos, Resumo, cdi_ano_da_serie};
 use crate::fonte::{Erro, Fonte, Relogio, Resposta};
+use crate::janelas::{self, Contra};
 use crate::tempo::{DIA, HORA, dia_de};
 use crate::texto::{moeda_br, num_br};
 use conta::{Conta, Robo};
@@ -291,7 +291,7 @@ fn versao_json(v: &'static Versao, est: &mut Estado, m: &Mundo, cdi: &Cdi, ano: 
     curva.extra = como_mapa(m.robo(v).extra(bot));
     let historico = est.hist.contas.get(v.id).map(|h| {
         let mut x = json!(h.clone().com_metricas(cdi, ano));
-        x["janelas"] = json!(janelas::janelas(&h.serie, cdi, ano));
+        x["janelas"] = json!(janelas::janelas(&h.serie, &Contra::Cdi(cdi, ano)).map(|j| j.contra_cdi()));
         x
     });
     let calada = bot.ate <= curva.inicio.div_euclid(MIN) * MIN && m.agora - curva.inicio > DIA;

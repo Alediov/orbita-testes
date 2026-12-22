@@ -67,16 +67,17 @@ def sem_metricas(x):
 
 
 def diferenca(a, b, onde="saida"):
-    """Onde está a 1ª diferença entre a saída esperada (`a`) e a que veio (`b`), ou None."""
+    """Onde está a 1ª diferença entre a saída esperada (`a`) e a que veio (`b`), ou None. Campo vazio (None) e campo que
+    falta são o mesmo, como para o app."""
     if a == b:
         return None
     if isinstance(a, dict) and isinstance(b, dict):
-        pares = [(f"{onde}.{k}", a.get(k, "(não tem)"), b.get(k, "(não tem)")) for k in {**a, **b}]
+        pares = [(f"{onde}.{k}", a.get(k), b.get(k)) for k in {**a, **b}]
     elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
         pares = [(f"{onde}[{i}]", x, y) for i, (x, y) in enumerate(zip(a, b))]
     else:
         return f"{onde}: esperava {str(a)[:200]}, veio {str(b)[:200]}"
-    return next(d for d in (diferenca(x, y, o) for o, x, y in pares) if d)
+    return next((d for d in (diferenca(x, y, o) for o, x, y in pares) if d), None)
 
 
 def rodar(f, estado):

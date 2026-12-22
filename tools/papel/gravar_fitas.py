@@ -25,10 +25,24 @@ import hl  # noqa: E402
 HORA, DIA = falso.HORA, falso.DIA
 
 
+def antes_do_mundo(moeda, ini, velas, passo):
+    """As velas de `passo` em `passo` desde `ini` até a 1ª que existe: um passeio sorteado, de trás para a frente, com
+    tombos."""
+    sorte, preco, t, out = random.Random(moeda), float(velas[0]["o"]), int(velas[0]["t"]) - passo, []
+    oscila, tomba = 0.035 * (passo / DIA) ** 0.5, 0.015 * passo / DIA
+    while t >= ini:
+        fecha, preco = preco, preco / (1 + sorte.gauss(0, oscila) - (0.2 if sorte.random() < tomba else 0))
+        minima = min(preco, fecha) * (1 - abs(sorte.gauss(0, 0.02)))
+        out.append({**velas[0], "t": t, "o": f"{preco:.6g}", "c": f"{fecha:.6g}", "l": f"{minima:.6g}",
+                    "h": f"{max(preco, fecha) * 1.01:.6g}"})
+        t -= passo
+    return out[::-1] + velas
+
+
 class ComFalhas(falso.ClientePapelFalso):
     """O cliente de mentira em que uma parte dos pedidos falha, sempre os mesmos (sorteio com semente)."""
     chance, sorte = 0.0, random.Random(22)
-    extremos = False
+    extremos, longo = False, None   # `longo`: o tamanho das velas que existem também antes do mundo de mentira
 
     def _talvez(self, nome):
         if self.sorte.random() < self.chance:
@@ -49,6 +63,8 @@ class ComFalhas(falso.ClientePapelFalso):
     def velas(self, *a, **k):
         self._talvez("velas")
         out = super().velas(*a, **k)
+        if self.longo == a[1] and out:
+            out = antes_do_mundo(a[0], a[2], out, DIA if a[1] == "1d" else HORA)
         if not self.extremos:
             return out
         if a[0] == "@107" and self.agora // DIA % 3 == 0:
@@ -79,9 +95,48 @@ class ComFalhas(falso.ClientePapelFalso):
         self._talvez("previsto")
         return super().funding_previsto()
 
-    def aave(self, *a):
+    def aave(self, consulta):
         self._talvez("aave")
-        return super().aave(*a)
+        r = super().aave(consulta)
+        for x in r.get("borrowAPYHistory", ()) if self.extremos else ():   # o juro dispara por semanas (liquida o laço)
+            if dt.date.fromisoformat(x["date"][:10]).toordinal() % 60 < 25:
+                x["avgRate"]["value"] = f"{min(1.4, float(x['avgRate']['value']) * 40):.24f}"
+        return r
+
+    def deribit(self, metodo, **k):
+        self._talvez("deribit")
+        r = super().deribit(metodo, **k)
+        if not self.extremos:
+            return r
+        semana = self.agora // (7 * DIA)
+        if metodo == "get_book_summary_by_currency":   # uma cadeia com buracos e nomes que não são opções
+            r = [x for i, x in enumerate(r) if (i + semana) % 5]
+            r.append({"instrument_name": f"{k['currency']}-31FEB26-1000-P", "mark_price": 0.1})
+            for i, x in enumerate(r):
+                for j, campo in enumerate(("estimated_delivery_price", "mark_iv", "ask_price", "mark_price",
+                                           "underlying_price", "bid_price")):
+                    if (i * 7 + j * 3 + semana) % 23 == 0:
+                        x[campo] = None
+        elif metodo == "get_volatility_index_data":   # sem o DVOL, muito caro ou muito barato
+            fator = (0, 1, 1.9, 0.4)[semana % 4]
+            r["data"] = [[x[0]] + [v * fator for v in x[1:]] for x in r["data"]] if fator else []
+        elif metodo == "get_delivery_prices" and semana % 2:
+            r["data"] = r["data"][3:]
+        elif metodo == "get_index_price" and semana % 3 == 0:
+            r["index_price"] = None
+        return r
+
+    def morpho(self, *a):
+        self._talvez("morpho")
+        return super().morpho(*a)
+
+    def llama(self, *a):
+        self._talvez("llama")
+        return super().llama(*a)
+
+    def rpc(self, *a, **k):
+        self._talvez("rpc")
+        return super().rpc(*a, **k)
 
 
 def seguidas(n, passo=6 * HORA, de=0):
@@ -119,6 +174,8 @@ def gravar(pasta, nome, forma):
     papel.gravar_json(os.path.join(dados, "estado.json"), {"v": papel.V, "formas": {}, "ref": {"btc": {}, "cdi": cdi()}})
     cli, log = ComFalhas(), papel.Log(quieto=True)
     cli.extremos = nome == "extremos"
+    if nome in ("extremos", "falhas", "inteira"):   # a história que o mundo de mentira não tem
+        cli.longo = {"looping": "1d", "opcoes": "1h"}.get(forma)
     try:
         for k, t in enumerate(tempos):
             if k in fixos:

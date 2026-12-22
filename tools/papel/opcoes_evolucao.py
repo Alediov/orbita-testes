@@ -37,7 +37,7 @@ from conta import CAPITAL, DIA, HORA, cdi_ano_da_serie, dia_de, metricas
 from genetica import reparar
 
 VERSAO = 1
-BANCO_V = 1
+BANCO_V = 2              # 2: o DVOL na hora em que a vela acaba (22/12/2026)
 MOEDAS = ["BTC", "ETH"]
 MAX_HORAS = 200 * 24     # horas guardadas por moeda
 PASSO = 4 * HORA         # um passo a cada 4 h (alinhado ao UTC: 00, 04, 08…)
@@ -129,7 +129,8 @@ def atualizar_banco(est, precos, dvol, agora):
         horas = sorted(h for h in set(pm) | set(dm) if h <= agora)
         if not horas:
             continue
-        if bm["h0"] is None or (not bm["p"]):
+        # sem banco, ou com um curto e a semente chegando agora (ela começa antes): recomeça com o que veio
+        if bm["h0"] is None or not bm["p"] or (len(bm["p"]) < MIN_HORAS and horas[0] < bm["h0"]):
             bm["h0"], bm["p"], bm["v"] = _hora(horas[0]), [], []
         for h in horas:
             k = (_hora(h) - bm["h0"]) // HORA

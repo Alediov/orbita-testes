@@ -1,0 +1,212 @@
+[
+ {
+  "id": "laco",
+  "nome": "Laço",
+  "icone": "🔁",
+  "prefixo": "w",
+  "controle": "wst3",
+  "frase": "Deposita wstETH, toma ether e deposita de novo: a alavancagem e quando montar e desmontar o laço evoluem (medido em ether).",
+  "genes": [
+   {
+    "k": "alav",
+    "nome": "Alavancagem",
+    "tipo": "num",
+    "min": 1.5,
+    "max": 6,
+    "passo": 0.5,
+    "un": "×",
+    "neutro": 3
+   },
+   {
+    "k": "regra",
+    "nome": "Montado",
+    "tipo": "op",
+    "opcoes": [
+     "sempre",
+     "compensa"
+    ],
+    "rotulos": {
+     "sempre": "Sempre",
+     "compensa": "Só quando compensa"
+    },
+    "neutro": "sempre"
+   },
+   {
+    "k": "entra",
+    "nome": "Monta com diferença de",
+    "tipo": "op",
+    "opcoes": [
+     0.0,
+     0.0025,
+     0.005,
+     0.01,
+     0.02
+    ],
+    "un": "%",
+    "neutro": 0.005,
+    "so": {
+     "regra": "compensa"
+    }
+   },
+   {
+    "k": "diasEntra",
+    "nome": "Média de",
+    "tipo": "op",
+    "opcoes": [
+     3,
+     7,
+     14,
+     30
+    ],
+    "un": "d",
+    "neutro": 14,
+    "so": {
+     "regra": "compensa"
+    }
+   },
+   {
+    "k": "pagaDias",
+    "nome": "Paga a ida e a volta em",
+    "tipo": "op",
+    "opcoes": [
+     30,
+     60,
+     120,
+     365
+    ],
+    "un": "d",
+    "neutro": 60,
+    "so": {
+     "regra": "compensa"
+    }
+   },
+   {
+    "k": "sai",
+    "nome": "Desmonta abaixo de",
+    "tipo": "op",
+    "opcoes": [
+     -0.005,
+     0.0,
+     0.0025,
+     0.005
+    ],
+    "un": "%",
+    "neutro": 0.0,
+    "so": {
+     "regra": "compensa"
+    }
+   },
+   {
+    "k": "diasSai",
+    "nome": "Média para desmontar",
+    "tipo": "op",
+    "opcoes": [
+     3,
+     7,
+     14
+    ],
+    "un": "d",
+    "neutro": 7,
+    "so": {
+     "regra": "compensa"
+    }
+   },
+   {
+    "k": "dispara",
+    "nome": "Desmonta já com o juro acima por",
+    "tipo": "op",
+    "opcoes": [
+     0.01,
+     0.02,
+     0.04
+    ],
+    "un": "%",
+    "neutro": 0.02,
+    "so": {
+     "regra": "compensa"
+    }
+   },
+   {
+    "k": "fica",
+    "nome": "Fica montado pelo menos",
+    "tipo": "op",
+    "opcoes": [
+     7,
+     14,
+     30,
+     60
+    ],
+    "un": "d",
+    "neutro": 30,
+    "so": {
+     "regra": "compensa"
+    }
+   }
+  ]
+ },
+ {
+  "id": "alavancado",
+  "nome": "Ether alavancado",
+  "icone": "📈",
+  "prefixo": "x",
+  "controle": "eth2",
+  "frase": "Deposita ether, toma dólar e compra mais ether: a alavancagem, ficar só na alta (e a média) e a defesa evoluem (em dólar).",
+  "genes": [
+   {
+    "k": "alav",
+    "nome": "Alavancagem",
+    "tipo": "num",
+    "min": 1.25,
+    "max": 3,
+    "passo": 0.25,
+    "un": "×",
+    "neutro": 2
+   },
+   {
+    "k": "regra",
+    "nome": "Fica alavancado",
+    "tipo": "op",
+    "opcoes": [
+     "sempre",
+     "alta"
+    ],
+    "rotulos": {
+     "sempre": "Sempre",
+     "alta": "Só na alta"
+    },
+    "neutro": "sempre"
+   },
+   {
+    "k": "media",
+    "nome": "Acima da média de",
+    "tipo": "op",
+    "opcoes": [
+     20,
+     50,
+     100,
+     200
+    ],
+    "un": "d",
+    "neutro": 50,
+    "so": {
+     "regra": "alta"
+    }
+   },
+   {
+    "k": "defesa",
+    "nome": "Defesa no fator de saúde",
+    "tipo": "op",
+    "opcoes": [
+     0,
+     1.2,
+     1.3,
+     1.5
+    ],
+    "rotulos": {
+     "0": "Sem"
+    },
+    "neutro": 0
+   }
+  ]
+ }
+]

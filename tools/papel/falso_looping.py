@@ -1,5 +1,5 @@
 """Aave de MENTIRA (sem rede; semente fixa): o GraphQL do Aave (mercados da Base e o histórico de juros), o staking do
-Lido na DefiLlama, o GraphQL da Morpho (cofres de USDC na Base e o histórico) e os pools de USDC da Moonwell e da
+Lido na DefiLlama, a API da Morpho (cofres de USDC na Base e o histórico) e os pools de USDC da Moonwell e da
 Morpho na DefiLlama (`/pools` e `/chart`) e o `getReserveData` do Pool (pelo `rpc` de falso_pools.py, que chama `_eth_call_aave`), nos formatos
 das amostras do Teste de alcance (ver looping.py). Nada aqui é dado real.
 
@@ -77,28 +77,18 @@ class Falso:
             return {"markets": [{"name": "AaveV3Base", "address": LP.POOL, "reserves": reservas}]}
         raise LP.rede.Erro("Aave GraphQL: consulta de mentira desconhecida")
 
-    def morpho(self, query):
+    def morpho(self, caminho):
+        """Só dois cofres da lista existem; o de mentira é o maior."""
         self._contar("morpho")
-        hoje = self._hoje()
-        s = self._juros["sup:morpho"]
-        if "vaultByAddress" in query:
-            campo = re.search(r"historicalState \{ (\w+)\(", query).group(1)
-            if campo == "netApyWithoutRewards":
-                raise LP.rede.Erro('Morpho GraphQL: Cannot query field "netApyWithoutRewards" on type "VaultHistory".')
-            pts = [{"x": int(dt.datetime.fromisoformat(d + "T00:00:00+00:00").timestamp()), "y": s[d]}
-                   for d in sorted(s) if d <= hoje][-366:]
-            return {"vaultByAddress": {"address": MORPHO_COFRE, "historicalState": {campo: pts}}}
-        if "vaults(" in query:
-            st = {"totalAssetsUsd": 412_000_000.0, "apy": s[hoje] * 1.1, "fee": 0.1}
-            if "netApy" in query:
-                st["netApy"] = s[hoje] + 0.004  # com as recompensas em MORPHO
-            if "netApyWithoutRewards" in query:
-                st["netApyWithoutRewards"] = s[hoje]
-            return {"vaults": {"items": [
-                {"address": MORPHO_COFRE, "name": "Cofre de mentira USDC", "symbol": "mUSDC", "state": st},
-                {"address": "0x" + "1" * 40, "name": "Cofre pequeno", "symbol": "pUSDC",
-                 "state": dict(st, totalAssetsUsd=200_000.0)}]}}
-        raise LP.rede.Erro("Morpho GraphQL: consulta de mentira desconhecida")
+        cofre = caminho.split(":")[1].split("/")[0]
+        if cofre not in list(LP.MORPHO_COFRES)[:2]:
+            raise LP.rede.Erro("HTTP 404 em Morpho", 404)
+        if caminho.endswith("/state"):
+            return {"data": {"total_assets": "412000000000000" if cofre == MORPHO_COFRE else "9000000000000",
+                             "total_supply": "1", "idle_assets": "0"}, "last_indexed_block": "1"}
+        s, hoje = self._juros["sup:morpho"], self._hoje()
+        return {"data": [{"timestamp": int(dt.datetime.fromisoformat(d + "T00:00:00+00:00").timestamp()), "apy": s[d],
+                          "apy_excluding_loss": s[d]} for d in sorted(s) if d <= hoje][-366:], "last_indexed_block": "1"}
 
     def llama(self, caminho):
         self._contar("llama")

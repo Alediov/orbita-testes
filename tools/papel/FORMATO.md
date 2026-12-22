@@ -587,14 +587,16 @@ velas da HL (1 h ao vivo, 1 dia no teste no passado, que é `aproximado: true`).
   staking pagou em média só ~0,14 ponto a mais que o juro do ether (em 36% dos dias, menos), e montar custa ~0,13% do
   dinheiro por × a mais: o ganho extra de cada × pagou o próprio custo e nada mais. A rodada que refaz o passado
   escreve no log a diferença média do período.
-- **Versões novas**: `wstAuto3`/`wstAuto6` (`grupo` "Laço quando compensa": começa no 1× e monta quando (alav − 1) ×
-  (staking + depósito do wstETH − juro do ether), na média de 7 dias, passa de `config.auto.entra` (0,5 ponto ao ano)
-  com o juro do dia abaixo do staking; desmonta para 1× quando isso, na média de 3 dias, cai abaixo de `sai` (0,1 ponto)
-  ou o juro do dia passa o staking por `dispara` (2 pontos); uma decisão por dia UTC, pagando troca + deslize sobre o
+- **Versões novas**: `wstAuto3`/`wstAuto6` (`grupo` "Laço quando compensa": começa no 1× e monta quando staking +
+  depósito do wstETH − juro do ether, na média de `config.auto.diasEntra` (14) dias, passa de `entra` (0,5 ponto ao
+  ano), com o juro do dia abaixo do staking e o ganho do laço pagando montar e desmontar em `pagaDias` (60); desmonta
+  para 1× quando a diferença, na média de `diasSai` (7) dias, cai abaixo de `sai` (0), depois de `ficaDias` (30) dias
+  montado, ou já quando o juro do dia passa o staking por `dispara` (2 pontos); uma decisão por dia UTC, só com as taxas
+  até o dia que acabou, pagando troca + deslize sobre o
   que muda, relâmpago sobre a dívida que muda e o gás), `eth2tend` (`grupo` "ETH × USDC": 2× só com o fechamento do dia
   anterior acima da média de `config.tendencia.dias` (50) fechamentos, ou dos que houver a partir de `minimo` (20);
   abaixo, vende tudo, paga a dívida e deixa o dólar no depósito de USDC do Aave) e as réguas `morpho` e `moonwell`
-  (`grupo` "Referência": o "Só USDC" num cofre grande de USDC da Morpho na Base, pela blue-api, com a DefiLlama de
+  (`grupo` "Referência": o "Só USDC" num cofre grande de USDC da Morpho na Base, pela API dela, com a DefiLlama de
   reserva, e no depósito de USDC da Moonwell, pela DefiLlama; sem as recompensas em moedas dos protocolos). Sem a
   taxa da fonte: `semDados` (o motivo), `aoVivo` e `historico` null. Os eventos de montar e desmontar (`reequilibrou`)
   levam `motivo`: "compensa", "diferenca", "juro", "alta", "queda" (e "defesa" na defesa do `eth2def`).
@@ -631,13 +633,12 @@ velas da HL (1 h ao vivo, 1 dia no teste no passado, que é `aproximado: true`).
   retorno, ref]] }`; contra o CDI também `venceCdi` e `pior.cdi`/`melhor.cdi`.
 - **dolar** (no topo, "Onde o dólar rende mais"): `[{ "id": "usdc" | "morpho" | "moonwell", "nome", "agora", "media30",
   "media365" (frações ao ano), "fonte", "cofre" (o nome do cofre da Morpho), "tvl", "recompensa" (a parte em moeda do
-  protocolo, fora da conta), "comRecompensas" (Morpho: a taxa com elas), "semDados" }]`.
-- **config** novos: `auto` { `entra`, `sai`, `dispara`, `diasEntra`, `diasSai` }, `tendencia` { `dias`, `minimo` },
+  protocolo, fora da conta), "semDados" }]`.
+- **config** novos: `auto` { `entra`, `sai`, `dispara`, `diasEntra`, `diasSai`, `pagaDias`, `ficaDias` }, `tendencia` { `dias`, `minimo` },
   `estresse` { `juro`, `desvio`, `queda` }, `janelas` { `dias`, `passo` }.
-- Não conferidos daqui (a 1ª rodada registra a estrutura no log): a blue-api da Morpho (`vaults(...) { items { address
-  name state { totalAssetsUsd netApyWithoutRewards netApy apy fee } } }` e `vaultByAddress(...) { historicalState {
-  netApyWithoutRewards|netApy|apy(options: { startTimestamp, endTimestamp, interval: DAY }) { x y } } }`, os campos
-  tentados em ordem) e o `/pools` da DefiLlama (`chain`, `project`, `symbol`, `tvlUsd`, `apyBase`, `apyReward`, `pool`).
+- Não conferidos daqui (a 1ª rodada registra a estrutura no log): a API da Morpho (`api.morpho.org`, desde 22/12/2026, porque a
+  GraphQL de antes recusava o pedido: `/v0/vaults-v1/8453:<cofre>/state` com `data.total_assets` e
+  `…/apy/history?lookback=one_year` com `data[]` de `timestamp` e `apy`, para os 4 cofres de `MORPHO_COFRES`) e o `/pools` da DefiLlama (`chain`, `project`, `symbol`, `tvlUsd`, `apyBase`, `apyReward`, `pool`).
 
 ## Opções (`opcoes.json`)
 
@@ -693,7 +694,7 @@ são opcionais):
   negativo = ganho), "perdaPct" (÷ valor), "semanasDePremio" }] }`.
 - **historico.janelas** (como no looping): 30 dias, uma a cada 7, contra a régua de `contra` (sem a série dela, o CDI):
   `{ "dias", "passo", "n", "contra": { "id", "nome" }, "vence", "mediana", "pior", "melhor", "lista" }`.
-- **Teste no passado mais realista** (`HIST_V` 2 no estado: refeito na 1ª rodada): a volatilidade de cada strike = DVOL
+- **Teste no passado mais realista** (`HIST_V` 3 no estado: refeito na 1ª rodada; o DVOL de cada hora só vale depois que ela acaba, e uma falha de rede deixa o teste de antes): a volatilidade de cada strike = DVOL
   × a razão do **sorriso** pelo |delta| (`config.sorriso[moeda]`: `{ "fonte": "cadeia" | "padrao", "n" (medidas), "put":
   { "0.05": 1,18, …, "0.50": 1,0 }, "call": {…}, "spread": { "put": {delta: meio spread relativo}, "call": {…} } }`,
   medido a cada rodada no vencimento da semana da cadeia contra o DVOL de agora (as últimas 40 medidas); sem medida, a

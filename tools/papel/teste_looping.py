@@ -559,13 +559,38 @@ def teste_dolar_sem_dados():
         mw = v["moonwell"]
         assert mw["aoVivo"] is None and mw["historico"] is None and "Moonwell" in mw["semDados"], mw.get("semDados")
         assert next(x for x in d["dolar"] if x["id"] == "moonwell")["semDados"]
-        assert any("Morpho (blue-api)" in e for e in d["rodada"]["erros"])
+        assert any(e.startswith("Morpho:") for e in d["rodada"]["erros"])
         conferir_forma(d, "looping")
     finally:
         shutil.rmtree(a, ignore_errors=True)
 
 
+def teste_a_taxa_e_do_dia_que_acabou():
+    """O passo que termina à meia-noite (UTC) usa a taxa do dia que acabou, e não a do seguinte, que ninguém sabia."""
+    t = 20_000 * DIA
+    tx = LP.Taxas({"sup:USDC": {LP.dia_utc(t - 1): 0.05, LP.dia_utc(t): 0.50}})
+    c = LP.Conta(next(v for v in LP.VERSOES if v[0] == "usdc"), t - DIA, {})
+    c.passo(t - DIA, 0, 2000, 2000, tx)
+    antes = c.valor(2000)
+    c.passo(t, DIA, 2000, 2000, tx)
+    assert abs(c.valor(2000) / antes - 1.05 ** (1 / 365)) < 1e-12
+
+
+def teste_parametros_ficam_na_falha():
+    class Fora:
+        def aave(self, _):
+            raise LP.rede.Erro("fora do ar")
+
+    def rpc(*_):
+        raise LP.rede.Erro("fora do ar")
+    antes = {"WETH": {"lt": 0.5, "bonus": 0.1, "ltv": 0.4}, "fontes": {"reservas": "getReserveData"}, "em": 7}
+    p = LP.ler_parametros(Fora(), rpc, LP.ENDERECOS, {"params": antes}, lambda *_: None, [], 99)
+    assert p["WETH"]["lt"] == 0.5 and p["em"] == 0 and p["fontes"] == {"reservas": "getReserveData", "emode": "padrão"}
+
+
 if __name__ == "__main__":
+    teste_a_taxa_e_do_dia_que_acabou()
+    teste_parametros_ficam_na_falha()
     teste_config_reserva()
     teste_wst_em_ether()
     teste_wst_liquida_pelo_juro()

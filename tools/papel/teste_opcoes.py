@@ -8,6 +8,7 @@ import os
 import shutil
 import sys
 import tempfile
+from types import SimpleNamespace
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, "..", "mercado"))
@@ -260,6 +261,33 @@ def teste_sem_dvol_e_sem_tempo():
             shutil.rmtree(b, ignore_errors=True)
     finally:
         shutil.rmtree(a, ignore_errors=True)
+
+
+def teste_passado_so_com_dados_inteiros():
+    """Uma falha de rede no dia de refazer deixa o teste de antes; a rodada seguinte tenta de novo."""
+    a = tempfile.mkdtemp(prefix="opcoes-d-")
+    try:
+        cli = falso.ClientePapelFalso()
+        t0 = cli.agora
+        rodar(cli, a, t0)
+        antes = [v["historico"]["ate"] for v in ler(a)["versoes"] if v["historico"]]
+        cli.falhar.add("deribit:get_volatility_index_data")
+        rodar(cli, a, t0 + 8 * DIA)
+        d = ler(a)
+        assert antes and [v["historico"]["ate"] for v in d["versoes"] if v["historico"]] == antes
+        assert d["config"]["ivHistorico"] == "dvol"
+        cli.falhar.clear()
+        rodar(cli, a, t0 + 8 * DIA + 6 * HORA)
+        assert all(v["historico"]["ate"] > antes[0] for v in ler(a)["versoes"] if v["historico"])
+    finally:
+        shutil.rmtree(a, ignore_errors=True)
+
+
+def teste_dvol_no_fim_da_hora():
+    """O valor da vela que começa às 10h só se sabe às 11h."""
+    dez = ms("2026-10-02T10:00:00")
+    fonte = SimpleNamespace(deribit=lambda *_, **__: {"data": [[dez, 50, 52, 49, 51]]})
+    assert O.ler_dvol(fonte, "BTC", dez, dez + HORA, print, []) == {dez + HORA: 0.51}
 
 
 # ------------------------------------------------------------------------------------------- revisão de 09/11/2026
@@ -579,5 +607,7 @@ if __name__ == "__main__":
     teste_estresse()
     teste_janelas()
     teste_estado_antigo_refaz()
+    teste_passado_so_com_dados_inteiros()
+    teste_dvol_no_fim_da_hora()
     teste_rodadas_novas()
     print("ok")

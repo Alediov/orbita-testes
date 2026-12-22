@@ -152,15 +152,17 @@ class Conta:
             hf = self.saude(pbmin)
             if hf is None or hf >= 1:
                 break
-            parte = self.b if hf < HF_TODA else self.b * FECHAMENTO_PARCIAL
-            tomado = min(self.a, parte * (1 + self.bonus) / pbmin)
-            pago = tomado * pbmin / (1 + self.bonus)
-            multa = tomado * pbmin - pago
+            # o liquidante age no preço em que o fator chega a 1, como no looping
+            pl = max(pbmin, self.preco_liquidacao())
+            parte = self.b if self.saude(pl) < HF_TODA else self.b * FECHAMENTO_PARCIAL
+            tomado = min(self.a, parte * (1 + self.bonus) / pl)
+            pago = tomado * pl / (1 + self.bonus)
+            multa = tomado * pl - pago
             self.a -= tomado
             self.b = max(0.0, self.b - pago)
             self.acc["liq"] += multa
-            self.curva.operou(multa, 1)
-            self._ev(ev, t, "liquidou", f"O bitcoin caiu a {moeda_br(pbmin, 0)}: o Aave vendeu {num_br(tomado, 5)} BTC "
+            self.curva.liquidou(t, "BTC", multa)
+            self._ev(ev, t, "liquidou", f"O bitcoin caiu a {moeda_br(pl, 0)}: o Aave vendeu {num_br(tomado, 5)} BTC "
                                         f"da garantia para pagar {moeda_br(pago)} da dívida (multa de {moeda_br(multa)}).")
             n += 1
 
@@ -199,8 +201,8 @@ class Conta:
             self._extra(pb, pe, tx, t, apr)
             return
         a0, b0 = self.a, self.b
-        self.a *= _cresce(tx.taxa("sup:cbBTC", t), dt_ms)
-        self.b *= _cresce(tx.taxa("bor:USDC", t), dt_ms)
+        self.a *= _cresce(tx.taxa("sup:cbBTC", t - 1), dt_ms)
+        self.b *= _cresce(tx.taxa("bor:USDC", t - 1), dt_ms)
         self.acc["dep"] += (self.a - a0) * pb
         self.acc["juro"] += self.b - b0
         if self.L > 0:
@@ -248,7 +250,7 @@ def ler_pool(ctx, est, log, erros, agora):
             info = {"pool": m.get("pool"), "projeto": m.get("project"), "tvl": _f(m.get("tvlUsd")),
                     "apyBase": _f(m.get("apyBase")), "meta": m.get("poolMeta"), "em": agora}
         serie = LP._chart_llama(llama, info["pool"])
-        taxa = (info["apyBase"] / 100) if info.get("apyBase") is not None else (serie[max(serie)] if serie else None)
+        taxa = LP.taxa_llama(serie, info)
         g.update({"serie": serie or g.get("serie") or {}, "taxa": taxa, "info": info, "em": agora, "motivo": None})
     except LP.ERROS + (TypeError, ValueError, KeyError, AttributeError) as e:
         erros.append(f"pool de ether (DefiLlama): {e}")
@@ -260,11 +262,12 @@ def ler_pool(ctx, est, log, erros, agora):
 
 
 def apr_do_dia(pool, t):
-    """A taxa da pool no dia de `t` (a do último dia conhecido; None = sem dado)."""
+    """A taxa da pool no dia (UTC) do período que termina em `t` (a do último dia conhecido; None = sem dado)."""
+    import looping as LP
     s = (pool or {}).get("serie") or {}
     if not s:
         return (pool or {}).get("taxa")
-    d = dia_de(t)
+    d = LP.dia_utc(t - 1)
     if d in s:
         return s[d]
     antes = [x for x in s if x <= d]

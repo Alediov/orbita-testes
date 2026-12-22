@@ -24,6 +24,8 @@ FORMAS = {
     "funding": ((), lambda mod: {}),
     "robos": ((), lambda mod: {}),
     "evolucao": ((), lambda mod: {}),
+    "looping": ((), lambda mod: {}),
+    "opcoes": ((), lambda mod: {}),
     "mercado": (("mercado", "contrario", "passado"), lambda mod: {}),   # o copy trading (tools/mercado/mercado.py)
 }
 

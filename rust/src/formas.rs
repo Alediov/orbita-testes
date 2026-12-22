@@ -3,7 +3,7 @@
 use crate::conta::Cdi;
 use crate::fonte::{Fonte, Relogio};
 use crate::robos::evolucao;
-use crate::{cofres, funding, mercado, robos};
+use crate::{cofres, funding, looping, mercado, opcoes, robos};
 use serde::Deserialize;
 use serde_json::Value;
 use std::error::Error;
@@ -52,6 +52,16 @@ pub fn rodar(p: Pedido, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio) -> Res
         "evolucao" => {
             let estado = serde_json::from_value(estado)?;
             let r = evolucao::rodar(evolucao::Entrada { estado, agora, exemplo, cdi }, fonte, relogio)?;
+            Ok(Resultado { saida: r.saida, estado: serde_json::to_value(r.estado)?, log: r.log })
+        }
+        "looping" => {
+            let estado = serde_json::from_value(estado)?;
+            let r = looping::rodar(looping::Entrada { estado, agora, exemplo, cdi }, fonte)?;
+            Ok(Resultado { saida: r.saida, estado: serde_json::to_value(r.estado)?, log: r.log })
+        }
+        "opcoes" => {
+            let estado = serde_json::from_value(estado)?;
+            let r = opcoes::rodar(opcoes::Entrada { estado, agora, exemplo, cdi }, fonte, relogio)?;
             Ok(Resultado { saida: r.saida, estado: serde_json::to_value(r.estado)?, log: r.log })
         }
         "mercado" => {

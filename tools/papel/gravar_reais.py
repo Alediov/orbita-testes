@@ -39,8 +39,14 @@ def preparar(dados, variante):
         (c.get("bancoEv") or {})["ate"] = None
         for x in c["cofres"].values():
             x["histEm"] = 0
-        for f in ("funding", "robos"):
+        for f in ("funding", "robos", "opcoes"):
             (est["formas"][f].get("hist") or {})["em"] = 0
+        lp = est["formas"]["looping"]
+        for g in [lp.get("hist"), lp.get("taxas"), lp.get("params"), lp.get("poolEth"), *(lp.get("dolar") or {}).values()]:
+            (g or {})["em"] = 0
+        for e in [*(lp.get("evolucoes") or {}).values(), est["formas"]["opcoes"]]:
+            if (e.get("evolucao") or {}).get("liga"):
+                e["evolucao"]["liga"]["semana"] -= 1
         for e in est["formas"]["evolucao"]["esp"].values():
             if e.get("liga"):
                 e["liga"]["semana"] -= 1

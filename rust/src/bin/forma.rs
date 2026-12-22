@@ -83,6 +83,10 @@ fn pedir(metodo: &str, args: &Value) -> Result<Value, Box<dyn Error>> {
         "estado" => cli.estado(texto(0)?),
         "portfolio" => cli.portfolio(texto(0)?),
         "aave" => cli.aave(texto(0)?),
+        "morpho" => cli.morpho(texto(0)?),
+        "llama" => cli.llama(texto(0)?),
+        "deribit" => cli.deribit(texto(0)?, args[1].clone()),
+        "rpc" => cli.rpc(texto(0)?, args[1].clone()),
         _ => return Err(format!("pedido desconhecido: {metodo}").into()),
     }?)
 }

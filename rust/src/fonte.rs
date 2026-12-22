@@ -47,6 +47,14 @@ pub trait Fonte {
     fn portfolio(&mut self, conta: &str) -> Resposta<Value>;
     /// O `data` de uma consulta à API GraphQL do Aave.
     fn aave(&mut self, consulta: &str) -> Resposta<Value>;
+    /// Um caminho da API de leitura da Morpho, ex.: "/v0/vaults-v1/8453:0x…/state".
+    fn morpho(&mut self, caminho: &str) -> Resposta<Value>;
+    /// Um caminho da DefiLlama (yields), ex.: "/chart/<id do pool>".
+    fn llama(&mut self, caminho: &str) -> Resposta<Value>;
+    /// O `result` de um método público da Deribit.
+    fn deribit(&mut self, metodo: &str, params: Value) -> Resposta<Value>;
+    /// O `result` de um pedido ao nó público da rede Base.
+    fn rpc(&mut self, metodo: &str, params: Value) -> Resposta<Value>;
 }
 
 pub trait Relogio {
@@ -80,10 +88,42 @@ pub fn lista(x: &Value) -> &[Value] {
     x.as_array().map_or(&[], Vec::as_slice)
 }
 
+/// As chaves de uma resposta sem os valores, como o Python as escreve: vai no log da 1ª rodada de uma fonte, para
+/// conferir o formato.
+pub fn estrutura(x: &Value, fundo: usize) -> String {
+    match x {
+        Value::Object(o) if fundo > 0 => {
+            let campos: Vec<String> =
+                o.iter().take(10).map(|(k, v)| format!("'{k}': {}", dentro(v, fundo - 1))).collect();
+            format!("{{{}}}", campos.join(", "))
+        }
+        Value::Array(l) if fundo > 0 => format!("[{}]", l.first().map_or(String::new(), |v| dentro(v, fundo - 1))),
+        _ if fundo == 0 => "…".into(),
+        Value::Null => "NoneType".into(),
+        Value::Bool(_) => "bool".into(),
+        Value::Number(n) if n.is_f64() => "float".into(),
+        Value::Number(_) => "int".into(),
+        _ => "str".into(),
+    }
+}
+
+fn dentro(x: &Value, fundo: usize) -> String {
+    let e = estrutura(x, fundo);
+    if fundo > 0 && (x.is_object() || x.is_array()) { e } else { format!("'{e}'") }
+}
+
 #[cfg(test)]
 mod testes {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn so_as_chaves() {
+        let x = json!({"a": [{"b": 1.5}, 2], "c": null, "d": []});
+        assert_eq!(estrutura(&x, 4), "{'a': [{'b': 'float'}], 'c': 'NoneType', 'd': []}");
+        assert_eq!(estrutura(&x, 1), "{'a': '…', 'c': '…', 'd': '…'}");
+        assert_eq!(estrutura(&x["c"], 2), "NoneType");
+    }
 
     #[test]
     fn numeros_da_api() {

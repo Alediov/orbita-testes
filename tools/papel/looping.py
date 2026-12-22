@@ -38,17 +38,19 @@ trocado, empréstimo relâmpago de 0,05% sobre a dívida e o gás da Base.
   em que a diferença foi maior, e devolveu nos meses em que o juro do ether passou o staking. Hoje (09/11) a diferença
   é ~0,25 ponto e por isso o "rende agora" do 6× (3,26%) é maior que o do 1× (2,26%). Para ver isso de perto: a conta
   por dentro (`extra.porDentro`) e o empate (`extra.empate`).
-- **Laço quando compensa** (`wstAuto3`, `wstAuto6`): começa no 1× (só wstETH) e monta o laço quando o ganho extra dele,
-  (alavancagem − 1) × (staking + depósito do wstETH − juro do ether), passa de `AUTO_ENTRA` (0,5 ponto ao ano) na média
-  dos últimos 7 dias, com o juro de hoje abaixo do staking; desmonta para 1× quando esse ganho, na média de 3 dias, cai
-  abaixo de `AUTO_SAI` (0,1 ponto: a diferença sumiu) ou o juro do ether do dia passa o staking por `AUTO_DISPARA` (2
-  pontos: disparou). Decide uma vez por dia (UTC), paga montar e desmontar (troca + deslize sobre o que muda, relâmpago
-  sobre a dívida que muda, gás) e o evento leva o `motivo` ("compensa", "diferenca", "juro").
+- **Laço quando compensa** (`wstAuto3`, `wstAuto6`): começa no 1× (só wstETH) e monta o laço quando a diferença entre o
+  staking (+ o depósito do wstETH) e o juro do ether passa de `AUTO_ENTRA` (0,5 ponto ao ano) na média de
+  `AUTO_DIAS_ENTRA` (14) dias, com o juro do dia abaixo do staking e o ganho do laço pagando montar e desmontar em
+  `AUTO_PAGA_DIAS` (60); desmonta para 1× quando a diferença, na média de `AUTO_DIAS_SAI` (7) dias, fica negativa
+  (`AUTO_SAI`), depois de `AUTO_FICA_DIAS` (30) dias montado, ou já quando o juro do ether passa o staking por
+  `AUTO_DISPARA` (2 pontos: disparou). Decide uma vez por dia (UTC), só com as taxas até o dia que acabou, paga montar e
+  desmontar (troca + deslize sobre o que muda, relâmpago sobre a dívida que muda, gás) e o evento leva o `motivo`
+  ("compensa", "diferenca", "juro").
 - **ETH 2× só na alta** (`eth2tend`): 2× (ETH × USDC) só com o ether acima da média de `MEDIA_DIAS` (50) dias de
   fechamentos (com menos dias, a dos que houver, mínimo `MEDIA_MIN`); abaixo, vende tudo, paga a dívida e deixa o
   dólar no depósito de USDC do Aave. Decide uma vez por dia pelo fechamento do dia anterior; motivo "alta" ou "queda".
 - **Onde o dólar rende mais** (`morpho`, `moonwell`, réguas): o mesmo "Só USDC", num cofre grande de USDC da Morpho na
-  Base (API GraphQL pública `blue-api.morpho.org`; reserva pela DefiLlama) e na Moonwell (pela DefiLlama, `/pools` e
+  Base (API pública `api.morpho.org`; reserva pela DefiLlama) e na Moonwell (pela DefiLlama, `/pools` e
   `/chart`). Os nomes dos campos foram escritos sem acesso às fontes: a 1ª rodada registra a estrutura no log. Fonte que
   falha: a versão fica com `semDados` (o motivo) e `aoVivo`/`historico` null; nunca derruba a forma.
 - **Teste de estresse** (`estresse` em cada versão de laço): o juro em que o laço passa a perder, quantos dias de juro
@@ -82,7 +84,7 @@ except ImportError:  # pragma: no cover
 
 NOME = "Looping"
 VERSAO = 1
-HIST_V = 4                # subir refaz o teste no passado (3: a regra nova do laço quando compensa, 09/11/2026)
+HIST_V = 5                # subir refaz o teste no passado (5: a taxa do dia que acabou, não a do seguinte, 22/12/2026)
 
 POOL = "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5"  # Pool do Aave v3 na Base (conferido no Teste de alcance)
 CHAIN = 8453
@@ -143,7 +145,7 @@ VERSOES = [
      "O mesmo laço até 6×: o ganho e o perigo (o juro do ether passar o staking) ficam maiores."),
     ("wstAuto3", "wstETH 3× quando compensa", "wst", 3, None, "baixo",
      "Fica só no wstETH e monta o laço de 3× quando o staking paga pelo menos 0,5 ponto ao ano a mais que o juro do "
-     "ether (média de 7 dias); desmonta quando a diferença some ou o juro dispara."),
+     "ether (média de 14 dias); desmonta quando a diferença some ou o juro dispara."),
     ("wstAuto6", "wstETH 6× quando compensa", "wst", 6, None, "médio",
      "A mesma regra com o laço de 6×: monta e desmonta pela diferença entre o staking e o juro do ether."),
     ("eth15", "ETH 1,5×", "eth", 1.5, None, "alto",
@@ -185,9 +187,9 @@ COMO_FUNCIONA = [
     "não leva à liquidação. Sobra a diferença entre o staking e o juro do ether, multiplicada. Se o juro passar o "
     "staking, a conta perde dia a dia. Por isso estas versões são medidas em ether (convertido pelo preço do primeiro "
     "dia) e comparadas com a régua \"Só wstETH\", não com o CDI: em dólar, elas sobem e caem junto com o ether.",
-    "O laço \"quando compensa\" só fica montado enquanto o staking paga pelo menos 0,5 ponto ao ano a mais que o juro "
-    "do ether, multiplicado pela alavancagem; no resto do tempo fica no 1×. Montar e desmontar custam a troca, o "
-    "deslize, o empréstimo relâmpago e o gás.",
+    "O laço \"quando compensa\" monta quando o staking paga pelo menos 0,5 ponto ao ano a mais que o juro do ether "
+    "(média de 14 dias) e isso paga montar e desmontar em 60 dias; desmonta quando a diferença some ou o juro dispara, "
+    "e no resto do tempo fica no 1×. Montar e desmontar custam a troca, o deslize, o empréstimo relâmpago e o gás.",
     "No ether × dólar, a conta fica com mais ether do que o dinheiro dava: ganha mais na alta, perde mais na queda e, "
     "se o ether cair demais, o Aave vende parte do ether com multa (a liquidação). A versão com defesa vende um pouco "
     "antes disso; a \"só na alta\" só fica alavancada com o ether acima da média de 50 dias.",
@@ -405,7 +407,7 @@ class Conta:
     def montar(self, t, p, ev, tx=None, tend=None):
         E = self.curva.ultimo if self.curva.ultimo > 0 else CAPITAL
         if self.auto and tx is not None:
-            self.L = self.alav if self._compensa(t, tx) else 1
+            self.L = self.alav if self._compensa(t - 1, tx) else 1
         if self.tend:
             fech, media = tend or (None, None)
             self.L = self.alav if (media is not None and fech is not None and fech > media) else 0
@@ -493,23 +495,23 @@ class Conta:
                 and tx.taxa("bor:WETH", t) < tx.taxa("stake", t) + tx.taxa("sup:wstETH", t))
 
     def _decidir_auto(self, t, p, tx, ev):
+        d = t - 1  # só o que já se sabia: as taxas até o dia que acabou
         if self.L <= 1:
-            if self._compensa(t, tx):
-                g = self._ganho_extra(t, tx, self._o("diasEntra", AUTO_DIAS_ENTRA))
+            if self._compensa(d, tx):
+                g = self._ganho_extra(d, tx, self._o("diasEntra", AUTO_DIAS_ENTRA))
                 self.montouEm = t
                 self._rebalancear(t, p, self.alav, "compensa",
                                   f"Montou o laço de {num_br(self.alav, 0)}×: o staking passou a pagar "
                                   f"{num_br(g / (self.alav - 1) * 100, 2)} ponto ao ano a mais que o juro do ether (média de "
                                   f"{self._o('diasEntra', AUTO_DIAS_ENTRA)} dias), {num_br(g * 100, 2)} pontos a mais no laço", ev)
             return
-        s = tx.taxa("stake", t) + tx.taxa("sup:wstETH", t)
-        b = tx.taxa("bor:WETH", t)
-        montou = getattr(self, "montouEm", None)
-        cedo = montou is not None and t - montou < self._o("fica", AUTO_FICA_DIAS) * DIA
+        s = tx.taxa("stake", d) + tx.taxa("sup:wstETH", d)
+        b = tx.taxa("bor:WETH", d)
+        cedo = self.montouEm is not None and t - self.montouEm < self._o("fica", AUTO_FICA_DIAS) * DIA
         if b >= s + self._o("dispara", AUTO_DISPARA):
             self._rebalancear(t, p, 1, "juro", f"Desmontou para 1×: o juro do ether disparou a {pct_br(b, 2)} ao ano, "
                                                f"contra {pct_br(s, 2)} do staking", ev)
-        elif not cedo and self._ganho_extra(t, tx, self._o("diasSai", AUTO_DIAS_SAI)) < self._o("sai", AUTO_SAI):
+        elif not cedo and self._ganho_extra(d, tx, self._o("diasSai", AUTO_DIAS_SAI)) < self._o("sai", AUTO_SAI):
             self._rebalancear(t, p, 1, "diferenca", f"Desmontou para 1×: a diferença entre o staking e o juro do ether "
                                                     f"sumiu (média de {self._o('diasSai', AUTO_DIAS_SAI)} dias)", ev)
 
@@ -545,31 +547,32 @@ class Conta:
             self._extra(p, tx, t)
             return
         E0 = self.valor(p)
+        d = t - 1  # o dia do período: o que termina à meia-noite (UTC) é do dia que acabou
         # juros e staking do período
         if self.tipo == "wst":
             a0, r0, b0 = self.a, self.r, self.b
-            self.a *= _cresce(tx.taxa("sup:wstETH", t), dt_ms)
-            self.r *= _cresce(tx.taxa("stake", t), dt_ms)
-            self.b *= _cresce(tx.taxa("bor:WETH", t), dt_ms)
+            self.a *= _cresce(tx.taxa("sup:wstETH", d), dt_ms)
+            self.r *= _cresce(tx.taxa("stake", d), dt_ms)
+            self.b *= _cresce(tx.taxa("bor:WETH", d), dt_ms)
             self.acc["ganho"] += (self.a * self.r - a0 * r0) * self.pref
             self.acc["custo"] += (self.b - b0) * self.pref
             self.acc["stake"] += a0 * (self.r - r0) * self.pref
             self.acc["rec"] += (self.a - a0) * self.r * self.pref
             self.acc["pag"] += (self.b - b0) * self.pref
-            self.acc["regua"] += max(0.0, E0) * (_cresce(tx.taxa("stake", t) + tx.taxa("sup:wstETH", t), dt_ms) - 1)
+            self.acc["regua"] += max(0.0, E0) * (_cresce(tx.taxa("stake", d) + tx.taxa("sup:wstETH", d), dt_ms) - 1)
         elif self.tipo == "eth":
             a0, b0, u0 = self.a, self.b, self.u
-            self.a *= _cresce(tx.taxa("sup:WETH", t), dt_ms)
-            self.b *= _cresce(tx.taxa("bor:USDC", t), dt_ms)
-            self.u *= _cresce(tx.taxa("sup:USDC", t), dt_ms)
+            self.a *= _cresce(tx.taxa("sup:WETH", d), dt_ms)
+            self.b *= _cresce(tx.taxa("bor:USDC", d), dt_ms)
+            self.u *= _cresce(tx.taxa("sup:USDC", d), dt_ms)
             self.acc["ganho"] += (self.a - a0) * p + (self.u - u0)
             self.acc["custo"] += self.b - b0
             self.acc["rec"] += (self.a - a0) * p + (self.u - u0)
             self.acc["pag"] += self.b - b0
-            self.acc["regua"] += max(0.0, E0) * (_cresce(tx.taxa("sup:WETH", t), dt_ms) - 1)
+            self.acc["regua"] += max(0.0, E0) * (_cresce(tx.taxa("sup:WETH", d), dt_ms) - 1)
         else:
             a0 = self.a
-            self.a *= _cresce(tx.taxa(self.chave_usdc, t), dt_ms)
+            self.a *= _cresce(tx.taxa(self.chave_usdc, d), dt_ms)
             self.acc["ganho"] += self.a - a0
             self.acc["rec"] += self.a - a0
         # liquidação (pela mínima, em cascata)
@@ -627,8 +630,8 @@ class Conta:
                 pref = self.pref or self.p or 0
             self.acc["liq"] += perda
             self.curva.liquidou(t, "ETH" if self.tipo == "eth" else "wstETH", perda)
-            self._ev(ev, t, "liquidou", f"Liquidada em parte: {txt} e o Aave vendeu {moeda_br(tomado * (pref if self.tipo == 'eth' else self.r * pref))} "
-                                        f"da garantia para pagar metade da dívida; a multa custou {moeda_br(perda)}.")
+            self._ev(ev, t, "liquidou", f"Liquidada{'' if fator >= 1 else ' em parte'}: {txt} e o Aave vendeu {moeda_br(tomado * (pref if self.tipo == 'eth' else self.r * pref))} "
+                                        f"da garantia para pagar {'toda a' if fator >= 1 else 'metade da'} dívida; a multa custou {moeda_br(perda)}.")
             if fator >= 1:
                 return
 
@@ -907,15 +910,16 @@ SIMBOLOS = {"WETH": ["WETH"], "wstETH": ["wstETH", "WSTETH"], "USDC": ["USDC"], 
 SERIES = [("sup:WETH", "supplyAPYHistory", "WETH"), ("bor:WETH", "borrowAPYHistory", "WETH"),
           ("sup:wstETH", "supplyAPYHistory", "wstETH"), ("sup:USDC", "supplyAPYHistory", "USDC"),
           ("bor:USDC", "borrowAPYHistory", "USDC"), ("sup:cbBTC", "supplyAPYHistory", "cbBTC")]
-# Morpho (blue-api, GraphQL público). NÃO conferidos daqui (a rede da sessão não alcança): os nomes vêm da documentação
-# pública da API; a 1ª rodada registra a estrutura no log. Os campos do histórico são tentados em ordem.
-Q_MORPHO_COFRES = ('{ vaults(first: 10, orderBy: TotalAssetsUsd, orderDirection: Desc, where: { chainId_in: [%d], '
-                   'assetSymbol_in: ["USDC"] }) { items { address name symbol state { totalAssetsUsd %s } } } }')
-MORPHO_CAMPOS_AGORA = ["netApyWithoutRewards netApy apy fee", "netApy apy fee", "apy"]
-Q_MORPHO_HIST = ('{ vaultByAddress(address: "%s", chainId: %d) { address historicalState { %s(options: '
-                 '{ startTimestamp: %d, endTimestamp: %d, interval: DAY }) { x y } } } }')
-MORPHO_CAMPOS_HIST = ["netApyWithoutRewards", "netApy", "apy"]
-MORPHO_TVL_MIN = 1_000_000
+# Morpho: a API pública de leitura (REST, api.morpho.org; a GraphQL de antes recusava o pedido e será desligada em
+# 31/01/2027). Os caminhos e os campos vêm da documentação (docs.morpho.org/api, 22/12/2026); a 1ª rodada registra a
+# estrutura no log. A lista de cofres não traz o tamanho de cada um: por isso os quatro maiores de USDC da Base, fixos.
+MORPHO_COFRES = {
+    "0xbeeF010f9cb27031ad51e3333f9aF9C6B1228183": "Steakhouse USDC",
+    "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A": "Spark USDC",
+    "0xeE8F4eC5672F09119b96Ab6fB59C27E1b7e44b61": "Gauntlet USDC Prime",
+    "0xc1256Ae5FF1cf2719D4937adb3bbCCab2E00A2Ca": "Moonwell Flagship USDC",
+}
+COFRE_TVL_MIN = 1_000_000
 
 
 def _mercado(dados):
@@ -1000,6 +1004,13 @@ def _chart_llama(fonte, pool):
     return d
 
 
+def taxa_llama(serie, pool):
+    """A taxa de agora de um pool da DefiLlama: a do último dia da série (a da lista de pools pode ter 7 dias)."""
+    if serie:
+        return serie[max(serie)]
+    return pool["apyBase"] / 100 if pool.get("apyBase") is not None else None
+
+
 def _pool_llama(fonte, projeto, est_d, log, agora):
     """O pool de USDC na Base de um projeto da DefiLlama com mais TVL (`/pools`, guardado por 7 dias)."""
     g = est_d.get("llama") or {}
@@ -1011,10 +1022,10 @@ def _pool_llama(fonte, projeto, est_d, log, agora):
         log(f"  looping: formato da DefiLlama /pools: {rede.estrutura(amostra, 2)}")
         est_d["llamaVisto"] = True
     cands = [x for x in r.get("data") or [] if isinstance(x, dict) and str(x.get("chain", "")).lower() == "base"
-             and str(x.get("project", "")).lower().startswith(projeto) and str(x.get("symbol", "")).upper() == "USDC"
-             and _f(x.get("tvlUsd"), 0) > 0]
+             and str(x.get("project", "")).lower().startswith(projeto) and "USDC" in str(x.get("symbol", "")).upper().split("-")[0]
+             and x.get("exposure", "single") == "single" and _f(x.get("tvlUsd"), 0) >= COFRE_TVL_MIN]
     if not cands:
-        raise rede.Erro(f"DefiLlama: nenhum pool de USDC na Base do projeto {projeto}")
+        raise rede.Erro(f"DefiLlama: nenhum pool de USDC de US$ 1 mi ou mais na Base do projeto {projeto}")
     m = max(cands, key=lambda x: _f(x.get("tvlUsd"), 0))
     g = {"pool": m.get("pool"), "projeto": m.get("project"), "tvl": _f(m.get("tvlUsd")),
          "apyBase": _f(m.get("apyBase")), "apyReward": _f(m.get("apyReward")), "em": agora}
@@ -1022,81 +1033,70 @@ def _pool_llama(fonte, projeto, est_d, log, agora):
     return g
 
 
+def _maior_cofre(fonte, est_d, log):
+    """(endereço, US$) do cofre de USDC com mais dinheiro entre os da lista; um que não responde fica de fora."""
+    tamanhos, falha = [], None
+    for end in MORPHO_COFRES:
+        try:
+            st = fonte.morpho(f"/v0/vaults-v1/{CHAIN}:{end}/state")
+        except ERROS as e:
+            falha = e
+            continue
+        if not est_d.get("formatoVisto"):
+            log(f"  looping: formato da Morpho (cofre): {rede.estrutura(st, 3)}")
+            est_d["formatoVisto"] = True
+        d = (st or {}).get("data")
+        tamanhos.append((_f((d if isinstance(d, dict) else st or {}).get("total_assets"), 0.0) / 1e6, end))
+    if not tamanhos:
+        raise falha
+    tvl, end = max(tamanhos, key=lambda x: x[0])
+    if tvl < COFRE_TVL_MIN:
+        raise rede.Erro("Morpho: nenhum cofre de USDC na Base com US$ 1 mi ou mais")
+    return end, tvl
+
+
 def ler_morpho(ctx, est_d, log, erros, agora):
-    """O cofre de USDC da Morpho na Base com mais dinheiro (TVL ≥ US$ 1 mi): (série {dia: taxa}, taxa de agora, info).
-    Pela blue-api; se ela falhar, pela DefiLlama (projeto "morpho")."""
+    """O cofre de USDC da Morpho na Base com mais dinheiro (≥ US$ 1 mi): (série {dia: taxa}, taxa de agora, info). A taxa
+    já é sem a comissão do cofre e não conta recompensas. Se a API falhar, pela DefiLlama (projeto "morpho")."""
     fonte = rede.fonte_de(ctx, "morpho")
     try:
-        cofres, campos = None, None
-        ultimo_erro = None
-        for campos in MORPHO_CAMPOS_AGORA:
-            try:
-                cofres = fonte.morpho(Q_MORPHO_COFRES % (CHAIN, campos))
-                break
-            except ERROS as e:
-                ultimo_erro = e
-                if getattr(e, "status", None) or "rede em" in str(e) or "sem resposta" in str(e):
-                    break  # fora do ar: não adianta tentar outros campos
-        if cofres is None:
-            raise ultimo_erro or rede.Erro("Morpho: sem resposta")
-        itens = (((cofres or {}).get("vaults") or {}).get("items")) or []
-        if not est_d.get("formatoVisto"):
-            log(f"  looping: formato da Morpho (cofres, campos '{campos}'): {rede.estrutura(itens[:1], 4)}")
-        ok = [x for x in itens if isinstance(x, dict) and _f(((x.get("state") or {}).get("totalAssetsUsd")), 0) >= MORPHO_TVL_MIN]
-        if not ok:
-            raise rede.Erro("Morpho: nenhum cofre de USDC na Base com US$ 1 mi ou mais")
-        c = max(ok, key=lambda x: _f(x["state"].get("totalAssetsUsd"), 0))
-        st = c.get("state") or {}
-        agora_tx = next((_apy(st.get(k)) for k in ("netApyWithoutRewards", "netApy", "apy") if _apy(st.get(k)) is not None), None)
-        serie, campo_h = {}, None
-        ini, fim = int((agora - (HIST_DIAS + 2) * DIA) / 1000), int(agora / 1000)
-        for campo_h in MORPHO_CAMPOS_HIST:
-            try:
-                h = fonte.morpho(Q_MORPHO_HIST % (c["address"], CHAIN, campo_h, ini, fim))
-            except ERROS:
-                continue
-            pts = ((((h or {}).get("vaultByAddress") or {}).get("historicalState") or {}).get(campo_h)) or []
-            if not est_d.get("formatoVisto"):
-                log(f"  looping: formato do histórico da Morpho ({campo_h}): {rede.estrutura(pts[:2], 3)}")
-            for x in pts:
-                v, ts = _apy((x or {}).get("y")), _f((x or {}).get("x"))
-                if v is not None and ts:
-                    serie[dia_utc(ts * 1000 if ts < 1e12 else ts)] = v
-            if serie:
-                break
-        est_d["formatoVisto"] = True
-        info = {"fonte": "Morpho (blue-api)", "nome": c.get("name"), "endereco": c.get("address"),
-                "tvl": _f(st.get("totalAssetsUsd")), "taxa": agora_tx, "comRecompensas": _apy(st.get("netApy")),
-                "comissao": _f(st.get("fee")), "campoHistorico": campo_h if serie else None}
-        if agora_tx is None and serie:
-            agora_tx = serie[max(serie)]
-            info["taxa"] = agora_tx
-        if agora_tx is None:
+        end, tvl = _maior_cofre(fonte, est_d, log)
+        pts = (fonte.morpho(f"/v0/vaults-v1/{CHAIN}:{end}/apy/history?lookback=one_year") or {}).get("data") or []
+        if not est_d.get("historicoVisto"):
+            log(f"  looping: formato do histórico da Morpho: {rede.estrutura(pts[:1], 3)}")
+            est_d["historicoVisto"] = True
+        serie, ultimo = {}, None
+        for x in pts:
+            v, ts = _apy((x or {}).get("apy")), _f((x or {}).get("timestamp"))
+            if v is not None and ts:
+                ms = ts * 1000 if ts < 1e12 else ts
+                serie[dia_utc(ms)] = v
+                ultimo = max(ultimo or (ms, v), (ms, v))
+        if ultimo is None:
             raise rede.Erro("Morpho: o cofre veio sem taxa")
-        return serie, agora_tx, info
+        return serie, ultimo[1], {"fonte": "Morpho", "nome": MORPHO_COFRES[end], "endereco": end, "tvl": tvl,
+                                  "taxa": ultimo[1]}
     except ERROS as e:
-        erros.append(f"Morpho (blue-api): {e}")
-        log(f"  looping: Morpho (blue-api): {e}; tentando a DefiLlama")
+        erros.append(f"Morpho: {e}")
+        log(f"  looping: Morpho: {e}; tentando a DefiLlama")
+    return _da_llama(ctx, "morpho", "Morpho", est_d, log, agora)
+
+
+def _da_llama(ctx, projeto, nome, est_d, log, agora):
+    """O depósito de USDC de um projeto na Base, pela DefiLlama."""
     llama = rede.fonte_de(ctx, "llama")
-    g = _pool_llama(llama, "morpho", est_d, log, agora)
+    g = _pool_llama(llama, projeto, est_d, log, agora)
     serie = _chart_llama(llama, g["pool"])
-    tx = (g.get("apyBase") / 100) if g.get("apyBase") is not None else (serie[max(serie)] if serie else None)
+    tx = taxa_llama(serie, g)
     if tx is None:
-        raise rede.Erro("DefiLlama: o pool da Morpho veio sem taxa")
-    return serie, tx, {"fonte": "DefiLlama (Morpho)", "nome": g.get("projeto"), "tvl": g.get("tvl"), "taxa": tx,
+        raise rede.Erro(f"DefiLlama: o pool da {nome} veio sem taxa")
+    return serie, tx, {"fonte": f"DefiLlama ({nome})", "nome": g.get("projeto"), "tvl": g.get("tvl"), "taxa": tx,
                        "recompensa": (g.get("apyReward") or 0) / 100 if g.get("apyReward") else None}
 
 
 def ler_moonwell(ctx, est_d, log, erros, agora):
     """O depósito de USDC da Moonwell na Base, pela DefiLlama (o pool de USDC do projeto "moonwell" com mais TVL)."""
-    llama = rede.fonte_de(ctx, "llama")
-    g = _pool_llama(llama, "moonwell", est_d, log, agora)
-    serie = _chart_llama(llama, g["pool"])
-    tx = (g.get("apyBase") / 100) if g.get("apyBase") is not None else (serie[max(serie)] if serie else None)
-    if tx is None:
-        raise rede.Erro("DefiLlama: o pool da Moonwell veio sem taxa")
-    return serie, tx, {"fonte": "DefiLlama (Moonwell)", "nome": g.get("projeto"), "tvl": g.get("tvl"), "taxa": tx,
-                       "recompensa": (g.get("apyReward") or 0) / 100 if g.get("apyReward") else None}
+    return _da_llama(ctx, "moonwell", "Moonwell", est_d, log, agora)
 
 
 def ler_dolar(ctx, est, log, erros, agora):
@@ -1126,11 +1126,13 @@ def ler_dolar(ctx, est, log, erros, agora):
     return d
 
 
-def ler_parametros(fonte, rpc, ends, est, log, erros):
-    """O limite de liquidação e o bônus de cada reserva (getReserveData no RPC) e o e-mode (GraphQL, não conferido)."""
-    p = {k: dict(v) for k, v in PARAMS_PADRAO.items()}
-    p["emode"] = dict(EMODE_PADRAO)
-    fontes = {"reservas": "padrão", "emode": "padrão"}
+def ler_parametros(fonte, rpc, ends, est, log, erros, agora):
+    """O limite de liquidação e o bônus de cada reserva (getReserveData no RPC) e o e-mode (GraphQL, não conferido). O
+    que falhar fica com o valor da última leitura, e a próxima rodada tenta de novo (`em` 0)."""
+    p = {k: dict(v) for k, v in {**PARAMS_PADRAO, "emode": EMODE_PADRAO, **(est.get("params") or {})}.items()
+         if k in PARAMS_PADRAO or k == "emode"}
+    fontes = {"reservas": "padrão", "emode": "padrão", **((est.get("params") or {}).get("fontes") or {})}
+    falhou = False
     for nome, end in ends.items():
         try:
             r = rpc("eth_call", [{"to": POOL, "data": "0x35ea6a75" + end[2:].lower().rjust(64, "0")}, "latest"])
@@ -1139,6 +1141,7 @@ def ler_parametros(fonte, rpc, ends, est, log, erros):
                 p[nome] = c
                 fontes["reservas"] = "getReserveData"
         except ERROS as e:
+            falhou = True
             erros.append(f"getReserveData {nome}: {e}")
     try:
         m = _mercado(fonte.aave(Q_EMODE % CHAIN))
@@ -1153,11 +1156,13 @@ def ler_parametros(fonte, rpc, ends, est, log, erros):
                                   "nome": cat.get("label")}
                     fontes["emode"] = "GraphQL"
                     break
-        if fontes["emode"] != "GraphQL":
-            log(f"  looping: e-mode não achado no GraphQL ({rede.estrutura(m, 3)}); usando o padrão")
+        else:
+            log(f"  looping: e-mode não achado no GraphQL ({rede.estrutura(m, 3)}); fica o de antes")
     except ERROS as e:
-        log(f"  looping: e-mode pelo GraphQL: {e}; usando o padrão (90% / 93% / 1%)")
+        falhou = True
+        log(f"  looping: e-mode pelo GraphQL: {e}; fica o de antes")
     p["fontes"] = fontes
+    p["em"] = 0 if falhou else agora
     return p
 
 
@@ -1246,8 +1251,7 @@ def rodar(ctx):
         tx = Taxas(serie_tx, atual)
         params = est.get("params")
         if not params or agora - int(params.get("em") or 0) >= PARAMS_REFAZER:
-            params = ler_parametros(fonte, rede.fonte_de(ctx, "rpc").rpc, ends, est, log, erros)
-            params["em"] = agora
+            params = ler_parametros(fonte, rede.fonte_de(ctx, "rpc").rpc, ends, est, log, erros, agora)
             est["params"] = params
         est["formatoVisto"] = True
 
@@ -1262,6 +1266,10 @@ def rodar(ctx):
         horarias = velas(cli, "1h", ini_vivo - HORA, agora, erros)
         if not horarias:
             raise rede.Erro("sem as velas do ether: " + "; ".join(erros[-2:]))
+        # a régua da Morpho ficou em 0% até 22/12/2026 (a fonte trazia um pool vazio): recomeça com a taxa de verdade
+        x = vivo.get("morpho")
+        if x and not x["acc"]["rec"] and fim - x["curva"]["inicio"] > DIA and tx.taxa("sup:morpho", fim) > 0:
+            del vivo["morpho"]
         ev = Eventos(est.get("eventos"))
         sem_dados = {}
         for cfg in VERSOES:
@@ -1302,12 +1310,13 @@ def rodar(ctx):
             d_btc = G.velas_btc(cli, "1d", inicio - 2 * DIA, agora, erros)
             res.update(G.teste_no_passado([x for x in d_btc if x[0] <= agora], diarias, tx, params, pool_eth, inicio=inicio))
             if res:
-                hist = {"v": HIST_V, "em": agora, "versoes": res}
+                antes = hist.get("versoes") if hist.get("v") == HIST_V else None
+                hist = {"v": HIST_V, "em": agora, "versoes": {**(antes or {}), **res}}  # sem dados hoje: fica o de ontem
                 est["hist"] = hist
                 jan = [x for x in diarias if x[0] >= inicio]
                 log(f"  looping: teste no passado refeito ({dia_de(jan[0][0])} a {dia_de(jan[-1][0])})")
                 # a explicação do 1×/3×/6× parecidos (ver o começo do arquivo): a diferença média do ano
-                difs = [tx.diferenca(t) for t, _, _ in jan]
+                difs = [tx.diferenca(t - 1) for t, _, _ in jan]
                 if difs:
                     log(f"  looping: staking − juro do ether no ano: média {pct_br(sum(difs) / len(difs), 2)} ao ano "
                         f"(de {pct_br(min(difs), 2)} a {pct_br(max(difs), 2)}); montar custa ~"
@@ -1381,7 +1390,7 @@ def rodar(ctx):
             onde.append({"id": vid, "nome": nome_o, "agora": atual.get(ch), "media30": med(30), "media365": med(365),
                          "fonte": info.get("fonte") or ("Aave (GraphQL)" if vid == "usdc" else None),
                          "cofre": info.get("nome") if vid == "morpho" else None, "tvl": info.get("tvl"),
-                         "recompensa": info.get("recompensa"), "comRecompensas": info.get("comRecompensas"),
+                         "recompensa": info.get("recompensa"),
                          "semDados": sem_dados.get(vid)})
         est["eventos"] = ev.para_json()
         ctx.est.clear()
