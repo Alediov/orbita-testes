@@ -15,6 +15,8 @@ pub mod formas;
 pub mod funding;
 pub mod genetica;
 pub mod hl;
+pub mod liga;
+pub mod linhagem;
 pub mod num;
 pub mod robos;
 pub mod sim;

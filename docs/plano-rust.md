@@ -40,7 +40,7 @@ Para desligar: tirar o `--rust`. O `papel.py` vai para o Rust no fim, quando tod
 |---|---|---|
 | 1 | A base e os **Cofres** (escolha, versões, testes no passado, cofre × líder, Evolução) | pronto, conferindo todo dia (PR 11) |
 | 2 | O cliente da corretora, a ligação com o `papel.py` e a troca dos Cofres | pronto (PR 12); falta ligar |
-| 3 | **Funding** (pronto, PR 13), **Robôs** (escrito, em conferência) e a Evolução deles | em andamento |
+| 3 | **Funding** (PR 13), **Robôs** (PR 14) e a **Evolução** deles (PR 15) | pronto; falta ligar (a Evolução, no `evolucao.yml`) |
 | 4 | Copy trading (`tools/mercado`) | |
 | 5 | Looping, Opções e Pools | |
 | 6 | Apostas, intervalo e cartões | |
@@ -81,6 +81,7 @@ Bloco 3, Robôs e a Evolução deles (22/12/2026), nos dois códigos:
   até a semana seguinte. Agora é refeita na próxima rodada (`atrasadas`).
 - **Evolução sem velas**: num dia em que a corretora não respondia por uma moeda, o laboratório apagava as notas de quem a
   usa e podia aprovar versões sem controle para comparar. Agora valem as notas de ontem.
+- **A semana de entrada** de uma versão na liga saía errada quando a virada atrasava mais de uma semana.
 
 Visto e **não** mudado: a Constância olha 90 dias, mas dos cofres mais velhos só os últimos 30 têm pontos finos; os
 outros 60 vêm de pontos espaçados, que escondem parte da oscilação e favorecem esses cofres. Mudar isso muda a regra.

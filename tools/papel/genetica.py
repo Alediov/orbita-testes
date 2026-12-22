@@ -100,7 +100,9 @@ def reparar(esp, genes):
 
 
 def chave(genes):
-    return "|".join(f"{k}={genes[k]}" for k in sorted(genes))
+    """O texto que identifica uma versão pelos genes: 3 e 3.0 são o mesmo valor."""
+    texto = lambda v: str(float(v)) if isinstance(v, int) and not isinstance(v, bool) else str(v)  # noqa: E731
+    return "|".join(f"{k}={texto(genes[k])}" for k in sorted(genes))
 
 
 def sortear(rng, esp):

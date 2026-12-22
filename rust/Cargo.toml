@@ -12,6 +12,7 @@ indexmap = { version = "2", features = ["serde"] }
 serde = { version = "1", features = ["derive"] }
 # float_roundtrip: os números do estado voltam idênticos; preserve_order: a ordem das chaves faz parte do estado
 serde_json = { version = "1", features = ["float_roundtrip", "preserve_order"] }
+sha2 = "0.10"
 ureq = { version = "3", default-features = false, features = ["rustls", "gzip"] }
 
 [profile.release]

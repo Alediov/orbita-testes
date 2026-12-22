@@ -156,7 +156,6 @@ pub enum SaiDoRompimento {
 }
 
 #[derive(Clone, Copy, Debug)]
-#[allow(dead_code)] // P e R2 são genes da Evolução, que vem no próximo passo
 pub enum Pivo {
     P,
     R1,

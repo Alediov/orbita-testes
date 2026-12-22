@@ -1,0 +1,142 @@
+[
+  {
+    "id": "grade",
+    "nome": "Grade",
+    "icone": "🪜",
+    "prefixo": "g",
+    "controle": "gbtc10",
+    "frase": "Grades de compra e venda: a moeda, a largura, os degraus, o mercado, a alavancagem e a saída evoluem.",
+    "genes": [
+      {"k": "moeda", "nome": "Moeda", "tipo": "op", "opcoes": ["BTC", "ETH", "SOL", "HYPE"], "neutro": "BTC"},
+      {"k": "mercado", "nome": "Mercado", "tipo": "op", "opcoes": ["spot", "perp"], "rotulos": {"spot": "À vista", "perp": "Perpétuo"}, "neutro": "spot"},
+      {"k": "faixa", "nome": "Largura", "tipo": "num", "min": 0.03, "max": 0.25, "passo": 0.01, "un": "%", "neutro": 0.1},
+      {"k": "degraus", "nome": "Degraus", "tipo": "int", "min": 6, "max": 40, "passo": 1, "neutro": 20},
+      {"k": "alav", "nome": "Alavancagem", "tipo": "num", "min": 1, "max": 3, "passo": 0.5, "un": "×", "neutro": 1, "so": {"mercado": "perp"}},
+      {"k": "recentrar", "nome": "Recentra", "tipo": "bool", "neutro": false},
+      {"k": "saida", "nome": "Saída", "tipo": "bool", "neutro": false},
+      {"k": "saidaQueda", "nome": "Sai com queda de", "tipo": "num", "min": 0.05, "max": 0.3, "passo": 0.01, "un": "%", "neutro": 0.15, "so": {"saida": true}}
+    ],
+    "partida": [
+      {"de": "gbtc10", "nome": "Grade BTC ±10%", "genes": {"moeda": "BTC", "mercado": "spot", "faixa": 0.1, "degraus": 20, "alav": 1, "recentrar": false, "saida": false, "saidaQueda": 0.15}},
+      {"de": "gbtc20r", "nome": "Grade BTC ±20% recentrada", "genes": {"moeda": "BTC", "mercado": "spot", "faixa": 0.2, "degraus": 20, "alav": 1, "recentrar": true, "saida": false, "saidaQueda": 0.15}},
+      {"de": "gneutra1", "nome": "Grade neutra 1×", "genes": {"moeda": "BTC", "mercado": "perp", "faixa": 0.1, "degraus": 20, "alav": 1, "recentrar": false, "saida": false, "saidaQueda": 0.15}},
+      {"de": "gneutra3", "nome": "Grade neutra 3×", "genes": {"moeda": "BTC", "mercado": "perp", "faixa": 0.1, "degraus": 20, "alav": 3, "recentrar": false, "saida": false, "saidaQueda": 0.15}},
+      {"de": "gsaida1", "nome": "Grade neutra com saída 1×", "genes": {"moeda": "BTC", "mercado": "perp", "faixa": 0.1, "degraus": 20, "alav": 1, "recentrar": false, "saida": true, "saidaQueda": 0.15}},
+      {"de": "gsaida3", "nome": "Grade neutra com saída 3×", "genes": {"moeda": "BTC", "mercado": "perp", "faixa": 0.1, "degraus": 20, "alav": 3, "recentrar": false, "saida": true, "saidaQueda": 0.15}},
+      {"de": "geth10", "nome": "Grade ETH ±10%", "genes": {"moeda": "ETH", "mercado": "spot", "faixa": 0.1, "degraus": 20, "alav": 1, "recentrar": false, "saida": false, "saidaQueda": 0.15}},
+      {"de": "gsol1", "nome": "Grade neutra SOL 1×", "genes": {"moeda": "SOL", "mercado": "perp", "faixa": 0.1, "degraus": 20, "alav": 1, "recentrar": false, "saida": false, "saidaQueda": 0.15}},
+      {"de": "ghype1", "nome": "Grade neutra HYPE 1×", "genes": {"moeda": "HYPE", "mercado": "perp", "faixa": 0.1, "degraus": 20, "alav": 1, "recentrar": false, "saida": false, "saidaQueda": 0.15}}
+    ]
+  },
+  {
+    "id": "bandas",
+    "nome": "Bandas",
+    "icone": "〰️",
+    "prefixo": "b",
+    "controle": "rbandas",
+    "frase": "Compra quando o preço estica para baixo da média e vende na volta: a moeda, a média, os desvios, o stop e o filtro de tendência evoluem.",
+    "genes": [
+      {"k": "moeda", "nome": "Moeda", "tipo": "op", "opcoes": ["BTC", "ETH", "SOL", "HYPE"], "neutro": "BTC"},
+      {"k": "mercado", "nome": "Mercado", "tipo": "op", "opcoes": ["spot", "perp"], "rotulos": {"spot": "À vista", "perp": "Perpétuo"}, "neutro": "spot"},
+      {"k": "ls", "nome": "Dois lados", "tipo": "bool", "neutro": false, "so": {"mercado": "perp"}},
+      {"k": "media", "nome": "Média", "tipo": "int", "min": 12, "max": 168, "passo": 6, "un": "h", "neutro": 48},
+      {"k": "z", "nome": "Desvios", "tipo": "num", "min": 1.0, "max": 3.0, "passo": 0.1, "neutro": 2.0},
+      {"k": "stop", "nome": "Stop", "tipo": "num", "min": 0.02, "max": 0.15, "passo": 0.005, "un": "%", "neutro": 0.06},
+      {"k": "filtro", "nome": "Só a favor da média de", "tipo": "op", "opcoes": [0, 72, 120, 168], "un": "h", "rotulos": {"0": "Não"}, "neutro": 0}
+    ],
+    "partida": [
+      {"de": "rbandas", "nome": "Bandas: 2 desvios da média de 2 dias", "genes": {"moeda": "BTC", "mercado": "spot", "ls": false, "media": 48, "z": 2.0, "stop": 0.06, "filtro": 0}},
+      {"de": "rbandastend", "nome": "Bandas só a favor da tendência", "genes": {"moeda": "BTC", "mercado": "spot", "ls": false, "media": 48, "z": 2.0, "stop": 0.06, "filtro": 168}},
+      {"de": "rbandasls", "nome": "Bandas nos dois lados", "genes": {"moeda": "BTC", "mercado": "perp", "ls": true, "media": 48, "z": 2.0, "stop": 0.06, "filtro": 0}}
+    ]
+  },
+  {
+    "id": "tendencia",
+    "nome": "Tendência",
+    "icone": "📈",
+    "prefixo": "t",
+    "controle": "tcruz",
+    "frase": "Fica comprado enquanto a média rápida está acima da lenta: a moeda, as duas médias, os dois lados e o stop evoluem.",
+    "genes": [
+      {"k": "moeda", "nome": "Moeda", "tipo": "op", "opcoes": ["BTC", "ETH", "SOL", "HYPE"], "neutro": "BTC"},
+      {"k": "mercado", "nome": "Mercado", "tipo": "op", "opcoes": ["spot", "perp"], "rotulos": {"spot": "À vista", "perp": "Perpétuo"}, "neutro": "spot"},
+      {"k": "ls", "nome": "Dois lados", "tipo": "bool", "neutro": false, "so": {"mercado": "perp"}},
+      {"k": "rapida", "nome": "Média rápida", "tipo": "int", "min": 6, "max": 72, "passo": 2, "un": "h", "neutro": 24},
+      {"k": "lenta", "nome": "Média lenta", "tipo": "int", "min": 48, "max": 200, "passo": 4, "un": "h", "neutro": 120},
+      {"k": "stop", "nome": "Stop", "tipo": "op", "opcoes": [0, 0.03, 0.05, 0.08, 0.12], "un": "%", "rotulos": {"0": "Sem"}, "neutro": 0}
+    ],
+    "partida": [
+      {"de": "tcruz", "nome": "Tendência: médias de 1 e 5 dias", "genes": {"moeda": "BTC", "mercado": "spot", "ls": false, "rapida": 24, "lenta": 120, "stop": 0}},
+      {"de": "tcruzls", "nome": "Tendência nos dois lados (médias)", "genes": {"moeda": "BTC", "mercado": "perp", "ls": true, "rapida": 24, "lenta": 120, "stop": 0}},
+      {"de": "tcruzeth", "nome": "Tendência ETH: médias de 1 e 5 dias", "genes": {"moeda": "ETH", "mercado": "spot", "ls": false, "rapida": 24, "lenta": 120, "stop": 0}}
+    ]
+  },
+  {
+    "id": "indicadores",
+    "nome": "Indicadores",
+    "icone": "🧭",
+    "prefixo": "i",
+    "controle": "rrsi",
+    "frase": "Um indicador de análise técnica decide quando comprar a moeda e quando voltar para dólar: a moeda, o indicador, os números dele e o stop evoluem.",
+    "genes": [
+      {"k": "moeda", "nome": "Moeda", "tipo": "op", "opcoes": ["BTC", "ETH", "SOL", "HYPE"], "neutro": "BTC"},
+      {"k": "regra", "nome": "Indicador", "tipo": "op", "opcoes": ["rsi", "ichimoku", "dmi", "vwap", "kst", "chande", "pivo", "mmalvo"], "rotulos": {"rsi": "RSI", "ichimoku": "Ichimoku", "dmi": "DMI/ADX", "vwap": "VWAP", "kst": "KST", "chande": "Chande Kroll", "pivo": "Pivôs", "mmalvo": "Médias com alvo"}, "neutro": "rsi"},
+      {"k": "periodo", "nome": "RSI de", "tipo": "int", "min": 6, "max": 30, "passo": 1, "un": "h", "neutro": 14, "so": {"regra": "rsi"}},
+      {"k": "baixo", "nome": "Compra abaixo de", "tipo": "int", "min": 15, "max": 40, "passo": 1, "neutro": 30, "so": {"regra": "rsi"}},
+      {"k": "alto", "nome": "Vende acima de", "tipo": "int", "min": 60, "max": 85, "passo": 1, "neutro": 70, "so": {"regra": "rsi"}},
+      {"k": "tenkan", "nome": "Tenkan", "tipo": "int", "min": 5, "max": 20, "passo": 1, "un": "h", "neutro": 9, "so": {"regra": "ichimoku"}},
+      {"k": "kijun", "nome": "Kijun", "tipo": "int", "min": 18, "max": 60, "passo": 2, "un": "h", "neutro": 26, "so": {"regra": "ichimoku"}},
+      {"k": "dmiN", "nome": "DMI de", "tipo": "int", "min": 7, "max": 28, "passo": 1, "un": "h", "neutro": 14, "so": {"regra": "dmi"}},
+      {"k": "adx", "nome": "ADX mínimo", "tipo": "int", "min": 15, "max": 40, "passo": 1, "neutro": 25, "so": {"regra": "dmi"}},
+      {"k": "janela", "nome": "VWAP de", "tipo": "int", "min": 6, "max": 168, "passo": 6, "un": "h", "neutro": 24, "so": {"regra": "vwap"}},
+      {"k": "kstx", "nome": "Prazos do KST ×", "tipo": "num", "min": 0.5, "max": 3.0, "passo": 0.25, "neutro": 1.0, "so": {"regra": "kst"}},
+      {"k": "ckp", "nome": "Chande: velas", "tipo": "int", "min": 5, "max": 30, "passo": 1, "un": "h", "neutro": 10, "so": {"regra": "chande"}},
+      {"k": "ckx", "nome": "Chande: oscilações", "tipo": "num", "min": 0.5, "max": 3.0, "passo": 0.25, "neutro": 1.0, "so": {"regra": "chande"}},
+      {"k": "ckq", "nome": "Chande: suaviza", "tipo": "int", "min": 3, "max": 20, "passo": 1, "un": "h", "neutro": 9, "so": {"regra": "chande"}},
+      {"k": "pivoAlvo", "nome": "Vende no", "tipo": "op", "opcoes": ["P", "R1", "R2"], "neutro": "R1", "so": {"regra": "pivo"}},
+      {"k": "rapida", "nome": "Média rápida", "tipo": "int", "min": 4, "max": 30, "passo": 1, "un": "h", "neutro": 9, "so": {"regra": "mmalvo"}},
+      {"k": "lenta", "nome": "Média lenta", "tipo": "int", "min": 12, "max": 80, "passo": 1, "un": "h", "neutro": 21, "so": {"regra": "mmalvo"}},
+      {"k": "alvo", "nome": "Alvo", "tipo": "num", "min": 0.005, "max": 0.06, "passo": 0.005, "un": "%", "neutro": 0.02, "so": {"regra": "mmalvo"}},
+      {"k": "stop", "nome": "Stop", "tipo": "op", "opcoes": [0, 0.01, 0.02, 0.03, 0.05, 0.08], "un": "%", "rotulos": {"0": "Sem"}, "neutro": 0}
+    ],
+    "partida": [
+      {"de": "rrsi", "nome": "Força relativa (RSI 30/70)", "genes": {"moeda": "BTC", "regra": "rsi", "periodo": 14, "baixo": 30, "alto": 70, "tenkan": 9, "kijun": 26, "dmiN": 14, "adx": 25, "janela": 24, "kstx": 1.0, "ckp": 10, "ckx": 1.0, "ckq": 9, "pivoAlvo": "R1", "rapida": 9, "lenta": 21, "alvo": 0.02, "stop": 0.08}},
+      {"de": "indichi", "nome": "Ichimoku (9, 26, 52)", "genes": {"moeda": "BTC", "regra": "ichimoku", "periodo": 14, "baixo": 30, "alto": 70, "tenkan": 9, "kijun": 26, "dmiN": 14, "adx": 25, "janela": 24, "kstx": 1.0, "ckp": 10, "ckx": 1.0, "ckq": 9, "pivoAlvo": "R1", "rapida": 9, "lenta": 21, "alvo": 0.02, "stop": 0}},
+      {"de": "inddmi", "nome": "DMI com ADX acima de 25", "genes": {"moeda": "BTC", "regra": "dmi", "periodo": 14, "baixo": 30, "alto": 70, "tenkan": 9, "kijun": 26, "dmiN": 14, "adx": 25, "janela": 24, "kstx": 1.0, "ckp": 10, "ckx": 1.0, "ckq": 9, "pivoAlvo": "R1", "rapida": 9, "lenta": 21, "alvo": 0.02, "stop": 0}},
+      {"de": "indvwap", "nome": "VWAP de 24 horas", "genes": {"moeda": "BTC", "regra": "vwap", "periodo": 14, "baixo": 30, "alto": 70, "tenkan": 9, "kijun": 26, "dmiN": 14, "adx": 25, "janela": 24, "kstx": 1.0, "ckp": 10, "ckx": 1.0, "ckq": 9, "pivoAlvo": "R1", "rapida": 9, "lenta": 21, "alvo": 0.02, "stop": 0}},
+      {"de": "indkst", "nome": "KST (Know Sure Thing)", "genes": {"moeda": "BTC", "regra": "kst", "periodo": 14, "baixo": 30, "alto": 70, "tenkan": 9, "kijun": 26, "dmiN": 14, "adx": 25, "janela": 24, "kstx": 1.0, "ckp": 10, "ckx": 1.0, "ckq": 9, "pivoAlvo": "R1", "rapida": 9, "lenta": 21, "alvo": 0.02, "stop": 0}},
+      {"de": "indck", "nome": "Chande Kroll (10, 1, 9)", "genes": {"moeda": "BTC", "regra": "chande", "periodo": 14, "baixo": 30, "alto": 70, "tenkan": 9, "kijun": 26, "dmiN": 14, "adx": 25, "janela": 24, "kstx": 1.0, "ckp": 10, "ckx": 1.0, "ckq": 9, "pivoAlvo": "R1", "rapida": 9, "lenta": 21, "alvo": 0.02, "stop": 0}},
+      {"de": "indpivo", "nome": "Pivôs: compra no S1, vende no R1", "genes": {"moeda": "BTC", "regra": "pivo", "periodo": 14, "baixo": 30, "alto": 70, "tenkan": 9, "kijun": 26, "dmiN": 14, "adx": 25, "janela": 24, "kstx": 1.0, "ckp": 10, "ckx": 1.0, "ckq": 9, "pivoAlvo": "R1", "rapida": 9, "lenta": 21, "alvo": 0.02, "stop": 0}},
+      {"de": "indmm", "nome": "Médias 9 × 21 com alvo 2% e stop 1%", "genes": {"moeda": "BTC", "regra": "mmalvo", "periodo": 14, "baixo": 30, "alto": 70, "tenkan": 9, "kijun": 26, "dmiN": 14, "adx": 25, "janela": 24, "kstx": 1.0, "ckp": 10, "ckx": 1.0, "ckq": 9, "pivoAlvo": "R1", "rapida": 9, "lenta": 21, "alvo": 0.02, "stop": 0.01}}
+    ]
+  },
+  {
+    "id": "dca",
+    "nome": "DCA",
+    "icone": "🧺",
+    "prefixo": "d",
+    "controle": "dca",
+    "frase": "Compra aos poucos em vez de tudo de uma vez: a moeda, o jeito (toda semana, só na queda ou com proteção), o tamanho e o ritmo das compras, a proteção e o caixa na Aave evoluem.",
+    "genes": [
+      {"k": "moeda", "nome": "Moeda", "tipo": "op", "opcoes": ["BTC", "ETH", "SOL", "HYPE"], "neutro": "BTC"},
+      {"k": "tipo", "nome": "Jeito", "tipo": "op", "opcoes": ["dca", "queda", "martingale"], "rotulos": {"dca": "Toda semana (ou a cada N dias)", "queda": "Só na queda", "martingale": "Com proteção"}, "neutro": "dca"},
+      {"k": "partes", "nome": "Em quantas compras", "tipo": "op", "opcoes": [5, 10, 20, 40], "neutro": 20, "so": {"tipo": ["dca", "queda"]}},
+      {"k": "cada", "nome": "A cada", "tipo": "op", "opcoes": [1, 3, 7, 14], "un": "d", "neutro": 7, "so": {"tipo": ["dca", "queda"]}},
+      {"k": "queda", "nome": "Queda da máxima de 7 dias", "tipo": "num", "min": 0.02, "max": 0.15, "passo": 0.01, "un": "%", "neutro": 0.05, "so": {"tipo": "queda"}},
+      {"k": "caixa", "nome": "Caixa na Aave", "tipo": "bool", "neutro": false, "so": {"tipo": ["dca", "queda"]}},
+      {"k": "mercado", "nome": "Mercado", "tipo": "op", "opcoes": ["spot", "perp"], "rotulos": {"spot": "À vista", "perp": "Perpétuo"}, "neutro": "spot", "so": {"tipo": "martingale"}},
+      {"k": "alav", "nome": "Alavancagem", "tipo": "num", "min": 1, "max": 3, "passo": 0.5, "un": "×", "neutro": 1, "so": {"mercado": "perp"}},
+      {"k": "passo", "nome": "Compra mais a cada queda de", "tipo": "num", "min": 0.01, "max": 0.06, "passo": 0.005, "un": "%", "neutro": 0.02, "so": {"tipo": "martingale"}},
+      {"k": "seguranca", "nome": "Compras a mais", "tipo": "int", "min": 2, "max": 8, "passo": 1, "neutro": 5, "so": {"tipo": "martingale"}},
+      {"k": "mult", "nome": "Cada uma maior", "tipo": "num", "min": 1.0, "max": 2.5, "passo": 0.25, "un": "×", "neutro": 1.5, "so": {"tipo": "martingale"}},
+      {"k": "alvo", "nome": "Vende com lucro de", "tipo": "num", "min": 0.005, "max": 0.05, "passo": 0.005, "un": "%", "neutro": 0.015, "so": {"tipo": "martingale"}}
+    ],
+    "partida": [
+      {"de": "dca", "nome": "DCA semanal", "genes": {"moeda": "BTC", "tipo": "dca", "partes": 20, "cada": 7, "queda": 0.05, "caixa": false, "mercado": "spot", "alav": 1, "passo": 0.02, "seguranca": 5, "mult": 1.5, "alvo": 0.015}},
+      {"de": "dcaqueda", "nome": "DCA na queda", "genes": {"moeda": "BTC", "tipo": "queda", "partes": 20, "cada": 7, "queda": 0.05, "caixa": false, "mercado": "spot", "alav": 1, "passo": 0.02, "seguranca": 5, "mult": 1.5, "alvo": 0.015}},
+      {"de": "dcam1", "nome": "DCA com proteção 1×", "genes": {"moeda": "BTC", "tipo": "martingale", "partes": 20, "cada": 7, "queda": 0.05, "caixa": false, "mercado": "spot", "alav": 1, "passo": 0.02, "seguranca": 5, "mult": 1.5, "alvo": 0.015}},
+      {"de": "dcam3", "nome": "DCA com proteção 3×", "genes": {"moeda": "BTC", "tipo": "martingale", "partes": 20, "cada": 7, "queda": 0.05, "caixa": false, "mercado": "perp", "alav": 3, "passo": 0.02, "seguranca": 5, "mult": 1.5, "alvo": 0.015}},
+      {"de": "dcaC", "nome": "DCA semanal com caixa na Aave", "genes": {"moeda": "BTC", "tipo": "dca", "partes": 20, "cada": 7, "queda": 0.05, "caixa": true, "mercado": "spot", "alav": 1, "passo": 0.02, "seguranca": 5, "mult": 1.5, "alvo": 0.015}}
+    ]
+  }
+]

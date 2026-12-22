@@ -1,6 +1,8 @@
 //! O gerador de números aleatórios do Python (`random.Random`: Mersenne Twister e os mesmos sorteios em cima dele).
 //! A Evolução guarda só a semente: com outro gerador, as versões que nascem seriam outras.
 
+use sha2::{Digest, Sha512};
+
 const N: usize = 624;
 
 pub struct Sorte {
@@ -16,6 +18,19 @@ impl Sorte {
         if semente >> 32 != 0 {
             chave.push((semente >> 32) as u32);
         }
+        Self::da_chave(&chave)
+    }
+
+    /// `random.Random("texto")`: os bytes do texto e o SHA-512 dele viram um inteiro.
+    pub fn de_texto(texto: &str) -> Self {
+        let mut bytes = texto.as_bytes().to_vec();
+        bytes.extend(Sha512::digest(texto.as_bytes()));
+        let palavra = |b: &[u8]| b.iter().fold(0, |x, y| (x << 8) | u32::from(*y));
+        Self::da_chave(&bytes.rchunks(4).map(palavra).collect::<Vec<_>>())
+    }
+
+    /// Da palavra menos significativa para a mais.
+    fn da_chave(chave: &[u32]) -> Self {
         let mut mt = [0u32; N];
         mt[0] = 19_650_218;
         for k in 1..N {
@@ -154,5 +169,7 @@ mod testes {
         assert_eq!(r.amostra(&xs, 8), [10, 11, 24, 29, 37, 34, 6, 9]);
         assert_eq!(r.entre(-1.0, 3.0), 2.428667143283796);
         assert_eq!(Sorte::nova(0).real(), 0.8444218515250481);
+        let mut r = Sorte::de_texto("robos.grade.1797900600000");
+        assert_eq!((r.real(), r.real()), (0.5423004228058096, 0.5011156288696949));
     }
 }
