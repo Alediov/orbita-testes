@@ -1,8 +1,8 @@
 //! As formas que já rodam em Rust, pelo nome, com a entrada e a saída em JSON.
 
-use crate::cofres;
 use crate::conta::Cdi;
 use crate::fonte::{Fonte, Relogio};
+use crate::{cofres, funding};
 use serde::Deserialize;
 use serde_json::Value;
 use std::error::Error;
@@ -30,16 +30,19 @@ pub struct Resultado {
 }
 
 pub fn rodar(p: Pedido, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio) -> Result<Resultado, Box<dyn Error>> {
-    if p.forma != "cofres" {
-        return Err(format!("a forma {:?} ainda não foi reescrita", p.forma).into());
+    let Pedido { forma, estado, agora, exemplo, cdi, fixos } = p;
+    let cdi = &cdi;
+    match forma.as_str() {
+        "cofres" => {
+            let estado = serde_json::from_value(estado)?;
+            let r = cofres::rodar(cofres::Entrada { estado, agora, exemplo, cdi, fixos }, fonte, relogio)?;
+            Ok(Resultado { saida: r.saida, estado: serde_json::to_value(r.estado)?, log: r.log })
+        }
+        "funding" => {
+            let estado = serde_json::from_value(estado)?;
+            let r = funding::rodar(funding::Entrada { estado, agora, exemplo, cdi }, fonte, relogio)?;
+            Ok(Resultado { saida: r.saida, estado: serde_json::to_value(r.estado)?, log: r.log })
+        }
+        _ => Err(format!("a forma {forma:?} ainda não foi reescrita").into()),
     }
-    let entrada = cofres::Entrada {
-        estado: serde_json::from_value(p.estado)?,
-        agora: p.agora,
-        exemplo: p.exemplo,
-        cdi: &p.cdi,
-        fixos: p.fixos,
-    };
-    let r = cofres::rodar(entrada, fonte, relogio)?;
-    Ok(Resultado { saida: serde_json::to_value(r.saida)?, estado: serde_json::to_value(r.estado)?, log: r.log })
 }

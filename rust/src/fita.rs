@@ -128,6 +128,18 @@ impl Fonte for Toca {
     fn financiamento(&mut self, moeda: &str, ini: i64, fim: i64) -> Resposta<Vec<Value>> {
         self.pedir_lista("financiamento", json!([moeda, ini, fim]))
     }
+    fn meta_e_contextos(&mut self) -> Resposta<Value> {
+        self.pedir("meta_e_contextos", json!([]))
+    }
+    fn spot_meta_e_contextos(&mut self) -> Resposta<Value> {
+        self.pedir("spot_meta_e_contextos", json!([]))
+    }
+    fn funding_previsto(&mut self) -> Resposta<Value> {
+        self.pedir("funding_previsto", json!([]))
+    }
+    fn aave(&mut self, consulta: &str) -> Resposta<Value> {
+        self.pedir("aave", json!([consulta]))
+    }
 }
 
 /// O relógio da fita.

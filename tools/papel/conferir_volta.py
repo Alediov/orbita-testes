@@ -38,7 +38,7 @@ class Toca:
         self.restante = collections.deque(f["relogio"]["restante"])
 
     def __getattr__(self, metodo):
-        if metodo not in ("cofres", "cofre", "execucoes_entre", "velas", "financiamento"):
+        if metodo.startswith("_") or metodo == "pedidos":
             raise AttributeError(metodo)
 
         def pedir(*args, **kw):
@@ -70,7 +70,8 @@ def rodar(f, estado):
     ctx = SimpleNamespace(cli=toca, agora=f["agora"], est=estado, antigo=None, log=lambda _: None, exemplo=f["exemplo"],
                           ref=f["ref"], restante=toca.restante.popleft)
     modulos = [importlib.import_module(m) for m in fita.FORMAS[f["forma"]][0]]
-    mod.ler_fixos = lambda: f["fixos"]
+    if "fixos" in f:
+        mod.ler_fixos = lambda: f["fixos"]
     for m in modulos:
         m.time = SimpleNamespace(monotonic=toca.mono.popleft, sleep=time.sleep)
     try:

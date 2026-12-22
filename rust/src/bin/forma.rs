@@ -74,6 +74,10 @@ fn pedir(metodo: &str, args: &Value) -> Result<Value, Box<dyn Error>> {
         }
         "velas" => lista(cli.velas(texto(0)?, texto(1)?, numero(2)?, numero(3)?)),
         "financiamento" => lista(cli.financiamento(texto(0)?, numero(1)?, numero(2)?)),
+        "meta_e_contextos" => cli.meta_e_contextos(),
+        "spot_meta_e_contextos" => cli.spot_meta_e_contextos(),
+        "funding_previsto" => cli.funding_previsto(),
+        "aave" => cli.aave(texto(0)?),
         _ => return Err(format!("pedido desconhecido: {metodo}").into()),
     }?)
 }

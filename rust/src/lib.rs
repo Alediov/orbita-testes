@@ -11,6 +11,7 @@ pub mod evolucao_series;
 pub mod fita;
 pub mod fonte;
 pub mod formas;
+pub mod funding;
 pub mod genetica;
 pub mod hl;
 pub mod num;

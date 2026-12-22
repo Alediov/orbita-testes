@@ -11,8 +11,9 @@ corrigindo os problemas do código antigo. O Python continua rodando os testes a
    campo**, com a última casa dos números: a saída, o estado, o log e os pedidos feitos. Os números precisam ser os
    mesmos do Python; as contas que imitam o Python (a soma, a potência, o arredondamento, o sorteio) estão em `num.rs` e
    `sorte.rs`, conferidas contra valores dele.
-3. **No mercado de mentira**: `python3 tools/papel/gravar_fitas.py <pasta>` (325 rodadas em 7 cenários: seguidas, com
-   fixados, com buracos de dias, com falhas de rede, com pouco tempo, sem tempo, com a Evolução inteira).
+3. **No mercado de mentira**: `python3 tools/papel/gravar_fitas.py <pasta> <forma>` (centenas de rodadas:
+   seguidas, com fixados, com buracos de dias, com falhas de rede, com preços e taxas extremos, com pouco tempo, sem
+   tempo, com a Evolução inteira).
 4. **Com dados reais**: `rust.yml` (2 vezes por dia) roda o Python numa cópia dos dados do ramo `papel` e confere, em 3
    variantes: a rodada de agora, a de uma segunda-feira (escolha e testes no passado refeitos) e do zero. Só lê.
 5. **O cliente da corretora** (`rust/src/hl.rs`): no mesmo `rust.yml`, os dois clientes fazem os mesmos pedidos
@@ -38,8 +39,8 @@ Para desligar: tirar o `--rust`. O `papel.py` vai para o Rust no fim, quando tod
 | Bloco | O que é | Estado |
 |---|---|---|
 | 1 | A base e os **Cofres** (escolha, versões, testes no passado, cofre × líder, Evolução) | pronto, conferindo todo dia (PR 11) |
-| 2 | O cliente da corretora, a ligação com o `papel.py` e a troca dos Cofres | escrito; falta ligar |
-| 3 | Funding, Robôs e a Evolução deles | |
+| 2 | O cliente da corretora, a ligação com o `papel.py` e a troca dos Cofres | pronto (PR 12); falta ligar |
+| 3 | **Funding** (escrito, em conferência), Robôs e a Evolução deles | em andamento |
 | 4 | Copy trading (`tools/mercado`) | |
 | 5 | Looping, Opções e Pools | |
 | 6 | Apostas, intervalo e cartões | |

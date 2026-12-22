@@ -15,10 +15,13 @@ import json
 import os
 import time
 
+import rede
+
 V = 1
 # forma → (módulos dela que leem `time.monotonic`, o que mais ela lê de arquivos do repositório)
 FORMAS = {
     "cofres": (("cofres_passado", "cofres_lider"), lambda mod: {"fixos": mod.ler_fixos()}),
+    "funding": ((), lambda mod: {}),
 }
 
 
@@ -87,6 +90,8 @@ class Gravador:
         def anotar_log(texto):
             self.log.append(texto)
             log(texto)
+        # as fontes fora da corretora (rede.fonte_de) também passam pela fita
+        ctx._rede = _Cliente(rede.Cliente(log=log), self.chamadas)
         self._ctx_de_antes = (ctx.cli, restante, log)
         ctx.cli, ctx.restante, ctx.log = _Cliente(ctx.cli, self.chamadas), ler_restante, anotar_log
 

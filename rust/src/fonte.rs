@@ -16,7 +16,7 @@ impl std::error::Error for Erro {}
 
 pub type Resposta<T> = Result<T, Erro>;
 
-/// A API pública de leitura da Hyperliquid (tools/mercado/hl.py).
+/// As APIs públicas de leitura: a da Hyperliquid (tools/mercado/hl.py) e as outras (tools/papel/rede.py).
 pub trait Fonte {
     /// Todos os cofres (o arquivo do site, ~14 MB).
     fn cofres(&mut self) -> Resposta<Vec<Value>>;
@@ -26,6 +26,14 @@ pub trait Fonte {
     fn execucoes_entre(&mut self, conta: &str, ini: i64, fim: i64, maximo: usize) -> Resposta<Vec<Value>>;
     fn velas(&mut self, moeda: &str, intervalo: &str, ini: i64, fim: i64) -> Resposta<Vec<Value>>;
     fn financiamento(&mut self, moeda: &str, ini: i64, fim: i64) -> Resposta<Vec<Value>>;
+    /// `metaAndAssetCtxs`: [{universe}, [os números de cada perpétuo]]
+    fn meta_e_contextos(&mut self) -> Resposta<Value>;
+    /// `spotMetaAndAssetCtxs`: [{tokens, universe}, [os números de cada par à vista]]
+    fn spot_meta_e_contextos(&mut self) -> Resposta<Value>;
+    /// `predictedFundings`: [[moeda, [[corretora, {fundingRate, fundingIntervalHours}]…]]…]
+    fn funding_previsto(&mut self) -> Resposta<Value>;
+    /// O `data` de uma consulta à API GraphQL do Aave.
+    fn aave(&mut self, consulta: &str) -> Resposta<Value>;
 }
 
 pub trait Relogio {

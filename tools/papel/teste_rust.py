@@ -40,22 +40,22 @@ def sem_nulos(x):
     return [sem_nulos(v) for v in x] if isinstance(x, list) else x
 
 
-def teste_os_mesmos_arquivos(t):
+def teste_os_mesmos_arquivos(t, forma, outra):
     a, b, fitas = (os.path.join(t, n) for n in ("a", "b", "fitas"))
-    rodar(a, formas=("cofres", "funding"))
+    rodar(a, formas=(forma, outra))
     shutil.copytree(a, b)
-    rodar(a, 6, fita=fitas)
-    ind = rodar(b, 6, rust=[FORMA, "fita", os.path.join(fitas, "cofres.json.gz")])
-    assert ind["formas"]["cofres"]["ok"], open(os.path.join(b, "log.txt")).read()
-    assert ler(a, "cofres.json") == ler(b, "cofres.json")
+    rodar(a, 6, formas=(forma,), fita=fitas)
+    ind = rodar(b, 6, formas=(forma,), rust=[FORMA, "fita", os.path.join(fitas, f"{forma}.json.gz")])
+    assert ind["formas"][forma]["ok"], open(os.path.join(b, "log.txt")).read()
+    assert ler(a, f"{forma}.json") == ler(b, f"{forma}.json")
     assert ler(a, "indice.json") == ler(b, "indice.json")
     ea, eb = ler(a, "estado.json"), ler(b, "estado.json")
-    assert ea["formas"]["funding"] == eb["formas"]["funding"] and ea["ref"] == eb["ref"]  # as outras, intactas
-    assert set(sem_nulos(ea["formas"]["cofres"])) == set(sem_nulos(eb["formas"]["cofres"]))
+    assert ea["formas"][outra] == eb["formas"][outra] and ea["ref"] == eb["ref"]  # as outras, intactas
+    assert set(sem_nulos(ea["formas"][forma])) == set(sem_nulos(eb["formas"][forma]))
     # e o Python continua do estado do Rust, como se nunca tivesse saído
-    rodar(a, 12)
-    rodar(b, 12)
-    assert ler(a, "cofres.json") == ler(b, "cofres.json")
+    rodar(a, 12, formas=(forma,))
+    rodar(b, 12, formas=(forma,))
+    assert ler(a, f"{forma}.json") == ler(b, f"{forma}.json")
 
 
 def teste_se_o_rust_falha_nada_se_perde(t):
@@ -69,7 +69,8 @@ def teste_se_o_rust_falha_nada_se_perde(t):
 if __name__ == "__main__":
     if not os.path.exists(FORMA):
         sys.exit("falta compilar: cargo build --release --manifest-path rust/Cargo.toml")
-    for f in (teste_os_mesmos_arquivos, teste_se_o_rust_falha_nada_se_perde):
+    for f, args in ((teste_os_mesmos_arquivos, ("cofres", "funding")), (teste_os_mesmos_arquivos, ("funding", "cofres")),
+                    (teste_se_o_rust_falha_nada_se_perde, ())):
         with tempfile.TemporaryDirectory() as t:
-            f(t)
-        print("ok", f.__name__)
+            f(t, *args)
+        print("ok", f.__name__, *args)

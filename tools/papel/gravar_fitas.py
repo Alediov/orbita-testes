@@ -1,8 +1,8 @@
 """Grava as fitas (fita.py) de muitas rodadas no mercado de mentira, para conferir a reescrita em Rust
-(docs/plano-rust.md): rodadas seguidas, com cofres fixados e tirados, buracos de dias, falhas de rede sorteadas, pouco
-tempo e a população inteira da Evolução. Sem rede.
+(docs/plano-rust.md): rodadas seguidas, com cofres fixados e tirados, buracos de dias, falhas de rede sorteadas, preços
+e taxas extremos, pouco tempo e a população inteira da Evolução. Sem rede.
 
-Uso: python3 tools/papel/gravar_fitas.py <pasta> [cenário]   → <pasta>/<cenário>/<nnn>/cofres.json.gz
+Uso: python3 tools/papel/gravar_fitas.py <pasta> <forma> [cenário]…   → <pasta>/<cenário>/<nnn>/<forma>.json.gz
 """
 from __future__ import annotations
 
@@ -28,6 +28,7 @@ HORA, DIA = falso.HORA, falso.DIA
 class ComFalhas(falso.ClientePapelFalso):
     """O cliente de mentira em que uma parte dos pedidos falha, sempre os mesmos (sorteio com semente)."""
     chance, sorte = 0.0, random.Random(22)
+    extremos = False
 
     def _talvez(self, nome):
         if self.sorte.random() < self.chance:
@@ -47,7 +48,39 @@ class ComFalhas(falso.ClientePapelFalso):
 
     def velas(self, *a, **k):
         self._talvez("velas")
-        return super().velas(*a, **k)
+        out = super().velas(*a, **k)
+        if not self.extremos:
+            return out
+        if a[0] == "@107" and self.agora // DIA % 3 == 0:
+            return []
+        for c in out:   # disparadas que liquidam o vendido (de 1× e de 3×) e voltam na mesma vela
+            h = int(c["t"]) // HORA
+            c["h"] = f"{float(c['h']) * (2.2 if h % 397 == 0 else 1.45 if h % 151 == 0 else 1):.6g}"
+        return [c for c in out if int(c["t"]) // HORA % 50 not in (3, 4)]
+
+    def financiamento(self, *a, **k):
+        self._talvez("financiamento")
+        out = super().financiamento(*a, **k)
+        for x in out if self.extremos else ():   # 8 de cada 20 dias pagando muito (o vendido perde)
+            if int(x["time"]) // DIA % 20 < 8:
+                x["fundingRate"] = f"{float(x['fundingRate']) - 0.00006:.8f}"
+        return out
+
+    def meta_e_contextos(self):
+        self._talvez("contextos")
+        return super().meta_e_contextos()
+
+    def spot_meta_e_contextos(self):
+        self._talvez("pares")
+        return super().spot_meta_e_contextos()
+
+    def funding_previsto(self):
+        self._talvez("previsto")
+        return super().funding_previsto()
+
+    def aave(self, *a):
+        self._talvez("aave")
+        return super().aave(*a)
 
 
 def seguidas(n, passo=6 * HORA, de=0):
@@ -62,6 +95,7 @@ CENARIOS = {
     "buracos": ([0, 6 * HORA, 5 * DIA, 5 * DIA + HORA, 14 * DIA, 15 * DIA, 26 * DIA, 27 * DIA], 0.0, 20.0, True, {}),
     "falhas": (seguidas(70, 9 * HORA), 0.12, 20.0, True, {3: FIXOS[:1]}),
     "pouco-tempo": (seguidas(30, 20 * HORA), 0.0, 4.0, True, {}),
+    "extremos": (seguidas(60, 11 * HORA), 0.0, 20.0, True, {}),
     "sem-tempo": (seguidas(20, 20 * HORA), 0.0, 1.0, True, {}),
     "inteira": (seguidas(27, 24 * HORA), 0.0, 20.0, False, {}),
 }
@@ -77,26 +111,28 @@ def cdi():
     return out
 
 
-def gravar(pasta, nome):
+def gravar(pasta, nome, forma):
     tempos, chance, prazo, exemplo, fixos = CENARIOS[nome]
     dados = tempfile.mkdtemp()
     arq = cofres.ARQ_FIXOS = os.path.join(dados, "fixos.json")
     papel.gravar_json(os.path.join(dados, "estado.json"), {"v": papel.V, "formas": {}, "ref": {"btc": {}, "cdi": cdi()}})
     cli, log = ComFalhas(), papel.Log(quieto=True)
+    cli.extremos = nome == "extremos"
     try:
         for k, t in enumerate(tempos):
             if k in fixos:
                 papel.gravar_json(arq, {"fixos": [{"endereco": a} for a in fixos[k]]})
             cli.agora, cli.chance = FC.A0 + t, chance if k else 0.0
-            papel.rodada(cli, dados, cli.agora, formas=["cofres"], prazo_min=prazo, exemplo=exemplo, buscar_cdi=False,
+            papel.rodada(cli, dados, cli.agora, formas=[forma], prazo_min=prazo, exemplo=exemplo, buscar_cdi=False,
                          log=log, fita=os.path.join(pasta, nome, f"{k:03}"))
-        with open(os.path.join(dados, "cofres.json")) as f:
+        with open(os.path.join(dados, f"{forma}.json")) as f:
             d = json.load(f)
-        print(f"{nome}: {len(tempos)} rodadas; {len(d['itens'])} cofres e {len(d['eventos'])} eventos no fim")
+        print(f"{forma} {nome}: {len(tempos)} rodadas; {len(d['itens'])} itens e {len(d['eventos'])} eventos no fim")
     finally:
         shutil.rmtree(dados, ignore_errors=True)
 
 
 if __name__ == "__main__":
-    for cenario in sys.argv[2:] or CENARIOS:
-        gravar(sys.argv[1], cenario)
+    pasta, forma = sys.argv[1:3]
+    for cenario in sys.argv[3:] or CENARIOS:
+        gravar(pasta, cenario, forma)

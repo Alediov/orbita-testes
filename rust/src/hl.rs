@@ -1,10 +1,10 @@
-//! O cliente de LEITURA da API pública da Hyperliquid (tools/mercado/hl.py, com a documentação dos pedidos). Nada de
-//! ordens, contas ou chaves.
+//! O cliente de LEITURA das APIs públicas: a da Hyperliquid (tools/mercado/hl.py, com a documentação dos pedidos) e as
+//! outras (tools/papel/rede.py). Nada de ordens, contas ou chaves.
 //!
 //! O limite é de 1.200 de peso por minuto por IP: o balde leva a conta, com folga, e espera quando precisa. Um 429 ou um
 //! erro de rede espera e tenta de novo. As respostas por intervalo de tempo vêm em páginas.
 
-use crate::fonte::{Erro, Fonte, Relogio, Resposta, inteiro};
+use crate::fonte::{Erro, Fonte, Relogio, Resposta, inteiro, lista};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, HashSet};
 use std::time::{Duration, Instant};
@@ -12,6 +12,7 @@ use std::time::{Duration, Instant};
 const URL_INFO: &str = "https://api.hyperliquid.xyz/info";
 /// Todos os cofres (~14 MB): o arquivo do próprio site, não documentado.
 const URL_COFRES: &str = "https://stats-data.hyperliquid.xyz/Mainnet/vaults";
+const URL_AAVE: &str = "https://api.v3.aave.com/graphql";
 const PRAZO: Duration = Duration::from_secs(40);
 const CORPO_MAX: u64 = 200 << 20;
 const TENTATIVAS: u32 = 5;
@@ -112,10 +113,14 @@ impl<T: Transporte> Cliente<T> {
     }
 
     fn pedir(&mut self, url: &str, corpo: Option<&Value>) -> Resposta<Value> {
-        let nome = corpo.and_then(|c| c["type"].as_str()).unwrap_or(url);
+        self.tentar(url, corpo, corpo.and_then(|c| c["type"].as_str()).unwrap_or(url), PESO)
+    }
+
+    /// `peso`: quanto gasta do limite da corretora (0 nas outras fontes).
+    fn tentar(&mut self, url: &str, corpo: Option<&Value>, nome: &str, peso: f64) -> Resposta<Value> {
         let mut espera = 1.0;
         for vez in 1.. {
-            self.gastar(PESO); // cada tentativa conta no limite da corretora
+            self.gastar(peso); // cada tentativa conta no limite da corretora
             self.pedidos += 1;
             let (segundos, erro) = match self.rede.http(url, corpo) {
                 Ok(v) => return Ok(v),
@@ -231,6 +236,33 @@ impl<T: Transporte> Fonte for Cliente<T> {
         }
         Ok(out.into_values().collect())
     }
+
+    fn meta_e_contextos(&mut self) -> Resposta<Value> {
+        self.pedir(URL_INFO, Some(&json!({"type": "metaAndAssetCtxs"})))
+    }
+
+    fn spot_meta_e_contextos(&mut self) -> Resposta<Value> {
+        self.pedir(URL_INFO, Some(&json!({"type": "spotMetaAndAssetCtxs"})))
+    }
+
+    fn funding_previsto(&mut self) -> Resposta<Value> {
+        self.pedir(URL_INFO, Some(&json!({"type": "predictedFundings"})))
+    }
+
+    fn aave(&mut self, consulta: &str) -> Resposta<Value> {
+        let mut r = self.tentar(URL_AAVE, Some(&json!({"query": consulta})), "Aave GraphQL", 0.0)?;
+        let erros = lista(&r["errors"]);
+        if !erros.is_empty() {
+            let textos: Vec<String> = erros.iter().take(3).map(|e| cortar(&e["message"], 160)).collect();
+            return Err(Erro(format!("Aave GraphQL: {}", textos.join("; "))));
+        }
+        Ok(r["data"].take())
+    }
+}
+
+/// O começo de um texto que veio de fora.
+fn cortar(x: &Value, n: usize) -> String {
+    x.as_str().unwrap_or("sem mensagem").chars().take(n).collect()
 }
 
 /// O relógio de uma rodada que tem `prazo` segundos a partir de agora.
