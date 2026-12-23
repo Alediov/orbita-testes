@@ -38,7 +38,7 @@ concurrency:
 jobs:
   papel:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,6 +46,10 @@ jobs:
           sparse-checkout: |
             tools
             config
+            rust
+            .github/actions
+      - name: Programas em Rust
+        uses: ./.github/actions/rust
       - name: Estado anterior (ramo papel)
         id: estado
         run: |
@@ -59,7 +63,15 @@ jobs:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
           # chaves GRATUITAS só para o árbitro dos cartões (22/11/2026; cartoes.py); sem elas, só as fontes sem chave
           FOOTBALLDATA_KEY: ${{ secrets.FOOTBALLDATA_KEY }}
-        run: python3 -I tools/papel/papel.py --dados dados --prazo 24 ${{ (github.event_name == 'push' || github.event.schedule == '53 * * * *') && '--formas apostas' || (inputs.formas && format('--formas {0}', inputs.formas) || '') }}
+          FORMAS: ${{ (github.event_name == 'push' || github.event.schedule == '53 * * * *') && 'apostas' || inputs.formas || 'cofres,funding,robos,apostas,looping,opcoes,pools,previsao' }}
+        # as formas já ligadas em Rust (docs/plano-rust.md, "A troca") rodam no programa; as outras, no Python
+        run: |
+          EM_RUST=" cofres funding robos looping opcoes "
+          for f in ${FORMAS//,/ }; do
+            if [[ "$EM_RUST" == *" $f "* ]]; then rust="${rust:+$rust,}$f"; else python="${python:+$python,}$f"; fi
+          done
+          if [ -n "$rust" ]; then python3 -I tools/papel/papel.py --dados dados --prazo 10 --formas "$rust" --rust rust/bin/forma; fi
+          if [ -n "$python" ]; then python3 -I tools/papel/papel.py --dados dados --prazo 15 --formas "$python"; fi
       - name: Guardar no ramo papel
         if: always() && steps.estado.outcome == 'success'
         env:

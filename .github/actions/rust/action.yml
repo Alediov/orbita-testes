@@ -1,0 +1,21 @@
+# Os programas em Rust (rust/src/bin) prontos em rust/bin: compilados uma vez e guardados enquanto o código não muda.
+# O checkout precisa das pastas `rust` e `.github/actions`.
+name: Programas em Rust
+description: Compila os programas de rust/ ou usa os guardados
+runs:
+  using: composite
+  steps:
+    - id: guardados
+      uses: actions/cache@v4
+      with:
+        path: rust/bin
+        key: programas-${{ runner.os }}-${{ hashFiles('rust/src/**', 'rust/Cargo.toml', 'rust/Cargo.lock') }}
+    - if: steps.guardados.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        rustup update stable --no-self-update
+        cargo build --release --locked --manifest-path rust/Cargo.toml
+        mkdir -p rust/bin
+        find rust/target/release -maxdepth 1 -type f -executable -exec cp {} rust/bin/ \;
+    - shell: bash
+      run: ls rust/bin
