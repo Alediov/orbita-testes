@@ -22,6 +22,8 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+      - name: Programas em Rust
+        uses: ./.github/actions/rust
       - name: Estado anterior (ramo intervalo)
         id: estado
         run: |
@@ -43,14 +45,14 @@ jobs:
               && git add -A && git commit -q -m "Intervalo: $(date -u +%Y-%m-%dT%H:%MZ)" \
               && git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" intervalo ) || echo "não deu para guardar"
           }
-          fim=$(( $(date +%s) + 340 * 60 ))
+          fim=$(( $(date +%s) + 330 * 60 ))
           ult=""
           while [ "$(date +%s)" -lt "$fim" ]; do
-            python3 -I tools/papel/intervalo.py --dados dados || echo "a volta falhou"
+            python3 -I tools/papel/intervalo.py --dados dados --rust rust/bin/forma || echo "a volta falhou"
             h=$(sha1sum dados/intervalo.json 2>/dev/null | cut -c1-40)
             min=$(date +%M)
             if [ "$h" != "$ult" ] || [ "${min#0}" -lt 5 ]; then guardar; ult="$h"; fi
-            python3 -I tools/papel/vigia.py || echo "o vigia falhou"
+            rust/bin/vigia || echo "o vigia falhou"
             sleep 300
           done
           guardar

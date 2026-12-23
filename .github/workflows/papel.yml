@@ -64,14 +64,8 @@ jobs:
           # chaves GRATUITAS só para o árbitro dos cartões (22/11/2026; cartoes.py); sem elas, só as fontes sem chave
           FOOTBALLDATA_KEY: ${{ secrets.FOOTBALLDATA_KEY }}
           FORMAS: ${{ (github.event_name == 'push' || github.event.schedule == '53 * * * *') && 'apostas' || inputs.formas || 'cofres,funding,robos,apostas,looping,opcoes,pools,previsao' }}
-        # as formas já ligadas em Rust (docs/plano-rust.md, "A troca") rodam no programa; as outras, no Python
-        run: |
-          EM_RUST=" cofres funding robos looping opcoes "
-          for f in ${FORMAS//,/ }; do
-            if [[ "$EM_RUST" == *" $f "* ]]; then rust="${rust:+$rust,}$f"; else python="${python:+$python,}$f"; fi
-          done
-          if [ -n "$rust" ]; then python3 -I tools/papel/papel.py --dados dados --prazo 10 --formas "$rust" --rust rust/bin/forma; fi
-          if [ -n "$python" ]; then python3 -I tools/papel/papel.py --dados dados --prazo 15 --formas "$python"; fi
+        # todas as formas rodam no programa em Rust (docs/plano-rust.md, "A troca")
+        run: python3 -I tools/papel/papel.py --dados dados --prazo 24 --formas "$FORMAS" --rust rust/bin/forma
       - name: Guardar no ramo papel
         if: always() && steps.estado.outcome == 'success'
         env:
