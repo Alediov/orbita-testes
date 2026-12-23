@@ -50,11 +50,14 @@ def main():
     programa = sys.argv[1]
     cli, fora = hl.Cliente(), rede.Cliente()
     ate = int(time.time() * 1000) // DIA * DIA  # a janela já fechou: a resposta não muda mais
+    # as 6 h mais novas em que a estratégia negociou (há tardes sem nenhuma execução, e a vazia não prova nada)
+    execucoes = next(j for j in ([HLP_ESTRATEGIA, f - DIA // 4, f - 1, 4000] for f in range(ate, ate - 5 * DIA, -DIA // 4))
+                     if cli.execucoes_entre(*j))
     pedidos = [
         ("velas", ["BTC", "1h", ate - 60 * DIA, ate - 1], None),
         ("velas", ["ETH", "1m", ate - 2 * DIA, ate - 1], None),
         ("financiamento", ["BTC", ate - 60 * DIA, ate - 1], None),
-        ("execucoes_entre", [HLP_ESTRATEGIA, ate - DIA // 4, ate - 1, 4000], None),
+        ("execucoes_entre", execucoes, None),
         ("cofre", [HLP], fechado),
         ("cofres", [], lambda l: sorted(x["summary"]["vaultAddress"] for x in l if x["summary"]["createTimeMillis"] < ate)),
         # os números destes mudam a cada segundo: só os nomes
