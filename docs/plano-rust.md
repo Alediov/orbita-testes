@@ -40,15 +40,17 @@ formas da lista `EM_RUST` rodam no programa em Rust (`rust/src/bin/forma.rs`), q
 ele falhar, vale a regra de sempre: a forma fica `ok: false` e o que estava guardado não muda. As chaves das outras formas
 não passam para ele.
 
-**Ligados desde 23/12/2026:** Cofres, Funding, Robôs, Looping e Opções (`papel.yml`, a lista `EM_RUST` do passo "Rodada") e
-a Evolução (`evolucao.yml`). Os resultados de antes estão no ramo `papel-antes-do-rust-23-12`. Calendário (pedido do Alediov, 22/12/2026: tudo em Rust até 25/12), se todas as
+**Ligados:** em 23/12/2026, Cofres, Funding, Robôs, Looping e Opções (`papel.yml`) e a Evolução (`evolucao.yml`); em
+24/12/2026, todas as outras formas: Pools, Apostas e Previsão (`papel.yml`), Memecoins (`memes.yml`), copy trading
+(`mercado.yml`), o robô do intervalo e o vigia (`intervalo.yml`), as Ideias (`ideias.yml`) e o resumo (`app.yml`). Os
+resultados de antes de cada etapa estão nos ramos `papel-antes-do-rust-23-12` e `<ramo>-antes-do-rust-24-12`. Calendário (pedido do Alediov, 22/12/2026: tudo em Rust até 25/12), se todas as
 conferências com dados reais de cada forma derem igual até o dia dela: 23/12, Cofres, Funding, Robôs, Evolução, Looping e
 Opções; 24/12, copy trading, Pools, Apostas, robô do intervalo, Previsão, Memecoins, Ideias e o resumo para o app; 25/12,
-os programas que comandam as rodadas (`papel`, `mercado` e `intervalo`, no lugar dos `.py`). Para ligar
-mais uma forma: pôr o nome dela na lista do `papel.yml`. Os programas são compilados por `.github/actions/rust`, que os guarda
-até o código de `rust/` mudar.
-O copy trading é igual, no `mercado.yml` (`mercado.py --rust`).
-Para desligar: tirar a forma da lista (na Evolução, o `--rust`). O `papel.py` vai para o Rust no fim, quando todas as formas estiverem nele.
+os programas que comandam as rodadas (`papel`, `mercado` e `intervalo`, no lugar dos `.py`). Os programas são
+compilados por `.github/actions/rust`, que os guarda até o código de `rust/` mudar.
+
+Para desligar: tirar o `--rust` do workflow (nas Ideias, no resumo e no vigia, voltar a chamar o `.py`). O `papel.py`, o
+`mercado.py` e o `intervalo.py` saem no fim.
 
 ## Os blocos
 
@@ -57,11 +59,11 @@ Para desligar: tirar a forma da lista (na Evolução, o `--rust`). O `papel.py` 
 | 1 | A base e os **Cofres** (escolha, versões, testes no passado, cofre × líder, Evolução) | **ligado** (23/12), conferindo todo dia |
 | 2 | O cliente da corretora, a ligação com o `papel.py` e a troca dos Cofres | **ligado** (23/12) |
 | 3 | **Funding** (PR 13), **Robôs** (PR 14) e a **Evolução** deles (PR 15) | **ligado** (23/12) |
-| 4 | **Copy trading** (`tools/mercado`: a cópia, as escolhas, ao contrário, agregadas, fora da amostra e a Evolução) | pronto; falta ligar (no `mercado.yml`) |
-| 5 | **Looping**, **Opções** e **Pools** | Looping e Opções **ligados** (23/12); falta ligar as Pools |
-| 6 | **Apostas** (as contas, o Theo, o ranking e a Evolução), **cartões** e o **robô do intervalo** | pronto, falta ligar (o robô, no `intervalo.yml`: `intervalo.py --rust`) |
-| 7 | **Previsão** e **Memecoins** | pronto, falta ligar (as Memecoins, no `memes.yml`) |
-| 8 | **Ideias** (a antena, os canais parecidos e os perfis), o **resumo para o app** e o **vigia** dos agendamentos | pronto, falta ligar (no `ideias.yml`, no `app.yml` e no `intervalo.yml`) |
+| 4 | **Copy trading** (`tools/mercado`: a cópia, as escolhas, ao contrário, agregadas, fora da amostra e a Evolução) | **ligado** (24/12) |
+| 5 | **Looping**, **Opções** e **Pools** | **ligado** (Looping e Opções em 23/12, Pools em 24/12) |
+| 6 | **Apostas** (as contas, o Theo, o ranking e a Evolução), **cartões** e o **robô do intervalo** | **ligado** (24/12) |
+| 7 | **Previsão** e **Memecoins** | **ligado** (24/12) |
+| 8 | **Ideias** (a antena, os canais parecidos e os perfis), o **resumo para o app** e o **vigia** dos agendamentos | **ligado** (24/12) |
 | 9 | O que segura as formas: `papel.py`, `mercado.py` e `intervalo.py` (o estado, o CDI, os arquivos e o índice) | pronto (`rust/src/rodada`, programas `papel`, `mercado` e `intervalo`); liga por último |
 
 `espelho/` não entra: são cópias, e a fonte é o repositório do app.

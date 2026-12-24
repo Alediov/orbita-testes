@@ -24,12 +24,16 @@ concurrency:
 jobs:
   app:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
-          sparse-checkout: tools
+          sparse-checkout: |
+            rust
+            .github/actions
+      - name: Programas em Rust
+        uses: ./.github/actions/rust
       - name: Ramos papel e mercado
         run: |
           mkdir -p papel mercado
@@ -40,7 +44,7 @@ jobs:
       - name: Resumo
         run: |
           mkdir -p saida
-          python3 -I tools/papel/app.py --papel papel --mercado mercado --saida saida/app.json
+          rust/bin/app --papel papel --mercado mercado --saida saida/app.json
       - name: Guardar no ramo app (só se mudou)
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}

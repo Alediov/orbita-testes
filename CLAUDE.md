@@ -26,14 +26,14 @@ acabavam; aqui os executores padrão não têm limite.
 ## Estrutura
 
 - `rust/` + `docs/plano-rust.md` + `rust.yml`: **a reescrita em Rust** (pedido do Alediov, 22/12/2026: tudo, em blocos,
-  conferindo os dois resultados e corrigindo os defeitos do antigo). O Python segue valendo até a troca de cada bloco.
+  conferindo os dois resultados e corrigindo os defeitos do antigo).
   Já em Rust (quem está ligado: `docs/plano-rust.md`, "A troca"): os Cofres, o Funding, os Robôs, a Evolução deles, o Copy trading, o Looping, as Opções, as Pools, as Apostas (com os cartões e a Evolução), o robô do intervalo, a Previsão, as Memecoins, as
   Ideias, o resumo para o app (`app.py`), o vigia e as rodadas inteiras (`rust/src/rodada`: os programas `papel`, `mercado` e `intervalo`). **Mudou uma regra deles? Mudar nos dois** e conferir:
   `python3 tools/papel/gravar_fitas.py /tmp/fitas cofres` (ou `funding`, `robos`, `looping`, `opcoes`, `pools`, `apostas`, `intervalo`, `previsao`, `memes`, `evolucao`; o copy trading é o
   `tools/mercado/gravar_fitas.py /tmp/fitas`; as Ideias, o `tools/ideias/gravar_fita.py`; o resumo, `conferir --json`), `cargo build --release` em `rust/` e
   `rust/target/release/conferir $(find /tmp/fitas -name '*.gz')`. O `rust.yml` confere com dados reais 4×/dia, sem
-  gravar nada. `papel.py --rust rust/target/release/forma` roda no Rust as formas de `EM_RUST`: ligado desde
-  23/12/2026 nos Cofres, Funding, Robôs, Looping, Opções (`papel.yml`) e Evolução (`evolucao.yml`); testes `teste_rust.py` e `conferir_volta.py`.
+  gravar nada. `papel.py --rust rust/target/release/forma` roda no Rust as formas de `EM_RUST`: ligado em
+  todos os workflows desde 24/12/2026 (o Python destas formas só serve à conferência); testes `teste_rust.py` e `conferir_volta.py`.
 - `espelho/` + `tools/dados/` + `dados.yml`, `even3.yml`, `whisper.yml`, `llama.yml`: **o espelho do app** (17/11/2026).
   `dados.yml` (SIA/SUS dos dois CNES da clínica da UNIOESTE, agregado, todo dia 22; `qual` = xadrez: problemas do
   Lichess, CC0; `qual` = enderecos: ruas e números de casa de Cascavel do OSM, ODbL, desde 23/11/2026), `whisper.yml` e `llama.yml` (whisper.cpp e llama.cpp, MIT, compilados para arm64 com as pontes JNI;
