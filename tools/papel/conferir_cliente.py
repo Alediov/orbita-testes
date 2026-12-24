@@ -22,7 +22,6 @@ import rede  # noqa: E402
 
 DIA = 86_400_000
 HLP = "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303"
-HLP_ESTRATEGIA = "0x010461c14e146ac35fe42271bdc1134ee31c703a"  # opera sem parar: enche as páginas
 
 
 def fechado(cofre):
@@ -50,8 +49,9 @@ def main():
     programa = sys.argv[1]
     cli, fora = hl.Cliente(), rede.Cliente()
     ate = int(time.time() * 1000) // DIA * DIA  # a janela já fechou: a resposta não muda mais
-    # as 6 h mais novas em que a estratégia negociou (há tardes sem nenhuma execução, e a vazia não prova nada)
-    execucoes = next(j for j in ([HLP_ESTRATEGIA, f - DIA // 4, f - 1, 4000] for f in range(ate, ate - 5 * DIA, -DIA // 4))
+    # as 6 h mais novas em que uma das estratégias do HLP negociou (elas passam dias paradas, e a vazia não prova nada)
+    estrategias = cli.cofre(HLP)["relationship"]["data"]["childAddresses"]
+    execucoes = next(j for f in range(ate, ate - 5 * DIA, -DIA // 4) for j in ([e, f - DIA // 4, f - 1, 4000] for e in estrategias)
                      if cli.execucoes_entre(*j))
     pedidos = [
         ("velas", ["BTC", "1h", ate - 60 * DIA, ate - 1], None),
