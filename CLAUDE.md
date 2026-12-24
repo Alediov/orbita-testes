@@ -26,7 +26,8 @@ acabavam; aqui os executores padrão não têm limite.
 ## Estrutura
 
 - `rust/` + `docs/plano-rust.md` + `rust.yml`: **a reescrita em Rust** (pedido do Alediov, 22/12/2026: tudo, em blocos,
-  conferindo os dois resultados e corrigindo os defeitos do antigo).   Já em Rust (quem está ligado: `docs/plano-rust.md`, "A troca"): os Cofres, o Funding, os Robôs, a Evolução deles, o Copy trading, o Looping, as Opções, as Pools, as Apostas (com os cartões e a Evolução), o robô do intervalo, a Previsão, as Memecoins, as
+  conferindo os dois resultados e corrigindo os defeitos do antigo).
+  Já em Rust (quem está ligado: `docs/plano-rust.md`, "A troca"): os Cofres, o Funding, os Robôs, a Evolução deles, o Copy trading, o Looping, as Opções, as Pools, as Apostas (com os cartões e a Evolução), o robô do intervalo, a Previsão, as Memecoins, as
   Ideias, o resumo para o app (`app.py`), o vigia e as rodadas inteiras (`rust/src/rodada`: os programas `papel`, `mercado` e `intervalo`). **Mudou uma regra deles? Mudar nos dois** e conferir:
   `python3 tools/papel/gravar_fitas.py /tmp/fitas cofres` (ou `funding`, `robos`, `looping`, `opcoes`, `pools`, `apostas`, `intervalo`, `previsao`, `memes`, `evolucao`; o copy trading é o
   `tools/mercado/gravar_fitas.py /tmp/fitas`; as Ideias, o `tools/ideias/gravar_fita.py`; o resumo, `conferir --json`), `cargo build --release` em `rust/` e
