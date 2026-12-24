@@ -32,8 +32,8 @@ acabavam; aqui os executores padrão não têm limite.
   `python3 tools/papel/gravar_fitas.py /tmp/fitas cofres` (ou `funding`, `robos`, `looping`, `opcoes`, `pools`, `apostas`, `intervalo`, `previsao`, `memes`, `evolucao`; o copy trading é o
   `tools/mercado/gravar_fitas.py /tmp/fitas`; as Ideias, o `tools/ideias/gravar_fita.py`; o resumo, `conferir --json`), `cargo build --release` em `rust/` e
   `rust/target/release/conferir $(find /tmp/fitas -name '*.gz')`. O `rust.yml` confere com dados reais 4×/dia, sem
-  gravar nada. `papel.py --rust rust/target/release/forma` roda no Rust as formas de `EM_RUST`: ligado em
-  todos os workflows desde 24/12/2026 (o Python destas formas só serve à conferência); testes `teste_rust.py` e `conferir_volta.py`.
+  gravar nada. **Todos os workflows dos testes rodam os
+  programas em Rust desde 25/12/2026** (`.github/actions/rust` compila e guarda); o Python só serve à conferência; testes `teste_rust.py` e `conferir_volta.py`.
 - `espelho/` + `tools/dados/` + `dados.yml`, `even3.yml`, `whisper.yml`, `llama.yml`: **o espelho do app** (17/11/2026).
   `dados.yml` (SIA/SUS dos dois CNES da clínica da UNIOESTE, agregado, todo dia 22; `qual` = xadrez: problemas do
   Lichess, CC0; `qual` = enderecos: ruas e números de casa de Cascavel do OSM, ODbL, desde 23/11/2026), `whisper.yml` e `llama.yml` (whisper.cpp e llama.cpp, MIT, compilados para arm64 com as pontes JNI;

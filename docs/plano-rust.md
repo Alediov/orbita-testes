@@ -35,22 +35,21 @@ Um defeito do código antigo é corrigido **nos dois**, para a comparação cont
 
 ## A troca
 
-O `papel.py` continua cuidando do estado, do CDI, dos arquivos e do índice; com `--rust rust/target/release/forma`, as
-formas da lista `EM_RUST` rodam no programa em Rust (`rust/src/bin/forma.rs`), que recebe o estado e devolve a saída. Se
-ele falhar, vale a regra de sempre: a forma fica `ok: false` e o que estava guardado não muda. As chaves das outras formas
-não passam para ele.
+Os programas `papel`, `mercado` e `intervalo` (`rust/src/bin`) cuidam do estado, do CDI, dos arquivos e do índice, e rodam as
+formas. Se uma forma falhar, vale a regra de sempre: ela fica `ok: false` e o que estava guardado não muda. De `tools/`, eles só
+leem o `tools/papel/publicar.json`.
 
 **Ligados:** em 23/12/2026, Cofres, Funding, Robôs, Looping e Opções (`papel.yml`) e a Evolução (`evolucao.yml`); em
 24/12/2026, todas as outras formas: Pools, Apostas e Previsão (`papel.yml`), Memecoins (`memes.yml`), copy trading
 (`mercado.yml`), o robô do intervalo e o vigia (`intervalo.yml`), as Ideias (`ideias.yml`) e o resumo (`app.yml`). Os
-resultados de antes de cada etapa estão nos ramos `papel-antes-do-rust-23-12` e `<ramo>-antes-do-rust-24-12`. Calendário (pedido do Alediov, 22/12/2026: tudo em Rust até 25/12), se todas as
-conferências com dados reais de cada forma derem igual até o dia dela: 23/12, Cofres, Funding, Robôs, Evolução, Looping e
-Opções; 24/12, copy trading, Pools, Apostas, robô do intervalo, Previsão, Memecoins, Ideias e o resumo para o app; 25/12,
-os programas que comandam as rodadas (`papel`, `mercado` e `intervalo`, no lugar dos `.py`). Os programas são
+resultados de antes de cada etapa estão nos ramos `papel-antes-do-rust-23-12` e `<ramo>-antes-do-rust-24-12`. Em 25/12/2026, os programas que
+comandam as rodadas, no lugar do `papel.py`, do `mercado.py` e do `intervalo.py`.
+
+Os programas são
 compilados por `.github/actions/rust`, que os guarda até o código de `rust/` mudar.
 
-Para desligar: tirar o `--rust` do workflow (nas Ideias, no resumo e no vigia, voltar a chamar o `.py`). O `papel.py`, o
-`mercado.py` e o `intervalo.py` saem no fim.
+O Python das formas fica só para a conferência do `rust.yml`: ele grava as rodadas que o Rust repete. Para voltar atrás, chamar o
+`.py` no workflow (com o checkout de `tools` inteiro).
 
 ## Os blocos
 
@@ -64,7 +63,7 @@ Para desligar: tirar o `--rust` do workflow (nas Ideias, no resumo e no vigia, v
 | 6 | **Apostas** (as contas, o Theo, o ranking e a Evolução), **cartões** e o **robô do intervalo** | **ligado** (24/12) |
 | 7 | **Previsão** e **Memecoins** | **ligado** (24/12) |
 | 8 | **Ideias** (a antena, os canais parecidos e os perfis), o **resumo para o app** e o **vigia** dos agendamentos | **ligado** (24/12) |
-| 9 | O que segura as formas: `papel.py`, `mercado.py` e `intervalo.py` (o estado, o CDI, os arquivos e o índice) | pronto (`rust/src/rodada`, programas `papel`, `mercado` e `intervalo`); liga por último |
+| 9 | O que segura as formas: `papel.py`, `mercado.py` e `intervalo.py` (o estado, o CDI, os arquivos e o índice) | pronto (`rust/src/rodada`, programas `papel`, `mercado` e `intervalo`), **ligado** (25/12) |
 
 `espelho/` não entra: são cópias, e a fonte é o repositório do app.
 
