@@ -1,11 +1,12 @@
 //! Venda de opções de bitcoin e ether, no papel (docs/regras/opcoes.md, onde a ideia, as suposições e o porquê dos
 //! números estão explicados): vende o direito de comprar ou de vender a moeda a um preço combinado e fica com o prêmio.
 
+pub mod chance;
 mod conta;
 mod estresse;
 mod evolucao;
 mod formula;
-mod mercado;
+pub mod mercado;
 mod sorriso;
 mod textos;
 
@@ -44,9 +45,9 @@ pub enum Moeda {
 }
 
 impl Moeda {
-    const TODAS: [Moeda; 2] = [Moeda::Btc, Moeda::Eth];
+    pub const TODAS: [Moeda; 2] = [Moeda::Btc, Moeda::Eth];
 
-    fn nome(self) -> &'static str {
+    pub fn nome(self) -> &'static str {
         if self == Moeda::Btc { "BTC" } else { "ETH" }
     }
 

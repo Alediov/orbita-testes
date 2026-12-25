@@ -227,6 +227,18 @@ impl Fonte for Toca {
     fn meta_e_contextos(&mut self) -> Resposta<Value> {
         self.pedir("meta_e_contextos", json!([]))
     }
+    fn meta_da_bolsa(&mut self, bolsa: &str) -> Resposta<Value> {
+        self.pedir("meta_da_bolsa", json!([bolsa]))
+    }
+    fn desfechos(&mut self) -> Resposta<Value> {
+        self.pedir("desfechos", json!([]))
+    }
+    fn desfecho(&mut self, aposta: i64) -> Resposta<Value> {
+        self.pedir("desfecho", json!([aposta]))
+    }
+    fn livro(&mut self, moeda: &str) -> Resposta<Value> {
+        self.pedir("livro", json!([moeda]))
+    }
     fn spot_meta_e_contextos(&mut self) -> Resposta<Value> {
         self.pedir("spot_meta_e_contextos", json!([]))
     }

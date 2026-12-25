@@ -1,5 +1,6 @@
 //! Dias e semanas no horário de Brasília (sem horário de verão desde 2019). Os instantes são ms desde 1970 (UTC).
 
+pub const MINUTO: i64 = 60_000;
 pub const HORA: i64 = 3_600_000;
 pub const DIA: i64 = 86_400_000;
 pub const FUSO: i64 = -3 * HORA;

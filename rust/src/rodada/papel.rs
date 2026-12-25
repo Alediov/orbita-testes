@@ -20,22 +20,24 @@ const CDI_DIAS: i64 = 900;
 const MAX_LOG: usize = 400;
 
 /// (a forma, o nome no app, a versão do estado dela)
-const FORMAS: [(&str, &str, i64); 10] = [
+const FORMAS: [(&str, &str, i64); 12] = [
     ("cofres", "Cofres", 1),
     ("funding", "Funding", 1),
     ("robos", "Robôs", 1),
+    ("bolsa", "Bolsa", 1),
     ("apostas", "Apostas", 1),
     ("looping", "Looping", 1),
     ("opcoes", "Opções", 1),
     ("pools", "Pools", 1),
     ("previsao", "Previsão", 1),
+    ("amanha", "Bitcoin amanhã", 1),
     ("memes", "Memecoins", 2),
     ("evolucao", "Evolução", 3),
 ];
 
 /// As que rodam a cada 6 h (as memecoins e a Evolução têm horário próprio).
 pub fn de_sempre() -> Vec<String> {
-    FORMAS[..8].iter().map(|f| f.0.to_string()).collect()
+    FORMAS[..10].iter().map(|f| f.0.to_string()).collect()
 }
 
 pub struct Entrada<'a> {

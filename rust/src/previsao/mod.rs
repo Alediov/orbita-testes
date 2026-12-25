@@ -3,10 +3,10 @@
 
 mod calibracao;
 mod casas;
-mod conta;
+pub mod conta;
 mod evolucao;
 mod fontes;
-mod leitura;
+pub mod leitura;
 mod passado;
 mod seguir;
 mod textos;

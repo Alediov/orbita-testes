@@ -3,8 +3,8 @@
 O workflow `papel.yml` roda `papel` a cada 6 h (e só as apostas a cada hora, desde 22/11/2026) e grava, num commit único do ramo órfão `papel`:
 
 - `indice.json`: o que existe e quando cada forma rodou (o app lê primeiro e só baixa a forma que mudou);
-- `<forma>.json`: um por forma (`cofres.json`, `funding.json`, `robos.json`, `apostas.json`, `looping.json`,
-  `opcoes.json`, `pools.json`, `previsao.json`; e `memes.json`, gravado pelo job próprio `memes.yml`, 3 vezes por dia desde 09/11/2026, no mesmo ramo;
+- `<forma>.json`: um por forma (`cofres.json`, `funding.json`, `robos.json`, `bolsa.json`, `apostas.json`, `looping.json`,
+  `opcoes.json`, `pools.json`, `previsao.json`, `amanha.json`; e `memes.json`, gravado pelo job próprio `memes.yml`, 3 vezes por dia desde 09/11/2026, no mesmo ramo;
   e `evolucao.json`, do job próprio `evolucao.yml`, 1 vez por dia desde 16/11/2026, que NÃO segue o formato das formas:
   ver "Evolução" no fim);
 - `estado.json`: o que a próxima rodada precisa (o app não lê);
@@ -1194,6 +1194,29 @@ recebe a sua cópia, só com as horas antes de onde parou).
   pedido a mais). `melhor_das_casas` junta as séries e guarda de quem é cada ponto; a aposta leva no `c` a casa
   que pagava (`casa_em`). As outras versões continuam com uma casa só.
 
+
+## Bolsa (`bolsa.json`, 25/12/2026)
+
+O formato comum, com as contas como as dos Robôs (`docs/regras/bolsa.md`), e mais:
+
+- `mercados[]`: `{ "id": "xyz:GOLD", "nome", "preco", "premio" (sobre a fonte do preço), "volumeDia", "abertos" (US$),
+  "taxa" (a mercado), "crescimento" (paga um décimo), "financiamentoAno" (o que o comprado paga, média de 30 dias),
+  "fimDeSemana": { "n", "fechada", "aberta" } }`: quanto o preço anda, para qualquer lado, num fim de semana e no resto
+  da semana. Campos sem dado são null;
+- `fechada`: a bolsa de verdade está fechada agora;
+- as versões `mixseg` e `mixrompe` (`grupo` "Mistura") vêm primeiro e não têm `extra`.
+
+## Bitcoin amanhã (`amanha.json`, 25/12/2026)
+
+As apostas diárias da Hyperliquid contra as opções da Deribit (`docs/regras/amanha.md`). Contas como as da Previsão (o
+mesmo `extra`), só ao vivo (`soAoVivo`), e mais:
+
+- `observando`: o instante em que as contas começam a apostar, ou null depois da 1ª semana;
+- `acerto`: `{ "n", "opcoes", "mercado" (a nota de Brier de cada um; menor é melhor), "moeda": 0.25, "distancia" (a
+  diferença média entre as duas chances), "sim" (quantas deram sim) }`; null sem nenhuma terminada;
+- `abertas[]` e `ultimas[]` (30, a mais nova primeiro): `{ "moeda", "alvo", "fim", "em", "opcoes", "mercado" (a chance do
+  sim para cada um), "deu" (1, 0 ou null) }`;
+- `itens`: como na Previsão, com `outra` "Opções" e `outraPreco` (a chance que elas davam).
 
 ## Várias partidas
 

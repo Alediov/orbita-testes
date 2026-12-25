@@ -1,7 +1,7 @@
 //! Os dados dos Robôs: as velas, o financiamento de hora em hora, os pares do à vista e a alavancagem máxima.
 
 use super::regras::{Mercado, Regras};
-use crate::fonte::{Fonte, Resposta, inteiro, lista, numero, texto};
+use crate::fonte::{Erro, Fonte, Resposta, inteiro, lista, numero, texto};
 use crate::num::{maior, menor};
 use crate::tempo::{DIA, HORA};
 use indexmap::IndexMap;
@@ -173,6 +173,8 @@ pub fn na_corretora<'a>(mercado: Mercado, moeda: &'a str, pares: &'a Pares) -> &
 
 /// Os pedidos à corretora, contando os que falharam: a rodada só para se todos falharem.
 pub struct Leitor<'a> {
+    /// a forma que lê, para os textos dos erros
+    pub forma: &'static str,
     pub fonte: &'a mut dyn Fonte,
     pub log: Vec<String>,
     pub erros: Vec<String>,
@@ -200,6 +202,15 @@ impl Leitor<'_> {
         }
     }
 
+    /// Um erro, se nenhum pedido deu certo.
+    pub fn conferir(&self) -> Resposta<()> {
+        if self.sucessos > 0 || self.falhas.is_empty() {
+            return Ok(());
+        }
+        let n = self.falhas.len().min(3);
+        Err(Erro(format!("sem dados da Hyperliquid: {}", self.falhas[..n].join("; "))))
+    }
+
     fn contar<T>(&mut self, r: Resposta<T>, na_falha: impl Fn() -> String, no_erro: impl Fn() -> String) -> Option<T> {
         match r {
             Ok(x) => {
@@ -208,7 +219,7 @@ impl Leitor<'_> {
             }
             Err(e) => {
                 self.falhas.push(format!("{}: {e}", na_falha()));
-                self.erros.push(format!("robos: {} ({e})", no_erro()));
+                self.erros.push(format!("{}: {} ({e})", self.forma, no_erro()));
                 None
             }
         }

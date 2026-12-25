@@ -504,6 +504,22 @@ impl<T: Transporte> Fonte for Cliente<T> {
         self.pedir(URL_INFO, Some(&json!({"type": "metaAndAssetCtxs"})))
     }
 
+    fn meta_da_bolsa(&mut self, bolsa: &str) -> Resposta<Value> {
+        self.pedir(URL_INFO, Some(&json!({"type": "metaAndAssetCtxs", "dex": bolsa})))
+    }
+
+    fn desfechos(&mut self) -> Resposta<Value> {
+        self.pedir(URL_INFO, Some(&json!({"type": "outcomeMeta"})))
+    }
+
+    fn desfecho(&mut self, aposta: i64) -> Resposta<Value> {
+        self.pedir(URL_INFO, Some(&json!({"type": "settledOutcome", "outcome": aposta})))
+    }
+
+    fn livro(&mut self, moeda: &str) -> Resposta<Value> {
+        self.pedir(URL_INFO, Some(&json!({"type": "l2Book", "coin": moeda})))
+    }
+
     fn spot_meta_e_contextos(&mut self) -> Resposta<Value> {
         self.pedir(URL_INFO, Some(&json!({"type": "spotMetaAndAssetCtxs"})))
     }
@@ -751,6 +767,62 @@ impl Relogio for Prazo {
 
     fn agora(&mut self) -> f64 {
         self.passou()
+    }
+}
+
+/// Uma corretora de mentira para os testes das formas: responde a cada pedido com o que a função disser.
+#[cfg(test)]
+pub mod de_mentira {
+    use super::*;
+
+    pub struct Corretora<F> {
+        responder: F,
+        t: f64,
+    }
+
+    impl<F: FnMut(&Value) -> Value> Transporte for Corretora<F> {
+        /// O corpo do pedido (o da vela, sem o `req` em volta) ou, sem corpo, o endereço.
+        fn http(&mut self, url: &str, corpo: Option<&Value>) -> Result<Value, Falha> {
+            let c = corpo.cloned().unwrap_or_else(|| json!(url));
+            let mut r = (self.responder)(&c);
+            if let (Some(req), Some(l)) = (c["req"].as_object(), r.as_array_mut()) {
+                let (de, ate) = (req["startTime"].as_i64().unwrap(), req["endTime"].as_i64().unwrap());
+                l.retain(|v| (de..=ate).contains(&v["t"].as_i64().unwrap()));
+                l.truncate(PAGINA);
+            }
+            Ok(r)
+        }
+        fn baixar(&mut self, _: &str, _: Option<(&str, &str)>) -> Result<Baixado, Falha> {
+            Err(Falha::Rede("sem rede".into()))
+        }
+        fn espiar(&mut self, _: &str) -> Result<Vec<u8>, Falha> {
+            Err(Falha::Rede("sem rede".into()))
+        }
+        fn ouvir(&mut self, _: &str, _: &[&str], _: i64, _: usize) -> Result<Vec<(i64, String)>, Falha> {
+            Err(Falha::Rede("sem rede".into()))
+        }
+        fn agora(&self) -> f64 {
+            self.t
+        }
+        fn dormir(&mut self, s: f64) {
+            self.t += s;
+        }
+    }
+
+    pub fn corretora<F: FnMut(&Value) -> Value>(responder: F) -> Cliente<Corretora<F>> {
+        Cliente::novo(Corretora { responder, t: 0.0 }, PESO_POR_MINUTO)
+    }
+
+    /// Um relógio com todo o tempo do mundo.
+    pub struct Folgado;
+
+    impl Relogio for Folgado {
+        fn restante(&mut self) -> f64 {
+            1e6
+        }
+        fn agora(&mut self) -> f64 {
+            0.0
+        }
     }
 }
 

@@ -3,7 +3,9 @@
 use crate::conta::Cdi;
 use crate::fonte::{Fonte, Relogio};
 use crate::robos::evolucao;
-use crate::{apostas, cofres, funding, intervalo, looping, memes, mercado, opcoes, pools, previsao, robos};
+use crate::{
+    amanha, apostas, bolsa, cofres, funding, intervalo, looping, memes, mercado, opcoes, pools, previsao, robos,
+};
 use serde::Deserialize;
 use serde_json::Value;
 use std::collections::BTreeMap;
@@ -57,6 +59,16 @@ pub fn rodar(p: Pedido, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio) -> Res
         "robos" => {
             let estado = serde_json::from_value(estado)?;
             let r = robos::rodar(robos::Entrada { estado, agora, cdi }, fonte, relogio)?;
+            Ok(Resultado { saida: r.saida, estado: serde_json::to_value(r.estado)?, log: r.log })
+        }
+        "bolsa" => {
+            let estado = serde_json::from_value(estado)?;
+            let r = bolsa::rodar(bolsa::Entrada { estado, agora, cdi }, fonte, relogio)?;
+            Ok(Resultado { saida: r.saida, estado: serde_json::to_value(r.estado)?, log: r.log })
+        }
+        "amanha" => {
+            let estado = serde_json::from_value(estado)?;
+            let r = amanha::rodar(amanha::Entrada { estado, agora, cdi }, fonte)?;
             Ok(Resultado { saida: r.saida, estado: serde_json::to_value(r.estado)?, log: r.log })
         }
         "evolucao" => {
