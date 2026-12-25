@@ -1,0 +1,420 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-17",
+ "geradoEm": "2026-12-16T17:58:53+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 38,
+ "analisados": 38,
+ "eventos": [
+  {
+   "id": "e3-816125",
+   "nome": "3ª edição do Minicurso de Medicina de Animais Silvestres",
+   "resumo": "Cada espécie tem suas particularidades, e conhecer essas diferenças faz toda a diferença na hora de atender!",
+   "url": "https://www.even3.com.br/3medicinasilvestres-816125/",
+   "urlFinal": null,
+   "data": "2026-12-17",
+   "dataFim": "2026-12-18",
+   "inicio": "18:00",
+   "fim": "21:30",
+   "formato": "online",
+   "preco": "R$ 36,19 a R$ 62,59",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Estudante de Graduação",
+     "valor": "R$ 28,60",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante de Graduação",
+     "valor": "R$ 39,49",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Estudante de Graduação",
+     "valor": "R$ 43,89",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 38,39",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 51,59",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 62,59",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Grupos de 3 - Estudantes e/ou Profissionais",
+     "valor": "R$ 27,40",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Grupos de 3 - Estudantes e/ou Profissionais",
+     "valor": "R$ 35,09",
+     "situacao": "encerrado"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "🎓 Certificado de 12h",
+    "horas": 12
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-817301",
+   "nome": "Bases Neurofisiológicas e Neurofuncionais do Autismo: da Neurociência ao Movimento",
+   "resumo": "Bases Neurofisiológicas e Neurofuncionais do Autismo: da Neurociência ao Movimento",
+   "url": "https://www.even3.com.br/bases-neurofisiologicas-e-neurofuncionais-do-autismo-da-neurociencia-ao-movimento-817301/",
+   "urlFinal": null,
+   "data": "2026-12-17",
+   "dataFim": null,
+   "inicio": "19:00",
+   "fim": null,
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Fisioterapeutas",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "ESTUDANTES DE FISIOTERAPIA",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "Zoom",
+   "certificado": {
+    "trecho": "Utilize um e-mail ativo, pois todas as comunicações e o certificado de participação serão enviados para ele.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-817344",
+   "nome": "II SEMANA ACADÊMICA FAPAZ",
+   "resumo": "É com grande alegria e compromisso com a democratização do saber que o Centro Cultural, Educacional e Tecnológico para a Paz (FAPAZ) acolhe conferencistas, pesquisadoras, pesquisadores, docentes, estudantes e toda a comunidade interessada em refletir e construir caminhos sob a temática “Educações,…",
+   "url": "https://www.even3.com.br/ii-semana-academica-fapaz-817344/",
+   "urlFinal": null,
+   "data": "2026-12-17",
+   "dataFim": "2026-12-19",
+   "inicio": "19:30",
+   "fim": "18:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Estudantes de graduação e pós-graduação (lato sensu e stricto sensu); Docentes…",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Comunicador(a) 1 - (Submeterá trabalho, mas NÃO o apresentará). GARANTIRÁ DIREI…",
+     "valor": "R$ 109,99",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Comunicador(a) 2 - (Submeterá trabalho: resumo e/ou artigo completo e o apresen…",
+     "valor": "R$ 76,99",
+     "situacao": "encerrado"
+    }
+   ],
+   "plataforma": "YouTube",
+   "certificado": {
+    "trecho": "A programação contempla conferências e grupos de trabalho dedicados à apresentação de comunicações orais, contando com registro editorial oficial (DOI nº 10.29327/1741052 e ISBN nº 978-65-548-0419-6) e emissão de certif…",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-817797",
+   "nome": "Mentoria Perícia na Prática — Dra. Monica Pereira",
+   "resumo": "Mentoria online com 4 encontros semanais ao vivo, com início em 17 de dezembro de 2026, às 20h.",
+   "url": "https://www.even3.com.br/mentoria-pericia-na-pratica-dra-monica-pereira-817797/",
+   "urlFinal": null,
+   "data": "2026-12-17",
+   "dataFim": "2027-01-07",
+   "inicio": "20:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 897,30",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Mentoria Perícia na Prática",
+     "valor": "R$ 897,30",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "WhatsApp",
+   "certificado": {
+    "trecho": "Certificado de participação",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 126,
+  "inscrições fechadas": 26,
+  "sem certificado para o participante": 8
+ },
+ "foraLista": [
+  {
+   "nome": "Comida/Natal2026",
+   "url": "https://www.even3.com.br/comidanatal2026-811080/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "1° convenção de valorização profissional farmacêutica e acadêmica da AFASP-PA",
+   "url": "https://www.even3.com.br/1-convencao-de-valorizacao-profissional-farmaceutica-e-academica-da-afasp-pa-810948/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Desenvolvimento profissional e inteligência emocional: como lidar com os desafios da carreira como profissional liberal",
+   "url": "https://www.even3.com.br/desenvolvimento-profissional-e-inteligencia-emocional-como-lidar-com-os-desafios-da-carreira-como-profissional-liberal-4ba981b5-a123-4b08-ab9a-ff72453cb946-811268/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Curso de Inteligência Emocional",
+   "url": "https://www.even3.com.br/curso-de-inteligencia-emocional-811365/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Educação",
+   "url": "https://www.even3.com.br/educacao-811229/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Clube de leitura em logoterapia",
+   "url": "https://www.even3.com.br/clube-de-leitura-em-logoterapia-810979/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "WEBINAR: Como fazer sua empresa vender em meio à Reforma Tributária?",
+   "url": "https://www.even3.com.br/webinar-como-fazer-sua-empresa-crescer-em-meio-a-reforma-tributaria-811099/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Festa das Cores",
+   "url": "https://www.even3.com.br/festa-das-cores-811031/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Defesa Nacional",
+   "url": "https://www.even3.com.br/defesa-nacional-811010/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Terapia Ocupacional em Gerontologia",
+   "url": "https://www.even3.com.br/terapia-ocupacional-em-gerontologia-811124/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "II Colóquio Baleia: Representações Contemporâneas da Animalidade",
+   "url": "https://www.even3.com.br/ii-coloquio-baleia-representacoes-contemporaneas-da-animalidade-800982/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "teste",
+   "url": "https://www.even3.com.br/teste-811088/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Responsive Web",
+   "url": "https://www.even3.com.br/responsive-web-811005/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Orientação parental na prática: da compreensão à intervenção",
+   "url": "https://www.even3.com.br/orientacao-parental-na-pratica-da-compreensao-a-intervencao-814519/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Curso de Comunicação e Oratória",
+   "url": "https://www.even3.com.br/curso-de-comunicacao-e-oratoria-810950/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "TESTE INTERNO 2 - NAO VALIDO - NAO DIVULGAR",
+   "url": "https://www.even3.com.br/teste-interno-2-nao-valido-nao-divulgar-810949/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Amigo secreto",
+   "url": "https://www.even3.com.br/amigo-secreto-811326/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Mentoria RENOVA",
+   "url": "https://www.even3.com.br/mentoria-renova-811158/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Mulheres que florescem",
+   "url": "https://www.even3.com.br/mulheres-que-florescem-811028/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Minicurso Online de Férias de Primeiros Socorros em Pequenos Animais",
+   "url": "https://www.even3.com.br/minicurso-online-de-primeiros-socorros-em-pequenos-animais-811655/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "EBRADI Live Dezembro 2026",
+   "url": "https://www.even3.com.br/ebradi-live-dezembro-2026-811052/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Prevenção sem medo",
+   "url": "https://www.even3.com.br/prevencao-sem-medo-817219/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "III Workshop de Inovação e Empreendedorismo Científico I Workshop de Bionegócios: Da Ideia ao Mercado",
+   "url": "https://www.even3.com.br/iii-workshop-de-inovacao-e-empreendedorismo-cientifico-i-workshop-de-bionegocios-da-ideia-ao-mercado-811054/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Amigo chocolate",
+   "url": "https://www.even3.com.br/amigo-chocolate-810988/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "I Congresso Internacional de Educação, Ciência e Epistemologias",
+   "url": "https://www.even3.com.br/i-congresso-internacional-de-educacao-ciencia-e-epistemologias-802452/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "A360 NA PRÁTICA - Contas a Pagar (Do lançamento à baixa)",
+   "url": "https://www.even3.com.br/a360-na-pratica-contas-a-pagar-do-lancamento-a-baixa-815423/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "II ENCONTRO ESTADUAL DO PROTOCOLO BRASIL SEM FOME - BAHIA",
+   "url": "https://www.even3.com.br/protocolo-brasil-sem-fome-bahia-ii-encontro-estadual-817090/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Webinario Quem decide quais vidas importam? Bioética, biopolítica e necropolítica: saber, racialidade e finitude",
+   "url": "https://www.even3.com.br/webinario-quem-decide-quais-vidas-importam-bioetica-biopolitica-e-necropolitica-saber-racialidade-e-finitude-796638/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Gestão Ambiental: Autorização de Supressão de Vegetação -ASV",
+   "url": "https://www.even3.com.br/gestao-ambiental-autorizacao-de-supressao-de-vegetacao-asv-817297/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Me formei, e agora?",
+   "url": "https://www.even3.com.br/me-formei-e-agora-810977/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "CÍCULOS DE CULTURA - Módulo IV: Conexções com as Áreas do Conhecimento na EJA",
+   "url": "https://www.even3.com.br/ciculos-de-cultura-modulo-iv-conexcoes-com-as-areas-do-conhecimento-na-eja-810845/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Treinamento Eloverde",
+   "url": "https://www.even3.com.br/treinamento-eloverde-817885/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Criação de CRUD usando Spring Boot e Java, e camadas de software model, repository, service, controller, dto e mapper",
+   "url": "https://www.even3.com.br/criacao-de-crud-usando-spring-boot-e-java-e-camadas-de-software-model-repository-service-controller-dto-e-mapper-817915/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "MESA DO DIVÓRCIO DAS DÍVIDAS PARA LIBERTAÇÃO FINANCEIRA",
+   "url": "https://www.even3.com.br/mesa-do-divorcio-das-dividas-para-libertacao-financeira-817996/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  }
+ ],
+ "totalDia": 164,
+ "modos": {
+  "on": 38,
+  "off": 126
+ },
+ "odontologia": 0,
+ "duracaoS": 65
+}

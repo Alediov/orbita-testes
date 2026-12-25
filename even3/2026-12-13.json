@@ -1,0 +1,139 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-13",
+ "geradoEm": "2026-12-12T23:07:32+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 14,
+ "analisados": 14,
+ "eventos": [
+  {
+   "id": "e3-812484",
+   "nome": "Anatomia radiológica na tomografia computadorizada - Módulo: Coluna vertebral e extremidades",
+   "resumo": "Anatomia radiológica na tomografia computadorizada - Módulo: Coluna vertebral e extremidades",
+   "url": "https://www.even3.com.br/anatomia-radiologica-na-tomografia-computadorizada-modulo-coluna-vertebral-e-extremidades-812484/",
+   "urlFinal": null,
+   "data": "2026-12-13",
+   "dataFim": null,
+   "inicio": "19:00",
+   "fim": "23:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Inscrição",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Para ADQUIRIR o certificado digital de participação juntamente com a gravação da aula, basta efetuar o pagamento de uma taxa de adesão no valor de R$59,90 que você receberá posteriormente via e-mail.",
+    "horas": 4
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 154,
+  "inscrições fechadas": 10,
+  "sem certificado para o participante": 3
+ },
+ "foraLista": [
+  {
+   "nome": "COMPEONATO EA FC 27",
+   "url": "https://www.even3.com.br/compeonato-ea-fc-27-809908/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "COPA INSANIT",
+   "url": "https://www.even3.com.br/copa-insanit-809925/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Fisioterapia Cardiorrespiratória Pediátrica: Particularidades e Desafios da Assistência",
+   "url": "https://www.even3.com.br/fisioterapia-cardiorrespiratoria-pediatrica-particularidades-e-desafios-da-assistencia-815642/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "A ansiedade e seus impactos na vida",
+   "url": "https://www.even3.com.br/a-ansiedade-e-seus-impactos-na-vida-814877/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Fabiany Vasques de Oliveira",
+   "url": "https://www.even3.com.br/fabiany-vasques-de-oliveira-809920/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Jornada Cientifica kinesica del Deporte",
+   "url": "https://www.even3.com.br/jornada-cientifica-kinesica-del-deporte-810177/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "fatec zona sul santo amaro",
+   "url": "https://www.even3.com.br/fatec-zona-sul-810251/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Pesquisa de Clima Organizacional Purissima",
+   "url": "https://www.even3.com.br/pesquisa-de-clima-organizacional-purissima-810169/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "É uma galeria virtual é sobre a consciência negra e o racismo",
+   "url": "https://www.even3.com.br/e-uma-galeria-virtual-e-sobre-a-consciencia-negra-e-o-racismo-810150/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Captação De Pacientes No Digital",
+   "url": "https://www.even3.com.br/captacao-de-pacientes-no-digital-810025/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "INOVAÇÃO E PRATICAS PARA O ENSINO DE APRENDIZAGEM",
+   "url": "https://www.even3.com.br/inovacao-e-praticas-para-o-ensino-de-aprendizagem-809936/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Teste Cosmovisões",
+   "url": "https://www.even3.com.br/teste-cosmovisoes-809967/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "III CPEFEN, IV SEMEI - IFRN, XXII ENAFEN e IV SEMEF",
+   "url": "https://www.even3.com.br/iii-cpefen-810163/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  }
+ ],
+ "totalDia": 168,
+ "modos": {
+  "off": 154,
+  "on": 14
+ },
+ "odontologia": 0,
+ "duracaoS": 36
+}

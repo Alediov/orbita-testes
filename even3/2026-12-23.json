@@ -1,0 +1,191 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-23",
+ "geradoEm": "2026-12-22T15:00:55+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 21,
+ "analisados": 21,
+ "eventos": [
+  {
+   "id": "e3-818505",
+   "nome": "2º Simpósio Nacional Online de Práticas Baseadas em Evidências nas Especialidades de Fisioterapia em Terapia Intensiva A",
+   "resumo": "2º Simpósio Nacional Online de Práticas Baseadas em Evidências nas Especialidades de Fisioterapia em Terapia Intensiva Adulto, Pediátrica e Neonatal (II EVIDENCIAUTI)",
+   "url": "https://www.even3.com.br/2EVIDENCIAUTI-818505/",
+   "urlFinal": "https://www.even3.com.br/2evidenciauti-818505/",
+   "data": "2026-12-23",
+   "dataFim": null,
+   "inicio": "19:30",
+   "fim": "21:30",
+   "formato": "online",
+   "preco": "R$ 131,89",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Profissional",
+     "valor": "R$ 54,89",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 109,89",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Profissional",
+     "valor": "R$ 131,89",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "O II EVIDENCIAUTI oferecerá CERTIFICAÇÃO DE 15 HORAS, VÁLIDO PARA A PROVA DE TÍTULO DE ESPECIALISTA DO COFFITO – CATEGORIA B COM PONTUAÇÃO DE 0,50 NA ÁREA REQUERIDA DE TERAPIA INTENSIVA, agregando valor científico e cur…",
+    "horas": 15
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 99,
+  "inscrições fechadas": 17,
+  "sem certificado para o participante": 3
+ },
+ "foraLista": [
+  {
+   "nome": "Ead em Cursos de Eventos",
+   "url": "https://www.even3.com.br/ead-em-cursos-de-eventos-812706/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "CONCURSO DE REDAÇÃO",
+   "url": "https://www.even3.com.br/concurso-de-redacao-812897/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "O corpo e a essência",
+   "url": "https://www.even3.com.br/o-corpo-e-a-essencia-812684/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Embaixadores Jr CCJr",
+   "url": "https://www.even3.com.br/embaixadores-jr-ccjr-812841/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Palestra de Estetica",
+   "url": "https://www.even3.com.br/palestra-de-estetica-812894/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Bingo alegria",
+   "url": "https://www.even3.com.br/bingo-alegria-817453/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Ação Social e Sustentabilidade: Educação Ambiental e Preservação do Meio Ambiente",
+   "url": "https://www.even3.com.br/acao-social-e-sustentabilidade-educacao-ambiental-e-preservacao-do-meio-ambiente-812545/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Dia mundial do solo - compactação do solo",
+   "url": "https://www.even3.com.br/dia-mundial-do-solo-compactacao-do-solo-812856/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "3ª Jornada Interdisciplinar da Saúde e Bem-Estar - Saúde Integrativa",
+   "url": "https://www.even3.com.br/3-jornada-interdisciplinar-da-saude-e-bem-estar-saude-integrativa-812854/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "1º Sipat - Topoline - 23/11/2026",
+   "url": "https://www.even3.com.br/1-sipat-topoline-23112026-812553/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "II seminário educação integral em tempo integral",
+   "url": "https://www.even3.com.br/ii-seminario-educacao-integral-em-tempo-integral-812603/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Escola militar Tiradentes",
+   "url": "https://www.even3.com.br/escola-militar-tiradentes-812793/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "DESAFIO 21 DIAS DE EMAGRECIMENTO",
+   "url": "https://www.even3.com.br/desafio-21-dias-de-emagrecimento-812740/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Rifa de 1 par de pneus novos",
+   "url": "https://www.even3.com.br/rifa-de-1-par-de-pneus-novos-812874/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Educação de Qualidade: Conhecendo os Desafios da Comunidade Escolar",
+   "url": "https://www.even3.com.br/educacao-de-qualidade-conhecendo-os-desafios-da-comunidade-escolar-812832/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Pós-Graduação/ Especialização e Residência em Dermatologia",
+   "url": "https://www.even3.com.br/pos-graduacao-especializacao-e-residencia-em-dermatologia-818130/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Teste",
+   "url": "https://www.even3.com.br/teste-812531/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Cha revelação",
+   "url": "https://www.even3.com.br/cha-revelacao-812882/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Culinaria",
+   "url": "https://www.even3.com.br/culinaria-812530/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "GESTÃO AMBIENTAL MUNICIPAL: PLANEJAMENTO, SUSTENTABILIDADE E PRÁTICAS PARA A PROTEÇÃO DOS RECURSOS NATURAIS",
+   "url": "https://www.even3.com.br/gestao-ambiental-municipal-planejamento-sustentabilidade-e-praticas-para-a-protecao-dos-recursos-naturais-818679/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  }
+ ],
+ "totalDia": 120,
+ "modos": {
+  "off": 99,
+  "on": 21
+ },
+ "odontologia": 0,
+ "duracaoS": 86
+}

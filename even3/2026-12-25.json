@@ -1,0 +1,187 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-25",
+ "geradoEm": "2026-12-24T14:52:14+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 27,
+ "analisados": 27,
+ "eventos": [],
+ "descartados": {
+  "formato presencial": 162,
+  "inscrições fechadas": 25,
+  "sem certificado para o participante": 2
+ },
+ "foraLista": [
+  {
+   "nome": "Unecongresso - Edital de Fornecedores",
+   "url": "https://www.even3.com.br/unecongresso-edital-de-fornecedores-813574/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "canut",
+   "url": "https://www.even3.com.br/canut-813308/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Aniversário da Bia",
+   "url": "https://www.even3.com.br/aniversario-da-bia-813352/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Quem você pensa que ser?",
+   "url": "https://www.even3.com.br/quem-voce-pensa-que-ser-813419/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "familia jovelina e agregados",
+   "url": "https://www.even3.com.br/familia-jovelina-e-agregados-813520/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Teste de reunião",
+   "url": "https://www.even3.com.br/teste-de-reuniao-813537/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Amigo secreto",
+   "url": "https://www.even3.com.br/amigo-secreto-813309/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "PJ SORTEIO",
+   "url": "https://www.even3.com.br/pj-sorteio-813343/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Infâncias Negras: experiências e saberes docentes como fundamentos da educação antirracista",
+   "url": "https://www.even3.com.br/infancias-negras-experiencias-e-saberes-docentes-como-fundamentos-da-educacao-antirracista-813326/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "amizades e sentimentos",
+   "url": "https://www.even3.com.br/amizades-e-sentimentos-813445/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Curso de português para turismo",
+   "url": "https://www.even3.com.br/curso-de-portugues-para-turismo-813609/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Amigo Oculto Irmãos De Fé",
+   "url": "https://www.even3.com.br/amigo-oculto-irmaos-de-fe-813577/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Mentoria em Comunicação e Oratória",
+   "url": "https://www.even3.com.br/mentoria-em-comunicacao-e-oratoria-813332/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Apresentação TCC1 (26. 11. 26) - Elena Barreto.",
+   "url": "https://www.even3.com.br/apresentacao-tcc1-26-11-26-elena-barreto-813725/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Melhores do ano 2026",
+   "url": "https://www.even3.com.br/melhores-do-ano-2026-813625/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "reunião",
+   "url": "https://www.even3.com.br/reuniao-813692/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Semana de Conscientização Antirracista Faculdade Unyleya 2026. 2|Encontro do Clube de Leitura: Pequeno Manual Antirracis",
+   "url": "https://www.even3.com.br/semana-de-conscientizacao-antirracista-faculdade-unyleya-2026-2encontro-do-clube-de-leitura-pequeno-manual-antirracista-da-leitura-a-transformacao-813558/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Aula 10 | Curso de Formação Política para Psicólogas",
+   "url": "https://www.even3.com.br/aula-10-curso-de-formacao-politica-para-psicologas-813715/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "III Encontro Nacional da Rede Pode Falar – Há que se cuidar do broto. . . : Cuidado e acolhimento de adolescentes e jove",
+   "url": "https://www.even3.com.br/3ENRPF-813592/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "14 dias em movimento",
+   "url": "https://www.even3.com.br/14-dias-em-movimento-813317/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Reuniao de alinhamento visa-cis e visas municipais",
+   "url": "https://www.even3.com.br/reuniao-de-alinhamento-visa-cis-e-visas-municipais-813435/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "brincadeira das cores",
+   "url": "https://www.even3.com.br/brincadeira-das-cores-813703/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Christmas Party/Year End Party",
+   "url": "https://www.even3.com.br/christmas-partyyear-end-party-813341/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "41992784009",
+   "url": "https://www.even3.com.br/41992784009-813423/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Trabalha de terça a sábado",
+   "url": "https://www.even3.com.br/trabalha-de-terca-a-sabado-813712/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "alimentação saudável",
+   "url": "https://www.even3.com.br/alimentacao-saudavel-813459/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Avanços em oncologia ginecológica: o papel da cirurgia robótica no tratamento dos cânceres",
+   "url": "https://www.even3.com.br/avancos-em-oncologia-ginecologica-o-papel-da-cirurgia-robotica-no-tratamento-dos-canceres-818954/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  }
+ ],
+ "totalDia": 189,
+ "modos": {
+  "off": 162,
+  "on": 27
+ },
+ "odontologia": 0,
+ "duracaoS": 53
+}

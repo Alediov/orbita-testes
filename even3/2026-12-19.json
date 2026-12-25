@@ -1,0 +1,315 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-19",
+ "geradoEm": "2026-12-18T13:54:21+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 27,
+ "analisados": 27,
+ "eventos": [
+  {
+   "id": "e3-814326",
+   "nome": "Destrave seu desempenho acadêmico em 2027",
+   "resumo": "Esse peso pode vir de uma nota que não saiu como você queria, de um semestre mais difícil ou da sensação de estar sempre correndo atrás.",
+   "url": "https://www.even3.com.br/destrave-desempenho-academico-2027-814326/",
+   "urlFinal": null,
+   "data": "2026-12-19",
+   "dataFim": null,
+   "inicio": "09:00",
+   "fim": "10:30",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Estudantes de Graduação",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Estudantes de Pós-Graduação",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Familiares",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Vestibulandos e Treineiros",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Certificado de 1h para quem participar.",
+    "horas": 1
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-797601",
+   "nome": "V Decolonialidade, Feminino e Negritude",
+   "resumo": "Diante da potência das submissões e da adesão coletiva ao V Decolonialidade, Feminino e Negritude — Congresso Internacional, ampliamos a nossa programação em mais um dia.",
+   "url": "https://www.even3.com.br/v-decolonialidade-feminino-e-negritude-797601/",
+   "urlFinal": null,
+   "data": "2026-12-19",
+   "dataFim": "2026-12-20",
+   "inicio": "09:00",
+   "fim": "18:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Público Geral",
+     "valor": "R$ 54,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Ações Afirmativas",
+     "valor": "R$ 27,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "Ouvinte",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Membros de equipe (Organização)",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "RETA FINAL - Público Geral",
+     "valor": "R$ 108,00",
+     "situacao": "encerrado"
+    },
+    {
+     "nome": "RETA FINAL - Ações Afirmativas",
+     "valor": "R$ 54,00",
+     "situacao": "encerrado"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Inscrição totalmente gratuita voltada a quem deseja acompanhar as mesas-redondas, conferências e apresentações de trabalhos ao longo do evento, com direito à emissão de certificado de participação como ouvinte.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-815272",
+   "nome": "Formação Complementar: Oficina do Novo Lattes",
+   "resumo": "O Instituto de Ensino Superior do Araguaia (IESA) convida mestrandos, doutorandos, professores e demais interessados para a Oficina do Novo Lattes, uma atividade prática de formação complementar conduzida pela Dra.",
+   "url": "https://www.even3.com.br/oficina-do-novo-lattes-815272/",
+   "urlFinal": null,
+   "data": "2026-12-19",
+   "dataFim": null,
+   "inicio": "15:00",
+   "fim": "16:00",
+   "formato": "online",
+   "preco": "R$ 45,00",
+   "gratuito": false,
+   "ingressos": [
+    {
+     "nome": "Inscrição",
+     "valor": "R$ 45,00",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Certificado: os participantes receberão certificado digital de 20 horas, emitido pela Even3, com código de autenticidade.",
+    "horas": 20
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 163,
+  "inscrições fechadas": 18,
+  "sem certificado para o participante": 6
+ },
+ "foraLista": [
+  {
+   "nome": "Empreendedorismo",
+   "url": "https://www.even3.com.br/empreendedorismo-811935/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Palestras motivacionais e advocacia",
+   "url": "https://www.even3.com.br/palestras-motivacionais-e-advocacia-811835/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Seminário Teórico - Estruturas Clínicas em Freud e Lacan (Módulo IV - Psicose))",
+   "url": "https://www.even3.com.br/seminario-teorico-estruturas-clinicas-em-freud-e-lacan-modulo-iv-psicose-812088/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "VS cursos",
+   "url": "https://www.even3.com.br/vs-cursos-811788/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Não há relação sexual. . . e, no entanto, algo coemerge.",
+   "url": "https://www.even3.com.br/nao-ha-relacao-sexual-805355/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Roleta das perucas - amigas fitness 2026",
+   "url": "https://www.even3.com.br/roleta-das-perucas-amigas-fitness-2026-812112/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "3º CICLO 21 dias, eu atleta",
+   "url": "https://www.even3.com.br/3-ciclo-21-dias-eu-atleta-812095/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "1º colóquio Redes e saberes experiências",
+   "url": "https://www.even3.com.br/1-coloquio-redes-e-saberes-experiencias-812127/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Amigo chocolate",
+   "url": "https://www.even3.com.br/amigo-chocolate-812014/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Palestras multinacionais",
+   "url": "https://www.even3.com.br/palestras-multinacionais-811864/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "« Il n'y a pas de rapport sexuel »… et pourtant, quelque chose coémerge.",
+   "url": "https://www.even3.com.br/-il-ny-a-pas-de-rapport-sexuel-et-pourtant-quelque-chose-coemerge-806087/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Curso Rápido: Guia da Sublimação para Iniciantes (com E-book)",
+   "url": "https://www.even3.com.br/curso-rapido-guia-da-sublimacao-para-iniciantes-com-e-book-811906/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Formatura 2027",
+   "url": "https://www.even3.com.br/formatura-2027-811772/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Festa",
+   "url": "https://www.even3.com.br/festa-811858/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "IMPACTO ALIMENTAÇÃO E NUTRIÇÃO | 2º DIA",
+   "url": "https://www.even3.com.br/impacto-alimentacao-e-nutricao-2-dia-812124/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "I CONPALI – Congresso de Fisioterapia em Cuidados Paliativos",
+   "url": "https://www.even3.com.br/i-conpali-816473/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Clínica Estratégica: seu consultório, seu negócio",
+   "url": "https://www.even3.com.br/clinica-estrategica-seu-consultorio-seu-negocio-811672/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Webinário: Projeto Sorriso Feliz: o Dia B na primeiríssima infância",
+   "url": "https://www.even3.com.br/webinario-projeto-sorriso-feliz-o-dia-b-na-primeirissima-infancia-811881/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Surdos usam o SignWriting? - 30 anos do SignWriting no Brasil | Do Deaf people use SignWriting? - 30 years of SignWritin",
+   "url": "https://www.even3.com.br/surdos-usam-o-signwriting-30-anos-do-signwriting-no-brasil-do-deaf-people-use-signwriting-30-years-of-signwriting-in-brazil-817211/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Miss glamour São José dos campos",
+   "url": "https://www.even3.com.br/miss-glamour-sao-jose-dos-campos-668588/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Rumo ao Registro: Tudo que o formando precisa saber.",
+   "url": "https://www.even3.com.br/rumo-ao-registro-tudo-que-o-formando-precisa-saber-815667/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "I Congresso Internacional de Gestão de Resíduos em Laboratórios de Análises Clínicas",
+   "url": "https://www.even3.com.br/i-congresso-internacional-de-gestao-de-residuos-em-laboratorios-de-analises-clinicas-711330/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Palestra sobre uso racional de antibióticos e resistência microbiana",
+   "url": "https://www.even3.com.br/palestra-sobre-uso-racional-de-antibioticos-e-resistencia-microbiana-811921/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Meus primeiros passos na clínica",
+   "url": "https://www.even3.com.br/meus-primeiros-passos-na-clinica-810579/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  }
+ ],
+ "totalDia": 190,
+ "modos": {
+  "off": 163,
+  "on": 27
+ },
+ "odontologia": 0,
+ "duracaoS": 51
+}

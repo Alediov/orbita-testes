@@ -1,0 +1,215 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-18",
+ "geradoEm": "2026-12-17T14:23:21+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 21,
+ "analisados": 21,
+ "eventos": [
+  {
+   "id": "e3-817319",
+   "nome": "CNPJ Técnico vs Receita Saúde - Saiba qual a diferença",
+   "resumo": "O Conselho Regional de Fisioterapia e Terapia Ocupacional da 14ª Região (CREFITO-14) promove novamente, no dia 18 de dezembro, às 19h, a palestra on-line “CNPJ Técnico vs Receita Saúde - Saiba qual a diferença”, ministrada pelo contador Geovane Vieira.",
+   "url": "https://www.even3.com.br/cnpj-tecnico-vs-receita-saude-saiba-qual-a-diferenca-817319/",
+   "urlFinal": null,
+   "data": "2026-12-18",
+   "dataFim": null,
+   "inicio": "19:00",
+   "fim": null,
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Fisioterapeutas",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    },
+    {
+     "nome": "Terapeutas Ocupacionais",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "Zoom",
+   "certificado": {
+    "trecho": "Utilize um e-mail ativo, pois todas as comunicações e o certificado de participação serão enviados para ele.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  },
+  {
+   "id": "e3-816725",
+   "nome": "Os 7 erros da Secretaria Acadêmica que reprovam a IES na avaliação do MEC — e como corrigir antes da visita",
+   "resumo": "Os 7 erros da Secretaria Acadêmica que reprovam a IES na avaliação do MEC — e como corrigir antes da visita",
+   "url": "https://www.even3.com.br/os-7-erros-da-secretaria-academica-que-reprovam-a-ies-na-avaliacao-do-mec-e-como-corrigir-antes-da-visita-816725/",
+   "urlFinal": null,
+   "data": "2026-12-18",
+   "dataFim": null,
+   "inicio": "19:30",
+   "fim": "20:30",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "Inscrição gratuita",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": "WhatsApp",
+   "certificado": {
+    "trecho": "Certificado incluso e gratuito: os participantes inscritos recebem certificado de 2 horas (1 hora de live + 1 hora de atividade complementar com e-book + checklist exclusivo para quem estiver ao vivo e material de apoio…",
+    "horas": 2
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 153,
+  "inscrições fechadas": 14,
+  "sem certificado para o participante": 5
+ },
+ "foraLista": [
+  {
+   "nome": "Maya 1 aninho",
+   "url": "https://www.even3.com.br/maya-1-aninho-811745/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Geoecologia das paisagens: Noções introdutórias",
+   "url": "https://www.even3.com.br/geoecologia-das-paisagens-nocoes-introdutorias-817777/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Vítor Benedito Guajajara",
+   "url": "https://www.even3.com.br/vitor-benedito-guajajara-811523/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Fuja dos Riscos",
+   "url": "https://www.even3.com.br/fuja-dos-riscos-811521/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "SIPAT 2026",
+   "url": "https://www.even3.com.br/sipat-2026-811421/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Amigo das cores",
+   "url": "https://www.even3.com.br/amigo-das-cores-811767/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Igreja católica Nossa Senhora da conceição",
+   "url": "https://www.even3.com.br/igreja-catolica-nossa-senhora-da-conceicao-811409/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "TESTE MARKETING",
+   "url": "https://www.even3.com.br/teste-marketing-811641/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Escala 5x2",
+   "url": "https://www.even3.com.br/escala-5x2-811529/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "12233",
+   "url": "https://www.even3.com.br/iii-encontro-anual-inct-probiam-811644/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "III SEMINÁRIO A UNIFAL-MG E A REGIÃO DE ALFENAS: Dinâmica econômica dos estudantes da UNIFAL-MG",
+   "url": "https://www.even3.com.br/datafenas-817763/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "De férias com ex",
+   "url": "https://www.even3.com.br/de-ferias-com-ex-817592/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "eleições da ACCMT 26",
+   "url": "https://www.even3.com.br/eleicoes-da-accmt-26-811620/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Inscrições lendas do volei",
+   "url": "https://www.even3.com.br/inscricoes-lendas-do-volei-811604/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Espaço Educativo Digital",
+   "url": "https://www.even3.com.br/espaco-educativo-digital-811673/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Antes de colar grau - orientações sobre depósitos de TCC no CCBS",
+   "url": "https://www.even3.com.br/antes-de-colar-grau-orientacoes-sobre-depositos-de-tcc-no-ccbs-811753/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "COVID-19 e diagnóstico diferencial das viroses respiratórias",
+   "url": "https://www.even3.com.br/covid-19-e-diagnostico-diferencial-das-viroses-respiratorias-817326/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Masterclass: Muse, ChatGPT e Gemini na Educação: Como unir as 3 IAs às Metodologias Ativas para transformar suas aulas",
+   "url": "https://www.even3.com.br/masterclass-muse-chatgpt-e-gemini-na-educacao-como-unir-as-3-ias-as-metodologias-ativas-para-transformar-suas-aulas-816948/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Amigos do Felipão",
+   "url": "https://www.even3.com.br/amigos-do-felipao-814286/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  }
+ ],
+ "totalDia": 174,
+ "modos": {
+  "off": 153,
+  "on": 21
+ },
+ "odontologia": 0,
+ "duracaoS": 60
+}

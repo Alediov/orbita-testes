@@ -1,0 +1,211 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-21",
+ "geradoEm": "2026-12-20T13:21:09+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 26,
+ "analisados": 26,
+ "eventos": [
+  {
+   "id": "e3-818497",
+   "nome": "PROGRAMA DE INOVAÇÃO SOCIAL - UNINASSAU JUAZEIRO DO NORTE/CE",
+   "resumo": "PROGRAMA DE INOVAÇÃO SOCIAL – PROIS 2026 CENTRO UNIVERSITÁRIO DE JUAZEIRO DO NORTE – UNINASSAU",
+   "url": "https://www.even3.com.br/programa-de-inovacao-social-uninassau-juazeiro-do-nortece-818497/",
+   "urlFinal": null,
+   "data": "2026-12-21",
+   "dataFim": "2026-12-30",
+   "inicio": null,
+   "fim": null,
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "ingressos": [
+    {
+     "nome": "PROFESSOR",
+     "valor": "Gratuito",
+     "situacao": "vigente"
+    }
+   ],
+   "plataforma": null,
+   "certificado": {
+    "trecho": "Os docentes e discentes envolvidos nos projetos premiados receberão certificados digitais de reconhecimento, emitidos pelo Centro Universitário de Juazeiro do Norte - UNINASSAU.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": []
+  }
+ ],
+ "descartados": {
+  "formato presencial": 50,
+  "inscrições fechadas": 15,
+  "sem certificado para o participante": 10
+ },
+ "foraLista": [
+  {
+   "nome": "Além das Vitrines: Uma Análise do Mercado de Calçados",
+   "url": "https://www.even3.com.br/alem-das-vitrines-uma-analise-do-mercado-de-calcados-812378/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Desafio Estudo de Férias",
+   "url": "https://www.even3.com.br/desafio-estudo-de-ferias-816447/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Monsta X",
+   "url": "https://www.even3.com.br/monsta-x-812290/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "ASSEMBLEIA GERAL EXTRAORDINÁRIA – 21/12/2026 – FARMACÊUTICOS(AS) EM FARMÁCIAS E DROGARIAS NO ESTADO DE SÃO PAULO (EXCETU",
+   "url": "https://www.even3.com.br/sinfar-818106/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Brincar, Corporeidade e Espaços de Aprendizagem",
+   "url": "https://www.even3.com.br/brincar-corporeidade-e-espacos-de-aprendizagem-812363/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Curso Online de Clínica de Répteis",
+   "url": "https://www.even3.com.br/curso-online-de-clinica-de-repteis-814035/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "APRENDENDO E ENSINANDO COM OFICINAS PEDAGÓGICAS",
+   "url": "https://www.even3.com.br/aprendendo-e-ensinando-com-oficinas-pedagogicas-812304/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Brincar Livre e Brincar Dirigido: Qual a Diferença?",
+   "url": "https://www.even3.com.br/brincar-livre-brincar-dirigido-qual-a-diferenca-812367/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Arte de Contar Histórias na Educação Infantil",
+   "url": "https://www.even3.com.br/arte-de-contar-historias-na-educacao-infantil-812364/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Reestruturação produtiva e neoliberalismo: o caso da reforma trabalhista e da previdência no Brasil",
+   "url": "https://www.even3.com.br/agbtrabalhistaprevidencia-818348/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Aprender Através da Ludicidade",
+   "url": "https://www.even3.com.br/aprender-atraves-da-ludicidade-812350/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Entre Veneza e Moscou: arte, mediação cultural e Abordagem Triangular",
+   "url": "https://www.even3.com.br/entre-veneza-e-moscou-arte-mediacao-cultural-e-abordagem-triangular-818000/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Igreja em movimento",
+   "url": "https://www.even3.com.br/igreja-em-movimento-812365/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Liberdade sem igualdade",
+   "url": "https://www.even3.com.br/liberdade-sem-igualdade-812316/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "O Cuidar de Quem Cuida",
+   "url": "https://www.even3.com.br/o-cuidar-de-quem-cuida-812354/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Roda de Conversa: Desafios e Possibilidade de Ensino de Química e Ciências Naturais na Educação Básica",
+   "url": "https://www.even3.com.br/roda-de-conversa-desafios-e-possibilidade-de-ensino-de-quimica-e-ciencias-naturais-na-educacao-basica-812313/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "capacitação peroodica",
+   "url": "https://www.even3.com.br/capacitacao-peroodica-812288/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Seminário de Socialização das Experiências do PIBID Matemática EaD do IFPE | Ciclo 2024–2026",
+   "url": "https://www.even3.com.br/seminario-de-socializacao-das-experiencias-do-pibid-matematica-ead-do-ifpe-ciclo-20242026-816700/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Marcos Silva Gomes",
+   "url": "https://www.even3.com.br/marcos-silva-gomes-812289/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "RespiraLAR",
+   "url": "https://www.even3.com.br/respiralar-817705/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Reforma Tributária - A Virada",
+   "url": "https://www.even3.com.br/reforma-tributaria-a-virada-817770/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "A nova nova escala de trabalho e seus impactos nas relações trabalhistas",
+   "url": "https://www.even3.com.br/a-nova-nova-escala-de-trabalho-e-seus-impactos-nas-relacoes-trabalhistas-817844/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Campeonato 2x2",
+   "url": "https://www.even3.com.br/campeonato-2x2-812380/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Grupo de estudos",
+   "url": "https://www.even3.com.br/grupo-de-estudos-812369/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Webnário: \"Sucessão na Agricultura Familiar: desafios, vivências e o protagonismo da juventude no campo\".",
+   "url": "https://www.even3.com.br/webnario-sucessao-na-agricultura-familiar-818551/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  }
+ ],
+ "totalDia": 76,
+ "modos": {
+  "off": 50,
+  "on": 26
+ },
+ "odontologia": 0,
+ "duracaoS": 40
+}
