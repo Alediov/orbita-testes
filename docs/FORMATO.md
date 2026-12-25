@@ -1195,6 +1195,14 @@ recebe a sua cópia, só com as horas antes de onde parou).
   que pagava (`casa_em`). As outras versões continuam com uma casa só.
 
 
+## Várias partidas
+
+Desde 25/12/2026, cada versão dos Cofres, do Funding, dos Robôs, do Looping e das Opções traz `partidas` (null com menos
+de 10): a mesma versão começada do zero em cada dia do passado, 30 dias de cada vez (`docs/regras/partidas.md`).
+`{ "dias": 30, "n", "de", "ate" (o 1º e o último começo), "mediana", "vence" (em quantas passou a régua), "pior" e
+"melhor" { de, retorno, ref }, "contra" { id, nome }, "inicio", "retornos" }`; `retornos` tem um valor por dia a partir de
+`inicio` (null: a versão não tinha como começar naquele dia). Aproximado.
+
 ## O resumo para o app (`app.json`, ramo `app`, 03/12/2026)
 
 O Órbita 2.0 não baixa mais os arquivos inteiros a cada abertura (o 1.0 baixava ~3,6 MB). `app` lê os
@@ -1210,6 +1218,7 @@ quando o arquivo mudou. O app baixa o `app.json` só quando ele muda (ETag) e o 
   `periodo`, `mes`, `faixaMes`, `ano`, `retorno`, `queda`, `nLiq`, `semaforo`, `risco`, `frente`, `aproximado`,
   `placar` (entra no placar), `semana` (variação de 7 dias), `ordem`, `sharpe`, `serie` (os últimos 120 dias) e, quando
   há, `cemiterio` {tipo, motivo}
+  Desde 25/12/2026, `partidas` {n, vence, mediana, pior, melhor}, nas formas que têm as várias partidas
 - `placar`: [{forma, id}] a melhor de cada forma, na ordem do app 1.0; `contagem`: quantas em cada situação
 - `evolucao`: uma linha por espécie, campeãs primeiro: `forma`, `especie`, `nome`, `icone`, `campea`, `seguidas` (de
   `k` semanas), `versao`, `retorno` e `serie` dela, `controle` {nome, retorno no mesmo período} e `serieControle`

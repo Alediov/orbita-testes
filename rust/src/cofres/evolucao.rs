@@ -1,17 +1,19 @@
 //! A Evolução dos Cofres (docs/regras/cofres_evolucao.md): a espécie "carteira de cofres", refeita por um banco com um
 //! ponto por dia da cota e do TVL de cada cofre, que o teste fora da amostra semeia e a lista da corretora anda.
 
-use super::dados::{Linha, R_MAX};
-use super::estado::{Acompanhado, DadosDoCofre, Estado};
+use super::dados::{Linha, Pontos, R_MAX};
+use super::estado::{Acompanhado, DadosDoCofre, Estado, PartidasDoDia};
 use super::passado::PRE_DIAS;
 use super::regra::{CONST_DIAS, Constancia, nota};
 use super::rodada::Rodada;
-use super::{COMISSAO_PADRAO, HLP};
+use super::simulacao::{CofrePassado, Universo, simular_regras};
+use super::{COMISSAO_PADRAO, HLP, VERSOES};
 use crate::conta::{CAPITAL, Resumo};
 use crate::evolucao_series::{ContaRefeita, Dados, Definicao, Evolucao, Parametros};
 use crate::fonte::{Resposta, numero};
 use crate::genetica::{Especie, Genes};
 use crate::num::{arred, arred_int, decrescente, limitar, maior, menor, soma};
+use crate::partidas::{DasVersoes, Partidas, comecos};
 use crate::tempo::{DIA, Dia, dia_de, dia_num, iso, ordinal};
 use indexmap::IndexMap;
 use serde::{Deserialize, Serialize};
@@ -250,6 +252,61 @@ fn atualizar(
     b.cofres.values_mut().for_each(|x| x.podar(corte));
     b.primeiro = b.primeiro.take().map(|p| iso(ordinal(&p).max(corte + PRE_DIAS)));
     n
+}
+
+// ---------------------------------------------------------------------------------------------- as várias partidas
+impl NoBanco {
+    /// O cofre como o teste no passado o lê, pelo fim de cada dia. O que o banco jogou fora volta como três pontos: a
+    /// cota do começo, o topo e a pior queda.
+    fn para_o_passado(&self) -> CofrePassado {
+        let em = |d: &str, k: usize| (ordinal(d) + k as i64) * DIA + DIA - 1;
+        let (i0, pico, queda) = self.antes;
+        let primeiro = em(&self.d0, 0);
+        let criado = self.c.filter(|c| *c < primeiro - 3 * DIA);
+        let mut s: Pontos = match criado {
+            Some(c) if pico > 0.0 => vec![(c, i0), (primeiro - 2 * DIA, pico), (primeiro - DIA, pico * (1.0 - queda))],
+            Some(c) => vec![(c, i0)],
+            None => vec![],
+        };
+        s.extend(self.s.iter().enumerate().map(|(k, v)| (em(&self.d0, k), *v)));
+        let do_dia = |a0: &String| self.av.iter().enumerate().map(|(k, v)| (em(a0, k), *v as f64 * 1000.0)).collect();
+        CofrePassado {
+            nome: self.n.clone(),
+            com: self.com.unwrap_or(COMISSAO_PADRAO),
+            lf: None,
+            filho_hlp: false,
+            criado: self.c,
+            fechado: false,
+            aceita: true,
+            fim_dados: self.f.as_ref().map(|f| em(f, 0)),
+            s,
+            av: self.a0.as_ref().map(do_dia).unwrap_or_default(),
+        }
+    }
+}
+
+/// Todas as versões começadas do zero em cada dia do banco, com as mesmas regras do teste fora da amostra.
+fn varias_partidas(b: &Banco) -> Option<DasVersoes> {
+    let ini = (ordinal(b.primeiro.as_ref()?) + 1) * DIA - 1;
+    let fim = (ordinal(b.ate.as_ref()?) + 1) * DIA - 1;
+    let cofres: Universo = b.cofres.iter().map(|(a, x)| (a.clone(), x.para_o_passado())).collect();
+    let jogos: Vec<_> = comecos(ini, fim).map(|(a, z)| simular_regras(&cofres, a, z, &[], true).0).collect();
+    let da_versao = |id: &str| Partidas::de_retornos(ini, jogos.iter().map(|c| Some(c.get(id)?.retorno)));
+    Some(VERSOES.iter().filter(|v| v.id != "fixos").map(|v| (v.id.into(), da_versao(v.id))).collect())
+}
+
+impl Rodada<'_> {
+    /// Uma vez por dia, depois que o banco andou.
+    pub(super) fn jogar_partidas(&mut self) {
+        let hoje = dia_de(self.agora);
+        let Some(b) = self.est.banco_ev.as_ref().filter(|b| b.ate.as_ref() == Some(&hoje)) else { return };
+        if self.est.partidas.as_ref().is_some_and(|p| p.dia == hoje) {
+            return;
+        }
+        if let Some(versoes) = varias_partidas(b) {
+            self.est.partidas = Some(PartidasDoDia { dia: hoje, versoes });
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------------------------- as medidas de um dia
@@ -664,5 +721,35 @@ impl Rodada<'_> {
         let saida = ev.resumo(&d, ("cofres", "Cofres"), FRASE, &AVISOS, &metricas);
         self.est.evolucao = Some(ev.estado());
         Ok(saida)
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+    use crate::cofres::regra::medidas;
+
+    #[test]
+    fn a_queda_de_antes_do_banco_volta_no_passado() {
+        let d = |k: i64| iso(1000 + k);
+        let x = NoBanco {
+            n: "a".into(),
+            com: None,
+            c: Some(900 * DIA),
+            f: None,
+            d0: d(0),
+            s: (0..60).map(|k| 1.5 + k as f64 / 100.0).collect(),
+            a0: Some(d(0)),
+            av: vec![200],
+            antes: (1.0, 2.0, 0.45),
+            p: None,
+            ci: None,
+        };
+        let c = x.para_o_passado();
+        let m = medidas(&c.s, &c.av, c.criado, 1040 * DIA, None).unwrap();
+        // sem ela, um cofre que já caiu 45% passaria pela regra dos 30%
+        assert!((m.pior_queda - 0.45).abs() < 1e-9);
+        assert_eq!((m.tvl, m.idade_dias), (200_000.0, 140.0));
+        assert!((m.lucro_total - 0.89).abs() < 0.011);
     }
 }

@@ -15,6 +15,7 @@ use crate::evolucao_series;
 use crate::fonte::{Erro, Fonte, Relogio, Resposta, estrutura, inteiro, numero};
 use crate::janelas::{self, Contra, janelas};
 use crate::num::arred;
+use crate::partidas::{self, DasVersoes, Partidas};
 use crate::tempo::{DIA, HORA, dia_de};
 use conta::{CARO, Conta, DIAS_CURTA, DIAS_REALIZADA, NoEstado, Tipo, Versao};
 use formula::Horas;
@@ -98,6 +99,8 @@ struct Historico {
     de: i64,
     ate: i64,
     versoes: IndexMap<String, Option<Resumo>>,
+    #[serde(default)]
+    partidas: DasVersoes,
     /// de onde veio a volatilidade: "dvol" ou "realizada"
     iv: String,
     /// de onde veio o sorriso: "cadeia" ou "padrao"
@@ -218,6 +221,27 @@ impl Leitor<'_> {
     }
 }
 
+/// Uma versão de hora em hora entre `ini` e `fim`. None sem nenhum preço.
+fn andar(v: &Versao, mk: &Passado, ini: i64, fim: i64) -> Option<Conta> {
+    let mut c = Conta::nova(*v, ini);
+    let mut ultima = None;
+    for h in ini.div_euclid(HORA) + 1..=fim.div_euclid(HORA) {
+        let t = h * HORA;
+        if mk.preco(v.moeda, t).is_some() {
+            c.passo(mk, t);
+            ultima = Some(t);
+        }
+    }
+    c.resumir(mk, ultima?);
+    Some(c)
+}
+
+/// Cada versão começada do zero em cada dia do teste no passado.
+fn varias_partidas<'v>(mk: &Passado, (ini, fim): (i64, i64), versoes: impl Iterator<Item = &'v Versao>) -> DasVersoes {
+    let conta = |v: &Versao, a, b| Some(andar(v, mk, a, b)?.e.curva.as_ref()?.resumo().retorno);
+    versoes.map(|v| (v.id.to_string(), Partidas::jogar(ini, fim, |a, b| conta(v, a, b)))).collect()
+}
+
 /// O teste no passado, de hora em hora entre `ini` e `fim`.
 fn no_passado<'v>(
     mk: &Passado,
@@ -227,16 +251,7 @@ fn no_passado<'v>(
 ) -> IndexMap<String, Option<Resumo>> {
     const NOTA: &str = "Aproximado: preços pela fórmula de Black-Scholes com o índice de volatilidade da Deribit (DVOL) ajustado pelo sorriso e vendidos pela oferta de compra estimada, não os da cadeia da época; vende às sextas 08h UTC.";
     let uma = |v: &Versao| {
-        let mut c = Conta::nova(*v, ini);
-        let mut ultima = None;
-        for h in ini.div_euclid(HORA) + 1..=fim.div_euclid(HORA) {
-            let t = h * HORA;
-            if mk.preco(v.moeda, t).is_some() {
-                c.passo(mk, t);
-                ultima = Some(t);
-            }
-        }
-        c.resumir(mk, ultima?);
+        let c = andar(v, mk, ini, fim)?;
         let curva = c.e.curva.as_ref()?;
         let falta = if v.na_aave && sem_juro { " Sem o juro da Aave nesta rodada: a garantia rendeu 0." } else { "" };
         let r = curva.resumo().no_periodo(curva.inicio, fim, true);
@@ -325,14 +340,15 @@ pub fn rodar(entrada: Entrada, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio)
         } else if let Some(primeira) = precos.values().filter_map(Horas::inicio).max() {
             let de = ini.max(if com_dvol { primeira } else { primeira + 25 * DIA });
             let passado = Passado::novo(precos.clone(), dvol.clone(), curvas.clone(), mk.aave.as_ref());
-            let versoes = VERSOES.iter().filter(|v| !sem_dados(v));
+            let versoes = || VERSOES.iter().filter(|v| !sem_dados(v));
             let h = Historico {
                 v: 1,
                 hv: HIST_V,
                 em: if falhou { 0 } else { agora },
                 de,
                 ate: fim,
-                versoes: no_passado(&passado, (de, fim), versoes, sem_juro),
+                versoes: no_passado(&passado, (de, fim), versoes(), sem_juro),
+                partidas: varias_partidas(&passado, (de, fim), versoes()),
                 iv: if com_dvol { "dvol" } else { "realizada" }.into(),
                 sorriso: Some(if sorrisos.is_empty() { "padrao" } else { "cadeia" }.into()),
             };
@@ -384,6 +400,14 @@ pub fn rodar(entrada: Entrada, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio)
     let ano = cdi_ano_da_serie(cdi, CDI_PADRAO);
     let resumo = |r: Resumo| r.com_metricas(cdi, ano);
     let do_passado = |id: &str| est.hist.as_ref()?.versoes.get(id)?.as_ref();
+    let partidas = |id: &str, contra: &str| -> Option<Value> {
+        let todas = &est.hist.as_ref()?.partidas;
+        let (contra, referencia) = match todas.get(contra) {
+            Some(regua) => (contra, partidas::Contra::Regua(regua)),
+            None => ("cdi", partidas::Contra::Cdi(cdi, ano)),
+        };
+        todas.get(id)?.contra(&referencia, contra, nome_da_regua(contra))
+    };
     let versoes = VERSOES.iter().map(|v| {
         let contra = v.tipo.regua_certa(v.moeda);
         let e = est.vivo.get(v.id);
@@ -405,7 +429,7 @@ pub fn rodar(entrada: Entrada, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio)
         });
         let mut x = json!({"id": v.id, "nome": v.nome, "frase": v.frase, "risco": v.risco, "alav": 1,
             "grupo": v.grupo, "moeda": v.moeda, "contra": contra, "aoVivo": ao_vivo.map(resumo),
-            "historico": historico});
+            "historico": historico, "partidas": partidas(v.id, contra)});
         if sem_dados(v) {
             x["semDados"] = json!("Sem o juro do dólar na Aave: a fonte (GraphQL do Aave) não respondeu.");
         }

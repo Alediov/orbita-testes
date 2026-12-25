@@ -15,6 +15,7 @@ use crate::conta::{Cdi, Evento, Eventos, Resumo, cdi_ano_da_serie};
 use crate::evolucao_series;
 use crate::fonte::{Fonte, Relogio, Resposta};
 use crate::num::arred;
+use crate::partidas::{Contra, DasVersoes};
 use crate::tempo::{DIA, HORA, dia_de};
 use dados::{Dados, JANELA_MEDIA, MOEDAS, custo_por_lado, custos, deslize, hora_de, horas};
 use entre::Entre;
@@ -101,6 +102,8 @@ struct Historico {
     de: i64,
     ate: i64,
     versoes: IndexMap<String, Resumo>,
+    #[serde(default)]
+    partidas: DasVersoes,
     /// o teste fora da amostra
     #[serde(default)]
     fora: Value,
@@ -189,6 +192,7 @@ pub fn rodar(entrada: Entrada, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio)
             de: t0,
             ate: fim,
             versoes: passado::no_passado(&d, t0, fim),
+            partidas: passado::varias_partidas(&d, t0, fim),
             fora: passado::fora_da_amostra(&d, t0, fim, cdi),
         });
     }
@@ -209,11 +213,15 @@ pub fn rodar(entrada: Entrada, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio)
     let ano = cdi_ano_da_serie(cdi, CDI_PADRAO);
     let resumo = |r: Resumo| r.com_metricas(cdi, ano);
     let do_passado = |id: &str| est.hist.as_ref().and_then(|h| h.versoes.get(id)).cloned().map(resumo);
+    let partidas = |id: &str| {
+        let p = est.hist.as_ref()?.partidas.get(id)?;
+        p.contra(&Contra::Cdi(cdi, ano), "cdi", "CDI")
+    };
     let versoes: Vec<Value> = VERSOES
         .iter()
         .map(|v| {
             json!({"id": v.id, "nome": v.nome, "frase": v.frase, "risco": v.risco, "alav": v.alav, "grupo": v.grupo,
-                   "aoVivo": resumo(est.vivo[v.id].curva.resumo()), "historico": do_passado(v.id)})
+                   "aoVivo": resumo(est.vivo[v.id].curva.resumo()), "historico": do_passado(v.id), "partidas": partidas(v.id)})
         })
         .chain([json!({"id": "entre", "nome": "Entre corretoras", "frase": textos::FRASE_ENTRE, "risco": "médio",
                    "alav": 1, "grupo": "Entre corretoras", "aproximado": true,

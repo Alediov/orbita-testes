@@ -8,6 +8,7 @@ use super::{
 };
 use crate::conta::Resumo;
 use crate::num::arred;
+use crate::partidas::Contra;
 use crate::tempo::DIA;
 use indexmap::IndexMap;
 use serde_json::{Value, json};
@@ -42,8 +43,14 @@ impl Rodada<'_> {
         for v in VERSOES.iter().filter(|v| v.id != "fixos" || !sem_fixos) {
             let Some(cart) = self.est.versoes.get(v.id) else { continue };
             let historico = self.est.hist.as_ref().and_then(|h| h.versoes.get(v.id)).cloned().map(metricas);
+            let partidas = self
+                .est
+                .partidas
+                .as_ref()
+                .and_then(|p| p.versoes.get(v.id)?.contra(&Contra::Cdi(cdi, ano), "cdi", "CDI"));
             let mut x = json!({"id": v.id, "nome": v.nome, "frase": v.frase, "alav": 1, "grupo": v.grupo, "risco": v.risco,
-                               "aoVivo": metricas(cart.resumo(agora)), "historico": historico});
+                               "aoVivo": metricas(cart.resumo(agora)), "historico": historico,
+                               "partidas": partidas});
             if v.id == "fixos" {
                 x["fixa"] = json!(true);
                 x["risco"] = json!(if self.fixos.len() < 3 { "alto" } else { v.risco });

@@ -5,6 +5,7 @@ use super::dados::Pontos;
 use super::evolucao::Banco;
 use super::regra::Lista;
 use crate::conta::{Curva, Evento, Resumo};
+use crate::partidas::DasVersoes;
 use crate::{evolucao_series, sim};
 use indexmap::IndexMap;
 use serde::{Deserialize, Serialize};
@@ -36,6 +37,15 @@ pub struct Estado {
     pub banco_ev_pedido: Option<bool>,
     pub banco_ev: Option<Banco>,
     pub evolucao: Option<evolucao_series::Estado>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub partidas: Option<PartidasDoDia>,
+}
+
+/// As várias partidas, refeitas uma vez por dia.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct PartidasDoDia {
+    pub dia: String,
+    pub versoes: DasVersoes,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

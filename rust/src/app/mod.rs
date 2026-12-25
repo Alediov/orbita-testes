@@ -14,7 +14,7 @@ use evolucao::Evolucao;
 use indexmap::IndexMap;
 use medidas::{Conta, Estimativa, Ponto, Referencias, Trecho, cemiterio, nivel_risco, semaforo, semana};
 use pools::Pool;
-use pronto::{Checklist, Condicao, Fora, Janelas, checklist, exame, exame_apostas};
+use pronto::{Checklist, Condicao, Fora, Janelas, Partidas, checklist, exame, exame_apostas};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -83,6 +83,7 @@ struct Versao {
     aproximado: Option<bool>,
     ao_vivo: Option<Conta>,
     historico: Option<Historico>,
+    partidas: Option<Partidas>,
 }
 
 #[derive(Deserialize)]
@@ -164,6 +165,18 @@ struct Linha {
     pool: Option<Value>,
     #[serde(skip_serializing_if = "Option::is_none")]
     carteiras: Option<usize>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    partidas: Option<DasPartidas>,
+}
+
+/// Começando em cada dia do passado, 30 dias de cada vez.
+#[derive(Serialize)]
+struct DasPartidas {
+    n: i64,
+    vence: i64,
+    mediana: f64,
+    pior: f64,
+    melhor: f64,
 }
 
 #[derive(Serialize)]
@@ -234,6 +247,7 @@ impl Linha {
             cemiterio: cem.map(|(tipo, motivo)| Cemiterio { tipo, motivo }),
             pool: None,
             carteiras: None,
+            partidas: None,
         }
     }
 }
@@ -370,7 +384,14 @@ fn montar(indice: &Indice, formas: &IndexMap<String, Forma>, evolucao: &Evolucao
                 vivo.e.as_ref().map(|e| exame(e.dias, vivo.sharpe))
             };
             let janelas = v.historico.as_ref().and_then(|h| h.janelas.as_ref());
-            let ck = checklist(vivo.e.as_ref(), &vivo.t, vivo.semaforo, janelas, &f.fora(&v.id), sorte);
+            let ck = checklist(
+                vivo.e.as_ref(),
+                &vivo.t,
+                vivo.semaforo,
+                (janelas, v.partidas.as_ref()),
+                &f.fora(&v.id),
+                sorte,
+            );
             let quem = Quem {
                 forma: k.into(),
                 nome_forma: nome.into(),
@@ -379,7 +400,14 @@ fn montar(indice: &Indice, formas: &IndexMap<String, Forma>, evolucao: &Evolucao
                 grupo: v.grupo.clone(),
                 placar: f.entra_no_placar(v),
             };
-            linhas.push(Linha { pool: v.pool.clone(), ..Linha::nova(quem, vivo, ck, cdi.ano) });
+            let partidas = v.partidas.as_ref().map(|p| DasPartidas {
+                n: p.n,
+                vence: p.vence,
+                mediana: p.mediana,
+                pior: p.pior.retorno,
+                melhor: p.melhor.retorno,
+            });
+            linhas.push(Linha { pool: v.pool.clone(), partidas, ..Linha::nova(quem, vivo, ck, cdi.ano) });
         }
     }
     let contagem: serde_json::Map<String, Value> = SITUACOES

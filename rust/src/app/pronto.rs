@@ -36,6 +36,30 @@ pub struct Janelas {
     vence: Option<i64>,
 }
 
+/// As partidas começadas em cada dia do passado, contra a régua da forma.
+#[derive(Default, Deserialize)]
+#[serde(default)]
+pub struct Partidas {
+    pub n: i64,
+    pub vence: i64,
+    pub mediana: f64,
+    pub pior: UmaPartida,
+    pub melhor: UmaPartida,
+    contra: Regua,
+}
+
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Regua {
+    nome: String,
+}
+
+#[derive(Default, Deserialize)]
+#[serde(default)]
+pub struct UmaPartida {
+    pub retorno: f64,
+}
+
 /// O teste fora da amostra: a forma não tem, ainda não deu resultado, ou o retorno.
 pub enum Fora {
     NaoTem,
@@ -96,7 +120,7 @@ pub fn checklist(
     e: Option<&Estimativa>,
     t: &Trecho,
     semaforo: &str,
-    janelas: Option<&Janelas>,
+    (janelas, partidas): (Option<&Janelas>, Option<&Partidas>),
     fora: &Fora,
     sorte: Option<Exame>,
 ) -> Checklist {
@@ -127,6 +151,19 @@ pub fn checklist(
             id: "janelas",
             ok: de_10.map(|d| d >= JANELAS),
             txt: de_10.map_or("Sem janelas do teste no passado".into(), |d| format!("{d} de 10 janelas")),
+        },
+        Condicao {
+            id: "partidas",
+            ok: partidas.map(|p| p.mediana > 0.0 && p.vence * 10 >= p.n * JANELAS),
+            txt: partidas.map_or("Sem partidas começadas em outros dias".into(), |p| {
+                let quantas = redondo(p.vence as f64 / p.n as f64 * 100.0);
+                format!(
+                    "Começando em {} dias diferentes, {quantas}% ganham da régua ({}); em 30 dias, a do meio dá {}",
+                    p.n,
+                    p.contra.nome,
+                    pct(p.mediana)
+                )
+            }),
         },
         Condicao { id: "sorte", ok: sorte.ok, txt: sorte.txt },
     ];
