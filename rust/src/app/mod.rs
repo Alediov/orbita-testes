@@ -401,6 +401,7 @@ fn montar(indice: &Indice, formas: &IndexMap<String, Forma>, evolucao: &Evolucao
             };
             let janelas = v.historico.as_ref().and_then(|h| h.janelas.as_ref());
             let ck = checklist(
+                &k,
                 vivo.e.as_ref(),
                 &vivo.t,
                 vivo.semaforo,
@@ -470,7 +471,7 @@ impl Linha {
     fn de_teste(forma: &str, id: &str, pts: Vec<Ponto>) -> Self {
         let retorno = pts[pts.len() - 1].1 / 1000.0 - 1.0;
         let t = Trecho { pts, retorno, queda: 0.0, ops: 1, n_liq: 0 };
-        let ck = checklist(None, &t, "cedo", (None, None), &Fora::NaoTem, None);
+        let ck = checklist(forma, None, &t, "cedo", (None, None), &Fora::NaoTem, None);
         let quem = Quem {
             forma: forma.into(),
             nome_forma: forma.into(),
