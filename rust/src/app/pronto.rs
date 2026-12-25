@@ -5,6 +5,8 @@ use crate::num::wilson;
 use serde::{Deserialize, Serialize};
 
 const DIAS: i64 = 60;
+/// Antes disso, "só falta tempo" ainda não diz nada (pedido do Alediov, 25/12/2026).
+const QUASE_DIAS: i64 = 30;
 const QUEDA: f64 = 0.15;
 const JANELAS: i64 = 7;
 /// O exame da sorte.
@@ -164,7 +166,7 @@ pub fn checklist(
     ];
     let total = itens.iter().filter(|i| i.ok.is_some()).count();
     let passam = itens.iter().filter(|i| i.ok == Some(true)).count();
-    // quase: o que falta é só tempo
+    // quase: o que falta é só tempo, e já passou um mês ao vivo
     let so_tempo = itens.iter().filter(|i| i.ok == Some(false)).all(|i| match i.id {
         "dias" => true,
         "sorte" => falta_na_sorte,
@@ -174,8 +176,24 @@ pub fn checklist(
     let tolera = 2 + usize::from(falta_na_sorte);
     let selo = match () {
         _ if total >= 3 && passam == total => "pronto",
-        _ if total >= 3 && so_tempo && passam + tolera >= total => "quase",
+        _ if total >= 3 && dias >= QUASE_DIAS && so_tempo && passam + tolera >= total => "quase",
         _ => "ainda",
     };
     Checklist { itens, passam, total, selo }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn quase_la_so_com_um_mes_ao_vivo() {
+        let selo = |dias| {
+            let e = Estimativa { dias, periodo: 0.01, projecao: None };
+            let t = Trecho { pts: vec![], retorno: 0.01, queda: 0.02, ops: 5, n_liq: 0 };
+            let sorte = Exame { ok: Some(false), falta: true, txt: String::new() };
+            checklist(Some(&e), &t, "cedo", (None, None), &Fora::NaoTem, Some(sorte)).selo
+        };
+        assert_eq!((selo(4), selo(29), selo(30), selo(59)), ("ainda", "ainda", "quase", "quase"));
+    }
 }
