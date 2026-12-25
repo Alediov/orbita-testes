@@ -1,9 +1,9 @@
-# Antena de ideias do Órbita (tools/ideias/ideias.py): os vídeos novos dos canais de config/ideias-canais.json, com a
+# Antena de ideias do Órbita (docs/regras/ideias.md): os vídeos novos dos canais de config/ideias-canais.json, com a
 # transcrição (legendas automáticas pelo yt-dlp ou pelo youtube-transcript-api), no ramo órfão `ideias` (commit único,
 # sem histórico): videos/<id>.json, indice.json e log.txt. Só leitura pública, sem chave e sem conta; quem lê e
 # classifica é a tarefa agendada do repositório privado do app. O YouTube às vezes bloqueia os IPs do Actions: o
 # motivo fica no vídeo e no log, os metadados ficam assim mesmo e a transcrição é tentada de novo nas rodadas seguintes.
-# Uma vez por semana, tools/ideias/descobrir.py procura canais parecidos (sugestoes.json; seguir ou dispensar é no app).
+# Uma vez por semana, docs/regras/descobrir.md procura canais parecidos (sugestoes.json; seguir ou dispensar é no app).
 name: Antena de ideias (vídeos dos canais)
 on:
   schedule:

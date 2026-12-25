@@ -1,4 +1,4 @@
-//! Pools de liquidez concentrada na Base, no papel (tools/papel/pools.py, onde a ideia, as suposições e as fontes estão
+//! Pools de liquidez concentrada na Base, no papel (docs/regras/pools.md, onde a ideia, as suposições e as fontes estão
 //! explicadas): cada troca de cada pool, pelo nó público, refaz as contas de todas as versões.
 
 mod arrojadas;
@@ -157,7 +157,7 @@ const POOLS: [Spec; 6] = [
 #[derive(Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Estado {
-    /// a versão do formato, que o papel.py confere
+    /// a versão do formato, que a rodada confere
     #[serde(rename = "_v", skip_serializing_if = "Option::is_none")]
     v: Option<i64>,
     /// o tempo de um bloco com que as contas foram feitas
@@ -183,7 +183,7 @@ struct PoolNoEstado {
     /// quando os tokens da escolha foram conferidos de novo
     #[serde(skip_serializing_if = "Option::is_none")]
     conferido: Option<i64>,
-    /// Sem ele o pool ainda não começou: no Python, o campo vazio seria um que já começou.
+    /// Sem ele o pool ainda não começou.
     #[serde(skip_serializing_if = "Option::is_none")]
     vivo: Option<GrupoNoEstado>,
     #[serde(skip_serializing_if = "Option::is_none")]

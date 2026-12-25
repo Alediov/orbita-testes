@@ -1,6 +1,6 @@
 # Testes de mercado do Órbita, as outras formas (cofres, funding, robôs, apostas, looping, opções, pools e previsão), NO PAPEL:
 # contas fictícias de US$ 1.000, nenhuma ordem, nenhuma conta, nenhuma chave; só APIs públicas de leitura. Plano em
-# docs/plano-testes-mercado-2.md; formato em tools/papel/FORMATO.md. Grava indice.json, <forma>.json (o app Órbita lê,
+# docs/plano-testes-mercado-2.md; formato em docs/FORMATO.md. Grava indice.json, <forma>.json (o app Órbita lê,
 # Finanças → Testes), estado.json e log.txt no ramo órfão `papel`, sempre num commit único (sem histórico).
 #
 # A cada 6 h basta: as simulações andam pelos históricos (velas, funding, pontos dos cofres), então um horário pulado
@@ -44,7 +44,6 @@ jobs:
         with:
           fetch-depth: 1
           sparse-checkout: |
-            tools/papel
             config
             rust
             .github/actions
@@ -61,7 +60,7 @@ jobs:
         env:
           # chave GRATUITA da OddsPapi (apostas no papel, ao vivo); sem ela, só o teste no passado. Nunca vai para arquivo.
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
-          # chaves GRATUITAS só para o árbitro dos cartões (22/11/2026; cartoes.py); sem elas, só as fontes sem chave
+          # chaves GRATUITAS só para o árbitro dos cartões (22/11/2026; cartoes.md); sem elas, só as fontes sem chave
           FOOTBALLDATA_KEY: ${{ secrets.FOOTBALLDATA_KEY }}
           FORMAS: ${{ (github.event_name == 'push' || github.event.schedule == '53 * * * *') && 'apostas' || inputs.formas || 'cofres,funding,robos,apostas,looping,opcoes,pools,previsao' }}
         # o programa em Rust (docs/plano-rust.md, "A troca")

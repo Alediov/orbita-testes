@@ -1,4 +1,4 @@
-//! A escolha semanal das carteiras a seguir (o `escolher` do tools/mercado/mercado.py).
+//! A escolha semanal das carteiras a seguir (docs/regras/mercado.md).
 
 use super::dados::{Portfolio, Precos, dias_antes};
 use super::estado::{Carteira, Encerrada, Estado, Funil, Historico, PorJeito, cortar, retorno_padrao};

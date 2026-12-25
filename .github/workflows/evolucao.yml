@@ -1,4 +1,4 @@
-# Testes de mercado do Órbita: a Evolução (tools/papel/evolucao.py), NO PAPEL: versões dos Robôs que evoluem sozinhas
+# Testes de mercado do Órbita: a Evolução (docs/regras/evolucao.md), NO PAPEL: versões dos Robôs que evoluem sozinhas
 # (pedido do Alediov, 16/11/2026). Todo dia, o laboratório roda até 10 gerações nos últimos 180 dias (velas de 1 h) e a
 # liga leva as versões ao vivo até agora (velas de 1 min); na 1ª rodada da semana (segunda, Brasília) a liga elimina,
 # cruza e coroa. Contas fictícias de US$ 1.000, nenhuma ordem, nenhuma chave; só a API pública da Hyperliquid. Grava
@@ -23,7 +23,6 @@ jobs:
         with:
           fetch-depth: 1
           sparse-checkout: |
-            tools/papel
             config
             rust
             .github/actions

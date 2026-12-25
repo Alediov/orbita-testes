@@ -1,4 +1,4 @@
-//! O teste fora da amostra (tools/papel/cofres_passado.py): a regra aplicada toda segunda das últimas 12 semanas só com
+//! O teste fora da amostra (docs/regras/cofres_passado.md): a regra aplicada toda segunda das últimas 12 semanas só com
 //! o que se sabia naquele dia, sobre a lista inteira da corretora. Anda aos poucos, nas sobras de tempo, e é refeito a
 //! cada 7 dias. No fim, a cota de cada cofre semeia o banco da Evolução.
 

@@ -1,4 +1,4 @@
-//! A Evolução do Funding (tools/papel/funding_evolucao.py): a espécie "carry", refeita com um passo por dia por um banco
+//! A Evolução do Funding (docs/regras/funding_evolucao.md): a espécie "carry", refeita com um passo por dia por um banco
 //! com o financiamento somado e os preços de cada dia, que a forma escreve a cada rodada.
 
 use super::dados::{Dados as DadosDeHora, MOEDAS, Medias, custos, manutencao, moeda};

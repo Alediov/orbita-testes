@@ -1,4 +1,4 @@
-//! Cópia no papel das operações de uma conta da Hyperliquid (tools/mercado/sim.py, onde as regras estão explicadas):
+//! Cópia no papel das operações de uma conta da Hyperliquid (docs/regras/sim.md, onde as regras estão explicadas):
 //! posições isoladas, atraso, deslize, taxa, financiamento de hora em hora e liquidação pelas velas. Só simulação.
 //!
 //! As variantes de uma conta (`Conta::variante`): "s" saídas de segurança, "l" ordem limite, "m" só as moedas boas,

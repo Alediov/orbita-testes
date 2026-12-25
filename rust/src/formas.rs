@@ -34,7 +34,7 @@ pub struct Pedido {
 }
 
 pub struct Resultado {
-    /// o <forma>.json, sem os campos que o papel.py põe em toda forma
+    /// o <forma>.json, sem os campos que a rodada põe em toda forma
     pub saida: Value,
     pub estado: Value,
     pub log: Vec<String>,

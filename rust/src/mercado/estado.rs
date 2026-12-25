@@ -1,5 +1,5 @@
-//! O estado do copy trading (o `estado.json` do ramo `mercado`). O Python lê muitos destes campos sem perguntar se
-//! existem: eles vão sempre, para dar para voltar a ele.
+//! O estado do copy trading (o `estado.json` do ramo `mercado`). Muitos campos vão sempre, mesmo
+//! vazios: era assim que o código antigo os lia.
 
 use super::agregadas::{Agregada, NoBanco};
 use super::consenso::Consenso;
@@ -32,7 +32,7 @@ pub struct Estado {
     pub max_lev: BTreeMap<String, i64>,
     pub carteiras: IndexMap<String, Carteira>,
     pub encerradas: Vec<Encerrada>,
-    /// do mercado.py: os números das rodadas e a série do CDI
+    /// da rodada: os números das rodadas e a série do CDI
     rodadas: Value,
     cdi: Value,
     /// dia → o fechamento do bitcoin

@@ -1,5 +1,0 @@
-{
-  "_leia": "19/11/2026: religado (o app 0.4.3 guarda os Testes no armazém do aparelho, fora do localStorage; instalado no celular e no tablet). O que é publicado volta inteiro. Se um dia precisar emagrecer de novo: semPassado = true e ultimas = 6. Detalhes em tools/papel/publicar.py.",
-  "semPassado": false,
-  "ultimas": 0
-}

@@ -1,4 +1,4 @@
-//! A rodada das formas do ramo `papel` (tools/papel/papel.py; formato em FORMATO.md): cada uma recebe o estado dela e
+//! A rodada das formas do ramo `papel` (papel; formato em FORMATO.md): cada uma recebe o estado dela e
 //! devolve o <forma>.json. A que falha fica `ok: false` no índice, com o que já estava guardado, e as outras seguem.
 
 use super::publicar::Dieta;

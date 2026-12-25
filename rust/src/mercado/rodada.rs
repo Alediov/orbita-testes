@@ -1,4 +1,4 @@
-//! Uma rodada do copy trading (o `rodar` do tools/mercado/mercado.py): cada parte que falha vira um erro da rodada, e as
+//! Uma rodada do copy trading (docs/regras/mercado.md): cada parte que falha vira um erro da rodada, e as
 //! outras seguem.
 
 use super::dados::{alavancagem_maxima, dias_antes};
@@ -26,7 +26,7 @@ pub struct Entrada<'a> {
 }
 
 pub struct Resultado {
-    /// O `resumo.json`, sem os campos que o mercado.py põe.
+    /// O `resumo.json`, sem os campos que a rodada põe.
     pub saida: Value,
     pub estado: Estado,
     pub log: Vec<String>,

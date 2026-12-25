@@ -1,4 +1,4 @@
-//! A Evolução das Memecoins (tools/papel/memes_evolucao.py): a espécie "caçada", apostar US$ 10 em cada lançamento que
+//! A Evolução das Memecoins (docs/regras/memes_evolucao.md): a espécie "caçada", apostar US$ 10 em cada lançamento que
 //! passa nos filtros, refeita por um banco compacto dos tokens analisados.
 
 use super::curva::{Custos, Lugar, entrar, sair};

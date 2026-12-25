@@ -1,5 +1,5 @@
 //! Uma rodada inteira sobre a pasta de um ramo: o estado, as referências (o bitcoin e o CDI), os arquivos que o app lê, o
-//! índice e o log em volta das formas (tools/papel/papel.py e tools/mercado/mercado.py).
+//! índice e o log em volta das formas.
 
 pub mod fita;
 pub mod intervalo;
@@ -22,7 +22,7 @@ use std::path::Path;
 /// O CDI ao ano enquanto a série não chega.
 const CDI_PADRAO: f64 = 0.149;
 
-/// De onde uma rodada tira o que não está na pasta: a internet ou a fita de uma rodada do Python.
+/// De onde uma rodada tira o que não está na pasta: a internet ou a fita de uma rodada.
 pub trait Mundo {
     /// As velas diárias do bitcoin.
     fn bitcoin(&mut self, ini: i64, fim: i64) -> Resposta<Vec<Value>>;

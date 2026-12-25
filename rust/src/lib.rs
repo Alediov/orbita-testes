@@ -1,7 +1,7 @@
-//! Testes de mercado do Órbita, no papel: a reescrita em Rust do `tools/` (docs/plano-rust.md).
+//! Testes de mercado do Órbita, no papel (as regras de cada um em docs/regras).
 //!
 //! Cada forma é uma função pura do que recebe (estado, respostas da rede, relógio): a rede e o relógio entram por
-//! `fonte::Fonte` e `fonte::Relogio`. Assim a mesma rodada do Python se repete aqui a partir da fita (`fita`) e o
+//! `fonte::Fonte` e `fonte::Relogio`. Assim uma rodada gravada se repete a partir da fita (`fita`) e o
 //! resultado é comparado campo a campo (`comparar`).
 
 pub mod aave;

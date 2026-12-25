@@ -1,4 +1,4 @@
-//! Memecoins do pump.fun como OBSERVATÓRIO, no papel (tools/papel/memes.py, onde o método, as fontes e o porquê dos
+//! Memecoins do pump.fun como OBSERVATÓRIO, no papel (docs/regras/memes.md, onde o método, as fontes e o porquê dos
 //! números estão explicados). Nenhuma carteira, nenhuma ordem, nenhuma chave; os nomes dos tokens nunca são guardados.
 
 mod analise;
@@ -67,7 +67,7 @@ struct Amostra {
 #[derive(Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Estado {
-    /// a versão do formato, que o papel.py confere
+    /// a versão do formato, que a rodada confere
     #[serde(rename = "_v", skip_serializing_if = "Option::is_none")]
     v: Option<i64>,
     vivo: IndexMap<String, Curva>,

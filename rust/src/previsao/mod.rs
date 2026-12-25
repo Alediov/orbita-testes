@@ -1,4 +1,4 @@
-//! Mercados de previsão no papel (tools/papel/previsao.py, onde as versões e o porquê dos números estão explicados).
+//! Mercados de previsão no papel (docs/regras/previsao.md, onde as versões e o porquê dos números estão explicados).
 //! Só observação: a Polymarket e a Kalshi estão bloqueadas no Brasil desde abril de 2026. Só dados públicos.
 
 mod calibracao;
@@ -50,7 +50,7 @@ const REGUAS: [&str; 2] = ["cdi", "usdc"];
 #[derive(Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Estado {
-    /// a versão do formato, que o papel.py confere
+    /// a versão do formato, que a rodada confere
     #[serde(rename = "_v", skip_serializing_if = "Option::is_none")]
     v: Option<i64>,
     contas: IndexMap<String, Conta>,

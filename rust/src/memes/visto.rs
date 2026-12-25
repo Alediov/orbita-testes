@@ -224,7 +224,7 @@ impl Visto {
         maior(self.x, self.xs.unwrap_or(0.0))
     }
 
-    /// 22/12/2026: as velas em outra moeda e as graduações falsas de antes (o porquê está no memes.py). Devolve o que
+    /// 22/12/2026: as velas em outra moeda e as graduações falsas de antes (o porquê está no memes.md). Devolve o que
     /// mudou: (a escala, a graduação).
     pub fn corrigir(&mut self) -> (bool, bool) {
         if self.sd || self.vf {

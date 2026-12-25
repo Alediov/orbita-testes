@@ -50,7 +50,7 @@ impl Casa {
     }
 }
 
-/// As APIs públicas de leitura: a da Hyperliquid (tools/mercado/hl.py) e as outras (tools/papel/rede.py).
+/// As APIs públicas de leitura: a da Hyperliquid (docs/regras/hl.md) e as outras (docs/regras/rede.md).
 pub trait Fonte {
     /// Todos os cofres (o arquivo do site, ~14 MB).
     fn cofres(&mut self) -> Resposta<Vec<Value>>;

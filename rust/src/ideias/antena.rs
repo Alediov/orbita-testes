@@ -1,4 +1,4 @@
-//! Uma rodada da antena (tools/ideias/ideias.py): os vídeos novos de cada canal, os itens dos feeds e dos sites, e a
+//! Uma rodada da antena (docs/regras/ideias.md): os vídeos novos de cada canal, os itens dos feeds e dos sites, e a
 //! transcrição do que ainda não tem.
 
 use super::pagina::id_do_canal;

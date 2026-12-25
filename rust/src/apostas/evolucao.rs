@@ -1,4 +1,4 @@
-//! A Evolução das Apostas (tools/papel/apostas_evolucao.py): a espécie "valor", refeita sobre um banco compacto dos
+//! A Evolução das Apostas (docs/regras/apostas_evolucao.md): a espécie "valor", refeita sobre um banco compacto dos
 //! jogos das planilhas. Não gasta nenhum pedido da OddsPapi.
 
 use super::conta::{Jogo, KELLY_MAX, Mercado};

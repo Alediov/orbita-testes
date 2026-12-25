@@ -1,4 +1,4 @@
-//! Compara dois JSON campo a campo: o resultado do Python e o do Rust.
+//! Compara dois JSON campo a campo: o gravado e o de agora.
 
 use serde_json::Value;
 
@@ -17,11 +17,11 @@ pub struct Diferencas {
 }
 
 /// `frouxo` (só o estado): campo ausente (ou no fim de uma lista), nulo, lista vazia e objeto só com vazios são a mesma
-/// coisa, e as `metricas` ficam de fora: o Python as deixa no estado sem querer (elas são refeitas a cada rodada) e o
-/// Rust não as guarda.
-pub fn comparar(onde: &str, python: &Value, rust: &Value, frouxo: bool) -> Diferencas {
+/// coisa, e as `metricas` ficam de fora: o código antigo as deixava no estado sem querer (elas são refeitas a cada
+/// rodada) e o de agora não as guarda.
+pub fn comparar(onde: &str, antes: &Value, agora: &Value, frouxo: bool) -> Diferencas {
     let mut d = Diferencas { frouxo, ..Default::default() };
-    d.andar(onde, python, rust);
+    d.andar(onde, antes, agora);
     d
 }
 
@@ -35,7 +35,7 @@ fn vazio(v: &Value) -> bool {
 }
 
 /// A chave de um item (um endereço, o id de um jogo ou de uma aposta), e não o nome de um campo. Os dias e os instantes
-/// ficam de fora: o Rust os guarda sempre em ordem.
+/// ficam de fora: o estado os guarda sempre em ordem.
 fn de_item(k: &str) -> bool {
     let quantos = |de: fn(&u8) -> bool| k.bytes().filter(de).count();
     k.starts_with("0x") || (quantos(u8::is_ascii_digit) >= 4 && quantos(u8::is_ascii_alphabetic) > 0)
@@ -58,7 +58,7 @@ impl Diferencas {
     fn anotar(&mut self, onde: &str, a: &str, b: &str) {
         self.total += 1;
         if self.linhas.len() < MAX {
-            self.linhas.push(format!("{onde}: Python {a} × Rust {b}"));
+            self.linhas.push(format!("{onde}: era {a}, agora {b}"));
         }
     }
 

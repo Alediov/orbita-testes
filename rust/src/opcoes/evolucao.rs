@@ -1,4 +1,4 @@
-//! A Evolução das Opções (tools/papel/opcoes_evolucao.py): a espécie "venda de prêmio", refeita pela própria conta da
+//! A Evolução das Opções (docs/regras/opcoes_evolucao.md): a espécie "venda de prêmio", refeita pela própria conta da
 //! forma sobre um banco de horas (velas e DVOL), um passo a cada 4 horas.
 
 use super::conta::{CARO, Conta, Tipo, Versao};

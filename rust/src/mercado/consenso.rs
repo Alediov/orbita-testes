@@ -1,4 +1,4 @@
-//! O Consenso (tools/mercado/agregadas.py): uma conta de US$ 1.000, 3× e 1 min, que só fica posicionada numa moeda quando
+//! O Consenso (docs/regras/agregadas.md): uma conta de US$ 1.000, 3× e 1 min, que só fica posicionada numa moeda quando
 //! 2 ou mais carteiras seguidas estão do mesmo lado nela.
 
 use super::estado::Estado;

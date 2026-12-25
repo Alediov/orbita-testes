@@ -1,4 +1,4 @@
-//! As carteiras de carteiras (tools/mercado/agregadas.py, onde as regras estão explicadas): US$ 1.000 divididos em partes
+//! As carteiras de carteiras (docs/regras/agregadas.md, onde as regras estão explicadas): US$ 1.000 divididos em partes
 //! iguais entre as cópias que a regra escolhe, refeitos do começo a cada rodada pelo banco de séries.
 
 use super::estado::{Estado, Serie};

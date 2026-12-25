@@ -1,4 +1,4 @@
-//! O copy trading no papel (tools/mercado/, com as regras explicadas no LEIA-ME.md): carteiras públicas da Hyperliquid
+//! O copy trading no papel (as regras em docs/copy-trading.md): carteiras públicas da Hyperliquid
 //! copiadas com saldo fictício, cada uma por 18 contas.
 
 mod agregadas;

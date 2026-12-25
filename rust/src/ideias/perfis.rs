@@ -1,4 +1,4 @@
-//! A foto e os números de cada canal seguido (tools/ideias/perfis.py), uma vez por dia, com o histórico dos inscritos.
+//! A foto e os números de cada canal seguido (docs/regras/perfis.md), uma vez por dia, com o histórico dos inscritos.
 //! O canal que falha fica com os números da vez anterior.
 
 use super::pagina::perfil;
@@ -168,7 +168,7 @@ pub fn rodada(pasta: &Pasta, config: &Config, fontes: &mut dyn Fontes, agora: i6
     }
     json!({
         "versao": VERSAO, "em": iso_utc(agora),
-        "sobre": "Canais que a antena de ideias acompanha, com foto e números públicos (tools/ideias/perfis.py).",
+        "sobre": "Canais que a antena de ideias acompanha, com foto e números públicos (docs/regras/perfis.md).",
         "canais": canais,
     })
 }

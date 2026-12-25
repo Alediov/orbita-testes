@@ -1,4 +1,4 @@
-//! A Evolução do Looping (tools/papel/looping_evolucao.py): duas espécies, o laço (wstETH × ether, medido em ether) e o
+//! A Evolução do Looping (docs/regras/looping_evolucao.md): duas espécies, o laço (wstETH × ether, medido em ether) e o
 //! ether alavancado (em dólar), refeitas pela própria conta da forma com um passo por dia.
 
 use super::conta::{Barra, Compensa, Conta, Regra, Tipo, Versao, media_movel};

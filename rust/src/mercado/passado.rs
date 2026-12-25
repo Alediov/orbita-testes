@@ -1,4 +1,4 @@
-//! O teste no passado FORA DA AMOSTRA (tools/mercado/passado.py, onde a pergunta e as limitações estão explicadas): a
+//! O teste no passado FORA DA AMOSTRA (docs/regras/passado.md, onde a pergunta e as limitações estão explicadas): a
 //! regra escolhe só com o que se sabia em T0, 30 dias atrás, e a cópia anda nos 30 dias seguintes. Aos poucos, em várias
 //! rodadas, e refeito a cada semana.
 

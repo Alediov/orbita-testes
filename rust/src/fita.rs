@@ -1,13 +1,18 @@
-//! A fita de uma rodada do Python (tools/papel/fita.py): as respostas da rede e as leituras do relógio, na ordem em que
-//! ele as recebeu, e o que ele devolveu. Repetir a rodada por ela não usa rede.
+//! A fita de uma rodada: as respostas da rede e as leituras do relógio, na ordem em que vieram, e o que a rodada devolveu.
+//! Repetir a rodada por ela não usa rede. As de `ouro` foram gravadas pelo código antigo, em Python.
 
+use crate::comparar::{Diferencas, comparar};
 use crate::fonte::{Casa, ComCreditos, EXECUCOES_MAX, Erro, Fonte, Relogio, Resposta};
-use crate::formas::Pedido;
+use crate::formas::{self, Pedido};
+use crate::{ideias, rodada};
+use flate2::Compression;
 use flate2::read::GzDecoder;
+use flate2::write::GzEncoder;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, HashMap, VecDeque};
-use std::io::Read;
+use std::error::Error;
+use std::io::{Read, Write};
 
 #[derive(Deserialize)]
 pub struct Fita {
@@ -26,10 +31,10 @@ pub struct Fita {
     chaves: Vec<String>,
     chamadas: Vec<(String, Value, Value)>,
     relogio: Leituras,
-    pub log: Vec<String>,
-    pub saida: Value,
+    log: Vec<String>,
+    saida: Value,
     #[serde(rename = "estadoDepois")]
-    pub estado_depois: Value,
+    estado_depois: Value,
 }
 
 #[derive(Deserialize)]
@@ -44,6 +49,81 @@ struct Referencias {
 struct Leituras {
     restante: VecDeque<f64>,
     mono: VecDeque<f64>,
+}
+
+/// Uma rodada repetida: o que saiu diferente do gravado e o que gravar no lugar, se a mudança foi de propósito.
+#[derive(Default)]
+pub struct Repetida {
+    pub diferencas: Diferencas,
+    /// a rodada pediu à rede algo que não está na fita (ou deixou de pedir): esta fita não serve mais para ela
+    pub pediu_outra_coisa: bool,
+    /// (o caminho no JSON da fita, o valor de agora)
+    novo: Vec<(&'static str, Value)>,
+}
+
+impl Repetida {
+    /// Compara uma parte da fita com a de agora; `frouxo` como em `comparar`.
+    pub fn parte(&mut self, onde: &'static str, gravado: &Value, agora: Value, frouxo: bool) {
+        self.diferencas.somar(comparar(onde, gravado, &agora, frouxo));
+        self.novo.push((onde, agora));
+    }
+
+    pub fn trocar(&mut self, onde: &'static str, agora: Value) {
+        self.novo.push((onde, agora));
+    }
+
+    pub fn pedidos(&mut self, sobras: &[String]) {
+        self.pediu_outra_coisa |= !sobras.is_empty();
+        self.diferencas.somar(comparar("pedidos", &json!([]), &json!(sobras), false));
+    }
+
+    /// Regrava a fita com o resultado de agora.
+    pub fn aceitar(self, caminho: &str) -> Result<(), Box<dyn Error>> {
+        if self.pediu_outra_coisa {
+            return Err("a rodada faz outros pedidos à rede: apague esta fita".into());
+        }
+        let mut fita: Value = serde_json::from_str(&descomprimir(caminho)?)?;
+        for (onde, valor) in self.novo {
+            *fita.pointer_mut(onde).ok_or_else(|| format!("a fita não tem {onde}"))? = valor;
+        }
+        let mut arquivo = GzEncoder::new(std::fs::File::create(caminho)?, Compression::best());
+        arquivo.write_all(serde_json::to_string(&fita)?.as_bytes())?;
+        arquivo.finish()?;
+        Ok(())
+    }
+}
+
+/// Os campos que a rodada põe em toda forma depois dela (os pedidos e os segundos não se repetem).
+const COMUNS: [&str; 6] = ["v", "forma", "nome", "agora", "rodada", "exemplo"];
+
+/// Repete a rodada de uma forma pela fita.
+pub fn repetir(caminho: &str) -> Result<Repetida, Box<dyn Error>> {
+    let mut fita = Fita::abrir(caminho)?;
+    let (mut toca, mut ponteiro) = fita.tocar();
+    let r = formas::rodar(fita.pedido(), &mut toca, &mut ponteiro)?;
+    if let Some(saida) = fita.saida.as_object_mut()
+        && let Some(mut rodada) = saida.remove("rodada")
+    {
+        saida.insert("erros".into(), rodada["erros"].take());
+        saida.retain(|k, _| !COMUNS.contains(&k.as_str()));
+    }
+    let mut feita = Repetida::default();
+    feita.parte("/saida", &fita.saida, r.saida, false);
+    feita.parte("/estadoDepois", &fita.estado_depois, r.estado, true);
+    feita.parte("/log", &json!(fita.log), json!(r.log), false);
+    let mut sobras = ponteiro.sobras();
+    sobras.extend(toca.sobras());
+    feita.pedidos(&sobras);
+    Ok(feita)
+}
+
+/// Repete a fita que for: a das ideias e a de uma rodada inteira têm um formato próprio.
+pub fn repetir_qualquer(caminho: &str) -> Result<Repetida, Box<dyn Error>> {
+    match caminho {
+        c if c.ends_with("ideias.json.gz") => ideias::fita::repetir(c),
+        c if c.ends_with(rodada::fita::FIM_DO_NOME) => rodada::fita::repetir(c),
+        c => repetir(c),
+    }
 }
 
 pub fn descomprimir(caminho: &str) -> std::io::Result<String> {
@@ -86,7 +166,7 @@ impl Fita {
     }
 }
 
-/// As respostas da fita. Um pedido que o Python não fez vira erro e fica anotado.
+/// As respostas da fita. Um pedido que não está nela vira erro e fica anotado.
 pub struct Toca {
     respostas: HashMap<String, VecDeque<Value>>,
     fora: Vec<String>,
@@ -96,7 +176,7 @@ impl Toca {
     fn pedir(&mut self, metodo: &str, args: Value) -> Resposta<Value> {
         let k = format!("{metodo}{args}");
         let Some(mut r) = self.respostas.get_mut(&k).and_then(VecDeque::pop_front) else {
-            self.fora.push(format!("pedido que o Python não fez: {k}"));
+            self.fora.push(format!("pedido que não está na fita: {k}"));
             return Err(Erro(format!("fora da fita: {k}")));
         };
         match r.get("erro").and_then(Value::as_str) {
@@ -118,7 +198,7 @@ impl Toca {
             .respostas
             .into_iter()
             .filter(|(_, v)| !v.is_empty())
-            .map(|(k, v)| format!("pedido que o Rust não fez ({}×): {k}", v.len()))
+            .map(|(k, v)| format!("pedido que a rodada não fez ({}×): {k}", v.len()))
             .collect();
         faltou.sort();
         self.fora.append(&mut faltou);
@@ -134,7 +214,7 @@ impl Fonte for Toca {
         self.pedir("cofre", json!([endereco]))
     }
     fn execucoes_entre(&mut self, conta: &str, ini: i64, fim: i64, maximo: usize) -> Resposta<Vec<Value>> {
-        // o `maximo` padrão do hl.py não aparece na fita
+        // o `maximo` padrão não aparece na fita
         let args = if maximo == EXECUCOES_MAX { json!([conta, ini, fim]) } else { json!([conta, ini, fim, maximo]) };
         self.pedir_lista("execucoes_entre", args)
     }
@@ -178,7 +258,7 @@ impl Fonte for Toca {
         self.pedir("llama", json!([caminho]))
     }
     fn deribit(&mut self, metodo: &str, mut params: Value) -> Resposta<Value> {
-        params.sort_all_objects(); // o Python anota os valores pela ordem dos nomes
+        params.sort_all_objects(); // a fita tem os valores pela ordem dos nomes
         let valores = params.as_object().into_iter().flat_map(|p| p.values().cloned());
         self.pedir("deribit", std::iter::once(json!(metodo)).chain(valores).collect())
     }
@@ -244,10 +324,10 @@ impl Ponteiro {
         let n = self.restante.len() + self.mono.len();
         let mut out = vec![];
         if n > 0 {
-            out.push(format!("relógio: {n} leituras do Python que o Rust não fez"));
+            out.push(format!("relógio: {n} leituras da fita que a rodada não fez"));
         }
         if self.fora > 0 {
-            out.push(format!("relógio: {} leituras que o Python não fez", self.fora));
+            out.push(format!("relógio: {} leituras que não estão na fita", self.fora));
         }
         out
     }

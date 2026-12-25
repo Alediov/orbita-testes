@@ -1,4 +1,4 @@
-//! Apostas de futebol no papel (tools/papel/apostas.py, onde a ideia, as suposições e o porquê dos números estão
+//! Apostas de futebol no papel (docs/regras/apostas.md, onde a ideia, as suposições e o porquê dos números estão
 //! explicados): aposta quando a casa comum paga mais do que a chance justa vale, segue os palpites do Theo e mede tudo
 //! contra o fechamento.
 
@@ -118,7 +118,7 @@ impl Contada<'_> {
 #[derive(Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Estado {
-    /// a versão do formato, que o papel.py confere
+    /// a versão do formato, que a rodada confere
     #[serde(rename = "_v", skip_serializing_if = "Option::is_none")]
     v: Option<i64>,
     hist: Option<Historico>,

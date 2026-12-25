@@ -1,4 +1,4 @@
-//! O motor comum da Evolução das formas refeitas por séries diárias (tools/papel/evolucao_series.py, onde as regras
+//! O motor comum da Evolução das formas refeitas por séries diárias (docs/regras/evolucao_series.md, onde as regras
 //! estão explicadas): o laboratório (gerações no passado, uma vez por dia) e a liga (ao vivo, com a virada na segunda).
 //!
 //! A forma entrega a `Definicao` da espécie e os `Dados` (que refazem a conta de uma versão do zero).
@@ -201,7 +201,7 @@ struct Versao {
     tipo: String,
     pais: Vec<String>,
     origem: Origem,
-    // o Python lê `g` e `notas` sem perguntar se existem: vão sempre, para dar para voltar a ele
+    // `g` e `notas` vão sempre, mesmo vazios
     g: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     de: Option<String>,

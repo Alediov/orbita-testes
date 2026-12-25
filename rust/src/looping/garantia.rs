@@ -1,5 +1,5 @@
 //! Bitcoin de garantia no Aave e o dólar emprestado numa pool de ether × dólar de faixa cheia (a ideia e as suposições
-//! estão explicadas em tools/papel/garantia.py).
+//! estão explicadas em docs/regras/garantia.md).
 
 use super::conta::{Barra, FECHAMENTO_PARCIAL, HF_TODA};
 use super::taxas::{Chave, Taxas, cresce};

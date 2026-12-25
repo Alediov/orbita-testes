@@ -1,4 +1,4 @@
-//! Venda de opções de bitcoin e ether, no papel (tools/papel/opcoes.py, onde a ideia, as suposições e o porquê dos
+//! Venda de opções de bitcoin e ether, no papel (docs/regras/opcoes.md, onde a ideia, as suposições e o porquê dos
 //! números estão explicados): vende o direito de comprar ou de vender a moeda a um preço combinado e fica com o prêmio.
 
 mod conta;
@@ -75,7 +75,7 @@ fn r(v: f64, casas: usize) -> f64 {
 #[derive(Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Estado {
-    /// a versão do formato, que o papel.py confere
+    /// a versão do formato, que a rodada confere
     #[serde(rename = "_v", skip_serializing_if = "Option::is_none")]
     v: Option<i64>,
     formato_visto: bool,
