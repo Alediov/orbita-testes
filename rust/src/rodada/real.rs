@@ -6,6 +6,7 @@ use crate::formas::{self, Pedido, Resultado};
 use crate::hl::{Cliente, PESO_POR_MINUTO, Prazo, Rede};
 use crate::tempo::{DIA, dia_de};
 use serde_json::Value;
+use std::collections::BTreeMap;
 use std::error::Error;
 use std::fs;
 use std::panic::{AssertUnwindSafe, catch_unwind};
@@ -16,7 +17,7 @@ const FIXOS: &str = "config/cofres-fixos.json";
 const BDM: &str = "config/bdm";
 /// Dias de palpites do Theo que uma rodada lê.
 const BDM_DIAS: i64 = 10;
-const TENTATIVAS_CDI: u64 = 3;
+const TENTATIVAS_BC: u64 = 3;
 
 pub struct Real {
     cli: Cliente<Rede>,
@@ -51,19 +52,12 @@ impl Mundo for Real {
     }
 
     fn cdi(&mut self, de: &str, ate: &str) -> Resposta<Cdi> {
-        let url = format!(
-            "https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial={de}&dataFinal={ate}"
-        );
-        let agente = agente_do_bc();
-        // o BC às vezes responde 304 (sem corpo) ou cai por alguns segundos
-        for vez in 1.. {
-            match ler_bc(&agente, &url) {
-                Ok(serie) => return Ok(serie),
-                Err(e) if vez >= TENTATIVAS_CDI => return Err(Erro(e.to_string())),
-                Err(_) => std::thread::sleep(Duration::from_secs(2 * vez)),
-            }
-        }
-        unreachable!("o laço só acaba com a resposta ou o erro")
+        let taxas = serie_do_bc(12, de, ate)?;
+        Ok(taxas.into_iter().map(|(d, v)| (d, v / 100.0)).collect())
+    }
+
+    fn dolar(&mut self, de: &str, ate: &str) -> Resposta<BTreeMap<String, f64>> {
+        serie_do_bc(1, de, ate)
     }
 
     fn forma(&mut self, mut p: Pedido) -> Result<Resultado, Box<dyn Error>> {
@@ -94,18 +88,35 @@ fn agente_do_bc() -> ureq::Agent {
     config.user_agent("orbita-testes/1").build().into()
 }
 
-fn ler_bc(agente: &ureq::Agent, url: &str) -> Result<Cdi, Box<dyn Error>> {
+/// Uma série diária do Banco Central, de `de` até `ate` (dd/mm/aaaa).
+fn serie_do_bc(numero: u32, de: &str, ate: &str) -> Resposta<BTreeMap<String, f64>> {
+    let url = format!(
+        "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{numero}/dados?formato=json&dataInicial={de}&dataFinal={ate}"
+    );
+    let agente = agente_do_bc();
+    // o BC às vezes responde 304 (sem corpo) ou cai por alguns segundos
+    for vez in 1.. {
+        match ler_bc(&agente, &url) {
+            Ok(serie) => return Ok(serie),
+            Err(e) if vez >= TENTATIVAS_BC => return Err(Erro(e.to_string())),
+            Err(_) => std::thread::sleep(Duration::from_secs(2 * vez)),
+        }
+    }
+    unreachable!("o laço só acaba com a resposta ou o erro")
+}
+
+fn ler_bc(agente: &ureq::Agent, url: &str) -> Result<BTreeMap<String, f64>, Box<dyn Error>> {
     let pedido = agente.get(url).header("Cache-Control", "no-cache").header("Pragma", "no-cache");
     let texto = pedido.call()?.body_mut().read_to_string()?;
     let linhas: Vec<Value> = serde_json::from_str(&texto)?;
-    linhas.iter().map(|x| taxa_do_dia(x).ok_or(format!("linha em formato desconhecido: {x}").into())).collect()
+    linhas.iter().map(|x| valor_do_dia(x).ok_or(format!("linha em formato desconhecido: {x}").into())).collect()
 }
 
-/// {"data": "21/12/2026", "valor": "0.055131"} → ("2026-12-21", 0,00055131)
-fn taxa_do_dia(x: &Value) -> Option<(String, f64)> {
+/// {"data": "21/12/2026", "valor": "0.055131"} → ("2026-12-21", 0,055131)
+fn valor_do_dia(x: &Value) -> Option<(String, f64)> {
     let partes: Vec<&str> = texto(&x["data"])?.split('/').collect();
     let [d, m, a] = partes[..] else { return None };
-    Some((format!("{a}-{m}-{d}"), numero(&x["valor"])? / 100.0))
+    Some((format!("{a}-{m}-{d}"), numero(&x["valor"])?))
 }
 
 /// Os endereços fixados à mão (arquivo ausente ou inválido = nenhum).
@@ -145,8 +156,8 @@ mod testes {
     #[test]
     fn a_linha_do_banco_central() {
         let x = json!({"data": "21/12/2026", "valor": "0.055131"});
-        assert_eq!(taxa_do_dia(&x), Some(("2026-12-21".into(), 0.055131 / 100.0)));
-        assert_eq!(taxa_do_dia(&json!({"data": "21/12"})), None);
+        assert_eq!(valor_do_dia(&x), Some(("2026-12-21".into(), 0.055131)));
+        assert_eq!(valor_do_dia(&json!({"data": "21/12"})), None);
     }
 
     #[test]

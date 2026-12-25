@@ -94,6 +94,8 @@ pub struct Referencias {
     cdi: Vec<Ponto>,
     cdi_ano: Option<f64>,
     cdi_fonte: Option<String>,
+    /// Reais por dólar, nos dias úteis.
+    dolar: Vec<Ponto>,
 }
 
 pub struct Cdi {
@@ -119,11 +121,21 @@ impl Referencias {
 
     /// Quanto o CDI rendeu de um dia ao outro.
     pub fn cdi_entre(&self, de: &str, ate: &str) -> Option<f64> {
-        let no_dia = |d: &str| self.cdi.iter().rev().find(|x| x.0.as_str() <= d);
-        let ultimo = no_dia(ate)?;
-        let primeiro = no_dia(de).or(self.cdi.first())?;
+        let (primeiro, ultimo) = nos_dias(&self.cdi, de, ate)?;
         (primeiro.0 != ultimo.0).then(|| 1000.0 * ultimo.1 / primeiro.1 / 1000.0 - 1.0)
     }
+
+    /// Quanto o dólar andou de um dia ao outro, em reais.
+    pub fn dolar_entre(&self, de: &str, ate: &str) -> Option<f64> {
+        let (primeiro, ultimo) = nos_dias(&self.dolar, de, ate)?;
+        Some(ultimo.1 / primeiro.1 - 1.0)
+    }
+}
+
+/// O último ponto até cada um dos dois dias (o 1º de todos, se a série começa depois).
+fn nos_dias<'a>(serie: &'a [Ponto], de: &str, ate: &str) -> Option<(&'a Ponto, &'a Ponto)> {
+    let no_dia = |d: &str| serie.iter().rev().find(|x| x.0.as_str() <= d);
+    Some((no_dia(de).or(serie.first())?, no_dia(ate)?))
 }
 
 /// O que dá para esperar por mês e por ano, com a faixa de 80%.

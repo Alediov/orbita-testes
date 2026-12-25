@@ -14,6 +14,7 @@ use crate::formas::{Pedido, Resultado};
 use crate::num::{arred, pot};
 use crate::tempo::{ano_mes_dia, dia_da_semana, dia_de, iso};
 use serde_json::{Map, Value};
+use std::collections::BTreeMap;
 use std::error::Error;
 use std::fs;
 use std::io::ErrorKind;
@@ -28,6 +29,10 @@ pub trait Mundo {
     fn bitcoin(&mut self, ini: i64, fim: i64) -> Resposta<Vec<Value>>;
     /// A série 12 do Banco Central, de `de` até `ate` (dd/mm/aaaa).
     fn cdi(&mut self, de: &str, ate: &str) -> Resposta<Cdi>;
+    /// Reais por dólar em cada dia útil, da série 1 do Banco Central. As rodadas gravadas antes de 25/12/2026 não têm.
+    fn dolar(&mut self, _de: &str, _ate: &str) -> Resposta<BTreeMap<String, f64>> {
+        Ok(BTreeMap::new())
+    }
     /// A rodada de uma forma. O que ela lê da configuração e as chaves quem põe é o mundo.
     fn forma(&mut self, p: Pedido) -> Result<Resultado, Box<dyn Error>>;
     fn gastos(&self) -> Gastos;

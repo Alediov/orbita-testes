@@ -7,6 +7,8 @@ mod evolucao;
 mod medidas;
 mod pools;
 mod pronto;
+mod reais;
+mod seguir;
 
 use crate::num::{arred, decrescente};
 use copia::Mercado;
@@ -167,6 +169,11 @@ struct Linha {
     carteiras: Option<usize>,
     #[serde(skip_serializing_if = "Option::is_none")]
     partidas: Option<DasPartidas>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    reais: Option<reais::EmReais>,
+    /// a série inteira, para as contas daqui
+    #[serde(skip)]
+    pts: Vec<Ponto>,
 }
 
 /// Começando em cada dia do passado, 30 dias de cada vez.
@@ -248,6 +255,8 @@ impl Linha {
             pool: None,
             carteiras: None,
             partidas: None,
+            reais: None,
+            pts: v.t.pts,
         }
     }
 }
@@ -306,6 +315,12 @@ fn tem(v: &Value) -> bool {
 }
 
 impl Versao {
+    /// As apostas são em reais, e algumas contas do Looping e das Pools são medidas na própria moeda.
+    fn em_dolar(&self, forma: &str, pool: Option<&Pool>) -> bool {
+        let em_moeda = |m: &Option<String>| matches!(m.as_deref(), Some("ether" | "btc"));
+        forma != "apostas" && !em_moeda(&self.medida) && !pool.is_some_and(|p| em_moeda(&p.medida))
+    }
+
     fn vivo(&self, cdi_mes: f64) -> Option<Vivo> {
         let a = self.ao_vivo.as_ref()?;
         let t = a.trecho();
@@ -365,7 +380,7 @@ fn montar(indice: &Indice, formas: &IndexMap<String, Forma>, evolucao: &Evolucao
             "copia".into(),
             json!({"nome": "Copy trading", "arquivo": "resumo.json", "ramo": "mercado", "agora": m.agora}),
         );
-        linhas.extend(m.linhas());
+        linhas.extend(m.linhas(&indice.referencias));
     }
     for (k, f) in em_ordem(formas) {
         let nome = f.nome.as_deref().unwrap_or(k);
@@ -407,7 +422,8 @@ fn montar(indice: &Indice, formas: &IndexMap<String, Forma>, evolucao: &Evolucao
                 pior: p.pior.retorno,
                 melhor: p.melhor.retorno,
             });
-            linhas.push(Linha { pool: v.pool.clone(), partidas, ..Linha::nova(quem, vivo, ck, cdi.ano) });
+            let reais = v.em_dolar(k, f.pool(v)).then(|| reais::em_reais(&vivo.t, &indice.referencias)).flatten();
+            linhas.push(Linha { pool: v.pool.clone(), partidas, reais, ..Linha::nova(quem, vivo, ck, cdi.ano) });
         }
     }
     let contagem: serde_json::Map<String, Value> = SITUACOES
@@ -427,6 +443,7 @@ fn montar(indice: &Indice, formas: &IndexMap<String, Forma>, evolucao: &Evolucao
         "formas": cabecalhos,
         "placar": placar(&linhas),
         "contagem": contagem,
+        "seguir": seguir::seguir(&linhas, &indice.referencias),
         "evolucao": evolucao::campeas(dos_ramos.filter_map(|(a, r, e)| Some((a, r, e?)))),
         "versoes": linhas,
     })
@@ -444,4 +461,26 @@ fn placar(linhas: &[Linha]) -> Vec<Value> {
     let mut melhores: Vec<_> = melhor.into_values().collect();
     melhores.sort_by(|a, b| decrescente(a.ordem, b.ordem));
     melhores.into_iter().map(|x| json!({"forma": x.forma, "id": x.id})).collect()
+}
+
+#[cfg(test)]
+impl Linha {
+    /// Uma versão do Placar só com a série.
+    fn de_teste(forma: &str, id: &str, pts: Vec<Ponto>) -> Self {
+        let retorno = pts[pts.len() - 1].1 / 1000.0 - 1.0;
+        let t = Trecho { pts, retorno, queda: 0.0, ops: 1, n_liq: 0 };
+        let ck = checklist(None, &t, "cedo", (None, None), &Fora::NaoTem, None);
+        let quem = Quem {
+            forma: forma.into(),
+            nome_forma: forma.into(),
+            id: id.into(),
+            nome: id.into(),
+            grupo: None,
+            placar: true,
+        };
+        let e = Estimativa::nova(&t.pts, retorno);
+        let vivo =
+            Vivo { t, e, sharpe: None, semaforo: "cedo", risco: "baixo".into(), frente: true, aproximado: false };
+        Linha::nova(quem, vivo, ck, 0.12)
+    }
 }
