@@ -157,12 +157,7 @@ pub fn checklist(
             ok: partidas.map(|p| p.mediana > 0.0 && p.vence * 10 >= p.n * JANELAS),
             txt: partidas.map_or("Sem partidas começadas em outros dias".into(), |p| {
                 let quantas = redondo(p.vence as f64 / p.n as f64 * 100.0);
-                format!(
-                    "Começando em {} dias diferentes, {quantas}% ganham da régua ({}); em 30 dias, a do meio dá {}",
-                    p.n,
-                    p.contra.nome,
-                    pct(p.mediana)
-                )
+                format!("De {} começos, {quantas}% vencem ({}); o do meio rende {}", p.n, p.contra.nome, pct(p.mediana))
             }),
         },
         Condicao { id: "sorte", ok: sorte.ok, txt: sorte.txt },
