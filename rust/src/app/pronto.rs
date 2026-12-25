@@ -7,6 +7,10 @@ use serde::{Deserialize, Serialize};
 const DIAS: i64 = 60;
 /// Antes disso, "só falta tempo" ainda não diz nada (pedido do Alediov, 25/12/2026).
 const QUASE_DIAS: i64 = 30;
+/// Com menos que isso, o resultado é de poucos lances (pedido do Alediov, 25/12/2026).
+const OPERACOES: i64 = 10;
+/// O dinheiro rende parado: nelas a prova é o tempo, e não o número de operações.
+const DEPOSITOS: [&str; 4] = ["cofres", "funding", "looping", "pools"];
 const QUEDA: f64 = 0.15;
 const JANELAS: i64 = 7;
 /// O exame da sorte.
@@ -119,6 +123,7 @@ pub fn exame(dias: i64, sharpe: Option<f64>) -> Exame {
 }
 
 pub fn checklist(
+    forma: &str,
     e: Option<&Estimativa>,
     t: &Trecho,
     semaforo: &str,
@@ -144,6 +149,12 @@ pub fn checklist(
         "perdendo" => "A faixa toda está abaixo do CDI",
         _ => "A faixa ainda cruza o CDI (ou é cedo)",
     };
+    let deposito = DEPOSITOS.contains(&forma);
+    let operacoes = match t.ops {
+        _ if deposito => "É depósito: contam os dias".into(),
+        n if n < OPERACOES => format!("{n} de {OPERACOES} operações"),
+        n => format!("{n} operações"),
+    };
     let itens = vec![
         Condicao { id: "dias", ok: Some(dias >= DIAS), txt: format!("{dias} de {DIAS} dias") },
         Condicao { id: "cdi", ok: Some(semaforo == "ganhando"), txt: faixa.into() },
@@ -162,6 +173,7 @@ pub fn checklist(
                 format!("De {} começos, {quantas}% vencem ({}); o do meio rende {}", p.n, p.contra.nome, pct(p.mediana))
             }),
         },
+        Condicao { id: "operacoes", ok: (!deposito).then_some(t.ops >= OPERACOES), txt: operacoes },
         Condicao { id: "sorte", ok: sorte.ok, txt: sorte.txt },
     ];
     let total = itens.iter().filter(|i| i.ok.is_some()).count();
@@ -187,13 +199,16 @@ mod testes {
     use super::*;
 
     #[test]
-    fn quase_la_so_com_um_mes_ao_vivo() {
-        let selo = |dias| {
+    fn quase_la_so_com_um_mes_ao_vivo_e_dez_operacoes() {
+        let selo = |forma, dias, ops| {
             let e = Estimativa { dias, periodo: 0.01, projecao: None };
-            let t = Trecho { pts: vec![], retorno: 0.01, queda: 0.02, ops: 5, n_liq: 0 };
+            let t = Trecho { pts: vec![], retorno: 0.01, queda: 0.02, ops, n_liq: 0 };
             let sorte = Exame { ok: Some(false), falta: true, txt: String::new() };
-            checklist(Some(&e), &t, "cedo", (None, None), &Fora::NaoTem, Some(sorte)).selo
+            checklist(forma, Some(&e), &t, "cedo", (None, None), &Fora::NaoTem, Some(sorte)).selo
         };
-        assert_eq!((selo(4), selo(29), selo(30), selo(59)), ("ainda", "ainda", "quase", "quase"));
+        assert_eq!([4, 29, 30, 59].map(|d| selo("robos", d, 10)), ["ainda", "ainda", "quase", "quase"]);
+        assert_eq!((selo("apostas", 53, 3), selo("robos", 53, 9)), ("ainda", "ainda"));
+        // o depósito quase não opera
+        assert_eq!(selo("cofres", 53, 1), "quase");
     }
 }
