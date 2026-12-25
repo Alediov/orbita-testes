@@ -55,8 +55,10 @@ struct Leituras {
 #[derive(Default)]
 pub struct Repetida {
     pub diferencas: Diferencas,
-    /// a rodada pediu à rede algo que não está na fita (ou deixou de pedir): esta fita não serve mais para ela
+    /// a rodada pediu à rede algo que não está na fita: esta fita não serve mais para ela
     pub pediu_outra_coisa: bool,
+    /// o que ela deixou de pedir, e que sai da fita
+    a_menos: Sobras,
     /// (o caminho no JSON da fita, o valor de agora)
     novo: Vec<(&'static str, Value)>,
 }
@@ -72,9 +74,10 @@ impl Repetida {
         self.novo.push((onde, agora));
     }
 
-    pub fn pedidos(&mut self, sobras: &[String]) {
-        self.pediu_outra_coisa |= !sobras.is_empty();
-        self.diferencas.somar(comparar("pedidos", &json!([]), &json!(sobras), false));
+    pub fn pedidos(&mut self, sobras: Sobras) {
+        self.pediu_outra_coisa |= !sobras.a_mais.is_empty();
+        self.diferencas.somar(comparar("pedidos", &json!([]), &json!(sobras.textos()), false));
+        self.a_menos = sobras;
     }
 
     /// Regrava a fita com o resultado de agora.
@@ -83,6 +86,7 @@ impl Repetida {
             return Err("a rodada faz outros pedidos à rede: apague esta fita".into());
         }
         let mut fita: Value = serde_json::from_str(&descomprimir(caminho)?)?;
+        self.a_menos.tirar(&mut fita);
         for (onde, valor) in self.novo {
             *fita.pointer_mut(onde).ok_or_else(|| format!("a fita não tem {onde}"))? = valor;
         }
@@ -90,6 +94,61 @@ impl Repetida {
         arquivo.write_all(serde_json::to_string(&fita)?.as_bytes())?;
         arquivo.finish()?;
         Ok(())
+    }
+}
+
+/// Os pedidos a mais e a menos de uma rodada repetida (nada = ela pediu exatamente o mesmo).
+#[derive(Default)]
+pub struct Sobras {
+    a_mais: Vec<String>,
+    /// quantas respostas de cada pedido ninguém pediu
+    respostas: BTreeMap<String, usize>,
+    /// as leituras do relógio que ninguém fez
+    restante: usize,
+    mono: usize,
+}
+
+impl Sobras {
+    pub fn textos(&self) -> Vec<String> {
+        let mut out = self.a_mais.clone();
+        out.extend(self.respostas.iter().map(|(k, n)| format!("pedido que a rodada não fez ({n}×): {k}")));
+        let n = self.restante + self.mono;
+        if n > 0 {
+            out.push(format!("relógio: {n} leituras da fita que a rodada não fez"));
+        }
+        out
+    }
+
+    pub fn a_mais(a_mais: Vec<String>) -> Self {
+        Sobras { a_mais, ..Default::default() }
+    }
+
+    pub fn juntar(&mut self, outras: Sobras) {
+        self.a_mais.extend(outras.a_mais);
+        for (k, n) in outras.respostas {
+            *self.respostas.entry(k).or_default() += n;
+        }
+        self.restante += outras.restante;
+        self.mono += outras.mono;
+    }
+
+    /// Tira da fita as últimas respostas e leituras que ninguém usou.
+    fn tirar(mut self, fita: &mut Value) {
+        if let Some(chamadas) = fita["chamadas"].as_array_mut() {
+            let mut ficam: Vec<Value> = std::mem::take(chamadas).into_iter().rev().collect();
+            ficam.retain(|c| {
+                let k = format!("{}{}", c[0].as_str().unwrap_or(""), c[1]);
+                let falta = self.respostas.get_mut(&k).filter(|n| **n > 0);
+                falta.map(|n| *n -= 1).is_none()
+            });
+            ficam.reverse();
+            *chamadas = ficam;
+        }
+        for (qual, n) in [("restante", self.restante), ("mono", self.mono)] {
+            if let Some(l) = fita["relogio"][qual].as_array_mut() {
+                l.truncate(l.len().saturating_sub(n));
+            }
+        }
     }
 }
 
@@ -111,9 +170,7 @@ pub fn repetir(caminho: &str) -> Result<Repetida, Box<dyn Error>> {
     feita.parte("/saida", &fita.saida, r.saida, false);
     feita.parte("/estadoDepois", &fita.estado_depois, r.estado, true);
     feita.parte("/log", &json!(fita.log), json!(r.log), false);
-    let mut sobras = ponteiro.sobras();
-    sobras.extend(toca.sobras());
-    feita.pedidos(&sobras);
+    feita.pedidos(sobras(toca, ponteiro));
     Ok(feita)
 }
 
@@ -190,19 +247,6 @@ impl Toca {
             Value::Array(l) => l,
             _ => vec![],
         })
-    }
-
-    /// Os pedidos a mais e a menos (vazio = a rodada pediu exatamente o mesmo).
-    pub fn sobras(mut self) -> Vec<String> {
-        let mut faltou: Vec<String> = self
-            .respostas
-            .into_iter()
-            .filter(|(_, v)| !v.is_empty())
-            .map(|(k, v)| format!("pedido que a rodada não fez ({}×): {k}", v.len()))
-            .collect();
-        faltou.sort();
-        self.fora.append(&mut faltou);
-        self.fora
     }
 }
 
@@ -324,25 +368,21 @@ impl Fonte for Toca {
     }
 }
 
+/// O que ficou na fita e o que a rodada pediu além dela.
+pub fn sobras(toca: Toca, ponteiro: Ponteiro) -> Sobras {
+    let mut a_mais = toca.fora;
+    if ponteiro.fora > 0 {
+        a_mais.push(format!("relógio: {} leituras que não estão na fita", ponteiro.fora));
+    }
+    let respostas = toca.respostas.into_iter().filter(|x| !x.1.is_empty()).map(|(k, v)| (k, v.len())).collect();
+    Sobras { a_mais, respostas, restante: ponteiro.restante.len(), mono: ponteiro.mono.len() }
+}
+
 /// O relógio da fita.
 pub struct Ponteiro {
     restante: VecDeque<f64>,
     mono: VecDeque<f64>,
     fora: usize,
-}
-
-impl Ponteiro {
-    pub fn sobras(&self) -> Vec<String> {
-        let n = self.restante.len() + self.mono.len();
-        let mut out = vec![];
-        if n > 0 {
-            out.push(format!("relógio: {n} leituras da fita que a rodada não fez"));
-        }
-        if self.fora > 0 {
-            out.push(format!("relógio: {} leituras que não estão na fita", self.fora));
-        }
-        out
-    }
 }
 
 impl Relogio for Ponteiro {

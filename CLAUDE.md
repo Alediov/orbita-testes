@@ -317,6 +317,9 @@ acabavam; aqui os executores padrão não têm limite.
 - **Bitcoin amanhã** (25/12/2026, a 5ª das seis): `rust/src/amanha`, forma nova do `papel.yml`: as apostas diárias "o
   bitcoin fecha acima de X?" da Hyperliquid (HIP-4) contra a chance das opções da Deribit (`opcoes/chance.rs`); a 1ª
   semana só observa. Regras em `docs/regras/amanha.md`.
+- **Contas que nunca operaram** (25/12/2026, a 6ª das seis): sete fechadas (`valor5`, `valor8`, `azaroes`, `valor5m`,
+  `bdmG15`, `difK`, `difM`, com a Kalshi e a Manifold) e o filtro dos donos das Pools arrojadas de 40% para 70%.
+  FORMATO.md, "Contas fechadas"; `docs/regras/arrojadas.md`.
 - **Várias partidas** (25/12/2026, a 1ª das seis ideias novas): `rust/src/partidas.rs`, cada versão dos Cofres, Funding,
   Robôs, Looping e Opções começada do zero em cada dia do passado, 30 dias de cada vez; condição `partidas` do "Pronto
   para o real?". Regras em `docs/regras/partidas.md`.

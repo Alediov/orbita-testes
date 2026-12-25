@@ -3,7 +3,7 @@
 
 use super::{Cdi, Gastos, Log, Mundo, mercado, papel};
 use crate::comparar::comparar;
-use crate::fita::{Fita, Repetida, descomprimir};
+use crate::fita::{Fita, Repetida, Sobras, descomprimir, sobras};
 use crate::fonte::{Erro, Resposta};
 use crate::formas::{self, Pedido, Resultado};
 use regex::Regex;
@@ -63,7 +63,7 @@ struct Tocada<'a> {
     pasta: &'a Path,
     pedidos: usize,
     /// o que uma forma pediu a mais ou a menos
-    sobras: Vec<String>,
+    sobras: Sobras,
 }
 
 impl Mundo for Tocada<'_> {
@@ -88,8 +88,7 @@ impl Mundo for Tocada<'_> {
         let dela = fita.pedido();
         let p = Pedido { fixos: dela.fixos, bdm: dela.bdm, chaves: dela.chaves, ..p };
         let r = formas::rodar(p, &mut toca, &mut ponteiro)?;
-        self.sobras.extend(ponteiro.sobras());
-        self.sobras.extend(toca.sobras());
+        self.sobras.juntar(sobras(toca, ponteiro));
         Ok(r)
     }
 
@@ -127,7 +126,7 @@ pub fn repetir(caminho: &str) -> Result<Repetida, Box<dyn Error>> {
     let (tipo, formas) = (std::mem::take(&mut fita.tipo), std::mem::take(&mut fita.formas_pedidas));
     let escolher = fita.escolher;
     let ao_lado = Path::new(caminho).parent().ok_or("a fita não está numa pasta")?;
-    let mut mundo = Tocada { fita: &mut fita, pasta: ao_lado, pedidos: 0, sobras: vec![] };
+    let mut mundo = Tocada { fita: &mut fita, pasta: ao_lado, pedidos: 0, sobras: Sobras::default() };
     match tipo.as_str() {
         "papel" => {
             papel::rodar(papel::Entrada { pasta, agora, formas, exemplo, buscar_cdi }, &mut mundo, Log::default())?;
@@ -139,7 +138,8 @@ pub fn repetir(caminho: &str) -> Result<Repetida, Box<dyn Error>> {
         _ => return Err(format!("rodada desconhecida: {tipo:?}").into()),
     }
     let mut feita = Repetida::default();
-    feita.pedidos(&mundo.sobras);
+    // o que uma forma deixou de pedir está na fita dela, ao lado, e não nesta
+    feita.pedidos(mundo.sobras);
     let d = &mut feita.diferencas;
     let mut depois = BTreeMap::new();
     let mut nomes: Vec<String> =

@@ -5,7 +5,7 @@ use super::conta::{Modo, Regra, Versao};
 const VALOR: Regra = Regra::Valor { limiar: 0.03, faixa: (1.5, 4.0), kelly: false, melhor: false };
 const THEO: Regra = Regra::Theo { modo: Modo::NaHora, confianca: false };
 
-pub const VERSOES: [Versao; 17] = [
+pub const VERSOES: [Versao; 12] = [
     Versao {
         id: "valor3",
         nome: "Valor 3%",
@@ -13,22 +13,6 @@ pub const VERSOES: [Versao; 17] = [
         risco: "médio",
         regra: VALOR,
         frase: "Aposta 1% da banca (R$ 10) quando a odd da casa paga pelo menos 3% a mais do que a chance justa vale.",
-    },
-    Versao {
-        id: "valor5",
-        nome: "Valor 5%",
-        grupo: "Valor",
-        risco: "médio",
-        regra: Regra::Valor { limiar: 0.05, faixa: (1.5, 4.0), kelly: false, melhor: false },
-        frase: "O mesmo, só com vantagem de 5% ou mais: menos apostas, cada uma melhor.",
-    },
-    Versao {
-        id: "valor8",
-        nome: "Valor 8%",
-        grupo: "Valor",
-        risco: "médio",
-        regra: Regra::Valor { limiar: 0.08, faixa: (1.5, 4.0), kelly: false, melhor: false },
-        frase: "Só as diferenças grandes, de 8% ou mais: são raras e às vezes a casa sabe de algo (um titular fora).",
     },
     Versao {
         id: "kelly",
@@ -47,28 +31,12 @@ pub const VERSOES: [Versao; 17] = [
         frase: "Valor de 3% ou mais, só nas odds de 1,50 a 2,20: acerta mais vezes e a banca balança menos.",
     },
     Versao {
-        id: "azaroes",
-        nome: "Azarões",
-        grupo: "Valor",
-        risco: "alto",
-        regra: Regra::Valor { limiar: 0.03, faixa: (3.0, 6.0), kelly: false, melhor: false },
-        frase: "Valor de 3% ou mais, só nas odds de 3,00 a 6,00: acerta pouco e passa por sequências longas de derrotas.",
-    },
-    Versao {
         id: "valor3m",
         nome: "Valor 3% · melhor casa",
         grupo: "Valor",
         risco: "médio",
         regra: Regra::Valor { limiar: 0.03, faixa: (1.5, 4.0), kelly: false, melhor: true },
         frase: "Valor de 3% ou mais, mas na melhor odd entre as casas comuns que o teste lê (Betano e Bet365), como quem tem conta nas duas e aposta onde paga mais. Só ao vivo.",
-    },
-    Versao {
-        id: "valor5m",
-        nome: "Valor 5% · melhor casa",
-        grupo: "Valor",
-        risco: "médio",
-        regra: Regra::Valor { limiar: 0.05, faixa: (1.5, 4.0), kelly: false, melhor: true },
-        frase: "O mesmo com vantagem de 5% ou mais. Só ao vivo.",
     },
     Versao {
         id: "gratis",
@@ -95,20 +63,12 @@ pub const VERSOES: [Versao; 17] = [
         frase: "Aposta R$ 20 (2% da banca inicial) em cada palpite do Theo Borges (a Análise de Futebol diária, antes o Bom Dia Mercado) que o teste sabe precificar (1X2, dupla chance, empate anula, mais/menos de 2,5 gols e ambas marcam), na odd da hora em que o palpite apareceu. Só ao vivo.",
     },
     Versao {
-        id: "bdmG15",
-        nome: "Theo + gatilho 15%",
-        grupo: "Seguir palpites",
-        risco: "médio",
-        regra: Regra::Theo { modo: Modo::Gatilho(0.15), confianca: false },
-        frase: "Os mesmos palpites, mas só entra se a odd da casa chegar a 15% acima da odd justa (a da Pinnacle sem a margem) antes do jogo: a Odd Mínima de gatilho do seu prompt. Com a Pinnacle como justa, é raro.",
-    },
-    Versao {
         id: "bdmG5",
         nome: "Theo + gatilho 5%",
         grupo: "Seguir palpites",
         risco: "médio",
         regra: Regra::Theo { modo: Modo::Gatilho(0.05), confianca: false },
-        frase: "O mesmo com um gatilho mais curto, 5% acima da justa: entra mais vezes e mostra se a espera pela odd ajuda.",
+        frase: "Os mesmos palpites, mas só entra quando a odd da casa chega a 5% acima da justa (a da Pinnacle sem a margem), a qualquer hora antes do jogo. Mostra se esperar pela odd ajuda.",
     },
     Versao {
         id: "bdmFav",
@@ -164,7 +124,7 @@ pub const AVISOS: [&str; 9] = [
     "A aposta grátis tem regras (odd mínima, prazo, mercados aceitos) que mudam; o papel supõe uma por semana, sempre.",
     "As apostas estão suspensas no Brasil agora, e os ganhos podem pagar imposto de renda. Apostar pode viciar: aqui é só para ver como o método se sairia.",
     "O ao vivo segue poucos jogos por dia por causa do limite gratuito da OddsPapi; as médias do ao vivo demoram mais para firmar que as do teste no passado.",
-    "Seguir o Theo: os palpites são lidos da transcrição automática do vídeo, que pode errar o jogo, o mercado ou a odd; o papel aposta só no que dá para conferir (o jogo achado num dos campeonatos acompanhados, antes do início, num mercado que o teste sabe precificar) e mostra quantos palpites ficaram de fora e por quê. Nas versões com gatilho, a odd justa é a da Pinnacle sem a margem, não a frequência histórica: é mais dura, e 15% acima dela quase nunca aparece nas ligas grandes.",
+    "Seguir o Theo: os palpites são lidos da transcrição automática do vídeo, que pode errar o jogo, o mercado ou a odd; o papel aposta só no que dá para conferir (o jogo achado num dos campeonatos acompanhados, antes do início, num mercado que o teste sabe precificar) e mostra quantos palpites ficaram de fora e por quê. Na versão com gatilho, a odd justa é a da Pinnacle sem a margem, não a frequência histórica: é mais dura, e 5% acima dela já é raro nas ligas grandes.",
     "Theo + histórico e Theo + convergência: o histórico vem das planilhas gratuitas do football-data, que não cobrem a Libertadores e chegam com uns 2 dias de atraso; sem pelo menos 5 jogos de cada time no mando certo, o palpite fica de fora dessas duas contas (\"sem histórico\"). Escanteios e cartões não entram: não há odds gratuitas.",
 ];
 
