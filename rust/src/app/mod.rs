@@ -30,7 +30,8 @@ const VERSAO: i64 = 1;
 /// Os dias de série que vão para o gráfico.
 const DIAS_GRAFICO: usize = 120;
 const REGUA: &str = "Referência";
-const FORMAS: [&str; 9] = ["cofres", "funding", "robos", "looping", "opcoes", "pools", "memes", "apostas", "previsao"];
+const FORMAS: [&str; 11] =
+    ["cofres", "funding", "robos", "bolsa", "looping", "opcoes", "pools", "memes", "apostas", "previsao", "amanha"];
 const COM_EVOLUCAO: [&str; 8] = ["cofres", "funding", "opcoes", "previsao", "apostas", "looping", "pools", "memes"];
 const SITUACOES: [&str; 4] = ["pronto", "quase", "teste", "cemiterio"];
 

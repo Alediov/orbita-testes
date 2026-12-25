@@ -1,26 +1,26 @@
 //! Robôs no papel (docs/regras/robos.md, onde as regras e as suposições estão explicadas): grades, DCA, tendência, compra
 //! na baixa e indicadores. Ao vivo nas velas de 1 minuto; no passado, nas de 1 hora.
 
-mod conta;
+pub mod conta;
 mod dca;
 pub mod evolucao;
 mod grade;
 mod horas;
 mod indicadores;
-mod mercado;
-mod regras;
+pub mod mercado;
+pub mod regras;
 mod sinal;
-mod textos;
+pub mod textos;
 mod vela;
 
 use crate::aave::{self, Aave};
 use crate::conta::{CAPITAL, Cdi, Curva, Evento, Eventos, Resumo, cdi_ano_da_serie};
-use crate::fonte::{Erro, Fonte, Relogio, Resposta};
+use crate::fonte::{Fonte, Relogio, Resposta};
 use crate::janelas::{self, Contra};
 use crate::partidas::{self, DasVersoes, Partidas};
 use crate::tempo::{DIA, HORA, dia_de};
 use crate::texto::{moeda_br, num_br};
-use conta::{Conta, Robo};
+use conta::{Conta, NaBolsa, Robo};
 use indexmap::IndexMap;
 use mercado::{Leitor, MIN, Pares, Taxas, Vela};
 use regras::{AQUECER_SINAL, Mercado};
@@ -29,7 +29,7 @@ use serde_json::{Value, json};
 use std::collections::BTreeSet;
 use textos::{NOTA_HIST, VERSOES, Versao};
 
-const HIST_DIAS: i64 = 180;
+pub const HIST_DIAS: i64 = 180;
 const HIST_REFAZER: i64 = 7 * DIA;
 /// Mudou o teste no passado (versões, regras): subir para refazer na próxima rodada.
 const HIST_V: i64 = 5;
@@ -51,27 +51,30 @@ pub struct Estado {
     lev_em: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     aave: Option<Aave>,
-    vivo: IndexMap<String, NoEstado>,
+    vivo: Vivo,
     #[serde(skip_serializing_if = "Historico::vazio")]
     hist: Historico,
     eventos: Vec<Evento>,
 }
 
+/// As contas ao vivo, pela versão.
+pub type Vivo = IndexMap<String, NoEstado>;
+
 #[derive(Serialize, Deserialize)]
-struct NoEstado {
-    curva: Curva,
+pub struct NoEstado {
+    pub curva: Curva,
     bot: Conta,
 }
 
 /// O teste no passado, refeito uma vez por semana.
 #[derive(Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
-struct Historico {
+pub struct Historico {
     #[serde(skip_serializing_if = "Option::is_none")]
     em: Option<i64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     hv: Option<i64>,
-    contas: IndexMap<String, Resumo>,
+    pub contas: IndexMap<String, Resumo>,
     #[serde(skip_serializing_if = "DasVersoes::is_empty")]
     partidas: DasVersoes,
     /// por que uma versão não tem o teste
@@ -94,55 +97,75 @@ pub struct Resultado {
 }
 
 /// O que uma rodada sabe do mercado antes de andar.
-struct Mundo {
-    agora: i64,
-    pares: Pares,
-    alav_max: IndexMap<String, i64>,
+pub struct Mundo {
+    /// o nome nas linhas do log: "robos" ou "bolsa"
+    pub forma: &'static str,
+    pub versoes: &'static [Versao],
+    pub agora: i64,
+    pub pares: Pares,
+    pub alav_max: IndexMap<String, i64>,
     /// None: o caixa na Aave rende 0
-    aave: Option<Aave>,
+    pub aave: Option<Aave>,
+    /// as versões que operam nos mercados da bolsa, e com que custos
+    pub bolsa: IndexMap<&'static str, NaBolsa>,
+    /// o aviso do teste no passado
+    pub nota: &'static str,
 }
 
 impl Mundo {
     fn robo(&self, v: &'static Versao) -> Robo<'_> {
         let alav_max = self.alav_max.get(v.regras.moeda).copied().unwrap_or(40);
-        Robo::novo(v.nome, v.regras, alav_max, self.aave.as_ref(), true)
+        let robo = Robo::novo(v.nome, v.regras, alav_max, self.aave.as_ref(), true);
+        robo.na_bolsa(self.bolsa.get(v.id).copied())
     }
 
     fn coin(&self, v: &'static Versao) -> &str {
         mercado::na_corretora(v.regras.mercado, v.regras.moeda, &self.pares)
     }
-}
 
-/// As versões do mesmo mercado e moeda, que usam as mesmas velas.
-fn grupos() -> Vec<Vec<&'static Versao>> {
-    let mut g: IndexMap<(Mercado, &str), Vec<&'static Versao>> = IndexMap::new();
-    for v in &VERSOES {
-        g.entry((v.regras.mercado, v.regras.moeda)).or_default().push(v);
+    /// As versões do mesmo mercado e moeda, que usam as mesmas velas.
+    fn grupos(&self) -> Vec<Vec<&'static Versao>> {
+        let mut g: IndexMap<(Mercado, &str), Vec<&'static Versao>> = IndexMap::new();
+        for v in self.versoes {
+            g.entry((v.regras.mercado, v.regras.moeda)).or_default().push(v);
+        }
+        g.into_values().collect()
     }
-    g.into_values().collect()
+
+    /// Começa as versões novas e leva todas até agora.
+    pub fn andar(&self, vivo: &mut Vivo, l: &mut Leitor, ev: &mut Eventos) {
+        comecar_as_novas(vivo, self, l, ev);
+        for grupo in self.grupos() {
+            andar_ao_vivo(vivo, &grupo, self, l, ev);
+        }
+    }
 }
 
 pub fn rodar(entrada: Entrada, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio) -> Resposta<Resultado> {
     let Entrada { estado: mut est, agora, cdi } = entrada;
-    let mut l = Leitor { fonte, log: vec![], erros: vec![], falhas: vec![], sucessos: 0 };
+    let mut l = Leitor { forma: "robos", fonte, log: vec![], erros: vec![], falhas: vec![], sucessos: 0 };
     let mut ev = Eventos(std::mem::take(&mut est.eventos));
     let pares = mercado::pares(l.fonte, (&mut est.pares, &mut est.pares_em), agora, &mut l.erros);
     let alav_max = mercado::alavancagens(l.fonte, (&mut est.lev_max, &mut est.lev_em), agora, &mut l.erros);
     est.aave = aave::ler(l.fonte, est.aave.take(), agora, &mut l.erros, &mut l.log);
-    let m = Mundo { agora, pares, alav_max, aave: est.aave.clone().filter(|a| !a.serie.is_empty()) };
+    let aave = est.aave.clone().filter(|a| !a.serie.is_empty());
+    let m = Mundo {
+        forma: "robos",
+        versoes: &VERSOES,
+        agora,
+        pares,
+        alav_max,
+        aave,
+        bolsa: IndexMap::new(),
+        nota: NOTA_HIST,
+    };
 
-    comecar_as_novas(&mut est.vivo, &m, &mut l, &mut ev);
-    for grupo in grupos() {
-        andar_ao_vivo(&mut est.vivo, &grupo, &m, &mut l, &mut ev);
-    }
+    m.andar(&mut est.vivo, &mut l, &mut ev);
     est.hist.atualizar(&m, &mut l, relogio);
-    if l.sucessos == 0 && !l.falhas.is_empty() {
-        let n = l.falhas.len().min(3);
-        return Err(Erro(format!("sem dados da Hyperliquid: {}", l.falhas[..n].join("; "))));
-    }
+    l.conferir()?;
 
     let ano = cdi_ano_da_serie(cdi, CDI_PADRAO);
-    let versoes: Vec<Value> = VERSOES.iter().map(|v| versao_json(v, &mut est, &m, cdi, ano)).collect();
+    let versoes: Vec<Value> = VERSOES.iter().map(|v| versao_json(v, &mut est.vivo, &est.hist, &m, cdi, ano)).collect();
     est.eventos = ev.em_ordem();
     let saida = json!({"frase": textos::FRASE, "comoFunciona": textos::COMO_FUNCIONA, "padrao": "gbtc10",
         "versoes": versoes, "eventos": est.eventos, "itens": [], "avisos": textos::AVISOS, "config": config(&m),
@@ -150,8 +173,8 @@ pub fn rodar(entrada: Entrada, fonte: &mut dyn Fonte, relogio: &mut dyn Relogio)
     Ok(Resultado { saida, estado: est, log: l.log })
 }
 
-fn comecar_as_novas(vivo: &mut IndexMap<String, NoEstado>, m: &Mundo, l: &mut Leitor, ev: &mut Eventos) {
-    for v in &VERSOES {
+fn comecar_as_novas(vivo: &mut Vivo, m: &Mundo, l: &mut Leitor, ev: &mut Eventos) {
+    for v in m.versoes {
         if vivo.contains_key(v.id) {
             continue;
         }
@@ -166,18 +189,12 @@ fn comecar_as_novas(vivo: &mut IndexMap<String, NoEstado>, m: &Mundo, l: &mut Le
         vivo.insert(v.id.into(), NoEstado { curva, bot });
         let texto = format!("{}: começou ao vivo com {} fictícios.", v.nome, moeda_br(CAPITAL));
         ev.add(m.agora, "abriu", texto, Some(v.id));
-        l.log.push(format!("  robos: {} começou ao vivo", v.id));
+        l.log.push(format!("  {}: {} começou ao vivo", m.forma, v.id));
     }
 }
 
 /// Leva as versões de um mercado de onde pararam até agora.
-fn andar_ao_vivo(
-    vivo: &mut IndexMap<String, NoEstado>,
-    grupo: &[&'static Versao],
-    m: &Mundo,
-    l: &mut Leitor,
-    ev: &mut Eventos,
-) {
+fn andar_ao_vivo(vivo: &mut Vivo, grupo: &[&'static Versao], m: &Mundo, l: &mut Leitor, ev: &mut Eventos) {
     let vivas = grupo.iter().map(|v| &vivo[v.id].bot).filter(|b| !b.morta);
     let Some(ini) = vivas.map(|b| b.ate).min().filter(|ini| m.agora - ini >= MIN) else { return };
     let coin = m.coin(grupo[0]);
@@ -187,39 +204,39 @@ fn andar_ao_vivo(
     let Some(taxas) = l.taxas_de(&grupo[0].regras, ini - HORA, m.agora) else { return };
     if let Some(v) = velas.first().filter(|v| v.t > ini + passo) {
         let (de, ate) = (dia_de(ini), dia_de(v.t));
-        l.log.push(format!("  robos: {coin} sem velas de {de} até {ate} (a API não guarda mais que isso)"));
+        l.log.push(format!("  {}: {coin} sem velas de {de} até {ate} (a API não guarda mais que isso)", m.forma));
     }
     if intervalo != "1m" {
-        l.log.push(format!("  robos: {coin} alcançou o atraso com velas de {intervalo}"));
+        l.log.push(format!("  {}: {coin} alcançou o atraso com velas de {intervalo}", m.forma));
     }
     for v in grupo {
         let robo = m.robo(v);
         let Some(NoEstado { curva, bot }) = vivo.get_mut(v.id) else { continue };
         let n = robo.processar(bot, curva, &velas, &taxas, Some((ev, v.id)));
-        l.log.push(format!("  robos: {} {n} velas de {intervalo}, patrimônio {}", v.id, num_br(curva.ultimo, 2)));
+        l.log.push(format!("  {}: {} {n} velas de {intervalo}, patrimônio {}", m.forma, v.id, num_br(curva.ultimo, 2)));
     }
 }
 
 impl Historico {
-    fn vazio(&self) -> bool {
+    pub fn vazio(&self) -> bool {
         self.hv.is_none() && self.contas.is_empty() && self.sem_dados.is_empty()
     }
 
     /// Refaz o teste no passado (uma vez por semana, ou só as versões que faltam).
-    fn atualizar(&mut self, m: &Mundo, l: &mut Leitor, relogio: &mut dyn Relogio) {
+    pub fn atualizar(&mut self, m: &Mundo, l: &mut Leitor, relogio: &mut dyn Relogio) {
         let velho = m.agora - self.em.unwrap_or(0) >= HIST_REFAZER || self.hv != Some(HIST_V);
         let falta = |h: &Self, v: &Versao| !h.contas.contains_key(v.id) || h.atrasadas.contains(v.id);
-        if !velho && !VERSOES.iter().any(|v| falta(self, v)) {
+        if !velho && !m.versoes.iter().any(|v| falta(self, v)) {
             return;
         }
         if relogio.restante() <= HIST_TEMPO_MIN {
-            l.log.push("  robos: pouco tempo na rodada; o teste no passado fica para a próxima".into());
+            l.log.push(format!("  {}: pouco tempo na rodada; o teste no passado fica para a próxima", m.forma));
             return;
         }
         let ini = m.agora - HIST_DIAS * DIA;
         let mut sem_dados = self.sem_dados.clone();
         let mut dados = vec![];
-        for grupo in grupos() {
+        for grupo in m.grupos() {
             if !velho && !grupo.iter().any(|v| falta(self, v)) {
                 continue;
             }
@@ -242,7 +259,7 @@ impl Historico {
         for (grupo, velas, corte, taxas) in &dados {
             let (antes, depois) = velas.split_at(*corte);
             for v in grupo {
-                self.contas.insert(v.id.into(), no_passado(&m.robo(v), antes, depois, taxas));
+                self.contas.insert(v.id.into(), no_passado(&m.robo(v), antes, depois, taxas, m.nota));
                 self.partidas.insert(v.id.into(), varias_partidas(&m.robo(v), velas, *corte, taxas));
                 sem_dados.shift_remove(v.id);
                 refeitas.insert(v.id.to_string());
@@ -260,18 +277,18 @@ impl Historico {
             self.em = Some(m.agora);
         }
         self.sem_dados = sem_dados;
-        l.log.push(format!("  robos: teste no passado refeito ({} versões)", refeitas.len()));
+        l.log.push(format!("  {}: teste no passado refeito ({} versões)", m.forma, refeitas.len()));
     }
 }
 
-fn no_passado(robo: &Robo, antes: &[Vela], depois: &[Vela], taxas: &Taxas) -> Resumo {
+fn no_passado(robo: &Robo, antes: &[Vela], depois: &[Vela], taxas: &Taxas, nota: &str) -> Resumo {
     let (ini, fim) = (depois[0].t, depois[depois.len() - 1].fim);
     let mut s = Conta::nova(&robo.r, ini);
     robo.aquecer(&mut s, antes);
     let mut curva = Curva::nova(ini);
     robo.processar(&mut s, &mut curva, depois, taxas, None);
     curva.extra = como_mapa(robo.extra(&s));
-    let mut nota = NOTA_HIST.to_string();
+    let mut nota = nota.to_string();
     let dias = (fim - ini) as f64 / DIA as f64;
     if dias < (HIST_DIAS - 10) as f64 {
         nota += &format!(
@@ -303,16 +320,16 @@ fn como_mapa(v: Value) -> serde_json::Map<String, Value> {
 }
 
 /// Uma versão como o app lê.
-fn versao_json(v: &'static Versao, est: &mut Estado, m: &Mundo, cdi: &Cdi, ano: f64) -> Value {
-    let NoEstado { curva, bot } = &mut est.vivo[v.id];
+pub fn versao_json(v: &'static Versao, vivo: &mut Vivo, hist: &Historico, m: &Mundo, cdi: &Cdi, ano: f64) -> Value {
+    let NoEstado { curva, bot } = &mut vivo[v.id];
     curva.extra = como_mapa(m.robo(v).extra(bot));
-    let historico = est.hist.contas.get(v.id).map(|h| {
+    let historico = hist.contas.get(v.id).map(|h| {
         let mut x = json!(h.clone().com_metricas(cdi, ano));
         x["janelas"] = json!(janelas::janelas(&h.serie, &Contra::Cdi(cdi, ano)).map(|j| j.contra_cdi()));
         x
     });
     let calada = bot.ate <= curva.inicio.div_euclid(MIN) * MIN && m.agora - curva.inicio > DIA;
-    let sem_dados = match est.hist.sem_dados.get(v.id) {
+    let sem_dados = match hist.sem_dados.get(v.id) {
         Some(texto) if historico.is_none() => Some(texto.clone()),
         _ if calada => {
             Some(format!("Ainda sem velas de {} ao vivo: a Hyperliquid não respondeu desde o começo.", v.regras.moeda))
@@ -325,7 +342,7 @@ fn versao_json(v: &'static Versao, est: &mut Estado, m: &Mundo, cdi: &Cdi, ano: 
     if let Some(texto) = sem_dados {
         out["semDados"] = texto.into();
     }
-    if let Some(p) = est.hist.partidas.get(v.id) {
+    if let Some(p) = hist.partidas.get(v.id) {
         out["partidas"] = json!(p.contra(&partidas::Contra::Cdi(cdi, ano), "cdi", "CDI"));
     }
     out

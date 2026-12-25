@@ -62,6 +62,14 @@ pub trait Fonte {
     fn financiamento(&mut self, moeda: &str, ini: i64, fim: i64) -> Resposta<Vec<Value>>;
     /// `metaAndAssetCtxs`: [{universe}, [os números de cada perpétuo]]
     fn meta_e_contextos(&mut self) -> Resposta<Value>;
+    /// `metaAndAssetCtxs` de uma bolsa criada por terceiros (HIP-3), ex.: "xyz"
+    fn meta_da_bolsa(&mut self, bolsa: &str) -> Resposta<Value>;
+    /// `outcomeMeta`: {outcomes: [{outcome, name, description, sideSpecs}…]}, as apostas de sim ou não
+    fn desfechos(&mut self) -> Resposta<Value>;
+    /// `settledOutcome`: {settleFraction, details} de uma aposta que acabou; `null` se ela ainda está aberta
+    fn desfecho(&mut self, aposta: i64) -> Resposta<Value>;
+    /// `l2Book`: {levels: [[{px, sz}… compras], [… vendas]]}
+    fn livro(&mut self, moeda: &str) -> Resposta<Value>;
     /// `spotMetaAndAssetCtxs`: [{tokens, universe}, [os números de cada par à vista]]
     fn spot_meta_e_contextos(&mut self) -> Resposta<Value>;
     /// `predictedFundings`: [[moeda, [[corretora, {fundingRate, fundingIntervalHours}]…]]…]

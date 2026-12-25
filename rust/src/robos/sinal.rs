@@ -1,7 +1,7 @@
 //! Os robôs de sinal (tendência, compra na baixa, ao contrário e indicadores): decidem na virada de cada hora, pelas
 //! velas de 1 h, e entram e saem a mercado; o alvo e o stop são conferidos a cada vela.
 
-use super::conta::{Conta, Ordem, Robo};
+use super::conta::{Conta, Ordem, Robo, bolsa_fechada};
 use super::grade::{VOL_MAX, VOL_MIN, pela_oscilacao};
 use super::horas::{Horas, OSCILACAO_PADRAO};
 use super::indicadores as I;
@@ -86,7 +86,7 @@ impl Robo<'_> {
                 return;
             }
         }
-        if (fim + 1) % HORA != 0 {
+        if (fim + 1) % HORA != 0 || self.bolsa.is_some_and(|b| b.espera_abrir && bolsa_fechada(fim + 1)) {
             return;
         }
         let Some(novo) = self.decidir(s, x, fim) else { return };

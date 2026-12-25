@@ -311,6 +311,12 @@ acabavam; aqui os executores padrão não têm limite.
   GRAVAR o arquivo do app (marca `semPassado`). A 0.4.3 guarda os Testes fora do localStorage e ele instalou nos
   dois aparelhos: `semPassado` = false e `ultimas` = 0. O interruptor fica (para emagrecer de novo: true e 6).
   Forma nova ou bloco novo grande no que o app baixa: medir mesmo assim.
+- **Bolsa** (25/12/2026, a 4ª das seis ideias novas): `rust/src/bolsa`, forma nova do `papel.yml`: as tendências dos Robôs
+  em ouro, S&P 500, Nasdaq, Nvidia e Tesla nos perpétuos da trade.xyz (HIP-3) na Hyperliquid, as misturas com o bitcoin e
+  os custos do fim de semana, com o motor dos Robôs. Regras em `docs/regras/bolsa.md`.
+- **Bitcoin amanhã** (25/12/2026, a 5ª das seis): `rust/src/amanha`, forma nova do `papel.yml`: as apostas diárias "o
+  bitcoin fecha acima de X?" da Hyperliquid (HIP-4) contra a chance das opções da Deribit (`opcoes/chance.rs`); a 1ª
+  semana só observa. Regras em `docs/regras/amanha.md`.
 - **Várias partidas** (25/12/2026, a 1ª das seis ideias novas): `rust/src/partidas.rs`, cada versão dos Cofres, Funding,
   Robôs, Looping e Opções começada do zero em cada dia do passado, 30 dias de cada vez; condição `partidas` do "Pronto
   para o real?". Regras em `docs/regras/partidas.md`.

@@ -5,8 +5,10 @@
 //! resultado é comparado campo a campo (`comparar`).
 
 pub mod aave;
+pub mod amanha;
 pub mod apostas;
 pub mod app;
+pub mod bolsa;
 pub mod cartoes;
 pub mod cofres;
 pub mod comparar;

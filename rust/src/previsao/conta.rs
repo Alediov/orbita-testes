@@ -34,16 +34,16 @@ pub struct Posicao {
     pub outra: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub outra_preco: Option<f64>,
-    pub(super) k: String,
+    pub k: String,
     pub sh: f64,
     pub ent: f64,
-    pub(super) custo: f64,
-    pub(super) tx: f64,
+    pub custo: f64,
+    pub tx: f64,
     /// a taxa do mercado (as posições de antes de 22/12/2026 não sabem a delas)
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub(super) taxa: Option<f64>,
+    pub taxa: Option<f64>,
     pub em: i64,
-    pub(super) ult: Option<f64>,
+    pub ult: Option<f64>,
 }
 
 impl Posicao {

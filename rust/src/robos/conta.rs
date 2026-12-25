@@ -8,7 +8,7 @@ use super::regras::{ALAV_MAX, Jeito, Largura, Mercado, Regras};
 use crate::aave::Aave;
 use crate::conta::{CAPITAL, Curva, Eventos};
 use crate::num::{arred, maior, menor};
-use crate::tempo::dia_de;
+use crate::tempo::{HORA, dia_de};
 use crate::texto::{moeda_br, pct_br, preco_br};
 use indexmap::IndexMap;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
@@ -169,6 +169,25 @@ pub struct PorDentro {
     pub estimado: Option<bool>,
 }
 
+/// Os custos e os cuidados de um mercado da bolsa (docs/regras/bolsa.md).
+#[derive(Clone, Copy, Debug)]
+pub struct NaBolsa {
+    /// quantas vezes a taxa normal do perpétuo este mercado cobra
+    pub vezes_taxa: f64,
+    /// não decide com a bolsa fechada
+    pub espera_abrir: bool,
+}
+
+/// Com a bolsa de verdade fechada há menos ordens no livro: o deslize é tantas vezes o normal.
+pub const DESLIZE_FECHADA: f64 = 3.0;
+
+/// Os índices, o ouro e as ações param de sexta 22h a domingo 23h UTC (17h e 18h de Nova York, no horário de inverno).
+pub fn bolsa_fechada(t: i64) -> bool {
+    // 01/01/1970 foi uma quinta: as horas desde a segunda
+    let hora = (t.div_euclid(HORA) + 72).rem_euclid(168);
+    (4 * 24 + 22..6 * 24 + 23).contains(&hora)
+}
+
 /// As regras de um robô e o que ele precisa de fora.
 pub struct Robo<'a> {
     pub nome: &'a str,
@@ -178,6 +197,8 @@ pub struct Robo<'a> {
     pub aave: Option<&'a Aave>,
     /// escreve os eventos (a Evolução não usa)
     pub conta_eventos: bool,
+    /// opera num mercado da bolsa
+    pub(super) bolsa: Option<NaBolsa>,
 }
 
 impl Buffer {
@@ -368,7 +389,12 @@ impl<'a> Robo<'a> {
             mmr: 1.0 / (2 * alav_max.max(1)) as f64,
             aave,
             conta_eventos,
+            bolsa: None,
         }
+    }
+
+    pub fn na_bolsa(self, bolsa: Option<NaBolsa>) -> Self {
+        Robo { bolsa, ..self }
     }
 
     pub fn juro(&self, t: i64) -> f64 {
@@ -393,13 +419,25 @@ impl<'a> Robo<'a> {
     }
 
     // ------------------------------------------------------------------ ordens
+    /// (a taxa, o deslize) de uma ordem agora
+    fn custos(&self, s: &Conta, ordem: Ordem) -> (f64, f64) {
+        let (limite, mercado) = taxas(self.r.mercado);
+        let vezes = self.bolsa.map_or(1.0, |b| b.vezes_taxa);
+        match ordem {
+            Ordem::Limite => (limite * vezes, 0.0),
+            Ordem::Mercado if self.bolsa.is_some() && bolsa_fechada(s.ate) => {
+                (mercado * vezes, DESLIZE * DESLIZE_FECHADA)
+            }
+            Ordem::Mercado => (mercado * vezes, DESLIZE),
+        }
+    }
+
     /// Compra (`qtd` > 0) ou vende a `px`; a mercado com deslize. Devolve o resultado realizado, já sem a taxa.
     pub fn negociar(&self, s: &mut Conta, qtd: f64, px: f64, ordem: Ordem) -> f64 {
         if qtd == 0.0 {
             return 0.0;
         }
-        let (limite, mercado) = taxas(self.r.mercado);
-        let (f, des) = if ordem == Ordem::Limite { (limite, 0.0) } else { (mercado, DESLIZE) };
+        let (f, des) = self.custos(s, ordem);
         let exe = if qtd > 0.0 { px * (1.0 + des) } else { px * (1.0 - des) };
         let taxa = qtd.abs() * exe * f;
         let deslize = qtd.abs() * px * des;
@@ -450,8 +488,7 @@ impl<'a> Robo<'a> {
 
     /// Compra com `dolares` (a taxa sai deles). Devolve a quantidade.
     pub fn comprar_dolares(&self, s: &mut Conta, dolares: f64, px: f64, ordem: Ordem) -> f64 {
-        let (limite, mercado) = taxas(self.r.mercado);
-        let (f, des) = if ordem == Ordem::Limite { (limite, 0.0) } else { (mercado, DESLIZE) };
+        let (f, des) = self.custos(s, ordem);
         let dolares = if s.no_vista() { menor(dolares, s.caixa()) } else { dolares };
         if dolares <= 0.01 {
             return 0.0;
