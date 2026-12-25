@@ -42,7 +42,7 @@ leem o `tools/papel/publicar.json`.
 **Ligados:** em 23/12/2026, Cofres, Funding, Robôs, Looping e Opções (`papel.yml`) e a Evolução (`evolucao.yml`); em
 24/12/2026, todas as outras formas: Pools, Apostas e Previsão (`papel.yml`), Memecoins (`memes.yml`), copy trading
 (`mercado.yml`), o robô do intervalo e o vigia (`intervalo.yml`), as Ideias (`ideias.yml`) e o resumo (`app.yml`). Os
-resultados de antes de cada etapa estão nos ramos `papel-antes-do-rust-23-12` e `<ramo>-antes-do-rust-24-12`. Em 25/12/2026, os programas que
+resultados de antes de cada etapa estão nos ramos `papel-antes-do-rust-23-12` e `<ramo>-antes-do-rust-24-12` (e `-25-12`). Em 25/12/2026, os programas que
 comandam as rodadas, no lugar do `papel.py`, do `mercado.py` e do `intervalo.py`.
 
 Os programas são
