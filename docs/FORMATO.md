@@ -1242,7 +1242,7 @@ quando o arquivo mudou. O app baixa o `app.json` só quando ele muda (ETag) e o 
 - `v`, `agora`, `agoraCopia`, `cdi`
 - `formas`: { id: { nome, arquivo, ramo, agora, ok, frase, padrao } } (o `arquivo` e o `ramo` dizem onde está o inteiro)
 - `versoes`: uma por versão (o copy trading por combinação): `forma`, `id`, `nome`, `grupo`, `situacao`
-  (pronto | quase | teste | cemiterio), `selo`, `passam`/`total`, `condicoes` [{id, ok, txt}], `dias`, `cedo`,
+  (pronto | quase | teste | cemiterio; "quase" = só falta tempo e já tem 30 dias ao vivo, desde 25/12/2026), `selo`, `passam`/`total`, `condicoes` [{id, ok, txt}], `dias`, `cedo`,
   `periodo`, `mes`, `faixaMes`, `ano`, `retorno`, `queda`, `nLiq`, `semaforo`, `risco`, `frente`, `aproximado`,
   `placar` (entra no placar), `semana` (variação de 7 dias), `ordem`, `sharpe`, `serie` (os últimos 120 dias) e, quando
   há, `cemiterio` {tipo, motivo}
