@@ -3,6 +3,7 @@
 use super::evolucao::Evolucao;
 use super::medidas::{Conta, Estimativa, Ponto, Referencias, Trecho, nivel_risco, pior_queda, semaforo, sharpe};
 use super::pronto::{Fora, checklist, exame};
+use super::reais::em_reais;
 use super::{Linha, Passado, Quem, Vivo};
 use crate::num::{mediana, menor};
 use serde::Deserialize;
@@ -109,11 +110,12 @@ fn juntar(contas: &[Trecho]) -> Trecho {
 }
 
 impl Mercado {
-    pub fn linhas(&self) -> Vec<Linha> {
-        self.config.combos.iter().filter_map(|k| self.linha(k)).collect()
+    /// `do_papel`: as referências do ramo `papel`, onde está o câmbio.
+    pub fn linhas(&self, do_papel: &Referencias) -> Vec<Linha> {
+        self.config.combos.iter().filter_map(|k| self.linha(k, do_papel)).collect()
     }
 
-    fn linha(&self, k: &str) -> Option<Linha> {
+    fn linha(&self, k: &str, do_papel: &Referencias) -> Option<Linha> {
         let contas: Vec<Trecho> = self
             .carteiras
             .iter()
@@ -153,7 +155,8 @@ impl Mercado {
             grupo: None,
             placar: true,
         };
-        Some(Linha { carteiras: Some(contas.len()), ..Linha::nova(quem, vivo, ck, cdi.ano) })
+        let reais = em_reais(&vivo.t, do_papel);
+        Some(Linha { carteiras: Some(contas.len()), reais, ..Linha::nova(quem, vivo, ck, cdi.ano) })
     }
 }
 

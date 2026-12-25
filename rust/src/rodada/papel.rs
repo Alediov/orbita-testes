@@ -52,6 +52,9 @@ pub struct Entrada<'a> {
 struct Referencias {
     btc: BTreeMap<String, f64>,
     cdi: Cdi,
+    /// reais por dólar
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    dolar: BTreeMap<String, f64>,
 }
 
 /// Uma rodada das formas pedidas. Devolve as que falharam.
@@ -127,8 +130,11 @@ pub fn rodar(e: Entrada, mundo: &mut dyn Mundo, mut log: Log) -> Result<Vec<Stri
     }
 
     let cdi = indice_cdi(&refs.cdi, dia_num(agora) - REF_DIAS, dia_num(agora), cdi_ano);
-    let referencias =
+    let mut referencias =
         json!({"btc": refs.btc.iter().collect::<Vec<_>>(), "cdi": cdi, "cdiAno": cdi_ano, "cdiFonte": fonte});
+    if !refs.dolar.is_empty() {
+        referencias["dolar"] = json!(refs.dolar.iter().collect::<Vec<_>>());
+    }
     let indice = json!({"v": V, "agora": agora, "formas": no_indice, "ref": referencias, "exemplo": exemplo});
     gravar(&pasta.join("indice.json"), &indice)?;
     est.insert("v".into(), json!(V));
@@ -190,6 +196,15 @@ fn referencias(
             }
         }
     }
+    if buscar_cdi {
+        // uma semana de volta: num feriado longo a série não tem nada, e o BC responde 404
+        let desde = refs.dolar.keys().next_back().map_or(dia_utc(ini), |d| ordinal(d) - 7);
+        match mundo.dolar(&data_br(desde), &data_br(dia_utc(agora))) {
+            Ok(serie) => refs.dolar.extend(serie),
+            Err(e) => log.nota(format!("  dólar do Banco Central: {e}; ficam os dias já guardados")),
+        }
+    }
+    refs.dolar = refs.dolar.split_off(&dia_de(ini));
     refs.btc = refs.btc.split_off(&dia_de(ini));
     refs.cdi = refs.cdi.split_off(&dia_de(agora - CDI_DIAS * DIA));
     fonte

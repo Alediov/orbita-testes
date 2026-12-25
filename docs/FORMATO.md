@@ -1219,6 +1219,11 @@ quando o arquivo mudou. O app baixa o `app.json` só quando ele muda (ETag) e o 
   `placar` (entra no placar), `semana` (variação de 7 dias), `ordem`, `sharpe`, `serie` (os últimos 120 dias) e, quando
   há, `cemiterio` {tipo, motivo}
   Desde 25/12/2026, `partidas` {n, vence, mediana, pior, melhor}, nas formas que têm as várias partidas
+  Desde 25/12/2026, `reais` {bruto, dolar, liquido, cdiLiquido, vence}, nas contas em dólar (`docs/regras/reais.md`)
+- `seguir` (null até haver 5 formas com uma semana): a conta que segue o Placar (`docs/regras/seguir_placar.md`): `de`,
+  `ate`, `semanas`, `segue`, `retorno`, `serie`, `sorteadas` {n, mediana, de, ate (80% delas ficam entre os dois), serie (a
+  mediana de cada dia)}, `venceu` (0 a 1), `cdi`, `ultimas` [{de, ate, retorno, seguidas [{forma, id, nome, nomeForma,
+  retorno}]}] (12 semanas)
 - `placar`: [{forma, id}] a melhor de cada forma, na ordem do app 1.0; `contagem`: quantas em cada situação
 - `evolucao`: uma linha por espécie, campeãs primeiro: `forma`, `especie`, `nome`, `icone`, `campea`, `seguidas` (de
   `k` semanas), `versao`, `retorno` e `serie` dela, `controle` {nome, retorno no mesmo período} e `serieControle`
