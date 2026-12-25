@@ -1,0 +1,400 @@
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  memes: amostra nova: 40 de 341 lançamentos em 359 s
+  memes: ok (8 versões, 274 pedidos, 853.6 s)
+fim: 275 pedidos, 856 s
+rodada 2026-12-24 18:55Z
+  cartões: planilha dos árbitros: 540 jogos, 25 árbitros, 0 jogos daqui preenchidos; escanteios de 2496 jogos em 5 ligas
+  apostas: ok (17 versões, 11 pedidos, 4.6 s)
+fim: 12 pedidos, 7 s
+rodada 2026-12-24 18:58Z
+  cofre × líder: 5 de 5 cofres em dia
+  cofres: ok (10 versões, 89 pedidos, 41.5 s)
+  funding: ok (13 versões, 30 pedidos, 43.1 s)
+  robos: gbtc10 84 velas de 1m, patrimônio 652,41
+  robos: gbtc20r 84 velas de 1m, patrimônio 764,05
+  robos: dca 84 velas de 1m, patrimônio 943,98
+  robos: dcaqueda 84 velas de 1m, patrimônio 940,65
+  robos: dcam1 84 velas de 1m, patrimônio 654,96
+  robos: gvol2 84 velas de 1m, patrimônio 715,51
+  robos: gvol4 84 velas de 1m, patrimônio 738,66
+  robos: dcaC 84 velas de 1m, patrimônio 960,72
+  robos: tcruz 84 velas de 1m, patrimônio 808,43
+  robos: trompe 84 velas de 1m, patrimônio 1.012,93
+  robos: tmovel 84 velas de 1m, patrimônio 1.012,93
+  robos: rfaixa 84 velas de 1m, patrimônio 831,74
+  robos: rfaixavol 84 velas de 1m, patrimônio 994,70
+  robos: rbandas 84 velas de 1m, patrimônio 846,19
+  robos: rbandastend 84 velas de 1m, patrimônio 988,53
+  robos: rrsi 84 velas de 1m, patrimônio 816,42
+  robos: indichi 84 velas de 1m, patrimônio 877,17
+  robos: inddmi 84 velas de 1m, patrimônio 908,94
+  robos: indvwap 84 velas de 1m, patrimônio 961,87
+  robos: indkst 84 velas de 1m, patrimônio 1.050,11
+  robos: indck 84 velas de 1m, patrimônio 1.166,98
+  robos: indpivo 84 velas de 1m, patrimônio 1.073,48
+  robos: indmm 84 velas de 1m, patrimônio 1.045,37
+  robos: segbtc 84 velas de 1m, patrimônio 647,06
+  robos: geth10 84 velas de 1m, patrimônio 702,15
+  robos: tcruzeth 84 velas de 1m, patrimônio 797,88
+  robos: segeth 84 velas de 1m, patrimônio 724,90
+  robos: gneutra1 84 velas de 1m, patrimônio 695,00
+  robos: gneutra3 84 velas de 1m, patrimônio 0,00
+  robos: dcam3 84 velas de 1m, patrimônio 0,00
+  robos: gsaida1 84 velas de 1m, patrimônio 950,12
+  robos: gsaida3 84 velas de 1m, patrimônio 838,54
+  robos: tcruzls 84 velas de 1m, patrimônio 857,71
+  robos: rbandasls 84 velas de 1m, patrimônio 880,96
+  robos: irbandas 84 velas de 1m, patrimônio 1.066,92
+  robos: irsi 84 velas de 1m, patrimônio 911,04
+  robos: icruzls 84 velas de 1m, patrimônio 1.067,95
+  robos: gsol1 84 velas de 1m, patrimônio 764,01
+  robos: ghype1 84 velas de 1m, patrimônio 1.037,43
+  robos: ok (39 versões, 10 pedidos, 9.6 s)
+  apostas: ok (17 versões, 1 pedidos, 0.7 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC de US$ 1 mi ou mais na Base do projeto moonwell
+  looping: ok (16 versões, 5 pedidos, 3.3 s)
+  opções: DVOL de BTC: Deribit get_volatility_index_data: method_switched_off_by_admin; o teste no passado usa a volatilidade realizada
+  opções: DVOL de ETH: Deribit get_volatility_index_data: method_switched_off_by_admin; o teste no passado usa a volatilidade realizada
+  opções: DVOL de BTC: Deribit get_volatility_index_data: method_switched_off_by_admin; o teste no passado usa a volatilidade realizada
+  opções: DVOL de ETH: Deribit get_volatility_index_data: method_switched_off_by_admin; o teste no passado usa a volatilidade realizada
+  opcoes: ok (18 versões, 14 pedidos, 3.9 s)
+  pools: gauge: RPC eth_call: execution reverted
+  pools: ok (73 versões, 30 pedidos, 7.1 s)
+  previsao: ok (8 versões, 555 pedidos, 172.6 s)
+fim: 735 pedidos, 284 s
+rodada 2026-12-24 20:21Z
+  apostas: ok (17 versões, 1 pedidos, 0.4 s)
+fim: 2 pedidos, 2 s
+rodada 2026-12-24 21:42Z
+  apostas: ok (17 versões, 1 pedidos, 0.4 s)
+fim: 2 pedidos, 3 s
+rodada 2026-12-24 21:44Z
+  apostas: ok (17 versões, 1 pedidos, 0.3 s)
+fim: 2 pedidos, 2 s
+rodada 2026-12-24 23:09Z
+  apostas: ok (17 versões, 1 pedidos, 0.4 s)
+fim: 2 pedidos, 2 s
+rodada 2026-12-24 23:45Z
+  HTTP 429 em GeckoTerminal /networks/solana/pools/2stnTZKjrocyk958S4ao8R7jSfgQyRLQm52Kv; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/Gzf3jerHogavUKSkrhE92936TPc2mQDKM5vBc; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/EEm6YcfX6p3JucL4KC4yBTJHM6T3aeqAfGGx9; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/5Gi1fmX3tuWUSJH7GQdQegGK9bHsCRpNfFTwG; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/3raLoAnnGPsTu3hNj2A4nkwFiYj6ZqbWtwacw; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/52PqAKUihrhkFHQjRAqnsE7RdYhbn6Jv17pBP; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/HptAKXqQSNde3hBwX9xhccK9jFyfFqHWphR9j; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/4e63wxLwmTJB1ewENMrLw8xksArPWwEaoxRVK; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/9jhaNVTdS73RQmxaEoQZBwzb7vdxthDYNq9UX; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/EyRjqqF9xeKWecuJCStwbvPHPceox7RywC3Mv; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/9Xcbkot7sRXSumDM7u7yBELnUGq4x1jALUVP2; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/D1TAzyqiBxNxqFNcY71zMbgdWaoFe1bm8mV4G; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/4AnnbYzaDSseVZibbciNrD1esvaEvNGR2MFHT; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/BumqD22pjMNaqcyK4z3Xk4tc5MzxsUMXhsPCz; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/2KrmtUoJEjzjrVmQYFHJSnwMk3pLDZRa3m5GK; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/Ais3828uTpbzwACeXAq2eN9bcAGe9HiZZeCQQ; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/7Prht3GWd6bgjWKN3VzE9JvLxigwzygdCLdX5; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/BRd3qCirrQvaGb4V3xesyAvEJUVaXjj2z4fsN; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/6M5zd8zWNgpumeE3S2e5wfaTAmzfwPBbjDe8b; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/5jyM5fEKmaWmx1mEZftkAdokcbnxnd2NTNgBL; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/BbdPnr88HRynSagaFsivKhNmWFkGWLs8KVGDJ; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/HzCcz6f8scrKR1HSRU7iFv4ZTPNRwvVnsgNUU; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/H33uEi8YWRV2kkk32VnnuGCvRXgSJNgXisHFX; espera 30 s
+  memes: amostra de 2026-12-23: 40 tokens analisados
+  memes: 16 tokens vistos de novo depois de 7 dias
+  memes: ok (8 versões, 94 pedidos, 783.7 s)
+fim: 95 pedidos, 787 s
+rodada 2026-12-25 00:30Z
+  cartões: 12 listas de jogos e 0 resumos; 628 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 13 pedidos, 1.0 s)
+fim: 14 pedidos, 4 s
+rodada 2026-12-25 01:51Z
+  cartões: 12 listas de jogos e 0 resumos; 628 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 13 pedidos, 0.7 s)
+fim: 14 pedidos, 3 s
+rodada 2026-12-25 01:56Z
+  cartões: 12 listas de jogos e 0 resumos; 628 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 13 pedidos, 0.8 s)
+fim: 14 pedidos, 2 s
+rodada 2026-12-25 02:27Z
+  cofre × líder: 5 de 5 cofres em dia
+  cofres: ok (10 versões, 89 pedidos, 41.3 s)
+  funding: ok (13 versões, 30 pedidos, 43.6 s)
+  robos: gbtc10 449 velas de 1m, patrimônio 663,52
+  robos: gbtc20r 449 velas de 1m, patrimônio 771,36
+  robos: dca 449 velas de 1m, patrimônio 949,93
+  robos: dcaqueda 449 velas de 1m, patrimônio 946,54
+  robos: dcam1 449 velas de 1m, patrimônio 666,23
+  robos: gvol2 449 velas de 1m, patrimônio 715,72
+  robos: gvol4 449 velas de 1m, patrimônio 741,87
+  robos: dcaC 449 velas de 1m, patrimônio 966,07
+  robos: tcruz 449 velas de 1m, patrimônio 822,37
+  robos: trompe 449 velas de 1m, patrimônio 1.030,40
+  robos: tmovel 449 velas de 1m, patrimônio 1.030,40
+  robos: rfaixa 449 velas de 1m, patrimônio 831,74
+  robos: rfaixavol 449 velas de 1m, patrimônio 994,70
+  robos: rbandas 449 velas de 1m, patrimônio 846,19
+  robos: rbandastend 449 velas de 1m, patrimônio 988,53
+  robos: rrsi 449 velas de 1m, patrimônio 816,42
+  robos: indichi 449 velas de 1m, patrimônio 892,30
+  robos: inddmi 449 velas de 1m, patrimônio 924,61
+  robos: indvwap 449 velas de 1m, patrimônio 978,46
+  robos: indkst 449 velas de 1m, patrimônio 1.068,22
+  robos: indck 449 velas de 1m, patrimônio 1.187,11
+  robos: indpivo 449 velas de 1m, patrimônio 1.073,48
+  robos: indmm 449 velas de 1m, patrimônio 1.045,37
+  robos: segbtc 449 velas de 1m, patrimônio 658,24
+  robos: geth10 449 velas de 1m, patrimônio 712,70
+  robos: tcruzeth 449 velas de 1m, patrimônio 810,03
+  robos: segeth 449 velas de 1m, patrimônio 735,96
+  robos: gneutra1 449 velas de 1m, patrimônio 705,91
+  robos: gneutra3 449 velas de 1m, patrimônio 0,00
+  robos: dcam3 449 velas de 1m, patrimônio 0,00
+  robos: gsaida1 449 velas de 1m, patrimônio 946,72
+  robos: gsaida3 449 velas de 1m, patrimônio 830,70
+  robos: tcruzls 449 velas de 1m, patrimônio 872,66
+  robos: rbandasls 449 velas de 1m, patrimônio 880,96
+  robos: irbandas 449 velas de 1m, patrimônio 1.085,51
+  robos: irsi 449 velas de 1m, patrimônio 926,93
+  robos: icruzls 449 velas de 1m, patrimônio 1.049,43
+  robos: gsol1 449 velas de 1m, patrimônio 780,48
+  robos: ghype1 449 velas de 1m, patrimônio 1.057,25
+  robos: ok (39 versões, 12 pedidos, 13.4 s)
+  cartões: 12 listas de jogos e 0 resumos; 628 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 13 pedidos, 0.9 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC de US$ 1 mi ou mais na Base do projeto moonwell
+  looping: teste no passado refeito (2025-12-24 a 2026-12-24)
+  looping: staking − juro do ether no ano: média 0,16% ao ano (de -1,56% a 13,01%); montar custa ~0,13% do dinheiro por × a mais
+  looping: ok (16 versões, 6 pedidos, 4.4 s)
+  opcoes: ok (18 versões, 14 pedidos, 4.0 s)
+  HTTP 429 em GeckoTerminal /networks/base/pools; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/base/pools; espera 60 s
+  HTTP 429 em GeckoTerminal /networks/base/pools/0xf668e21993f0acd7ab00bb1cfbaed0df28a3c; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/base/pools/0x62b5452e80e50b047dcf6dd3fb6a1d266c678; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/base/pools/0xd072410fa13d242e1d53721bcf7af02e3455d; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/base/tokens/0xb2000000000000000000008bc8786b856e61; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/base/pools/0xce56168c09f4b7fca30523822c48008705c01; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/base/pools/0x988b949de9d3a3d2172f22c19694c7a5148c9; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/base/pools/0xc5de7f0514e7531dea5d71a30597c4cf131f5; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/base/pools/0x532e0f46d1e528507fc9454d5847c231f23bd; espera 30 s
+  pools: pedaço de 91224 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 45612
+  pools: pedaço de 68418 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 34209
+  pools: pedaço de 51313 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 25656
+  pools: pedaço de 91224 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 45612
+  pools: pedaço de 68418 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 34209
+  pools: pedaço de 51313 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 25656
+  pools: pedaço de 108118 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 54059
+  pools: pedaço de 54059 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 27029
+  pools: pedaço de 108118 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 54059
+  pools: pedaço de 54059 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 27029
+  pools: gauge: RPC eth_call: execution reverted
+  pools: pedaço de 108118 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 54059
+  pools: pedaço de 54059 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 27029
+  pools: pedaço de 108118 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 54059
+  pools: pedaço de 54059 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 27029
+  pools arrojadas: 40 na lista, 12 no pré-filtro, 0 no filtro; do dia: nenhum (controle: MSTRc / cbBTC 0.072%)
+  pools: ok (73 versões, 99 pedidos, 394.2 s)
+  previsao: ok (8 versões, 563 pedidos, 169.2 s)
+fim: 827 pedidos, 674 s
+rodada 2026-12-25 03:48Z
+  CDI do Banco Central: The read operation timed out; ficam os 620 dias já guardados e, depois deles, 13.65% ao ano
+  evolução (apostas): laboratório na geração 290, melhor 0.00463
+  cartões: 12 listas de jogos e 0 resumos; 628 jogos guardados, 0 esperando o resumo
+  apostas: ok (17 versões, 13 pedidos, 1.9 s)
+fim: 14 pedidos, 69 s
+rodada 2026-12-25 05:09Z
+  apostas: Premier League: 10 jogos na lista (10 novos)
+  apostas: La Liga: nenhum jogo nos próximos dias
+  apostas: Série A (Itália): nenhum jogo nos próximos dias
+  apostas: Bundesliga: nenhum jogo nos próximos dias
+  apostas: ok (17 versões, 5 pedidos, 19.6 s)
+fim: 6 pedidos, 22 s
+rodada 2026-12-25 06:30Z
+  apostas: ok (17 versões, 1 pedidos, 0.7 s)
+fim: 2 pedidos, 3 s
+rodada 2026-12-25 06:31Z
+  cofre × líder: 5 de 5 cofres em dia
+  evolução (cofres): banco com 82 cofres; 79 andaram até hoje
+  evolução (cofres): laboratório na geração 370, melhor 0.03484
+  cofres: ok (10 versões, 90 pedidos, 43.3 s)
+  evolução (funding): laboratório na geração 370, melhor 0.00461
+  funding: ok (13 versões, 30 pedidos, 43.2 s)
+  robos: gbtc10 244 velas de 1m, patrimônio 666,80
+  robos: gbtc20r 244 velas de 1m, patrimônio 773,31
+  robos: dca 244 velas de 1m, patrimônio 951,68
+  robos: dcaqueda 244 velas de 1m, patrimônio 948,28
+  robos: dcam1 244 velas de 1m, patrimônio 669,55
+  robos: gvol2 244 velas de 1m, patrimônio 715,72
+  robos: gvol4 244 velas de 1m, patrimônio 742,68
+  robos: dcaC 244 velas de 1m, patrimônio 967,65
+  robos: tcruz 244 velas de 1m, patrimônio 826,48
+  robos: trompe 244 velas de 1m, patrimônio 1.035,55
+  robos: tmovel 244 velas de 1m, patrimônio 1.035,55
+  robos: rfaixa 244 velas de 1m, patrimônio 831,74
+  robos: rfaixavol 244 velas de 1m, patrimônio 994,70
+  robos: rbandas 244 velas de 1m, patrimônio 846,19
+  robos: rbandastend 244 velas de 1m, patrimônio 988,53
+  robos: rrsi 244 velas de 1m, patrimônio 816,42
+  robos: indichi 244 velas de 1m, patrimônio 896,76
+  robos: inddmi 244 velas de 1m, patrimônio 929,23
+  robos: indvwap 244 velas de 1m, patrimônio 983,36
+  robos: indkst 244 velas de 1m, patrimônio 1.063,65
+  robos: indck 244 velas de 1m, patrimônio 1.193,05
+  robos: indpivo 244 velas de 1m, patrimônio 1.073,48
+  robos: indmm 244 velas de 1m, patrimônio 1.045,37
+  robos: segbtc 244 velas de 1m, patrimônio 661,54
+  robos: geth10 244 velas de 1m, patrimônio 714,66
+  robos: tcruzeth 244 velas de 1m, patrimônio 812,30
+  robos: segeth 244 velas de 1m, patrimônio 738,03
+  robos: gneutra1 244 velas de 1m, patrimônio 708,90
+  robos: gneutra3 244 velas de 1m, patrimônio 0,00
+  robos: dcam3 244 velas de 1m, patrimônio 0,00
+  robos: gsaida1 244 velas de 1m, patrimônio 945,00
+  robos: gsaida3 244 velas de 1m, patrimônio 826,72
+  robos: tcruzls 244 velas de 1m, patrimônio 876,76
+  robos: rbandasls 244 velas de 1m, patrimônio 880,96
+  robos: irbandas 244 velas de 1m, patrimônio 1.090,61
+  robos: irsi 244 velas de 1m, patrimônio 931,28
+  robos: icruzls 244 velas de 1m, patrimônio 1.044,36
+  robos: gsol1 244 velas de 1m, patrimônio 783,02
+  robos: ghype1 244 velas de 1m, patrimônio 1.060,88
+  robos: ok (39 versões, 10 pedidos, 10.4 s)
+  apostas: ok (17 versões, 1 pedidos, 0.4 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC de US$ 1 mi ou mais na Base do projeto moonwell
+  evolução (looping, laço): laboratório na geração 290, melhor 0.0019
+  evolução (looping, ether alavancado): laboratório na geração 290, melhor 0.01116
+  looping: ok (16 versões, 18 pedidos, 3.8 s)
+  evolução (opções): laboratório na geração 350, melhor 0.02343
+  opcoes: ok (18 versões, 14 pedidos, 3.6 s)
+  pools: gauge: RPC eth_call: execution reverted
+  evolução (pools): laboratório na geração 40, melhor 0.99176
+  pools: ok (73 versões, 35 pedidos, 4.6 s)
+  evolução (previsão): laboratório na geração 350, melhor 0.97504
+  previsao: ok (8 versões, 578 pedidos, 175.9 s)
+fim: 777 pedidos, 287 s
+rodada 2026-12-25 07:56Z
+  apostas: ok (17 versões, 1 pedidos, 0.3 s)
+fim: 2 pedidos, 2 s
+rodada 2026-12-25 09:18Z
+  apostas: ok (17 versões, 1 pedidos, 0.4 s)
+fim: 2 pedidos, 3 s
+rodada 2026-12-25 09:34Z
+  apostas: ok (17 versões, 1 pedidos, 0.4 s)
+fim: 2 pedidos, 3 s
+rodada 2026-12-25 09:48Z
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 5 s
+  HTTP 429 em RPC getTokenLargestAccounts; espera 10 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/Ai1CSv7HyExM2nsEqHMmSqCoh4zVhRU6voPP9; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/9SMQFPwZccK1QMyFbzRBSkgP8oSmx3c5CnHhk; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/AP3ayhgc8mAfpHUSuPU5F5eQ8CVnvGn2r7Ef8; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/8nB6UNdq84meCd7vvRm1ufRRKk5CgK4SfAxGg; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/8nB6UNdq84meCd7vvRm1ufRRKk5CgK4SfAxGg; espera 60 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/8nB6UNdq84meCd7vvRm1ufRRKk5CgK4SfAxGg; espera 90 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/BW95XXwXMr1jLsvL81B5c6x5fdJ5g5a7cVmJ6; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/BW95XXwXMr1jLsvL81B5c6x5fdJ5g5a7cVmJ6; espera 60 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/BW95XXwXMr1jLsvL81B5c6x5fdJ5g5a7cVmJ6; espera 90 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/DuRokTEfGNaiQoopMfAeo3qLN32XA7YqV46tS; espera 30 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/DuRokTEfGNaiQoopMfAeo3qLN32XA7YqV46tS; espera 60 s
+  HTTP 429 em GeckoTerminal /networks/solana/pools/DuRokTEfGNaiQoopMfAeo3qLN32XA7YqV46tS; espera 90 s
+  memes: amostra nova: 40 de 90 lançamentos em 358 s
+  memes: 4 tokens vistos de novo depois de 7 dias
+  evolução (memecoins): laboratório na geração 160, melhor 3.72657
+  memes: ok (8 versões, 276 pedidos, 1488.5 s)
+fim: 277 pedidos, 1490 s
