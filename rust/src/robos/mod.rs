@@ -17,6 +17,7 @@ use crate::aave::{self, Aave};
 use crate::conta::{CAPITAL, Cdi, Curva, Evento, Eventos, Resumo, cdi_ano_da_serie};
 use crate::fonte::{Erro, Fonte, Relogio, Resposta};
 use crate::janelas::{self, Contra};
+use crate::partidas::{self, DasVersoes, Partidas};
 use crate::tempo::{DIA, HORA, dia_de};
 use crate::texto::{moeda_br, num_br};
 use conta::{Conta, Robo};
@@ -71,6 +72,8 @@ struct Historico {
     #[serde(skip_serializing_if = "Option::is_none")]
     hv: Option<i64>,
     contas: IndexMap<String, Resumo>,
+    #[serde(skip_serializing_if = "DasVersoes::is_empty")]
+    partidas: DasVersoes,
     /// por que uma versão não tem o teste
     sem_dados: IndexMap<String, String>,
     /// as que ficaram velhas porque a moeda delas não respondeu quando as outras foram refeitas
@@ -240,6 +243,7 @@ impl Historico {
             let (antes, depois) = velas.split_at(*corte);
             for v in grupo {
                 self.contas.insert(v.id.into(), no_passado(&m.robo(v), antes, depois, taxas));
+                self.partidas.insert(v.id.into(), varias_partidas(&m.robo(v), velas, *corte, taxas));
                 sem_dados.shift_remove(v.id);
                 refeitas.insert(v.id.to_string());
             }
@@ -278,6 +282,19 @@ fn no_passado(robo: &Robo, antes: &[Vela], depois: &[Vela], taxas: &Taxas) -> Re
     Resumo { nota: Some(nota), ..curva.resumo().no_periodo(ini, fim, false) }
 }
 
+/// A versão começada do zero em cada dia do teste no passado.
+fn varias_partidas(robo: &Robo, velas: &[Vela], corte: usize, taxas: &Taxas) -> Partidas {
+    let em = |t: i64| velas.partition_point(|v| v.t < t);
+    Partidas::jogar(velas[corte].t, velas[velas.len() - 1].fim, |a, b| {
+        let das_30 = velas.get(em(a)..em(b)).filter(|x| !x.is_empty())?;
+        let mut s = Conta::nova(&robo.r, a);
+        robo.aquecer(&mut s, &velas[em(a - AQUECER_SINAL * DIA)..em(a)]);
+        let mut curva = Curva::nova(a);
+        robo.processar(&mut s, &mut curva, das_30, taxas, None);
+        Some(curva.ultimo / CAPITAL - 1.0)
+    })
+}
+
 fn como_mapa(v: Value) -> serde_json::Map<String, Value> {
     match v {
         Value::Object(m) => m,
@@ -307,6 +324,9 @@ fn versao_json(v: &'static Versao, est: &mut Estado, m: &Mundo, cdi: &Cdi, ano: 
         "historico": historico});
     if let Some(texto) = sem_dados {
         out["semDados"] = texto.into();
+    }
+    if let Some(p) = est.hist.partidas.get(v.id) {
+        out["partidas"] = json!(p.contra(&partidas::Contra::Cdi(cdi, ano), "cdi", "CDI"));
     }
     out
 }

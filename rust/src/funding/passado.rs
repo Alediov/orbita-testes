@@ -6,6 +6,7 @@ use super::versao::{Conta, semana_de};
 use super::{Limites, PADRAO};
 use crate::conta::{CAPITAL, Cdi, Resumo, cdi_ano_da_serie};
 use crate::num::{arred, primeiro_maior};
+use crate::partidas::{DasVersoes, Partidas};
 use crate::tempo::{DIA, HORA, dia_de};
 use indexmap::IndexMap;
 use serde_json::{Value, json};
@@ -33,6 +34,12 @@ fn andar(v: &'static Versao, d: &Dados, ini: i64, fim: i64, l: Limites, antes_de
 pub fn no_passado(d: &Dados, ini: i64, fim: i64) -> IndexMap<String, Resumo> {
     let conta = |v| andar(v, d, ini, fim, PADRAO, |_| PADRAO).no_periodo(ini, fim, false);
     VERSOES.iter().map(|v| (v.id.into(), conta(v))).collect()
+}
+
+/// Cada versão começada do zero em cada dia do teste no passado.
+pub fn varias_partidas(d: &Dados, ini: i64, fim: i64) -> DasVersoes {
+    let conta = |v, a, b| Some(andar(v, d, a, b, PADRAO, |_| PADRAO).retorno);
+    VERSOES.iter().map(|v| (v.id.into(), Partidas::jogar(ini, fim, |a, b| conta(v, a, b)))).collect()
 }
 
 /// Quanto a conta rendeu do fim do dia `a` ao fim do dia `b`.

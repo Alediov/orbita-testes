@@ -165,6 +165,7 @@ impl Rodada<'_> {
             self.nota(format!("  evolução: {e}"));
             Value::Null
         });
+        self.jogar_partidas();
         self.est.eventos = std::mem::take(&mut self.ev).em_ordem();
         if escolheu {
             let melhor = self.est.semana_alvo.as_ref().map_or("-".into(), |a| self.nome_de(a));

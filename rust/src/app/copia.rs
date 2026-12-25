@@ -144,7 +144,7 @@ impl Mercado {
             None => Fora::NaoTem,
         };
         let sorte = vivo.e.as_ref().map(|e| exame(e.dias, vivo.sharpe));
-        let ck = checklist(vivo.e.as_ref(), &vivo.t, vivo.semaforo, None, &fora, sorte);
+        let ck = checklist(vivo.e.as_ref(), &vivo.t, vivo.semaforo, (None, None), &fora, sorte);
         let quem = Quem {
             forma: "copia".into(),
             nome_forma: "Copy trading".into(),

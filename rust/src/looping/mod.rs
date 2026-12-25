@@ -13,6 +13,7 @@ use crate::conta::{Cdi, Evento, Eventos, Resumo, cdi_ano_da_serie};
 use crate::fonte::{Erro, Fonte, Resposta};
 use crate::janelas::{self, Contra, janelas};
 use crate::num::{arred, maior, media, menor};
+use crate::partidas::{self, DasVersoes, Partidas};
 use crate::tempo::{DIA, HORA, dia_de};
 use crate::texto::pct_br;
 use conta::{Barra, COMPENSA, Conta, MEDIA_DIAS, MEDIA_MIN, Regra, Tipo, Versao, media_movel};
@@ -134,6 +135,8 @@ struct Historico {
     v: i64,
     em: i64,
     versoes: IndexMap<String, Resumo>,
+    #[serde(default)]
+    partidas: DasVersoes,
 }
 
 pub struct Entrada<'a> {
@@ -286,6 +289,41 @@ impl Mercado {
         out
     }
 
+    /// Cada versão começada do zero em cada dia do teste no passado.
+    fn varias_partidas(&self, btc: &[Barra], inicio: i64, sem_dados: &SemDados) -> DasVersoes {
+        let mut out = DasVersoes::new();
+        let em = |a: i64, b: i64| move |x: &&Barra| a <= x.t && x.t <= b;
+        let limites = |xs: &[i64]| Some((*xs.first()?, *xs.last()?));
+        let dias: Vec<i64> = self.diarias.iter().map(|x| x.t).filter(|t| *t >= inicio).collect();
+        if let Some((de, ate)) = limites(&dias) {
+            for v in VERSOES.iter().filter(|v| !sem_dados.contains_key(v.id)) {
+                let conta = |a: i64, b: i64| {
+                    let mut c = Conta::nova(*v, &self.params, a);
+                    for x in self.diarias.iter().filter(em(a, b)) {
+                        c.passo(*x, DIA, &self.tx, self.tendencia(v.regra, x.t - 1));
+                    }
+                    Some(c.e.curva.resumo().retorno)
+                };
+                out.insert(v.id.into(), Partidas::jogar(de, ate, conta));
+            }
+        }
+        let nos_dois: Vec<(Barra, f64)> = nas_duas(btc, &self.diarias).filter(|x| x.0.t >= inicio).collect();
+        let dias: Vec<i64> = nos_dois.iter().map(|x| x.0.t).collect();
+        if let Some((de, ate)) = limites(&dias) {
+            for v in &DE_GARANTIA {
+                let conta = |a: i64, b: i64| {
+                    let mut c = ContaGarantia::nova(*v, &self.params, a);
+                    for (x, eth) in nos_dois.iter().filter(|x| em(a, b)(&&x.0)) {
+                        c.passo(*x, *eth, DIA, &self.tx, self.pool.em(x.t));
+                    }
+                    Some(c.e.curva.resumo().retorno)
+                };
+                out.insert(v.id.into(), Partidas::jogar(de, ate, conta));
+            }
+        }
+        out
+    }
+
     /// No log: quanto o staking pagou a mais que o juro do ether no ano (por que o 1×, o 3× e o 6× rendem parecido).
     fn contar_o_ano(&self, inicio: i64, log: &mut Vec<String>) {
         let janela: Vec<i64> = self.diarias.iter().map(|x| x.t).filter(|t| *t >= inicio).collect();
@@ -398,9 +436,11 @@ pub fn rodar(entrada: Entrada, fonte: &mut dyn Fonte) -> Resposta<Resultado> {
         btc.retain(|x| x.t <= agora);
         let novas = m.no_passado(&btc, inicio, &sem_dados);
         if !novas.is_empty() {
-            let mut versoes = est.hist.take().filter(|h| h.v == HIST_V).map(|h| h.versoes).unwrap_or_default();
+            let antes = est.hist.take().filter(|h| h.v == HIST_V);
+            let (mut versoes, mut partidas) = antes.map(|h| (h.versoes, h.partidas)).unwrap_or_default();
             versoes.extend(novas); // a versão sem dados hoje fica com o teste de ontem
-            est.hist = Some(Historico { v: HIST_V, em: agora, versoes });
+            partidas.extend(m.varias_partidas(&btc, inicio, &sem_dados));
+            est.hist = Some(Historico { v: HIST_V, em: agora, versoes, partidas });
             m.contar_o_ano(inicio, &mut l.log);
         }
     }
@@ -423,6 +463,16 @@ pub fn rodar(entrada: Entrada, fonte: &mut dyn Fonte) -> Resposta<Resultado> {
         x["janelas"] = json!(janelas(&h.serie, &referencia).map(|j| j.contra(contra, nome_da_referencia(contra))));
         x
     };
+    let das_partidas = est.hist.as_ref().map(|h| &h.partidas);
+    let partidas = |id: &str, contra: &str| -> Option<Value> {
+        let todas = das_partidas?;
+        let referencia = match contra {
+            "cdi" => partidas::Contra::Cdi(cdi, ano),
+            "ether" => partidas::Contra::Parada,
+            _ => partidas::Contra::Regua(todas.get(contra)?),
+        };
+        todas.get(id)?.contra(&referencia, contra, nome_da_referencia(contra))
+    };
     let do_aave = VERSOES.iter().map(|v| {
         let e = vivo.contas.get(v.id);
         let contra = match v.tipo {
@@ -432,7 +482,8 @@ pub fn rodar(entrada: Entrada, fonte: &mut dyn Fonte) -> Resposta<Resultado> {
         };
         let mut x = json!({"id": v.id, "nome": v.nome, "frase": v.frase, "risco": v.risco, "alav": v.alav,
             "grupo": v.grupo, "medida": if v.tipo == Tipo::Wst { "ether" } else { "dolar" }, "contra": contra,
-            "aoVivo": e.map(|e| resumo(e.curva.resumo())), "historico": passado(v.id, contra)});
+            "aoVivo": e.map(|e| resumo(e.curva.resumo())), "historico": passado(v.id, contra),
+            "partidas": partidas(v.id, contra)});
         if let Tipo::Dolar(_, onde) = v.tipo {
             x["onde"] = json!(onde);
         }
@@ -451,7 +502,8 @@ pub fn rodar(entrada: Entrada, fonte: &mut dyn Fonte) -> Resposta<Resultado> {
         let contra = if v.na_pool { "btc1" } else { "cdi" };
         let mut x = json!({"id": v.id, "nome": v.nome, "frase": v.frase, "risco": v.risco, "alav": arred(1.0 + v.ltv, 2),
             "grupo": v.grupo, "medida": "dolar", "contra": contra,
-            "aoVivo": vivo.garantia.get(v.id).map(|e| resumo(e.curva.resumo())), "historico": passado(v.id, contra)});
+            "aoVivo": vivo.garantia.get(v.id).map(|e| resumo(e.curva.resumo())), "historico": passado(v.id, contra),
+            "partidas": partidas(v.id, contra)});
         if v.na_pool {
             let info = pool.info.as_ref();
             let da_fonte = pool.serie.as_ref().is_some_and(|s| !s.is_empty());

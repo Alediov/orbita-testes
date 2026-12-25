@@ -30,6 +30,7 @@ pub mod mercado;
 pub mod num;
 pub mod opcoes;
 pub mod opcoes_da_linha;
+pub mod partidas;
 pub mod pools;
 pub mod previsao;
 pub mod robos;

@@ -311,6 +311,9 @@ acabavam; aqui os executores padrão não têm limite.
   GRAVAR o arquivo do app (marca `semPassado`). A 0.4.3 guarda os Testes fora do localStorage e ele instalou nos
   dois aparelhos: `semPassado` = false e `ultimas` = 0. O interruptor fica (para emagrecer de novo: true e 6).
   Forma nova ou bloco novo grande no que o app baixa: medir mesmo assim.
+- **Várias partidas** (25/12/2026, a 1ª das seis ideias novas): `rust/src/partidas.rs`, cada versão dos Cofres, Funding,
+  Robôs, Looping e Opções começada do zero em cada dia do passado, 30 dias de cada vez; condição `partidas` do "Pronto
+  para o real?". Regras em `docs/regras/partidas.md`.
 - **Resumo para o app** (03/12/2026, Órbita 2.0): `rust/src/app` + `app.yml` gravam no ramo órfão `app` um
   `app.json` pequeno com as contas da tela já feitas (selo, semáforo, placar, cemitério, campeãs da Evolução), depois de
   cada rodada. FORMATO.md, "O resumo para o app". Mudou uma conta da tela
