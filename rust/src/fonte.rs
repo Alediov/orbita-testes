@@ -34,8 +34,6 @@ pub enum Casa {
     Gamma,
     Clob,
     PmData,
-    Kalshi,
-    Manifold,
 }
 
 impl Casa {
@@ -44,8 +42,6 @@ impl Casa {
             Casa::Gamma => "gamma",
             Casa::Clob => "clob",
             Casa::PmData => "pmdata",
-            Casa::Kalshi => "kalshi",
-            Casa::Manifold => "manifold",
         }
     }
 }

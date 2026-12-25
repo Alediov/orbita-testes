@@ -641,8 +641,6 @@ impl<T: Transporte> Fonte for Cliente<T> {
             Casa::Gamma => ("https://gamma-api.polymarket.com", "Polymarket Gamma"),
             Casa::Clob => ("https://clob.polymarket.com", "Polymarket CLOB"),
             Casa::PmData => ("https://data-api.polymarket.com", "Polymarket Data"),
-            Casa::Kalshi => ("https://api.elections.kalshi.com/trade-api/v2", "Kalshi"),
-            Casa::Manifold => ("https://api.manifold.markets/v0", "Manifold"),
         };
         self.espacar_de(casa.nome(), ENTRE_PREVISOES);
         let rotulo = format!("{nome} {}", sem_consulta(caminho));

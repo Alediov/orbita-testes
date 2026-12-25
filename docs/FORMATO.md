@@ -325,8 +325,8 @@ Futebol, só no papel (`apostas.md`). Diferenças das outras formas:
 - **Moeda**: as contas são em **R$ fictícios** (1.000 = saldo fictício, como a banca da Betano); `config.moeda` = "R$".
   As contas têm o mesmo formato (`inicio`, `serie`, `retorno`…); `taxas` = 0 (a margem já está na odd) e `ops` = apostas
   liquidadas. `historico` traz também `nota` (a casa do teste é a Bet365, no lugar da Betano).
-- **Versões** (`grupo` "Valor", "Aposta grátis" ou "Referência"; `alav` sempre 1): `valor3` (padrão), `valor5`, `valor8`,
-  `kelly`, `favoritos`, `azaroes`, `gratis`, `semfiltro`. A `gratis` só soma o que ganha com uma aposta grátis de R$ 5 por
+- **Versões** (`grupo` "Valor", "Aposta grátis" ou "Referência"; `alav` sempre 1): `valor3` (padrão),
+  `kelly`, `favoritos`, `gratis`, `semfiltro` (fechadas em 25/12/2026, ver "Contas fechadas"). A `gratis` só soma o que ganha com uma aposta grátis de R$ 5 por
   semana: o patrimônio é 1.000 + os ganhos (nunca cai).
 - **extra**: `apostas` (liquidadas), `acerto` (fração ganha), `roi` (resultado ÷ valor apostado), `oddMedia`,
   `clvMedio` (média de odd pega × chance justa da Pinnacle no fechamento − 1; null sem fechamento), `clvPositivo` (fração
@@ -372,7 +372,7 @@ Futebol, só no papel (`apostas.md`). Diferenças das outras formas:
   esperar a odd subir ou não entrar): os mesmos palpites, mas só entra no 1º momento entre a hora em que o palpite foi
   visto e o início em que a odd da casa ≥ a justa da Pinnacle sem a margem × (1 + 0,15 ou 0,05) (`preco_gatilho`).
   Cada palpite guarda `gat` { versão: "apostado" | "não chegou ao gatilho" | "sem saldo na conta" }. Os eventos das
-  três trazem o nome da versão.
+  três trazem o nome da versão. A `bdmG15` foi fechada em 25/12/2026.
 - **Controle, histórico e convergência** (21/11/2026, pedido do Alediov, as melhorias 1 a 3 da análise do prompt
   dele). Mais três contas do grupo "Seguir palpites" (`soAoVivo`, R$ 20 fixos, mesmo `/historical-odds`, nenhum
   pedido a mais à OddsPapi):
@@ -885,9 +885,8 @@ ouvidas depois dela, e o app esconde as seções sem eles):
 Desde 09/11/2026 (pedido do Alediov; `previsao.md`, no `papel.yml` a cada 6 h com as outras formas). **Só observação e
 papel**: desde abril de 2026 o Brasil bloqueou a Polymarket e a Kalshi; nenhuma conta, carteira, ordem ou chave. Fontes
 públicas e gratuitas pela `rede.md` (freio por fonte): Polymarket Gamma (`/markets`), CLOB (`/book`, `/prices-history`),
-Data API (`/v1/leaderboard`, reserva `lb-api…/profit`; `/trades?user=`), Kalshi (`/trade-api/v2/markets`) e Manifold
-(`/v0/search-markets`). Os campos foram escritos sem acesso a elas: a 1ª resposta de cada uma tem a estrutura registrada
-no log ("previsão: estrutura de …"). Fonte que falha: `semDados` [{ `fonte` (gamma, clob, pmdata, kalshi, manifold,
+Data API (`/v1/leaderboard`, reserva `lb-api…/profit`; `/trades?user=`). Os campos foram escritos sem acesso a elas: a 1ª resposta de cada uma tem a estrutura registrada
+no log ("previsão: estrutura de …"). Fonte que falha: `semDados` [{ `fonte` (gamma, clob, pmdata,
 ranking), `motivo` }] e a forma segue. Tempo máximo por rodada: `ORCAMENTO_S` (420 s; no mercado de mentira ~0,1 s e
 ~130 pedidos na 1ª rodada, ~40 depois, mais os históricos do observatório, até 80 por rodada).
 
@@ -895,10 +894,7 @@ ranking), `motivo` }] e a forma segue. Tempo máximo por rodada: `ORCAMENTO_S` (
   com os US$ 20, `comprar_no_livro`; taxa da Polymarket só nos mercados que cobram, cotas × `feeSchedule.rate` × preço ×
   (1 − preço), na compra e na venda; marcadas pela melhor oferta de compra; saem pela resolução oficial, anulado = 50
   centavos): `fav90` (padrão) e `fav95` (`grupo` "Favorito perto do fim": o lado a ≥ 90%/95% e ≤ 99% faltando até 7
-  dias), `azarao` ("Azarão": o lado entre 2% e 10% faltando até 30 dias), `difK` e `difM` ("Diferença entre casas":
-  compra na Polymarket o lado 5 pontos ou mais mais barato que na Kalshi/Manifold, já com o deslize; casamento
-  conservador `casar`: os mesmos números e negações, Jaccard ≥ 0,7 nas palavras sem as vazias, fim a até 3 dias; na
-  Manifold, ≥ 20 apostadores), `seguir` ("Seguir os melhores", `aproximado: true` e `soAoVivo: true`: toda segunda as 10
+  dias), `azarao` ("Azarão": o lado entre 2% e 10% faltando até 30 dias), `seguir` ("Seguir os melhores", `aproximado: true` e `soAoVivo: true`: toda segunda as 10
   carteiras de maior lucro da semana no ranking; cada compra ≥ US$ 50 delas depois da escolha vira US$ 20 nossos pelo
   preço do histórico 5 min depois + 1 centavo, no máximo 3 por carteira por dia e 30 por rodada; a venda delas fecha a
   nossa) e as réguas `cdi` e `usdc` ("Referência"). Filtros de entrada: liquidez ≥ US$ 5 mil, volume de 24 h ≥ US$ 1
@@ -931,9 +927,6 @@ ranking), `motivo` }] e a forma segue. Tempo máximo por rodada: `ORCAMENTO_S` (
 - **Data API**: a v1 respondeu HTTP 410 ("Data API v1 has been retired", migração para `/v2/`): as negociações são
   pedidas em `/v2/trades` (`?condition=<conditionId>` no ranking, `?user=` na cópia; a v2 recusa `market`); se a v2 pedir chave (401/403), `semDados`
   "ranking" e `seguir.motivo` dizem isso e o resto continua.
-- **casas**: `{ "fontes": { "Kalshi" | "Manifold": { "ok", "mercados", "motivo" } }, "regra", "pares": [{ "pergunta",
-  "outra" (casa), "outraPergunta", "polymarket" (preço do Sim), "outraPreco", "diferenca" (outra − Polymarket), "nota"
-  (Jaccard), "fim", "cat", "comprou" (o lado comprado, ou null) }] }` (até 30, a maior diferença primeiro).
 - **seguir**: `{ "semana" (a segunda), "escolhidaEm", "proxima", "fonte", "mercadosLidos", "motivo" (por que não há
   carteiras; null com elas), "regra" { "n", "atrasoMin", "deslize", "minimo" }, "carteiras": [{ "carteira"
   ("0x1234…abcd"), "copiadas", "fechadas", "ganhas", "abertas" }] }`. Nunca o apelido. **O ranking** (desde a 1ª rodada
@@ -948,13 +941,12 @@ ranking), `motivo` }] e a forma segue. Tempo máximo por rodada: `ORCAMENTO_S` (
   `start&end&bucket_seconds`, `start&end`, `interval=max&bucket_seconds` e `interval=1w|1m&bucket_seconds` (só no
   400), guarda o que funcionou (`estado.histJeitoV2`) e corta os pontos fora do
   período. Dois mercados seguidos sem histórico param os pedidos da rodada (`semDados` "pmdata"). Os 4xx dessas fontes
-  levam o começo do corpo na mensagem do log. A busca da Manifold usa 3 palavras distintivas (e 2, se vier vazia),
-  `filter=open&contractType=BINARY&sort=score`: com 5 palavras ela voltava `[]`.
+  levam o começo do corpo na mensagem do log.
 - **itens**: as posições abertas (até 80, a que acaba primeiro antes): `{ "versao", "mercado" (id), "pergunta" (até 90
   caracteres; mercados são públicos), "lado" ("Yes"/"No" ou o nome), "preco" (entrada), "agora" (melhor compra), "valor",
-  "em", "fim", "cat" }` + `outra`/`outraPreco` (dif) ou `carteira` (seguir).
+  "em", "fim", "cat" }` + `carteira` (seguir).
 - **abertos** { `lidos` (até 1.000, em 10 páginas de 100, o máximo da Gamma), `porCategoria` }; **config**: `frequencia`, `moeda` "US$", `aposta`, `bloqueio`,
-  `soObservacao: true`, `fav`, `azarao`, `dif`, `filtros`, `taxas`, `janelas`.
+  `soObservacao: true`, `fav`, `azarao`, `filtros`, `taxas`, `janelas`.
 - **eventos** (`entrou`, `ganhou`, `perdeu`, `anulou`, `saiu`, `trocou`, `aviso`): até 25 por rodada.
 
 ## Evolução (`evolucao.json`, 16/11/2026)
@@ -1194,6 +1186,19 @@ recebe a sua cópia, só com as horas antes de onde parou).
   pedido a mais). `melhor_das_casas` junta as séries e guarda de quem é cada ponto; a aposta leva no `c` a casa
   que pagava (`casa_em`). As outras versões continuam com uma casa só.
 
+
+## Contas fechadas (25/12/2026)
+
+Sete contas nunca operaram ao vivo e saíram em 25/12/2026 das `versoes` (o app não as recebe mais):
+
+- **Apostas**: `valor5`, `valor8`, `azaroes`, `valor5m` e `bdmG15`. Em 52 dias, nenhuma aposta: a casa comum quase nunca
+  paga 5% a mais que a Pinnacle sem a margem (o teste no passado: 12, 4 e 29 apostas em 2,5 anos). Ficam a `valor3`, a
+  `valor3m` e a `bdmG5`, as mais frouxas de cada tipo. Na Evolução das Apostas esses limites continuam como sementes.
+- **Previsão**: `difK` e `difM`, com a Kalshi e a Manifold inteiras (os blocos `casas`, `config.dif` e `itens.outra`): por
+  rodada só ~3 pares, com menos de 1 ponto de diferença. No lugar delas, a forma "Bitcoin amanhã".
+
+As duas arrojadas com filtro (`arrEscada`, `arrSemana`) ficaram, com o filtro dos donos afrouxado
+(`docs/regras/arrojadas.md`).
 
 ## Bolsa (`bolsa.json`, 25/12/2026)
 

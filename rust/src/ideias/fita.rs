@@ -2,7 +2,7 @@
 //! passo e o que ficou. Repete os passos sem rede e compara.
 
 use super::{Config, Fontes, Legendas, Log, Pasta, Video, antena, descobrir, perfis};
-use crate::fita::{Repetida, descomprimir};
+use crate::fita::{Repetida, Sobras, descomprimir};
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
@@ -111,7 +111,7 @@ fn repetir_passo<T, R>(
     feita.parte(onde_o_log, &json!(passo.log), json!(log), false);
     let faltou = toca.respostas.iter().filter(|(_, v)| !v.is_empty());
     toca.fora.extend(faltou.map(|(k, v)| format!("pedido que o passo não fez ({}×): {k}", v.len())));
-    feita.pedidos(&toca.fora);
+    feita.pedidos(Sobras::a_mais(toca.fora));
     r
 }
 

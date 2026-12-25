@@ -1,22 +1,14 @@
 //! Um mercado da Polymarket como a API o descreve, a categoria dele e o casamento com o de outra casa.
 
 use crate::fonte::{lista, numero};
-use crate::tempo::{DIA, instante_iso};
-use regex::Regex;
+use crate::tempo::instante_iso;
 use serde_json::Value;
-use std::borrow::Cow;
-use std::collections::BTreeSet;
-use std::sync::LazyLock;
 use unicode_normalization::UnicodeNormalization;
 use unicode_normalization::char::is_combining_mark;
 
 /// A taxa dos mercados que cobram sem dizer quanto (a mais comum da tabela da Polymarket).
 pub const TAXA_PADRAO: f64 = 0.05;
-/// O fim dos dois mercados a até tantos dias, e quantas das palavras em comum.
-pub const FIM_DIAS: i64 = 3;
-pub const EM_COMUM: f64 = 0.70;
 
-pub const ESPORTES: &str = "Esportes";
 /// (categoria, palavras), em ordem de prioridade.
 #[rustfmt::skip]
 const PALAVRAS: [(&str, &[&str]); 6] = [
@@ -27,15 +19,6 @@ const PALAVRAS: [(&str, &[&str]); 6] = [
     ("Cultura", &["culture", "pop culture", "oscar", "oscars", "grammy", "grammys", "movie", "film", "album", "box office", "award", "awards", "tv", "song", "spotify", "youtube", "celebrity", "netflix", "music", "billboard", "emmy", "tweet", "tweets", "best picture"]),
     ("Ciência e tecnologia", &["science", "tech", "technology", "ai", "openai", "gpt", "spacex", "launch", "nasa", "apple", "google", "climate", "temperature", "weather", "hurricane", "earthquake", "pandemic", "vaccine", "rocket", "mars"]),
 ];
-#[rustfmt::skip]
-const VAZIAS: [&str; 41] = [
-    "a", "after", "an", "and", "any", "are", "as", "at", "be", "before", "by", "do", "does", "end", "for", "from", "get",
-    "happen", "has", "have", "hit", "in", "is", "it", "its", "occur", "of", "on", "or", "reach", "than", "that", "the",
-    "there", "this", "to", "what", "which", "who", "will", "with",
-];
-const NEGACOES: [&str; 12] =
-    ["below", "fail", "fails", "less", "lose", "loses", "nao", "never", "no", "not", "under", "without"];
-
 /// O primeiro campo que diz alguma coisa (nem nulo, nem vazio, nem zero).
 pub fn algum<'a>(m: &'a Value, campos: &[&str]) -> &'a Value {
     let diz = |v: &&Value| match v {
@@ -94,7 +77,6 @@ pub struct Mercado {
     pub fechou: Option<i64>,
     pub inicio: Option<i64>,
     pub fim: Option<i64>,
-    pub fim_previsto: Option<i64>,
     /// 1 = o lado 0 venceu; 0 = perdeu; 0,5 = anulado.
     pub resultado: Option<f64>,
     pub categoria: &'static str,
@@ -144,7 +126,6 @@ impl Mercado {
             fechou,
             inicio: instante(algum(m, &["startDate", "createdAt", "start_date_iso"])),
             fim: [fim_previsto, fechou].into_iter().flatten().min(),
-            fim_previsto,
             categoria: categoria(m),
             evento: evento(m),
             taxa: taxa_de(m),
@@ -251,83 +232,10 @@ fn das_palavras(texto: &str) -> Option<&'static str> {
     PALAVRAS.iter().find(|(_, ps)| ps.iter().any(|p| alvo.contains(&format!(" {p} ")))).map(|x| x.0)
 }
 
-/// Uma pergunta em palavras, com os números e as negações à parte.
-#[derive(Debug)]
-pub struct Palavras {
-    pub comuns: BTreeSet<String>,
-    numeros: BTreeSet<String>,
-    negacoes: BTreeSet<String>,
-}
-
-impl Palavras {
-    pub fn de(pergunta: &str) -> Self {
-        // um número solto e a grandeza dele ("$5 million" = "5m"; o "m" de "5 medals" não é grandeza)
-        static NUMERO: LazyLock<Regex> = LazyLock::new(|| {
-            Regex::new(r"(^|[^a-z0-9])\$?([0-9][0-9,]*(?:\.[0-9]+)?)(?:[ \t-\r]*(%|(?:thousand|million|billion|k|m|b)(?-u:\b)))?")
-                .unwrap_or_else(|e| unreachable!("{e}"))
-        });
-        let texto = sem_acento(pergunta);
-        let marcado: Cow<str> = NUMERO.replace_all(&texto, |c: &regex::Captures| {
-            let grandeza = match c.get(3).map_or("", |g| g.as_str()) {
-                "thousand" => "k",
-                g => g.get(..1).unwrap_or(""),
-            };
-            format!("{} #{}{grandeza} ", &c[1], c[2].replace(',', "").replace('.', "_"))
-        });
-        let fora = |c: char| !(c.is_ascii_lowercase() || c.is_ascii_digit() || c == '#' || c == '_');
-        let mut out = Palavras { comuns: BTreeSet::new(), numeros: BTreeSet::new(), negacoes: BTreeSet::new() };
-        for p in marcado.split(fora).filter(|p| !p.is_empty()) {
-            if let Some(n) = p.strip_prefix('#') {
-                out.numeros.insert(n.into());
-                continue;
-            }
-            if NEGACOES.contains(&p) {
-                out.negacoes.insert(p.into());
-            }
-            if p.len() > 1 && !VAZIAS.contains(&p) {
-                out.comuns.insert(p.into());
-            }
-        }
-        out
-    }
-
-    /// O quanto duas perguntas são a mesma (0 a 1), se forem o MESMO evento: os mesmos números, as mesmas negações, 70%
-    /// das palavras em comum e o fim a até 3 dias (quando as duas dizem). Na dúvida, None.
-    pub fn casar(&self, fim: Option<i64>, outra: &Palavras, fim_da_outra: Option<i64>) -> Option<f64> {
-        if self.numeros != outra.numeros || self.negacoes != outra.negacoes {
-            return None;
-        }
-        let juntas = self.comuns.intersection(&outra.comuns).count();
-        let todas = self.comuns.len() + outra.comuns.len() - juntas;
-        let nota = juntas as f64 / todas.max(1) as f64;
-        let longe = |(a, b): (i64, i64)| (a - b).abs() > FIM_DIAS * DIA;
-        let serve = !self.comuns.is_empty() && !outra.comuns.is_empty() && nota >= EM_COMUM;
-        (serve && !fim.zip(fim_da_outra).is_some_and(longe)).then(|| crate::num::arred(nota, 3))
-    }
-}
-
 #[cfg(test)]
 mod testes {
     use super::*;
     use serde_json::json;
-
-    fn casar(a: &str, fim_a: i64, b: &str, fim_b: i64) -> Option<f64> {
-        Palavras::de(a).casar(Some(fim_a * DIA), &Palavras::de(b), Some(fim_b * DIA))
-    }
-
-    #[test]
-    fn casa_so_o_mesmo_evento() {
-        let q = "Will Bitcoin reach $100k by December?";
-        assert!(casar(q, 10, "Bitcoin reach $100k by December?", 11) > Some(0.9));
-        assert_eq!(casar(q, 10, "Will Bitcoin reach $120k by December?", 10), None);
-        assert_eq!(casar(q, 10, "Will Bitcoin not reach $100k by December?", 10), None);
-        assert_eq!(casar(q, 10, "Bitcoin reach $100k by December?", 20), None);
-        assert_eq!(casar("Will TESTCOIN12 hit $5k?", 1, "Will TESTCOIN13 hit $5k?", 1), None);
-        assert_eq!(casar("Will gas hit $1.25 in March?", 1, "Will gas hit $1.50 in March?", 1), None);
-        assert_eq!(Palavras::de("reach $5 million").numeros, Palavras::de("reach $5m").numeros);
-        let p = Palavras::de("win 5 medals, 1,000 fans");
-        assert_eq!((p.comuns.contains("medals"), p.numeros.len(), p.numeros.contains("1000")), (true, 2, true));
-    }
 
     #[test]
     fn le_os_dois_lados() {
@@ -349,7 +257,7 @@ mod testes {
     #[test]
     fn categorias_e_taxas() {
         let da = |q: &str| categoria(&json!({"question": q}));
-        assert_eq!(da("Will Flamengo beat Vasco in the match?"), ESPORTES);
+        assert_eq!(da("Will Flamengo beat Vasco in the match?"), "Esportes");
         assert_eq!((da("Will Bitcoin reach $150k?"), da("Will it rain?")), ("Cripto", "Outros"));
         assert_eq!(categoria(&json!({"question": "?", "events": [{"tags": [{"label": "Politics"}]}]})), "Política");
         assert_eq!(taxa_de(&json!({"takerBaseFee": 1000, "feeSchedule": {"rate": 0.04}})), 0.04);

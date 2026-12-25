@@ -29,7 +29,9 @@ const MIN_VELAS: usize = 20;
 const LIQ_MIN: f64 = 50_000.0;
 const IDADE_DIAS: f64 = 60.0;
 const APR_MIN: f64 = 1.0;
-const TOP10_MAX: f64 = 40.0;
+/// 40% até 25/12/2026, e nenhum pool passou em 37 dias: entre os 10 maiores estão os próprios pools, as corretoras e
+/// quem emite o token (as ações digitais do dia tinham ~61%), que não são quem o filtro quer evitar.
+const TOP10_MAX: f64 = 70.0;
 const PAGINAS: usize = 2;
 /// Quantos por dia têm as velas e os donos conferidos.
 const MAX_FUNDO: usize = 8;
@@ -439,7 +441,7 @@ impl Rodada<'_, '_> {
         }
         let mut ordem: Vec<usize> = (0..pools.len()).filter(|i| pools[*i].2).collect();
         ordem.sort_by(|a, b| decrescente(pools[*a].0.apr, pools[*b].0.apr));
-        let mut passaram = vec![];
+        let (mut passaram, mut concentrados) = (vec![], vec![]);
         for i in ordem.into_iter().take(MAX_FUNDO) {
             if !self.l.tempo() {
                 break;
@@ -458,6 +460,7 @@ impl Rodada<'_, '_> {
             c.top10 = Some(donos);
             if donos.is_some_and(|v| v > TOP10_MAX) {
                 contar("donos concentrados");
+                concentrados.push(format!("{} {}%", c.nome, num_br(donos.unwrap_or(0.0), 0)));
                 continue;
             }
             passaram.push(c.clone());
@@ -479,6 +482,9 @@ impl Rodada<'_, '_> {
             nome(&escolhido),
             nome(&controle)
         ));
+        if !concentrados.is_empty() {
+            self.anotar(format!("os 10 maiores donos têm demais em {}", concentrados.join(", ")));
+        }
         let (em, vistos) = (self.agora, da_lista.len());
         Ok(Escolha {
             dia: dia.into(),
@@ -557,7 +563,12 @@ impl Rodada<'_, '_> {
                 custo_entrada: custo,
                 sumiu: false,
             });
-            c.curva.get_or_insert_with(|| Curva::nova(self.agora)).operou(custo);
+            let mut curva = c.curva.take().unwrap_or_else(|| Curva::nova(self.agora));
+            if curva.ops == 0 {
+                curva = Curva::nova(self.agora); // o tempo parado antes da 1ª entrada não conta no teste
+            }
+            curva.operou(custo);
+            c.curva = Some(curva);
             let texto = format!(
                 "Entrou em {} com {} (taxas estimadas {}% ao ano, liquidez {}).",
                 alvo.nome,

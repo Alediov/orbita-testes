@@ -11,8 +11,6 @@ ordem, carteira nem chave de verdade. Só dados públicos e gratuitos, lidos pel
 - Polymarket Data (`data-api.polymarket.com`): o ranking da semana (`/v1/leaderboard`; reserva `lb-api…/profit`) e as
   negociações públicas de cada carteira (`/trades?user=`) e o histórico de preços
   (`/v2/prices-history?token_id=<token>&start&end&bucket_seconds`);
-- Kalshi (`api.elections.kalshi.com/trade-api/v2/markets`, a lista pública) e Manifold (`api.manifold.markets/v0`,
-  dinheiro de mentira) só como referência de preço no mesmo evento.
 
 Os nomes dos campos foram escritos SEM acesso a essas fontes (a rede desta sessão as bloqueia): cada resposta tem a
 estrutura registrada no log na 1ª vez (`estrutura`) e os campos são lidos com alternativas. Fonte que falha vira
@@ -29,9 +27,8 @@ melhor oferta de compra, o que se receberia vendendo agora):
    "colheita de centavos": ganha pouco quase sempre; a conta mede a cauda (`extra.cauda`).
 3. **Azarão** (`azarao`): compra o lado entre 2% e 10% faltando até 30 dias (para medir o viés do azarão: espera-se
    perder).
-4. **Diferença entre casas** (`difK`, `difM`): quando o mesmo evento está na Kalshi (ou na Manifold) e a Polymarket
-   está 5 pontos ou mais mais barata num lado, compra esse lado na Polymarket. O casamento é conservador (`casar`): os
-   mesmos números na pergunta, as mesmas negações, ≥ 70% das palavras em comum e o fim a até 3 dias; na dúvida, não casa.
+4. **Diferença entre casas** (`difK`, `difM`): fechadas em 25/12/2026 sem nenhuma aposta em 46 dias (FORMATO.md, "Contas
+   fechadas"). No lugar delas, o `amanha.md`.
 5. **Seguir os melhores** (`seguir`): toda segunda (Brasília), as 10 carteiras de maior lucro da semana anterior no
    ranking; na semana seguinte, cada compra delas (≥ US$ 50) é copiada com US$ 20 pelo preço 5 min depois (o histórico
    de preços) + 1 centavo de deslize estimado, e a venda delas fecha a nossa (fora da amostra: escolhe com a semana

@@ -272,7 +272,7 @@ pub const AVISOS_EVOLUCAO: [&str; 4] = [
 /// O filtro e as contas das arrojadas.
 pub const COMO_FUNCIONAM_AS_ARROJADAS: [&str; 4] = [
     "Pools arrojadas: pares com uma moeda pequena, que pagam muito de taxa (100% ao ano ou mais) porque a moeda oscila e é muito trocada. O risco é a moeda despencar (perda impermanente) ou ser golpe.",
-    "O filtro do Marinho (Canal do Marinho, 04/11/2026): volume de US$ 100 mil por dia e constante, meses de história e nenhuma carteira dona de boa parte da moeda. Aqui: 24 dos últimos 30 dias com US$ 50 mil ou mais, mediana de US$ 100 mil, a última semana sem cair pela metade, 60 dias de idade e os 10 maiores donos com até 40% (o site só dá os 10 juntos). 'Site e redes vivos' não dá para conferir daqui.",
+    "O filtro do Marinho (Canal do Marinho, 04/11/2026): volume de US$ 100 mil por dia e constante, meses de história e nenhuma carteira dona de boa parte da moeda. Aqui: 24 dos últimos 30 dias com US$ 50 mil ou mais, mediana de US$ 100 mil, a última semana sem cair pela metade, 60 dias de idade e os 10 maiores donos com até 70% (o site só dá os 10 juntos, e entre eles estão os próprios pools e as corretoras; eram 40% até 25/12/2026, e nenhum pool passou em 37 dias). 'Site e redes vivos' não dá para conferir daqui.",
     "A conta é aproximada: faixa inteira, pelo volume diário do GeckoTerminal e os preços de fechamento; sem teste no passado (os pools que morreram não aparecem mais nas listas, e o passado sairia otimista).",
     "Ele recomenda arriscar só uma parte pequena do dinheiro (3 a 10%); aqui cada versão usa os US$ 1.000 inteiros para medir o jeito, não para dizer quanto pôr.",
 ];
