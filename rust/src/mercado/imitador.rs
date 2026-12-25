@@ -1,4 +1,4 @@
-//! O robô imitador (tools/mercado/imitador.py): uma regra simples de preço ajustada nos primeiros 20 dias e conferida nos
+//! O robô imitador (docs/regras/imitador.md): uma regra simples de preço ajustada nos primeiros 20 dias e conferida nos
 //! 10 últimos, só para as carteiras com perfil de robô.
 
 use super::perfil::Negocio;

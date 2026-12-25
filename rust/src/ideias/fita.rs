@@ -1,9 +1,8 @@
-//! A fita de uma rodada das ideias no Python (tools/ideias/gravar_fita.py): o que havia na pasta, as respostas de cada
+//! A fita de uma rodada das ideias: o que havia na pasta, as respostas de cada
 //! passo e o que ficou. Repete os passos sem rede e compara.
 
 use super::{Config, Fontes, Legendas, Log, Pasta, Video, antena, descobrir, perfis};
-use crate::comparar::{Diferencas, comparar};
-use flate2::read::GzDecoder;
+use crate::fita::{Repetida, descomprimir};
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
@@ -46,7 +45,7 @@ struct Passo<T> {
     limites: (usize, usize),
 }
 
-/// As respostas de um passo. Um pedido que o Python não fez vira erro e fica anotado.
+/// As respostas de um passo. Um pedido que não está nela vira erro e fica anotado.
 struct Toca {
     respostas: HashMap<String, VecDeque<Value>>,
     programas: (bool, bool),
@@ -57,7 +56,7 @@ impl Toca {
     fn pedir<T: DeserializeOwned>(&mut self, metodo: &str, args: Value) -> Result<T, String> {
         let k = format!("{metodo}{args}");
         let Some(mut r) = self.respostas.get_mut(&k).and_then(VecDeque::pop_front) else {
-            self.fora.push(format!("pedido que o Python não fez: {k}"));
+            self.fora.push(format!("pedido que não está na fita: {k}"));
             return Err("fora da fita".into());
         };
         match r["erro"].as_str() {
@@ -96,10 +95,10 @@ impl Fontes for Toca {
 }
 
 /// Um passo pela fita: compara o log e os pedidos e devolve o que o passo deu.
-fn repetir<T, R>(
+fn repetir_passo<T, R>(
     passo: &mut Passo<T>,
-    d: &mut Diferencas,
-    nome: &str,
+    feita: &mut Repetida,
+    onde_o_log: &'static str,
     rodar: impl FnOnce(&mut Toca, &mut Log) -> R,
 ) -> R {
     let mut toca = Toca { respostas: HashMap::new(), programas: passo.programas, fora: vec![] };
@@ -109,32 +108,37 @@ fn repetir<T, R>(
     let mut log = Log::default();
     let r = rodar(&mut toca, &mut log);
     let log: Vec<String> = log.linhas.into_iter().map(|l| l.texto).collect();
-    d.somar(comparar(&format!("{nome}.log"), &json!(passo.log), &json!(log), false));
+    feita.parte(onde_o_log, &json!(passo.log), json!(log), false);
     let faltou = toca.respostas.iter().filter(|(_, v)| !v.is_empty());
-    toca.fora.extend(faltou.map(|(k, v)| format!("pedido que o Rust não fez ({}×): {k}", v.len())));
-    d.somar(comparar(&format!("{nome}.pedidos"), &json!([]), &json!(toca.fora), false));
+    toca.fora.extend(faltou.map(|(k, v)| format!("pedido que o passo não fez ({}×): {k}", v.len())));
+    feita.pedidos(&toca.fora);
     r
 }
 
-pub fn conferir(caminho: &str) -> Result<Diferencas, Box<dyn Error>> {
-    let fita = GzDecoder::new(std::fs::File::open(caminho)?);
-    let mut f: Fita = serde_json::from_reader(std::io::BufReader::new(fita))?;
+pub fn repetir(caminho: &str) -> Result<Repetida, Box<dyn Error>> {
+    let mut f: Fita = serde_json::from_str(&descomprimir(caminho)?)?;
     let (agora, config) = (f.agora, &f.config);
     let videos = f.antes.videos.into_iter().map(|v| (v.id.clone(), v)).collect();
     let mut pasta = Pasta { indice: f.antes.indice, videos, sugestoes: f.antes.sugestoes, canais: f.antes.canais };
-    let mut d = Diferencas::default();
+    let mut feita = Repetida::default();
 
     let limites = f.antena.limites;
-    repetir(&mut f.antena, &mut d, "antena", |toca, log| antena::rodada(&mut pasta, config, toca, agora, limites, log));
-    d.somar(comparar("indice", &f.antena.depois.indice, &pasta.indice, false));
+    repetir_passo(&mut f.antena, &mut feita, "/antena/log", |toca, log| {
+        antena::rodada(&mut pasta, config, toca, agora, limites, log)
+    });
+    feita.parte("/antena/depois/indice", &f.antena.depois.indice, pasta.indice.clone(), false);
     // no arquivo, um vídeo sem um campo é o mesmo que com ele vazio
     pasta.videos.sort_keys();
     let videos: Vec<&Video> = pasta.videos.values().collect();
-    d.somar(comparar("videos", &json!(f.antena.depois.videos), &json!(videos), true));
+    feita.parte("/antena/depois/videos", &json!(f.antena.depois.videos), json!(videos), true);
 
-    let r = repetir(&mut f.descobrir, &mut d, "descobrir", |t, log| descobrir::rodada(&pasta, config, t, agora, log));
-    d.somar(comparar("sugestoes", &f.descobrir.depois, &r, true));
-    let r = repetir(&mut f.perfis, &mut d, "perfis", |t, log| perfis::rodada(&pasta, config, t, agora, log));
-    d.somar(comparar("canais", &f.perfis.depois, &r, false));
-    Ok(d)
+    let r = repetir_passo(&mut f.descobrir, &mut feita, "/descobrir/log", |toca, log| {
+        descobrir::rodada(&pasta, config, toca, agora, log)
+    });
+    feita.parte("/descobrir/depois", &f.descobrir.depois, json!(r), true);
+    let r = repetir_passo(&mut f.perfis, &mut feita, "/perfis/log", |toca, log| {
+        perfis::rodada(&pasta, config, toca, agora, log)
+    });
+    feita.parte("/perfis/depois", &f.perfis.depois, json!(r), false);
+    Ok(feita)
 }

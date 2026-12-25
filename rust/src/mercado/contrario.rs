@@ -1,4 +1,4 @@
-//! Copiar AO CONTRÁRIO (tools/mercado/contrario.py, onde a pergunta e a conta estão explicadas): as carteiras que perdem
+//! Copiar AO CONTRÁRIO (docs/regras/contrario.md, onde a pergunta e a conta estão explicadas): as carteiras que perdem
 //! de forma consistente, copiadas normal e do outro lado.
 
 use super::FILLS_ESCOLHA;

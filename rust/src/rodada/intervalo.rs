@@ -1,4 +1,4 @@
-//! Uma volta do robô do intervalo sobre a pasta do ramo `intervalo` (o que cuida dos arquivos no tools/papel/intervalo.py).
+//! Uma volta do robô do intervalo sobre a pasta do ramo `intervalo` (o que cuida dos arquivos no docs/regras/intervalo.md).
 
 use super::{Log, Mundo, gravar, ler_estado};
 use crate::formas::Pedido;

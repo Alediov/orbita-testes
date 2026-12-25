@@ -1,4 +1,4 @@
-//! A Evolução das Pools (tools/papel/pools_evolucao.py): a espécie "faixa", refeita pela própria conta da forma sobre o
+//! A Evolução das Pools (docs/regras/pools_evolucao.md): a espécie "faixa", refeita pela própria conta da forma sobre o
 //! caminho do preço de hora em hora de cada pool. Aproximado: dentro de cada hora só se perde a ordem do vai e vem.
 
 use super::conta::{Conta, Largura, Momento, Opcoes, Regra, Versao};

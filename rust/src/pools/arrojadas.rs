@@ -1,4 +1,4 @@
-//! As pools de risco escolhidas pelo filtro do Canal do Marinho (tools/papel/arrojadas.py, onde as regras estão
+//! As pools de risco escolhidas pelo filtro do Canal do Marinho (docs/regras/arrojadas.md, onde as regras estão
 //! explicadas): uma vez por dia fechado do GeckoTerminal, posições de faixa inteira pela vela diária. Aproximado.
 
 use super::leitura::{Leitor, endereco_do_id};

@@ -1,4 +1,4 @@
-//! O observatório dos cartões no intervalo (tools/papel/cartoes.py, onde o método e as fontes estão explicados): com que
+//! O observatório dos cartões no intervalo (docs/regras/cartoes.md, onde o método e as fontes estão explicados): com que
 //! frequência saem mais cartões, escanteios e gols no 2º tempo, pelos lances de cada jogo na ESPN. Não aposta nada; as
 //! contas do intervalo usam as odds que o robô (`crate::intervalo`) guardou.
 

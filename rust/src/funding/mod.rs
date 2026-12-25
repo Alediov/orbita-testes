@@ -1,4 +1,4 @@
-//! Taxa de financiamento no papel (tools/papel/funding.py, onde a ideia e as suposições estão explicadas): compra a moeda
+//! Taxa de financiamento no papel (docs/regras/funding.md, onde a ideia e as suposições estão explicadas): compra a moeda
 //! no à vista, vende a mesma quantidade no perpétuo e recebe o financiamento de hora em hora.
 
 mod dados;
@@ -75,7 +75,7 @@ fn ao_ano(taxa_hora: f64) -> f64 {
 #[derive(Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Estado {
-    /// a versão do formato, que o papel.py confere
+    /// a versão do formato, que a rodada confere
     #[serde(rename = "_v", skip_serializing_if = "Option::is_none")]
     v: Option<i64>,
     vivo: IndexMap<String, NoEstado>,

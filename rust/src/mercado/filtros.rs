@@ -1,4 +1,4 @@
-//! A escolha das carteiras pelo ranking público (tools/mercado/carteiras.py, onde os critérios estão explicados): a
+//! A escolha das carteiras pelo ranking público (docs/regras/carteiras.md, onde os critérios estão explicados): a
 //! linha do ranking, o pré-filtro, a nota e os textos.
 
 use super::medidas::Medidas;

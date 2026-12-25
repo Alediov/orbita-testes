@@ -1,10 +1,10 @@
 name: Robô do intervalo (odds ao vivo, no papel) e o vigia dos agendamentos
 # 22/11/2026 (pedido do Alediov): guarda as odds ao vivo da The Odds API no intervalo e perto dos 75' dos jogos
-# acompanhados (tools/papel/intervalo.py). Só leitura; ramo órfão `intervalo`.
+# acompanhados (docs/regras/intervalo.md). Só leitura; ramo órfão `intervalo`.
 #
 # O agendamento do GitHub pula rodadas (o de 15 em 15 min não rodou nenhuma vez em 5 h), então o robô roda num LAÇO:
 # uma volta a cada 5 min por ~5h40 e, no fim, dispara a si mesmo (workflow_dispatch pelo GITHUB_TOKEN é permitido).
-# A cada volta, o vigia (tools/papel/vigia.py) dispara os outros workflows que estiverem atrasados. O agendamento de
+# A cada volta, o vigia dispara os outros workflows que estiverem atrasados. O agendamento de
 # 6 em 6 h fica só de reserva, se a corrente quebrar.
 on:
   schedule:

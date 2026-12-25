@@ -1,4 +1,4 @@
-//! O perfil de uma carteira (tools/mercado/perfil.py, onde os sinais e os pesos estão explicados): robô ou pessoa, os
+//! O perfil de uma carteira (docs/regras/perfil.md, onde os sinais e os pesos estão explicados): robô ou pessoa, os
 //! "parâmetros" dela e a frase do app, pelas execuções de 30 dias.
 
 use super::imitador::imitar;

@@ -1,4 +1,4 @@
-//! Robôs no papel (tools/papel/robos.py, onde as regras e as suposições estão explicadas): grades, DCA, tendência, compra
+//! Robôs no papel (docs/regras/robos.md, onde as regras e as suposições estão explicadas): grades, DCA, tendência, compra
 //! na baixa e indicadores. Ao vivo nas velas de 1 minuto; no passado, nas de 1 hora.
 
 mod conta;
@@ -39,7 +39,7 @@ const CDI_PADRAO: f64 = 0.149;
 #[derive(Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Estado {
-    /// a versão do formato, que o papel.py confere
+    /// a versão do formato, que a rodada confere
     #[serde(rename = "_v", skip_serializing_if = "Option::is_none")]
     v: Option<i64>,
     pares: Pares,

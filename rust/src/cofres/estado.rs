@@ -1,4 +1,4 @@
-//! O estado dos Cofres, no mesmo formato que o Python grava em `estado.json` (as duas versões podem se revezar).
+//! O estado dos Cofres no `estado.json`.
 
 use super::carteira::DadosCarteira;
 use super::dados::Pontos;

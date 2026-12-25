@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.90"
 publish = false
-description = "Testes de mercado do Órbita, no papel (reescrita em Rust do tools/)"
+description = "Testes de mercado do Órbita, no papel"
 
 [dependencies]
 csv = "1"

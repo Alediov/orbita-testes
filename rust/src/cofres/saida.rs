@@ -1,4 +1,4 @@
-//! O `cofres.json` que o app lê (tools/papel/FORMATO.md).
+//! O `cofres.json` que o app lê (docs/FORMATO.md).
 
 use super::estado::{Item, NaLista};
 use super::regra::{CONST_DIAS, CONST_MAIOR_DIA, FICA, SINAL_TVL, ordem_de};

@@ -1,4 +1,4 @@
-//! Cofres da Hyperliquid no papel (tools/papel/cofres.py, onde as regras e as suposições estão explicadas): um depósito
+//! Cofres da Hyperliquid no papel (docs/regras/cofres.md, onde as regras e as suposições estão explicadas): um depósito
 //! fictício segue o retorno por cota do cofre, e cada versão escolhe os cofres por uma regra.
 
 mod carteira;

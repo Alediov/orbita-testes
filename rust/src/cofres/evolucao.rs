@@ -1,4 +1,4 @@
-//! A Evolução dos Cofres (tools/papel/cofres_evolucao.py): a espécie "carteira de cofres", refeita por um banco com um
+//! A Evolução dos Cofres (docs/regras/cofres_evolucao.md): a espécie "carteira de cofres", refeita por um banco com um
 //! ponto por dia da cota e do TVL de cada cofre, que o teste fora da amostra semeia e a lista da corretora anda.
 
 use super::dados::{Linha, R_MAX};

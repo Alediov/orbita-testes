@@ -1,4 +1,4 @@
-//! O ranking de palpites do clube do Theo, no papel (tools/papel/concurso.py): só o 1X2, acerto +2 e erro −1. Em média,
+//! O ranking de palpites do clube do Theo, no papel (docs/regras/concurso.md): só o 1X2, acerto +2 e erro −1. Em média,
 //! um palpite com chance p vale 3p − 1 pontos.
 
 use super::evolucao::Banco;

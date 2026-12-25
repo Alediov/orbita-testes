@@ -1,4 +1,4 @@
-//! As medidas contra quem "quase nunca perde" e as moedas em que a carteira ganhou (tools/mercado/carteiras.py).
+//! As medidas contra quem "quase nunca perde" e as moedas em que a carteira ganhou (docs/regras/carteiras.md).
 
 use super::filtros::horas;
 use crate::num::{arred, decrescente, maior, soma};

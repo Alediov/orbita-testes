@@ -1,4 +1,4 @@
-//! Cofre × copiar o líder (tools/papel/cofres_lider.py): nos 5 melhores, a mesma quantia no cofre e copiando no papel as
+//! Cofre × copiar o líder (docs/regras/cofres_lider.md): nos 5 melhores, a mesma quantia no cofre e copiando no papel as
 //! operações que ele faz (1×, 1 minuto depois, com taxas e financiamento, sem a comissão).
 
 use super::dados::Pontos;

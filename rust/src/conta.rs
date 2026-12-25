@@ -1,4 +1,4 @@
-//! A conta fictícia comum a todas as formas (tools/papel/conta.py; formato em FORMATO.md): a curva diária do
+//! A conta fictícia comum a todas as formas (conta; formato em FORMATO.md): a curva diária do
 //! patrimônio, a pior queda, as métricas contra o CDI e a linha do tempo de eventos.
 
 use crate::num::{arred, limitar, maior, pot, soma};

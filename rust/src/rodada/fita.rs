@@ -1,9 +1,9 @@
-//! A fita de uma rodada inteira do Python (`fita.DaRodada`): os arquivos de antes, o bitcoin, o CDI e, ao lado, a fita de
+//! A fita de uma rodada inteira: os arquivos de antes, o bitcoin, o CDI e, ao lado, a fita de
 //! cada forma. Repetir a rodada numa pasta à parte tem de deixar os mesmos arquivos.
 
 use super::{Cdi, Gastos, Log, Mundo, mercado, papel};
-use crate::comparar::{Diferencas, comparar};
-use crate::fita::{Fita, descomprimir};
+use crate::comparar::comparar;
+use crate::fita::{Fita, Repetida, descomprimir};
 use crate::fonte::{Erro, Resposta};
 use crate::formas::{self, Pedido, Resultado};
 use regex::Regex;
@@ -53,7 +53,7 @@ impl<T> Gravada<T> {
 struct DaForma {
     pedidos: usize,
     erro: Option<String>,
-    /// o que uma forma que falhou já tinha escrito no log (o Rust só escreve o erro)
+    /// o que uma forma que falhou já tinha escrito no log (a rodada daqui só escreve o erro)
     log: Vec<String>,
 }
 
@@ -118,7 +118,7 @@ impl Drop for Rascunho {
     }
 }
 
-pub fn conferir(caminho: &str) -> Result<Diferencas, Box<dyn Error>> {
+pub fn repetir(caminho: &str) -> Result<Repetida, Box<dyn Error>> {
     let mut fita: DaRodada = serde_json::from_str(&descomprimir(caminho)?)?;
     let rascunho = Rascunho::novo()?;
     let pasta = rascunho.0.as_path();
@@ -138,34 +138,39 @@ pub fn conferir(caminho: &str) -> Result<Diferencas, Box<dyn Error>> {
         }
         _ => return Err(format!("rodada desconhecida: {tipo:?}").into()),
     }
-    let mut d = comparar("pedidos", &json!([]), &json!(mundo.sobras), false);
+    let mut feita = Repetida::default();
+    feita.pedidos(&mundo.sobras);
+    let d = &mut feita.diferencas;
+    let mut depois = BTreeMap::new();
     let mut nomes: Vec<String> =
         fs::read_dir(pasta)?.map(|x| Ok(x?.file_name().to_string_lossy().into())).collect::<std::io::Result<_>>()?;
     nomes.extend(fita.depois.keys().filter(|n| !pasta.join(n).exists()).cloned());
     nomes.sort();
     for nome in nomes {
-        let do_rust = fs::read_to_string(pasta.join(&nome)).unwrap_or_default();
-        let do_python = fita.depois.get(&nome).or(fita.antes.get(&nome)).map_or("", String::as_str);
-        if do_rust == do_python {
+        let de_agora = fs::read_to_string(pasta.join(&nome)).unwrap_or_default();
+        let gravado = fita.depois.get(&nome).or(fita.antes.get(&nome)).map_or("", String::as_str);
+        if de_agora == gravado {
             d.iguais += 1;
         } else if !nome.ends_with(".json") {
-            let (mut python, rust) = (do_log(do_python), do_log(&do_rust));
+            let (mut antes, agora) = (do_log(gravado), do_log(&de_agora));
             for l in fita.formas.values().flat_map(|f| do_log(&f.log.join("\n"))) {
-                python.iter().rposition(|x| *x == l).map(|k| python.remove(k));
+                antes.iter().rposition(|x| *x == l).map(|k| antes.remove(k));
             }
-            // as esperas do Python empurram para fora do arquivo linhas antigas que no do Rust ainda cabem
-            let n = python.len().min(rust.len());
+            // as esperas do código antigo empurram para fora do arquivo linhas antigas que aqui ainda cabem
+            let n = antes.len().min(agora.len());
             let fim = |l: &[String]| json!(l[l.len() - n..]);
-            d.somar(comparar(&nome, &fim(&python), &fim(&rust), false));
+            d.somar(comparar(&nome, &fim(&antes), &fim(&agora), false));
         } else {
-            d.somar(comparar(&nome, &sem_gastos(do_python), &sem_gastos(&do_rust), nome == "estado.json"));
+            d.somar(comparar(&nome, &sem_gastos(gravado), &sem_gastos(&de_agora), nome == "estado.json"));
         }
+        depois.insert(nome, de_agora);
     }
-    Ok(d)
+    feita.trocar("/depois", json!(depois));
+    Ok(feita)
 }
 
-/// As linhas do log sem o tempo e os pedidos, que mudam de uma execução para outra. O Python escreve também a pilha de um
-/// erro e cada espera por uma fonte (que no Rust fica só na tela).
+/// As linhas do log sem o tempo e os pedidos, que mudam de uma execução para outra. O código antigo escreve também a pilha de um
+/// erro e cada espera por uma fonte (que aqui fica só na tela).
 fn do_log(texto: &str) -> Vec<String> {
     let gastos = Regex::new(r"[\d.]+ s\b|\d+ pedidos|peso \d+").expect("expressão válida");
     let linhas = texto.lines().filter(|l| !l.starts_with("    ") && !l.contains("; espera "));

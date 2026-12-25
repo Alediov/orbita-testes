@@ -1,4 +1,4 @@
-//! A rodada do copy trading sobre a pasta do ramo `mercado` (o que cuida dos arquivos no tools/mercado/mercado.py).
+//! A rodada do copy trading sobre a pasta do ramo `mercado` (docs/regras/mercado.md).
 
 use super::publicar::Dieta;
 use super::{CDI_PADRAO, Log, Mundo, data_br, gravar, ler_estado};

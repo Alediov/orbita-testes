@@ -34,7 +34,7 @@ const KRYSTAL_REMONTAR: f64 = 0.0001;
 const KRYSTAL_REINVESTIR: f64 = 0.02;
 const LARGURA_MAX: f64 = 0.5;
 
-/// Quando a faixa é remontada (o porquê de cada regra está em tools/papel/pools.py).
+/// Quando a faixa é remontada (o porquê de cada regra está em docs/regras/pools.md).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Regra {
     /// assim que o preço sai

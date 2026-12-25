@@ -1,4 +1,4 @@
-//! A Evolução dos Robôs (tools/papel/evolucao.py, onde as regras e o formato estão explicados): cada espécie é uma
+//! A Evolução dos Robôs (docs/regras/evolucao.md, onde as regras e o formato estão explicados): cada espécie é uma
 //! população de versões. No laboratório elas se cruzam todo dia no passado; na liga, toda semana ao vivo, contra a versão
 //! padrão (o controle).
 
@@ -108,7 +108,7 @@ impl Parametros {
 #[derive(Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Estado {
-    /// a versão do formato, que o papel.py confere
+    /// a versão do formato, que a rodada confere
     #[serde(rename = "_v", skip_serializing_if = "Option::is_none")]
     v: Option<i64>,
     pares: Pares,
@@ -148,7 +148,7 @@ struct Versao {
     tipo: String,
     pais: Vec<String>,
     origem: Origem,
-    // o Python lê sem perguntar se existe: vai sempre
+    // vai sempre, mesmo vazio
     g: Option<i64>,
     /// a versão dos Robôs de que ela veio
     #[serde(skip_serializing_if = "Option::is_none")]

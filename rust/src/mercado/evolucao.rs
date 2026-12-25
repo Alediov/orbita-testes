@@ -1,4 +1,4 @@
-//! A Evolução do copy trading (tools/mercado/evolucao_copia.py): a espécie "carteira de carteiras", refeita pelas séries
+//! A Evolução do copy trading (docs/regras/evolucao_copia.md): a espécie "carteira de carteiras", refeita pelas séries
 //! diárias das cópias. Cada versão escolhe o jeito de copiar, quem, quantas, a troca, a hora de largar e o lado.
 
 use super::agregadas::{CUSTO_LADO, NoBanco, Periodo, Valores, emendar, quanto_mexe};

@@ -1,4 +1,4 @@
-//! O resumo que o Órbita 2.0 baixa (tools/papel/app.py; formato em FORMATO.md, "O resumo para o app"): lê o que as
+//! O resumo que o Órbita 2.0 baixa (app; formato em FORMATO.md, "O resumo para o app"): lê o que as
 //! rodadas gravaram nos ramos `papel` e `mercado` e devolve cada versão ao vivo já classificada, o Placar, o cemitério,
 //! as campeãs da Evolução e o CDI.
 

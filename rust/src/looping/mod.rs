@@ -1,4 +1,4 @@
-//! Empréstimo em cascata no Aave v3 da Base, no papel (tools/papel/looping.py, onde a ideia, as suposições e o porquê
+//! Empréstimo em cascata no Aave v3 da Base, no papel (docs/regras/looping.md, onde a ideia, as suposições e o porquê
 //! dos números estão explicados): deposita, toma emprestado contra o depósito e deposita de novo.
 
 mod conta;
@@ -52,7 +52,7 @@ const BTC: (&str, &str) = ("BTC", "bitcoin");
 #[derive(Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Estado {
-    /// a versão do formato, que o papel.py confere
+    /// a versão do formato, que a rodada confere
     #[serde(rename = "_v", skip_serializing_if = "Option::is_none")]
     v: Option<i64>,
     taxas: Option<Historicos>,

@@ -1,5 +1,5 @@
 //! Uma versão do looping: deposita, toma emprestado contra o depósito e deposita de novo (as regras estão explicadas em
-//! tools/papel/looping.py).
+//! docs/regras/looping.md).
 
 use super::taxas::{Chave, Taxas, cresce, dia_utc};
 use super::{DESLIZE, GAS_US, Params, TAXA_RELAMPAGO, TAXA_TROCA};
@@ -36,7 +36,7 @@ pub enum Regra {
     SoNaAlta(i64),
 }
 
-/// O laço "quando compensa" (o porquê dos números está no looping.py).
+/// O laço "quando compensa" (o porquê dos números está no looping.md).
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Compensa {
     /// a diferença staking − juro do ether, por × a mais, na média de `dias_entra` dias

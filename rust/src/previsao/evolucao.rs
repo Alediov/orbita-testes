@@ -1,4 +1,4 @@
-//! A Evolução das Previsões (tools/papel/previsao_evolucao.py): a espécie "colheita", comprar um lado perto do fim e
+//! A Evolução das Previsões (docs/regras/previsao_evolucao.md): a espécie "colheita", comprar um lado perto do fim e
 //! esperar a resolução, refeita pelo observatório de calibração (sem rede a mais).
 
 use super::calibracao::Encerrado;

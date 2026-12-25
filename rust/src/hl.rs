@@ -1,5 +1,5 @@
-//! O cliente de LEITURA das APIs públicas: a da Hyperliquid (tools/mercado/hl.py, com a documentação dos pedidos) e as
-//! outras (tools/papel/rede.py). Nada de ordens, contas ou chaves.
+//! O cliente de LEITURA das APIs públicas: a da Hyperliquid (docs/regras/hl.md, com a documentação dos pedidos) e as
+//! outras (docs/regras/rede.md). Nada de ordens, contas ou chaves.
 //!
 //! O limite é de 1.200 de peso por minuto por IP: o balde leva a conta, com folga, e espera quando precisa. Um 429 ou um
 //! erro de rede espera e tenta de novo. As respostas por intervalo de tempo vêm em páginas.
@@ -367,7 +367,7 @@ impl<T: Transporte> Cliente<T> {
         Erro(self.chaves.values().fold(erro.into(), |e, chave| e.replace(chave, "***")))
     }
 
-    /// Os bytes de um endereço das apostas (tools/papel/odds.py). `pausa`: quanto esperar depois de um 429.
+    /// Os bytes de um endereço das apostas (docs/regras/odds.md). `pausa`: quanto esperar depois de um 429.
     fn insistir(
         &mut self,
         url: &str,

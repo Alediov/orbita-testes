@@ -1,4 +1,4 @@
-//! O vigia dos agendamentos (tools/papel/vigia.py): o agendamento do GitHub pula rodadas, então a cada volta do robô do
+//! O vigia dos agendamentos (vigia): o agendamento do GitHub pula rodadas, então a cada volta do robô do
 //! intervalo ele dispara o workflow que estiver atrasado e sem rodada na fila.
 
 use crate::tempo::{HORA, instante_iso};

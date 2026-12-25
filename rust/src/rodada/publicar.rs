@@ -1,10 +1,10 @@
-//! O que vai para o app mais magro (tools/papel/publicar.py), se um dia precisar de novo: o interruptor é o
+//! O que vai para o app mais magro (publicar), se um dia precisar de novo: o interruptor é o
 //! `publicar.json`, desligado desde 19/11/2026.
 
 use serde::Deserialize;
 use serde_json::{Value, json};
 
-const CONFIG: &str = "tools/papel/publicar.json";
+const CONFIG: &str = "config/publicar.json";
 
 #[derive(Clone, Copy, Default, Deserialize)]
 #[serde(rename_all = "camelCase", default)]

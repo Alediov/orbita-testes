@@ -1,5 +1,5 @@
 //! Uma versão da venda de opções: o dólar, a moeda comprada (nas calls cobertas e na roda) e as opções vendidas em
-//! aberto (as regras estão explicadas em tools/papel/opcoes.py).
+//! aberto (as regras estão explicadas em docs/regras/opcoes.md).
 
 use super::mercado::{Aberta, Mercado, Prazo, Procurada, ddmm, escolher_strike, escolher_vencimento, sexta_08};
 use super::{Lado, Moeda, r};

@@ -1,4 +1,4 @@
-//! O robô do intervalo (tools/papel/intervalo.py e theodds.py): de 5 em 5 minutos, guarda as odds AO VIVO de cartões,
+//! O robô do intervalo (docs/regras/intervalo.md e theodds.md): de 5 em 5 minutos, guarda as odds AO VIVO de cartões,
 //! escanteios e gols dos jogos que chegaram ao intervalo ou, empatados, perto dos 75'. O placar vem da ESPN (grátis) e
 //! as odds da The Odds API (500 créditos por mês). Só leitura; quem usa são as contas do intervalo (`cartoes`).
 

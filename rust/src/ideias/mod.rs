@@ -1,4 +1,4 @@
-//! A antena de ideias (tools/ideias): os vídeos e artigos novos dos canais, blogs e sites que ele acompanha, com o
+//! A antena de ideias (docs/regras/ideias.md): os vídeos e artigos novos dos canais, blogs e sites que ele acompanha, com o
 //! texto (`antena`), os canais parecidos (`descobrir`) e a foto e os números de cada canal (`perfis`). Tudo público, sem
 //! chave; quem lê e classifica é a tarefa do repositório do app.
 

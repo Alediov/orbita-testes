@@ -1,5 +1,5 @@
 # Testes de mercado do Órbita: cópia de carteiras da Hyperliquid NO PAPEL (saldo fictício; nenhuma ordem, nenhuma
-# conta, nenhuma chave; só a API pública de leitura). Roteiro em tools/mercado/LEIA-ME.md; plano em
+# conta, nenhuma chave; só a API pública de leitura). Roteiro em docs/copy-trading.md; plano em
 # docs/plano-testes-mercado.md. Grava estado.json, resumo.json (o app Órbita lê, Finanças → Testes) e log.txt no ramo
 # órfão `mercado`, sempre num commit único (sem histórico, para o ramo não crescer; nunca mesclado na main).
 #
@@ -37,7 +37,6 @@ jobs:
         with:
           fetch-depth: 1
           sparse-checkout: |
-            tools/papel
             config
             rust
             .github/actions

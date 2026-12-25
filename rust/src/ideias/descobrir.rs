@@ -1,4 +1,4 @@
-//! Os canais parecidos com os seguidos (tools/ideias/descobrir.py), uma vez por semana. Só sugere: seguir ou dispensar é
+//! Os canais parecidos com os seguidos (docs/regras/descobrir.md), uma vez por semana. Só sugere: seguir ou dispensar é
 //! no app.
 //!
 //! Os candidatos vêm dos canais em destaque nos seguidos, da busca do YouTube e dos @ citados nas descrições. A nota
@@ -482,7 +482,7 @@ pub fn rodada(pasta: &Pasta, config: &Config, fontes: &mut dyn Fontes, agora: i6
     log.dizer(format!("{} sugestões; {} erros", achados.len(), p.erros.len()));
     json!({
         "versao": VERSAO, "em": iso_utc(agora), "proxima": iso_utc(agora + 7 * DIA),
-        "sobre": "Canais parecidos com os que a antena segue (tools/ideias/descobrir.py, 1×/semana). Só sugestões: \
+        "sobre": "Canais parecidos com os que a antena segue (docs/regras/descobrir.md, 1×/semana). Só sugestões: \
                   seguir ou dispensar é no app.",
         "buscas": buscas.values().map(|b| &b.0).collect::<Vec<_>>(),
         "fontes": p.fontes.iter().map(|(o, n)| (o.nome(), n)).collect::<IndexMap<_, _>>(),

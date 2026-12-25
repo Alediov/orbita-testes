@@ -1,4 +1,4 @@
-//! A genética das versões que evoluem (tools/papel/genetica.py). Uma espécie é uma lista de genes; uma versão é um valor
+//! A genética das versões que evoluem (docs/regras/genetica.md). Uma espécie é uma lista de genes; uma versão é um valor
 //! para cada gene. Pura: sem rede e sem as formas.
 //!
 //! A regra própria da espécie das Pools (a faixa cheia) entra no bloco delas.

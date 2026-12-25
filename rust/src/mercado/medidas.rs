@@ -1,4 +1,4 @@
-//! As medidas das execuções dos últimos 30 dias de uma carteira e os filtros finos (tools/mercado/carteiras.py).
+//! As medidas das execuções dos últimos 30 dias de uma carteira e os filtros finos (docs/regras/carteiras.md).
 
 use super::filtros::{COPIAVEL_MIN, FECHADAS_MIN, OPS_DIA_MAX, OPS_MIN, POSICAO_MIN_H};
 use crate::num::{arred, decrescente, maior, soma};

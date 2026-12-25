@@ -1,55 +1,27 @@
 # A reescrita em Rust
 
 Pedido do Alediov (22/12/2026): reescrever o repositório inteiro em Rust, em blocos, conferindo os dois resultados e já
-corrigindo os problemas do código antigo. O Python continua rodando os testes até o bloco dele provar que dá o mesmo.
+corrigindo os problemas do código antigo. Tudo ligado em 25/12/2026 e, no mesmo dia, a pedido dele ("usaremos somente
+Rust"), o Python foi apagado. Ele continua no histórico do git: o último commit com ele é o `ac04c49`.
 
-## Como se confere
+## Como foi conferido
 
-1. **A fita** (`tools/papel/fita.py`, `papel.py --fita <pasta>`): o Python grava uma rodada inteira, isto é, o estado de
-   antes, cada pedido com a resposta, cada leitura do relógio, o log, a saída e o estado de depois.
-2. **O Rust repete** a mesma rodada pela fita, sem rede, e `rust/target/release/conferir <fitas>` compara **campo a
-   campo**, com a última casa dos números: a saída, o estado, o log e os pedidos feitos. Os números precisam ser os
-   mesmos do Python; as contas que imitam o Python (a soma, a potência, o arredondamento, o sorteio) estão em `num.rs` e
-   `sorte.rs`, conferidas contra valores dele.
-3. **No mercado de mentira**: `python3 tools/papel/gravar_fitas.py <pasta> <forma>` (centenas de rodadas:
-   seguidas, com fixados, com buracos de dias, com falhas de rede, com preços e taxas extremos, com pouco tempo, sem
-   tempo, com a Evolução inteira). O copy trading: `python3 tools/mercado/gravar_fitas.py <pasta>`. O robô do intervalo é a
-   forma `intervalo` (voltas de 7 em 7 min com jogos rolando). As ideias: `python3 tools/ideias/gravar_fita.py
-   <pasta>/ideias.json.gz --dados <pasta> --falso <semente>`, um YouTube de mentira sorteado pela semente.
-4. **Com dados reais**: `rust.yml` (4 vezes por dia) roda o Python numa cópia dos dados do ramo `papel` e confere, em 3
-   variantes: a rodada de agora, a de uma segunda-feira (escolha e testes no passado refeitos) e do zero. Só lê. O copy
-   trading tem o job dele, com os dados do ramo `mercado` (`tools/mercado/gravar_reais.py`). As APIs com cota (a OddsPapi
-   e a The Odds API) nunca são pedidas ali: recusam tudo, e o resto segue. As ideias, o resumo para o app
-   (`conferir --json`) e o vigia (`--olhar`: só diz o que dispararia) têm um job à parte.
-5. **O cliente da corretora** (`rust/src/hl.rs`): no mesmo `rust.yml`, os dois clientes fazem os mesmos pedidos
-   (`conferir_cliente.py`) e o Rust faz uma rodada inteira com a rede dele, que não é guardada.
-6. **A volta** (`conferir_volta.py`): o Python continua do estado que o Rust deixou e a rodada seguinte tem de dar o
-   mesmo. É o que permite desligar o Rust a qualquer momento.
+O Python gravava uma rodada numa **fita** (o estado de antes, cada pedido com a resposta, cada leitura do relógio, o log, a
+saída e o estado de depois), e o Rust repetia a mesma rodada sem rede; os dois eram comparados campo a campo, até a última
+casa. Foram centenas de rodadas num mercado de mentira (seguidas, com falhas de rede, buracos de dias, preços extremos, pouco
+tempo) e, com dados reais, quatro vezes por dia de 22 a 25/12: a última conferência deu 333 rodadas iguais e nenhuma
+diferente. As contas que imitam o Python (a soma, a potência, o arredondamento, o sorteio) estão em `num.rs` e `sorte.rs`:
+não trocar pelas da biblioteca, porque mudam a última casa e, com ela, desempates e sorteios.
 
-7. **A rodada inteira** (bloco 9): com `--fita`, o `papel.py` e o `mercado.py` gravam também `<tipo>-rodada.json.gz`: os
-   arquivos da pasta antes e depois, o bitcoin, o CDI e as formas que falharam. O `conferir` repete a rodada numa pasta à
-   parte, com as fitas das formas ao lado, e compara todos os arquivos (`rust/src/rodada/fita.rs`). Só ficam de fora o
-   tempo e a contagem de pedidos.
+## O que ficou
 
-Um defeito do código antigo é corrigido **nos dois**, para a comparação continuar exata, e entra na lista abaixo.
+- **As rodadas de exemplo** (`ouro`): uma parte dessas fitas, repetidas pelo `cargo test --release`
+  (`rust/tests/ouro.rs`). Mudou uma regra de propósito: `conferir --aceitar` mostra o que mudou e regrava o esperado.
+- **As explicações** do código antigo, em `docs/regras`.
+- **Os resultados de antes de cada troca**, nos ramos `papel-antes-do-rust-23-12` e `<ramo>-antes-do-rust-24-12` (e `-25-12`).
 
-## A troca
-
-Os programas `papel`, `mercado` e `intervalo` (`rust/src/bin`) cuidam do estado, do CDI, dos arquivos e do índice, e rodam as
-formas. Se uma forma falhar, vale a regra de sempre: ela fica `ok: false` e o que estava guardado não muda. De `tools/`, eles só
-leem o `tools/papel/publicar.json`.
-
-**Ligados:** em 23/12/2026, Cofres, Funding, Robôs, Looping e Opções (`papel.yml`) e a Evolução (`evolucao.yml`); em
-24/12/2026, todas as outras formas: Pools, Apostas e Previsão (`papel.yml`), Memecoins (`memes.yml`), copy trading
-(`mercado.yml`), o robô do intervalo e o vigia (`intervalo.yml`), as Ideias (`ideias.yml`) e o resumo (`app.yml`). Os
-resultados de antes de cada etapa estão nos ramos `papel-antes-do-rust-23-12` e `<ramo>-antes-do-rust-24-12` (e `-25-12`). Em 25/12/2026, os programas que
-comandam as rodadas, no lugar do `papel.py`, do `mercado.py` e do `intervalo.py`.
-
-Os programas são
-compilados por `.github/actions/rust`, que os guarda até o código de `rust/` mudar.
-
-O Python das formas fica só para a conferência do `rust.yml`: ele grava as rodadas que o Rust repete. Para voltar atrás, chamar o
-`.py` no workflow (com o checkout de `tools` inteiro).
+Os programas são compilados por `.github/actions/rust`, que os guarda até o código de `rust/` mudar. Se uma forma falhar, ela
+fica `ok: false` e o que estava guardado não muda.
 
 ## Os blocos
 
@@ -84,7 +56,7 @@ Bloco 1 (22/12/2026), nos dois códigos:
 - **Depósito em cofre que recusaria**: a corretora não aceita um depósito que deixe o líder com menos de 5% do cofre, e o
   papel aceitava. Agora a versão pula esse cofre e entra no próximo da lista (`cabe`).
 - **Estado ilegível recomeçava tudo**: um `estado.json` corrompido ou vazio era tratado como "ainda não existe", e a
-  rodada apagaria o histórico. Agora ela para (`papel.ler_estado`).
+  rodada apagaria o histórico. Agora ela para.
 - **Empates sorteados**: a ordem de um conjunto do Python muda a cada execução e decidia empates na escolha e na ordem
   dos pedidos. Agora a ordem é fixa.
 - **Operações perdidas na cópia do líder**: com mais de 4.000 execuções entre duas rodadas, as que não vinham eram
