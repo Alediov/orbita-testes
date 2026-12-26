@@ -1,0 +1,21 @@
+01:10:46 rodada 2026-12-26T01:10:46Z; yt-dlp sim, youtube-transcript-api sim
+01:10:46 craftgold: 15 no feed/lista, channel_id UCo-JPwjQ6wEMLXhPJDV7xLg
+01:10:46 marinho: 15 no feed/lista, channel_id UCgO3Yasdf1gbLwtbZ69o_6w
+01:10:46 criptobr: 15 no feed/lista, channel_id UCD9A8nZLAtZiM_1ZgLkn-kg
+01:10:46 theoborges: 15 no feed/lista, channel_id UCLWt2kCXdBlc2qWlUrP4vqw
+01:10:46 sabrina: 15 no feed/lista, channel_id UCZf4bWFfuHotqwg5YVmyrFw
+01:10:46 rendaapps: 15 no feed/lista, channel_id UCIjUCaOLKEfNEPMheoAnpMA
+01:10:46 tusa: 15 no feed/lista, channel_id UCQI2PbPce_y1B7xUP5VgWBw
+01:10:46 livecoins: 1 itens no feed (blog), 0 novos
+01:10:47 portaldobitcoin: 1 itens no feed (blog), 0 novos
+01:10:47 cointelegraphbr: 7 itens no feed (blog), 1 novos
+01:10:48 canalcriptobr: 16 artigos na página, 0 abertos (0 com vídeo do YouTube)
+01:10:48 3 vídeos novos
+01:10:50 sem transcrição craftgold 4zoi23fgsWM: yt-dlp: bloqueio do YouTube a este IP; youtube-transcript-api: bloqueio do YouTube a este IP
+01:10:56 sem transcrição theoborges FbD8jMnLRhk: yt-dlp: bloqueio do YouTube a este IP; youtube-transcript-api: bloqueio do YouTube a este IP
+01:11:01 sem transcrição marinho XjMKmt033tM: yt-dlp: bloqueio do YouTube a este IP; youtube-transcript-api: bloqueio do YouTube a este IP
+01:11:07 sem transcrição craftgold 0N3RucPUF04: yt-dlp: bloqueio do YouTube a este IP; youtube-transcript-api: bloqueio do YouTube a este IP
+01:11:13 sem transcrição craftgold A4z50ehW6P4: yt-dlp: bloqueio do YouTube a este IP; youtube-transcript-api: bloqueio do YouTube a este IP
+01:11:13 5 bloqueios seguidos: o resto fica para a próxima rodada
+01:11:13 366 ficaram para a próxima rodada
+01:11:13 fim: 494 vídeos, 97 com transcrição

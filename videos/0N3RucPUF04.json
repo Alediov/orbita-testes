@@ -1,0 +1,16 @@
+{
+ "canal": "craftgold",
+ "id": "0N3RucPUF04",
+ "titulo": "MINERAR SEM PLACA DE VÍDEO: SÓ COM O CELULAR",
+ "publicado": "2026-12-24T22:00:19+00:00",
+ "url": "https://www.youtube.com/watch?v=0N3RucPUF04",
+ "duracao": null,
+ "descricao": "Dá para minerar sem placa de vídeo e sem ESP32. Você só precisa de um celular Android e do LTC Miner. Neste vídeo eu mostro o começo: baixar o aplicativo, colar a carteira, clicar em start e acompanhar o saldo na pool.\n\nSite do aplicativo: ltc-miner.vercel.app\nPasso a passo completo: https://youtu.be/eeCQSKEQJNc\n\nPara criar a conta, é só entrar no botão + (abre a FaucetPay com link de convite).\n\nCelular minera bem menos que placa de vídeo. Não é renda garantida nem indicação de investimento.\nAs cenas da placa de vídeo e do ESP32 foram feitas com inteligência artificial.\n\n#mineracao #minerarnocelular #criptomoedas",
+ "transcricao": null,
+ "idioma": null,
+ "fonte": null,
+ "motivoSemTranscricao": "yt-dlp: bloqueio do YouTube a este IP; youtube-transcript-api: bloqueio do YouTube a este IP",
+ "tentativas": 4,
+ "visto": "2026-12-25T01:20:07Z",
+ "atualizado": "2026-12-26T01:10:46Z"
+}
