@@ -1,0 +1,108 @@
+{
+ "versao": 1,
+ "data": "2026-12-26",
+ "video": {
+  "id": "FbD8jMnLRhk",
+  "publicado": "2026-12-25T19:00:00+00:00"
+ },
+ "palpites": [
+  {
+   "id": "FbD8jMnLRhk-1",
+   "mandante": "Tottenham",
+   "visitante": "Bournemouth",
+   "competicao": "Premier League",
+   "inicio": "2026-12-26",
+   "mercado": "btts",
+   "linha": null,
+   "selecao": "sim",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "FbD8jMnLRhk-2",
+   "mandante": "Tottenham",
+   "visitante": "Bournemouth",
+   "competicao": "Premier League",
+   "inicio": "2026-12-26",
+   "mercado": "ou",
+   "linha": 1.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "condicional",
+   "conviccao": "normal"
+  },
+  {
+   "id": "FbD8jMnLRhk-3",
+   "mandante": "Celtic",
+   "visitante": "Motherwell",
+   "competicao": "Premiership",
+   "inicio": "2026-12-26",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "FbD8jMnLRhk-4",
+   "mandante": "Celtic",
+   "visitante": "Motherwell",
+   "competicao": "Premiership",
+   "inicio": "2026-12-26",
+   "mercado": "ah",
+   "linha": null,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "FbD8jMnLRhk-5",
+   "mandante": "Kilmarnock",
+   "visitante": "Rangers",
+   "competicao": "Premiership",
+   "inicio": "2026-12-26",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "visitante",
+   "oddCitada": 1.3,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "alta"
+  },
+  {
+   "id": "FbD8jMnLRhk-6",
+   "mandante": "Newcastle",
+   "visitante": "Manchester City",
+   "competicao": "Premier League",
+   "inicio": "2026-12-26",
+   "mercado": "btts",
+   "linha": null,
+   "selecao": "sim",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "FbD8jMnLRhk-7",
+   "mandante": "Newcastle",
+   "visitante": "Manchester City",
+   "competicao": "Premier League",
+   "inicio": "2026-12-26",
+   "mercado": "ou",
+   "linha": 1.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "condicional",
+   "conviccao": "normal"
+  }
+ ]
+}
