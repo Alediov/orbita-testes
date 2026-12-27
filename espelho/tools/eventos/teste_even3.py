@@ -91,7 +91,7 @@ ok(not od["sim"] and od["nivel"] == "fraco", f"uma menção só de saúde bucal 
 od = C.odontologia("Webinário - Triagem de risco na UBS", "", "Triagem de risco em saúde bucal. O cuidado em saúde bucal na escola. Indicadores de saúde bucal.")
 ok(od["sim"], f"saúde bucal repetida no texto: {od}")
 p = C.analisar({"titulo": "x", "url": "u"}, "LOGIN\nX\n 09/11/2026 – 12/11/2026 - 19:00 - 19:00 GMT-3\n Este é um evento online", "2026-11-09")
-ok(p["inicio"] == "19:00" and p["fim"] is None, f"19:00 - 19:00: {p['inicio']} {p['fim']}")
+ok(p["inicio"] == "19:00" and p["fim"] == "", f"19:00 - 19:00: {p['inicio']} {p['fim']}")
 
 # ---------- JSON-LD: data, modo e ofertas
 HTML = '''<html><head><script type="application/ld+json">{"@context":"https://schema.org","@type":"Event",
@@ -170,6 +170,14 @@ ld_esg = dict(ld, offers=[dict(o, availability="http://schema.org/SoldOut") for 
 ok(C.analisar({"titulo": "x", "url": "u"}, TEXTO, DIA, ld_esg, AGORA)["motivo"].startswith("inscrições fechadas"), "esgotado pelo JSON-LD")
 ok(C.id_do_link("https://www.even3.com.br/ICONAFROEDU-764690/") == "e3-764690", "id pelo número")
 ok(C.id_do_link("https://eventos.foar.unesp.br/jornada/") == "e3-jornada", "id sem número")
+
+# ---------- sem horário na página e evento de várias semanas
+ld_longo = dict(ld, startDate="2026-11-04T :00.000-03:00", endDate="2026-12-16T :00.000-03:00")
+x = C.analisar({"titulo": "x", "url": "u"}, "Webinar\nOs participantes receberão certificado de 2 horas.\nREALIZAR INSCRIÇÃO", DIA, ld_longo, AGORA)
+ok(x["ok"] and x["inicio"] == "" and x["fim"] == "", f"sem horário é vazio, nunca nulo: {x['inicio']!r} {x['fim']!r} {x['motivo']}")
+ok(x["dataFim"] is None and x["vaiAte"] == "2026-12-16", f"mais de uma semana: {x['dataFim']} {x['vaiAte']}")
+x = C.analisar({"titulo": "x", "url": "u"}, TEXTO, DIA, dict(ld, endDate="2026-11-06T21:00:00"), AGORA)
+ok(x["dataFim"] == "2026-11-06" and x["vaiAte"] is None, f"três dias seguidos: {x['dataFim']} {x['vaiAte']}")
 
 # ---------- até quando vale o preço
 of = [{"nome": "1º lote", "valor": "R$ 40,70", "situacao": "vigente", "ate": "2027-01-04"},
