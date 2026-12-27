@@ -2,7 +2,8 @@
 # todo dia, os eventos ONLINE do dia seguinte com inscrições abertas e certificado para o participante, os de
 # Odontologia em destaque. Script e critérios em espelho/tools/eventos/ (even3.py + classificar.py; teste sem rede:
 # python3 espelho/tools/eventos/teste_even3.py). Grava even3/<data>.json, even3/ultimo.json (o app lê sem token,
-# Agenda → "Amanhã no Even3") e log.txt no ramo órfão `eventos`, num commit único; nenhum segredo.
+# Agenda → Even3) e log.txt no ramo órfão `eventos`, num commit único; nenhum segredo.
+# Desde 27/12/2026 traz também os dos próximos 30 dias (`proximos`) e o dia em que cada um apareceu (`novoEm`).
 #
 # De onde vêm os eventos: a busca do site pede reCAPTCHA e devolve a lista vazia num servidor; por isso o script usa o
 # sitemap de eventos futuros (~8 mil URLs) e lê só o começo de cada página (o JSON-LD com a data e o modo), guardando
@@ -10,7 +11,8 @@
 name: Eventos do Even3 (amanhã)
 on:
   schedule:
-    # 04h13 em Brasília: o sitemap é refeito às 06h UTC, e a aba mostra os de AMANHÃ o dia inteiro
+    # o sitemap é refeito às 06h00 UTC (3h em Brasília); quem dispara na hora, às 3h30, é o vigia (rust/src/vigia.rs).
+    # Este horário é a reserva: o GitHub o atrasa de 3 a 8 h, e a 2ª busca do dia pega inscrição que abriu ou fechou
     - cron: "13 7 * * *"
   workflow_dispatch:
     inputs:

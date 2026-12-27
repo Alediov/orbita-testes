@@ -41,8 +41,10 @@ acabavam; aqui os executores padrão não têm limite.
   Lichess, CC0; `qual` = enderecos: ruas e números de casa de Cascavel do OSM, ODbL, desde 23/11/2026), `whisper.yml` e `llama.yml` (whisper.cpp e llama.cpp, MIT, compilados para arm64 com as pontes JNI;
   `guardar` = não só confere) gravam o ramo órfão `dados` (`tools/dados/ramo.sh abrir|guardar`, commit único, nos
   mesmos caminhos do repositório do app, que puxa com `tools/publico.py puxar`); os três têm o grupo de concorrência
-  `dados` (um por vez; disparar um de cada vez, porque um 2º na fila derruba o 1º que espera). `even3.yml` (4h13,
-  eventos online de amanhã no Even3, `espelho/tools/eventos/`) grava o ramo órfão `eventos`, que o app lê sem token.
+  `dados` (um por vez; disparar um de cada vez, porque um 2º na fila derruba o 1º que espera). `even3.yml` (3h30, pelo
+  vigia; o cron é a reserva) traz os eventos online de amanhã e dos próximos 30 dias no Even3 (`espelho/tools/eventos/`,
+  editado aqui desde 27/12/2026: o `odonto-quest`, de onde era cópia, parou) e grava o ramo órfão `eventos`, que o app lê
+  sem token.
   Teste: `python3 espelho/tools/eventos/teste_even3.py`.
 
 - Copy trading: `mercado.yml`, ramo `mercado`. As outras formas: `papel.yml`, ramo `papel`.

@@ -171,5 +171,32 @@ ok(C.analisar({"titulo": "x", "url": "u"}, TEXTO, DIA, ld_esg, AGORA)["motivo"].
 ok(C.id_do_link("https://www.even3.com.br/ICONAFROEDU-764690/") == "e3-764690", "id pelo número")
 ok(C.id_do_link("https://eventos.foar.unesp.br/jornada/") == "e3-jornada", "id sem número")
 
+# ---------- até quando vale o preço
+of = [{"nome": "1º lote", "valor": "R$ 40,70", "situacao": "vigente", "ate": "2027-01-04"},
+      {"nome": "2º lote", "valor": "R$ 51,70", "situacao": "em breve", "ate": "2027-01-10"}]
+ok(C.preco_ate(of) == "2027-01-04", "o fim do lote vigente")
+ok(C.preco_ate([dict(of[0], ate=None)]) is None, "sem o fim do lote na página")
+ok(C.preco_ate([dict(of[0], ate=None, valor="Gratuito"), of[0]]) is None, "o mais barato não diz até quando")
+
+# ---------- próximas semanas e novidades
+import datetime as dt  # noqa: E402
+import even3 as E  # noqa: E402
+on = lambda d, **k: {"d": d, "m": "on", "a": 1, "n": "x", **k}
+ind = {"u/dia-1000/": on("2026-12-28"), "u/longe-1001/": on("2027-01-20"), "u/perto-1002/": on("2026-12-29"),
+       "u/fechado-1003/": on("2027-01-05", a=None), "u/presencial-1004/": on("2027-01-05", m="off"),
+       "u/demais-1005/": on("2027-02-20"), "u/sem-data-1006/": {"m": "?", "a": 1}}
+ps = E.separar_proximos(ind, dt.date(2026, 12, 28), dt.date(2026, 12, 27))
+ok([p["url"] for p in ps] == ["u/perto-1002/", "u/longe-1001/"], f"próximos: {ps}")
+evs = [{"id": "e3-1", "data": "2027-01-10"}]
+v = E.marcar_novos(evs, None, "2026-12-27")
+ok(evs[0]["novoEm"] == "", "na 1ª busca nada é novo")
+evs = [{"id": "e3-1", "data": "2027-01-10"}, {"id": "e3-2", "data": "2026-12-29"}]
+v = E.marcar_novos(evs, v, "2026-12-28")
+ok([e["novoEm"] for e in evs] == ["", "2026-12-28"], f"novo no dia em que aparece: {evs}")
+v = E.marcar_novos(evs, v, "2026-12-29")
+ok(evs[1]["novoEm"] == "2026-12-28", "o dia da novidade não muda")
+v = E.marcar_novos([], v, "2026-12-30")
+ok(list(v) == ["e3-1"], f"o que já passou sai: {v}")
+
 print("ok" if not falhas else f"{falhas} falha(s)")
 sys.exit(1 if falhas else 0)

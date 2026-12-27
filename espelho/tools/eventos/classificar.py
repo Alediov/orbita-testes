@@ -538,8 +538,20 @@ def ofertas(ld: dict | None, agora) -> list[dict]:
             sit = "vigente"
         else:
             sit = "não disponível"
-        res.append({"nome": curto(str(o.get("name") or "Ingresso"), 80), "valor": valor, "situacao": sit})
+        res.append({"nome": curto(str(o.get("name") or "Ingresso"), 80), "valor": valor, "situacao": sit,
+                    "ate": fim.date().isoformat() if fim else None})
     return res
+
+
+def preco_ate(ing: list[dict]) -> str | None:
+    """Até quando vale o preço mostrado (AAAA-MM-DD): o fim do lote do ingresso vigente mais barato, se a página diz."""
+    vig = [i for i in ing if i["situacao"] == "vigente" and i.get("valor") and i.get("ate")]
+    if not vig:
+        return None
+    barato = lambda i: 0.0 if i["valor"] == "Gratuito" else valor_num(i["valor"])
+    menor = min(barato(i) for i in ing if i["situacao"] == "vigente" and i.get("valor"))
+    datas = [i["ate"] for i in vig if barato(i) == menor]
+    return max(datas) if datas else None
 
 
 # ---------------------------------------------------------------- tudo junto
@@ -592,7 +604,7 @@ def analisar(evento: dict, texto: str, data: str, ld: dict | None = None, agora=
                "motivo": "" if ins["botao"] and vig else ("sem o botão REALIZAR INSCRIÇÃO" if not ins["botao"] else
                                                           "ingressos: " + ", ".join(sorted({o["situacao"] for o in ofs})))}
     cert = certificado(texto)
-    pr = preco(ins["ingressos"])
+    pr, lote = preco(ins["ingressos"]), preco_ate(ins["ingressos"])
     od = odontologia(titulo, resumo, texto)
     item = {
         "id": id_do_link(evento.get("url") or ""),
@@ -607,6 +619,7 @@ def analisar(evento: dict, texto: str, data: str, ld: dict | None = None, agora=
         "formato": form,
         "preco": pr["texto"],
         "gratuito": pr["gratuito"],
+        "precoAte": lote if lote and lote < (per["dataInicio"] or "") else None,  # só interessa se acaba antes do evento
         "ingressos": [i for i in ins["ingressos"]][:8],
         "plataforma": plataforma(texto),
         "certificado": cert,
