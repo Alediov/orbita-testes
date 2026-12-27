@@ -13,11 +13,14 @@ De onde vêm os eventos (descoberto em 03/11/2026):
     data, o modo (Online/Offline/Mixed) e os ingressos com a disponibilidade.
 Por isso: 1) lê o sitemap; 2) lê só o começo de cada página nova (ou vista há 7 dias, ou perto da data) e guarda a data
 e o modo no índice `even3/indice.json`; 3) abre no Chromium só as ONLINE que começam na data e classifica pelo texto da
-página e pelo JSON-LD (classificar.py).
+página e pelo JSON-LD (classificar.py); 4) desde 27/12/2026 (pedido do Alediov) faz o mesmo com as online dos próximos
+30 dias que têm ingresso aberto no JSON-LD: saem em `proximos` no mesmo arquivo (`eventos` continua só o dia seguinte, que
+é o que o app instalado lê), e cada evento leva `novoEm`, o dia em que passou nos critérios pela 1ª vez.
 
 Grava em <dados>/ (o ramo órfão `eventos`, commit único forçado; nenhum segredo):
   even3/<AAAA-MM-DD>.json  (a data dos eventos; ficam os últimos 14 dias)
   even3/ultimo.json        (cópia do último; o app lê este)
+  even3/vistos.json        (id do evento → o dia em que passou pela 1ª vez; "" = já estava na 1ª busca com a novidade)
   even3/indice.json        (url → data, fim, modo, quando foi lida; o que poupa as leituras do dia seguinte)
   log.txt                  (o desta rodada em cima das anteriores, até 800 linhas)
   depuracao/paginas.json   (só com --depurar: o texto das páginas candidatas, para afinar o classificador)
@@ -50,6 +53,8 @@ SITEMAP = BASE + "/sitemap2/sitemap/"
 GUARDAR_DIAS = 14
 RELER_DIAS = 7          # uma página do índice é relida depois disso (o organizador pode mudar a data ou o formato)
 PERTO_DIAS = 2          # as que começam na data ou até 2 dias depois dela são relidas sempre
+PROXIMOS_DIAS = 30      # até quantos dias à frente vai a lista das próximas semanas
+PROXIMOS_MAX = 600      # páginas dessa lista abertas no máximo (as mais perto primeiro)
 LER_MAX = 400_000       # bytes (descompactados) lidos no máximo do começo de cada página
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36")
 
@@ -138,8 +143,10 @@ def cabeca(url: str) -> dict:
             final = r.geturl()
     except Exception as e:
         return {"erro": str(e)[:120]}
-    rl = C.resumo_ld(C.jsonld_evento(buf))
-    return {**rl, "u": final if final.rstrip("/") != url.rstrip("/") else None}
+    ld = C.jsonld_evento(buf)
+    rl = C.resumo_ld(ld)
+    aberto = any(o["situacao"] == "vigente" for o in C.ofertas(ld, agora_sp()))
+    return {**rl, "a": aberto, "u": final if final.rstrip("/") != url.rstrip("/") else None}
 
 
 def ler_indice(caminho: str) -> dict:
@@ -155,6 +162,7 @@ def atualizar_indice(urls: list[str], indice: dict, data: dt.date, prazo_s: floa
     """Lê o começo das páginas que precisam (novas, velhas ou perto da data) e devolve o índice só com as do sitemap."""
     hoje = agora_sp().date()
     de, perto = data.isoformat(), (data + dt.timedelta(days=PERTO_DIAS)).isoformat()
+    longe = (hoje + dt.timedelta(days=PROXIMOS_DIAS)).isoformat()  # as online até aqui: a inscrição abre e fecha todo dia
     novo = {u: indice[u] for u in urls if u in indice}
     precisa = []
     for u in urls:
@@ -163,7 +171,8 @@ def atualizar_indice(urls: list[str], indice: dict, data: dt.date, prazo_s: floa
             precisa.append(u)
             continue
         lido = dt.date.fromisoformat(e.get("t", "2000-01-01"))
-        if (hoje - lido).days >= RELER_DIAS or (e.get("d") and de <= e["d"] <= perto):
+        if (hoje - lido).days >= RELER_DIAS or (e.get("d") and de <= e["d"] <= perto) or \
+                (e.get("m") in ("on", "?") and de <= (e.get("d") or "") <= longe):
             precisa.append(u)
     # as novas primeiro, depois as perto da data, depois as velhas (se o prazo acabar, fica o mais importante)
     precisa.sort(key=lambda u: (u in novo, not de <= (novo.get(u, {}).get("d") or "9") <= perto))
@@ -185,7 +194,7 @@ def atualizar_indice(urls: list[str], indice: dict, data: dt.date, prazo_s: floa
                     log(f"  erro em {u}: {r['erro']}")
             else:
                 novo[u] = {k: v for k, v in {"d": r["d"], "f": r["f"] if r["f"] != r["d"] else None, "m": r["m"],
-                                              "n": r["nome"][:120], "u": r["u"], "t": hoje.isoformat()}.items() if v}
+                                              "n": r["nome"][:120], "u": r["u"], "a": 1 if r["a"] else None, "t": hoje.isoformat()}.items() if v}
                 lidas += 1
             if time.time() > limite:
                 log(f"índice: o prazo acabou depois de {lidas} leituras; o resto fica para amanhã")
@@ -247,12 +256,70 @@ async def abrir_paginas(cands: list[dict], paralelo: int, prazo_s: float) -> dic
     return res
 
 
+def separar_proximos(indice: dict, data: dt.date, hoje: dt.date) -> list[dict]:
+    """As online com ingresso aberto que começam depois de `data`, até PROXIMOS_DIAS à frente, as mais perto primeiro."""
+    ate = (hoje + dt.timedelta(days=PROXIMOS_DIAS)).isoformat()
+    xs = [(e["d"], u, e) for u, e in indice.items()
+          if e.get("m") in ("on", "?") and e.get("a") and data.isoformat() < (e.get("d") or "") <= ate]
+    return [{"url": u, "titulo": e.get("n", ""), "resumo": "", "d": d} for d, u, e in sorted(xs, key=lambda x: x[:2])]
+
+
+def marcar_novos(eventos: list[dict], vistos: dict | None, hoje: str) -> dict:
+    """Põe `novoEm` em cada evento e devolve os vistos em dia. Sem arquivo (a 1ª vez), nada é novo: tudo já estava lá."""
+    primeira = vistos is None
+    vistos = dict(vistos or {})
+    for e in eventos:
+        quando = vistos.setdefault(e["id"], {"em": "" if primeira else hoje, "d": e.get("data") or hoje})
+        quando["d"] = e.get("data") or quando["d"]
+        e["novoEm"] = quando["em"]
+    return {k: v for k, v in vistos.items() if v["d"] >= hoje}  # o que já passou sai
+
+
+def ler_json(caminho: str):
+    try:
+        with open(caminho) as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def ver_proximos(indice: dict, data: dt.date, antes: dict, paralelo: int, prazo_s: float) -> tuple[list[dict], dict]:
+    """Os eventos das próximas semanas que passam nos critérios e a conta do que ficou de fora. Página que não abriu hoje:
+    vale o que se sabia dela na busca anterior (`antes`: id → evento)."""
+    cands = separar_proximos(indice, data, agora_sp().date())
+    conta = {"candidatos": len(cands), "descartados": {}}
+    if len(cands) > PROXIMOS_MAX:
+        log(f"próximas semanas: {len(cands)} candidatas; abro só {PROXIMOS_MAX}")
+        cands = cands[:PROXIMOS_MAX]
+    paginas = asyncio.run(abrir_paginas(cands, paralelo, prazo_s)) if cands else {}
+    aceitos, agora = [], agora_sp()
+    for c in cands:
+        pag = paginas.get(c["url"]) or {"erro": "não abriu"}
+        if pag.get("erro"):
+            velho = antes.get(C.id_do_link(c["url"]))
+            if velho and (velho.get("data") or "") > data.isoformat():
+                aceitos.append(velho)
+            m = "página não abriu"
+        else:
+            c["url_final"] = pag["url_final"]
+            item = C.analisar(c, pag["texto"], c["d"], pag.get("ld"), agora)
+            if item["ok"]:
+                item.pop("ingressos", None)  # o app só mostra o preço
+                aceitos.append(item)
+                continue
+            m = re.sub(r" \(.*", "", item["motivo"])
+        conta["descartados"][m] = conta["descartados"].get(m, 0) + 1
+    aceitos.sort(key=lambda e: (e["data"] or "", e["inicio"] or "99", e["nome"].lower()))
+    log(f"próximas semanas: {len(aceitos)} aceitos de {conta['candidatos']} com ingresso aberto; fora {conta['descartados']}")
+    return aceitos, conta
+
+
 def rodar(data: dt.date, dados: str, depurar: bool, paralelo: int, prazo_min: float, maximo: int) -> dict:
     saida: dict = {"versao": VERSAO, "fonte": "even3", "data": data.isoformat(),
                    "geradoEm": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "erro": None,
                    "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), "
                                 "certificado para o participante dito na página",
-                   "totalLista": 0, "analisados": 0, "eventos": [], "descartados": {}, "foraLista": []}
+                   "totalLista": 0, "analisados": 0, "eventos": [], "descartados": {}, "foraLista": [], "proximos": [], "proximosDias": PROXIMOS_DIAS}
     cam_indice = os.path.join(dados, "even3", "indice.json")
     indice = ler_indice(cam_indice)
     prazo_s = prazo_min * 60
@@ -295,7 +362,7 @@ def rodar(data: dt.date, dados: str, depurar: bool, paralelo: int, prazo_min: fl
         cands = cands[:maximo]
     log(f"abrindo {len(cands)} páginas online do dia")
     resto = prazo_s - (time.time() - INICIO) - 30
-    paginas = asyncio.run(abrir_paginas(cands, paralelo, max(60, resto))) if cands else {}
+    paginas = asyncio.run(abrir_paginas(cands, paralelo, max(60, resto * 0.6))) if cands else {}
     amostras = []
     agora = agora_sp()
     for c in cands:
@@ -324,6 +391,18 @@ def rodar(data: dt.date, dados: str, depurar: bool, paralelo: int, prazo_min: fl
             log(f"· {item['nome'][:70]}{od} — fora: {item['motivo']}")
     saida["eventos"].sort(key=lambda e: (not e["odonto"]["sim"], e["inicio"] or "99", e["nome"].lower()))
     saida["odontologia"] = sum(1 for e in saida["eventos"] if e["odonto"]["sim"])
+    velho = ler_json(os.path.join(dados, "even3", "ultimo.json")) or {}
+    antes = {e["id"]: e for e in velho.get("proximos") or []}
+    try:
+        resto = prazo_s - (time.time() - INICIO) - 30
+        saida["proximos"], saida["proximosConta"] = ver_proximos(indice, data, antes, paralelo, max(60, resto))
+    except Exception:  # as próximas semanas nunca derrubam a lista de amanhã
+        log("ERRO nas próximas semanas: " + traceback.format_exc(limit=3))
+        saida["proximos"] = [e for e in antes.values() if (e.get("data") or "") > d]
+    cam_vistos = os.path.join(dados, "even3", "vistos.json")
+    vistos = marcar_novos(saida["eventos"] + saida["proximos"], ler_json(cam_vistos), agora_sp().date().isoformat())
+    with open(cam_vistos, "w") as f:
+        json.dump(vistos, f, ensure_ascii=False, separators=(",", ":"))
     if depurar:
         os.makedirs(os.path.join(dados, "depuracao"), exist_ok=True)
         with open(os.path.join(dados, "depuracao", "paginas.json"), "w") as f:

@@ -6,13 +6,16 @@ use serde_json::{Value, json};
 
 const MINUTO: i64 = HORA / 60;
 /// Quanto cada um pode passar da última rodada.
-const LIMITES: [(&str, i64); 5] = [
+const LIMITES: [(&str, i64); 4] = [
     ("mercado.yml", 2 * HORA + 45 * MINUTO),
     ("memes.yml", 10 * HORA),
     ("ideias.yml", 14 * HORA),
     ("evolucao.yml", 30 * HORA),
-    ("even3.yml", 26 * HORA),
 ];
+/// O Even3 refaz a lista de eventos às 3h00 de Brasília (`lastmod` do sitemap); a busca sai às 3h30, todo dia. O cron do
+/// GitHub atrasa de 3 a 8 h e fica de reserva (medido em 27/12/2026).
+const EVEN3_HORA: i64 = 6 * HORA + 30 * MINUTO;
+const DIA: i64 = 24 * HORA;
 /// O papel só com as apostas: a cada hora.
 const APOSTAS_MAX: i64 = 80 * MINUTO;
 /// A rodada inteira do papel: a cada 6 h.
@@ -54,6 +57,12 @@ impl Rodadas {
             na_fila: xs.iter().any(status),
         }
     }
+}
+
+/// A busca de hoje do Even3 ainda não saiu, e já passou da hora dela.
+fn even3_na_hora(agora: i64, r: &Rodadas) -> bool {
+    let hora = agora - agora.rem_euclid(DIA) + EVEN3_HORA;
+    !r.na_fila && agora >= hora && r.ultima < hora
 }
 
 fn horas(ms: i64) -> String {
@@ -104,6 +113,14 @@ pub fn vigiar(gh: &mut dyn GitHub, agora: i64) -> Vec<String> {
         };
         anotar(wf, olhar());
     }
+    let mut olhar_even3 = || {
+        if !even3_na_hora(agora, &Rodadas::ler(&gh.rodadas("even3.yml")?)) {
+            return Ok(None);
+        }
+        gh.disparar("even3.yml", &json!({}))?;
+        Ok(Some("(a busca das 3h30)".into()))
+    };
+    anotar("even3.yml", olhar_even3());
     let mut olhar_papel = || {
         let r = Rodadas::ler(&gh.rodadas("papel.yml")?);
         let inteira = gh.indice().ok().and_then(|i| rodada_inteira(&i));
@@ -151,6 +168,18 @@ mod testes {
         assert!(!resumo_atrasado(AGORA, &r(99 * HORA, false), &[98 * HORA, 90 * HORA]));
         assert!(!resumo_atrasado(AGORA, &r(97 * HORA, true), &[98 * HORA]));
         assert!(!resumo_atrasado(AGORA, &velha, &[]));
+    }
+
+    #[test]
+    fn even3_sai_na_hora_uma_vez_por_dia() {
+        let dia = 4 * DIA;
+        let ontem = r(dia - 10 * HORA, false);
+        assert!(!even3_na_hora(dia + 6 * HORA, &ontem)); // o Even3 acabou de refazer a lista
+        assert!(even3_na_hora(dia + EVEN3_HORA, &ontem));
+        assert!(even3_na_hora(dia + 20 * HORA, &ontem));
+        assert!(!even3_na_hora(dia + 7 * HORA, &r(dia + EVEN3_HORA + MINUTO, false)));
+        assert!(!even3_na_hora(dia + 7 * HORA, &r(dia - 10 * HORA, true)));
+        assert!(even3_na_hora(dia + 7 * HORA, &r(dia + 5 * HORA, false))); // rodou antes da lista nova
     }
 
     #[test]
