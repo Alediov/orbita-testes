@@ -171,6 +171,19 @@ ok(C.analisar({"titulo": "x", "url": "u"}, TEXTO, DIA, ld_esg, AGORA)["motivo"].
 ok(C.id_do_link("https://www.even3.com.br/ICONAFROEDU-764690/") == "e3-764690", "id pelo número")
 ok(C.id_do_link("https://eventos.foar.unesp.br/jornada/") == "e3-jornada", "id sem número")
 
+# ---------- o nome no padrão dele (os mesmos casos de regras/src/nomes.rs, no app)
+for antes, depois in [
+    ("JANEIRO ROXO - 2027", "Janeiro Roxo — 2027"),
+    ("Ciclo de Palestras em Dermatologia: Janeiro Roxo - combate à Hanseníase", "Ciclo de Palestras em Dermatologia: Janeiro Roxo — Combate à Hanseníase"),
+    ("Curso de Pós-graduação On-line Da Clínica-Escola (6ª edição)", "Curso de Pós-graduação On-line da Clínica-Escola (6ª Edição)"),
+    ("A clínica com pessoas superdotadas/que têm hepatite A", "A Clínica com Pessoas Superdotadas/que Têm Hepatite A"),
+    ("XV CONGRESSO DE ODONTOLOGIA DO CRTR", "XV Congresso de Odontologia do CRTR"),
+    ("Imersão Online – Do Prompt ao Agente de IA", "Imersão Online — Do Prompt ao Agente de IA"),
+    ("CRF TO Ensina + O Farmacêutico na Gestão", "CRF TO Ensina + O Farmacêutico na Gestão"),
+    ("ODONTOLOGIA 360°", "Odontologia 360°"),
+]:
+    ok(C.padronizar_nome(antes) == depois and C.padronizar_nome(depois) == depois, f"nome: {C.padronizar_nome(antes)}")
+
 # ---------- sem horário na página e evento de várias semanas
 ld_longo = dict(ld, startDate="2026-11-04T :00.000-03:00", endDate="2026-12-16T :00.000-03:00")
 x = C.analisar({"titulo": "x", "url": "u"}, "Webinar\nOs participantes receberão certificado de 2 horas.\nREALIZAR INSCRIÇÃO", DIA, ld_longo, AGORA)

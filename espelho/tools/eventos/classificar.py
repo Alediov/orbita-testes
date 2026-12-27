@@ -564,6 +564,33 @@ def id_do_link(url: str) -> str:
     return "e3-" + re.sub(r"[^a-z0-9]+", "-", norm(slug))[:60]
 
 
+# As palavras de ligação ficam minúsculas no meio do nome
+LIGACAO = set(("a à ao aos as às o os e ou que se com como da das de do dos em na nas no nos num numa um uma uns umas para "
+               "pela pelas pelo pelos por sem sob sobre entre até desde and at by for from in of on or the to with").split())
+
+
+def padronizar_nome(nome: str) -> str:
+    """O nome no padrão do Alediov: travessão no lugar do hífen solto e maiúscula no começo de cada palavra, menos nas
+    de ligação. A mesma regra de `regras/src/nomes.rs` do app: mudou uma, mude a outra."""
+    limpo = re.sub(r" [-–](?= )", " —", re.sub(r"\s+", " ", nome).strip())
+    if " " in limpo and limpo == limpo.upper():  # em caixa alta ficam os números romanos e as siglas sem vogal (CRTR)
+        limpo = " ".join(p if re.fullmatch(r"[IVXLCDM]+|[^AEIOUÁÉÍÓÚÂÊÔÃÕ]{2,5}", p) else p.lower() for p in limpo.split(" "))
+    comeco, partes = True, []
+    for p in re.split(r"([ /]+)", limpo):
+        if not re.search(r"[^\W\d_]", p):
+            comeco = comeco or bool(re.search("[—?!]", p))
+            partes.append(p)
+            continue
+        nua = re.sub(r"^[\W_]+|[\W_]+$", "", p)
+        primeira = comeco or p[0] in '"“(['
+        comeco = bool(re.search(r'[:.?!]["”)]*$', p))
+        if not primeira and nua.lower() in LIGACAO and (len(nua) > 1 or nua == nua.lower()):
+            partes.append(p if len(nua) > 1 and nua == nua.upper() else p.lower())  # "CRF TO" fica
+        else:
+            partes.append(re.sub(r"^([\W_]*)([^\W\d_])", lambda m: m[1] + m[2].upper(), p))
+    return "".join(partes)
+
+
 def longo(per: dict) -> bool:
     """O evento se estende por mais de 7 dias?"""
     import datetime as dt
@@ -618,7 +645,7 @@ def analisar(evento: dict, texto: str, data: str, ld: dict | None = None, agora=
     od = odontologia(titulo, resumo, texto)
     item = {
         "id": id_do_link(evento.get("url") or ""),
-        "nome": titulo,
+        "nome": padronizar_nome(titulo),
         "resumo": curto(resumo or primeira_descricao(texto), 300),
         "url": evento.get("url"),
         "urlFinal": evento.get("url_final") if evento.get("url_final") != evento.get("url") else None,
