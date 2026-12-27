@@ -16,8 +16,8 @@
    "linha": null,
    "selecao": "visitante",
    "oddCitada": 1.66,
-   "fora": false,
-   "motivo": null,
+   "fora": true,
+   "motivo": "retirado",
    "conviccao": "baixa"
   },
   {

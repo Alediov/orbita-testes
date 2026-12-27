@@ -351,7 +351,9 @@ Futebol, só no papel (`apostas.md`). Diferenças das outras formas:
   "ou" | "ah" | "btts" | "cartoes" | "escanteios" | "outro"), "linha" (número ou null), "selecao" ("mandante" |
   "empate" | "visitante" | "1x" | "12" | "x2" | "mais" | "menos" | "sim" | "nao" | null), "oddCitada" (1,01 a 50 ou
   null), "fora" (plano condicional/ao vivo), "motivo" ("ao_vivo" | "condicional" | "cartoes" | "sem_jogo" | "outro" |
-  null) }] }`. A conta aposta R$ 20 fixos (2% da banca inicial) em cada palpite de **1X2** ou de **mais/menos de 2,5
+  "retirado" | null) }] }`. **Retirado** (27/12/2026): a extração errou e o arquivo foi corrigido; o palpite já visto que
+  ainda espera sai do teste ("retirado antes do jogo"), só se o jogo não começou. Apagar a linha do arquivo não basta: o
+  estado já o guardou. A conta aposta R$ 20 fixos (2% da banca inicial) em cada palpite de **1X2** ou de **mais/menos de 2,5
   gols** (os mercados que o teste já precifica; os outros ficam "fora do teste" com o nome do mercado no motivo) cujo
   jogo está nos campeonatos acompanhados (times em qualquer ordem; início ±3 h, ou o dia), na odd da casa comum do 1º
   preço a partir da hora em que a rodada VIU o palpite e antes do início (reconstruída depois do jogo pelo mesmo
