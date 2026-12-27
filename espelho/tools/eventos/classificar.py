@@ -564,6 +564,16 @@ def id_do_link(url: str) -> str:
     return "e3-" + re.sub(r"[^a-z0-9]+", "-", norm(slug))[:60]
 
 
+def longo(per: dict) -> bool:
+    """O evento se estende por mais de 7 dias?"""
+    import datetime as dt
+    try:
+        a, b = dt.date.fromisoformat(per["dataInicio"]), dt.date.fromisoformat(per["dataFim"])
+    except (TypeError, ValueError):
+        return False
+    return (b - a).days >= 7
+
+
 def analisar(evento: dict, texto: str, data: str, ld: dict | None = None, agora=None) -> dict:
     """Junta tudo para um evento: devolve {ok, motivo, ...campos do JSON}.
 
@@ -613,9 +623,13 @@ def analisar(evento: dict, texto: str, data: str, ld: dict | None = None, agora=
         "url": evento.get("url"),
         "urlFinal": evento.get("url_final") if evento.get("url_final") != evento.get("url") else None,
         "data": per["dataInicio"],
-        "dataFim": per["dataFim"] if per["dataFim"] != per["dataInicio"] else None,
-        "inicio": per["inicio"],
-        "fim": per["fim"],
+        # `dataFim` = o evento acontece em todos os dias até lá (o app marca cada um); mais de uma semana é curso com
+        # encontros espalhados: só `vaiAte`, e as datas estão na página
+        "dataFim": per["dataFim"] if per["dataFim"] != per["dataInicio"] and not longo(per) else None,
+        "vaiAte": per["dataFim"] if longo(per) else None,
+        # sem horário na página = "" (o app instalado até 27/12/2026 lia null como a hora "null" e recusava o evento)
+        "inicio": per["inicio"] or "",
+        "fim": per["fim"] or "",
         "formato": form,
         "preco": pr["texto"],
         "gratuito": pr["gratuito"],
