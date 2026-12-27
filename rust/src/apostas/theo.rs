@@ -36,6 +36,9 @@ pub const HIST_MIN: usize = 5;
 const HIST_BASE: usize = 380;
 
 const DEPOIS_DO_INICIO: &str = "visto depois do início do jogo";
+/// o motivo, no arquivo, do palpite tirado por correção, e como ele aparece no teste
+const RETIRADO: &str = "retirado";
+const SAIU_ANTES: &str = "retirado antes do jogo";
 const SEM_ODDS: &str = "sem odds antes do jogo";
 const SEM_HISTORICO: &str = "sem histórico";
 const SEM_SALDO: &str = "sem saldo na conta";
@@ -274,6 +277,7 @@ impl Palpite {
                 Some("condicional") => "palpite condicional",
                 Some("cartoes") => "cartões",
                 Some("sem_jogo") => "sem jogo definido",
+                Some(RETIRADO) => SAIU_ANTES,
                 _ => "fora do plano",
             }
             .into());
@@ -324,6 +328,10 @@ impl Palpite {
         let das: [(&str, &[&str]); 3] =
             [("ucl", &["champions"]), ("uel", &["europa league", "liga europa"]), ("uecl", &["conference"])];
         das.iter().find(|(_, frases)| frases.iter().any(|f| c.contains(f))).map(|x| x.0)
+    }
+
+    fn retirado(&self) -> bool {
+        self.st == Situacao::Fora && self.motivo.as_deref() == Some(SAIU_ANTES)
     }
 
     fn vezes(&self) -> f64 {
@@ -398,7 +406,15 @@ impl Palpites {
             let video = curto(&arq["video"]["id"], 20);
             for bruto in crate::fonte::lista(&arq["palpites"]) {
                 let Some(mut pk) = Palpite::ler(bruto, &dia, video.as_deref()) else { continue };
-                if self.p.contains_key(&pk.id) || self.ignorados.contains(&pk.id) {
+                if let Some(visto) = self.p.get_mut(&pk.id) {
+                    // o arquivo corrigido tira o palpite que ainda espera, só antes do jogo
+                    let retirado = pk.fora && pk.motivo.as_deref() == Some(RETIRADO);
+                    if retirado && visto.st == Situacao::Esperando && visto.limite() > agora {
+                        self.cont.deixar_fora(visto, SAIU_ANTES);
+                    }
+                    continue;
+                }
+                if self.ignorados.contains(&pk.id) {
                     continue;
                 }
                 let fim = pk.limite();
@@ -453,7 +469,8 @@ impl Palpites {
 
     /// O lado do palpite de 1X2 do Theo no jogo.
     pub fn lado_no_jogo(&self, jogo: &str) -> Option<usize> {
-        self.p.values().find(|pk| pk.fx.as_deref() == Some(jogo) && pk.mk == Mk::Resultado)?.posicao()
+        let vale = |pk: &&Palpite| pk.fx.as_deref() == Some(jogo) && pk.mk == Mk::Resultado && !pk.retirado();
+        self.p.values().find(vale)?.posicao()
     }
 
     /// As apostas das contas do Theo no jogo `f`, já terminado. `passado`: os jogos da liga, das planilhas.
@@ -826,4 +843,46 @@ pub fn chance_historico(
         n: [em_casa.len(), de_fora.len(), diretos.len()],
         forte: taxas.iter().flatten().all(|t| *t > base),
     })
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    fn arquivo(motivo: Option<&str>) -> Value {
+        let p = |id: &str, mk: &str, sel: &str, motivo: Option<&str>| {
+            json!({"id": id, "mandante": "Coventry City", "visitante": "Chelsea", "competicao": "Premier League",
+                "inicio": "2026-12-27T11:00:00-03:00", "mercado": mk, "selecao": sel, "fora": motivo.is_some(),
+                "motivo": motivo})
+        };
+        json!({"data": "2026-12-27", "video": {"id": "v"},
+            "palpites": [p("v-1", "1x2", "visitante", motivo), p("v-2", "btts", "sim", None)]})
+    }
+
+    fn visto_com(motivo: &str, segunda: i64) -> Palpites {
+        let jogo = instante(&json!("2026-12-27T11:00:00-03:00")).unwrap();
+        let mut t = Palpites::default();
+        t.ver(&[arquivo(None)], jogo - 3 * HORA);
+        t.p.values_mut().for_each(|pk| pk.fx = Some("j".into()));
+        assert_eq!(t.lado_no_jogo("j"), Some(2));
+        t.ver(&[arquivo(Some(motivo))], jogo + segunda);
+        t
+    }
+
+    #[test]
+    fn retirado_antes_do_jogo_sai() {
+        let mut t = visto_com(RETIRADO, -HORA);
+        assert_eq!((t.p["v-1"].st, t.p["v-1"].motivo.as_deref()), (Situacao::Fora, Some(SAIU_ANTES)));
+        assert_eq!(t.p["v-2"].st, Situacao::Esperando);
+        assert_eq!(t.lado_no_jogo("j"), None);
+        // ver de novo não conta duas vezes
+        t.ver(&[arquivo(Some(RETIRADO))], t.p["v-1"].i.unwrap() - HORA / 2);
+        assert_eq!(t.cont.fora[SAIU_ANTES], 1);
+    }
+
+    #[test]
+    fn depois_do_inicio_ou_por_outro_motivo_fica() {
+        assert_eq!(visto_com(RETIRADO, HORA).p["v-1"].st, Situacao::Esperando);
+        assert_eq!(visto_com("ao_vivo", -HORA).p["v-1"].st, Situacao::Esperando);
+    }
 }
