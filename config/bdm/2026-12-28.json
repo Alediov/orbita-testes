@@ -1,0 +1,122 @@
+{
+ "versao": 1,
+ "data": "2026-12-28",
+ "video": {
+  "id": "afjyVd2B0lc",
+  "publicado": "2026-12-27T21:00:39+00:00"
+ },
+ "palpites": [
+  {
+   "id": "afjyVd2B0lc-1",
+   "mandante": "Al Ahly",
+   "visitante": "Al Ittihad",
+   "competicao": "Campeonato Egípcio",
+   "inicio": "2026-12-28",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "mandante",
+   "oddCitada": 1.42,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "afjyVd2B0lc-2",
+   "mandante": "Al Ahly",
+   "visitante": "Al Ittihad",
+   "competicao": "Campeonato Egípcio",
+   "inicio": "2026-12-28",
+   "mercado": "ou",
+   "linha": 1.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "afjyVd2B0lc-3",
+   "mandante": "Al Ahly",
+   "visitante": "Al Ittihad",
+   "competicao": "Campeonato Egípcio",
+   "inicio": "2026-12-28",
+   "mercado": "ou",
+   "linha": 0.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  },
+  {
+   "id": "afjyVd2B0lc-4",
+   "mandante": "Marítimo",
+   "visitante": "Braga",
+   "competicao": "Primeira Liga",
+   "inicio": "2026-12-28T15:00:00-03:00",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "visitante",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "condicional",
+   "conviccao": "baixa"
+  },
+  {
+   "id": "afjyVd2B0lc-5",
+   "mandante": "Marítimo",
+   "visitante": "Braga",
+   "competicao": "Primeira Liga",
+   "inicio": "2026-12-28T15:00:00-03:00",
+   "mercado": "ou",
+   "linha": 0.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  },
+  {
+   "id": "afjyVd2B0lc-6",
+   "mandante": "Porto",
+   "visitante": "Nacional",
+   "competicao": "Primeira Liga",
+   "inicio": "2026-12-28",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "alta"
+  },
+  {
+   "id": "afjyVd2B0lc-7",
+   "mandante": "Porto",
+   "visitante": "Nacional",
+   "competicao": "Primeira Liga",
+   "inicio": "2026-12-28",
+   "mercado": "ah",
+   "linha": -1.5,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "afjyVd2B0lc-8",
+   "mandante": "Porto",
+   "visitante": "Nacional",
+   "competicao": "Primeira Liga",
+   "inicio": "2026-12-28",
+   "mercado": "ou",
+   "linha": 1.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  }
+ ]
+}
