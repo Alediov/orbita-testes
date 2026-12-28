@@ -591,6 +591,35 @@ def padronizar_nome(nome: str) -> str:
     return "".join(partes)
 
 
+def fuso(texto: str) -> int | None:
+    """O fuso da linha de data do cabeçalho, em minutos: "… - 18:00 - 21:00 GMT1" → 60; "GMT-3" → -180. O JSON-LD não
+    serve: a página escreve -03:00 em todos, mesmo nos eventos de outro fuso."""
+    m = re.search(r"^.*\d{2}/\d{2}/\d{4}.*?GMT *([+-]?) *(\d{1,2})(?::(\d{2}))?", texto or "", re.M)
+    if not m or int(m[2]) > 14:
+        return None
+    return (-1 if m[1] == "-" else 1) * (int(m[2]) * 60 + int(m[3] or 0))
+
+
+def em_brasilia(item: dict, minutos: int | None) -> None:
+    """Passa a hora (e o dia, se virar) do evento para Brasília e diz no resumo como está na página."""
+    import datetime as dt
+    if minutos in (None, -180) or not item["inicio"] or not item["data"]:
+        return
+    muda = dt.timedelta(minutes=-180 - minutos)
+    como_esta = item["inicio"] + (f"–{item['fim']}" if item["fim"] else "")
+    antes = dt.datetime.fromisoformat(f"{item['data']}T{item['inicio']}")
+    dias = (antes + muda).date() - antes.date()
+    for k in ("data", "dataFim", "vaiAte"):
+        if item[k]:
+            item[k] = (dt.date.fromisoformat(item[k]) + dias).isoformat()
+    for k in ("inicio", "fim"):
+        if item[k]:
+            item[k] = (dt.datetime.fromisoformat(f"2000-01-02T{item[k]}") + muda).strftime("%H:%M")
+    h, m = divmod(abs(minutos), 60)
+    item["fuso"] = f"GMT{'-' if minutos < 0 else '+'}{h}" + (f":{m:02d}" if m else "")
+    item["resumo"] = f"Na página: {como_esta} ({item['fuso']}); aqui, no horário de Brasília. {item['resumo']}".strip()
+
+
 def longo(per: dict) -> bool:
     """O evento se estende por mais de 7 dias?"""
     import datetime as dt
@@ -675,6 +704,7 @@ def analisar(evento: dict, texto: str, data: str, ld: dict | None = None, agora=
         motivo = "inscrições fechadas (" + ins["motivo"] + ")"
     elif not cert:
         motivo = "sem certificado para o participante"
+    em_brasilia(item, fuso(texto))  # depois das conferências, que valem na data da página
     item["ok"] = not motivo
     item["motivo"] = motivo
     item["avisos"] = [a for a in (
