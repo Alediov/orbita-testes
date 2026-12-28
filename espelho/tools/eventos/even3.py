@@ -14,7 +14,7 @@ De onde vêm os eventos (descoberto em 03/11/2026):
 Por isso: 1) lê o sitemap; 2) lê só o começo de cada página nova (ou vista há 7 dias, ou perto da data) e guarda a data
 e o modo no índice `even3/indice.json`; 3) abre no Chromium só as ONLINE que começam na data e classifica pelo texto da
 página e pelo JSON-LD (classificar.py); 4) desde 27/12/2026 (pedido do Alediov) faz o mesmo com as online dos próximos
-30 dias que têm ingresso aberto no JSON-LD: saem em `proximos` no mesmo arquivo (`eventos` continua só o dia seguinte, que
+400 dias que têm ingresso aberto no JSON-LD: saem em `proximos` no mesmo arquivo (`eventos` continua só o dia seguinte, que
 é o que o app instalado lê), e cada evento leva `novoEm`, o dia em que passou nos critérios pela 1ª vez.
 
 Grava em <dados>/ (o ramo órfão `eventos`, commit único forçado; nenhum segredo):
@@ -53,8 +53,11 @@ SITEMAP = BASE + "/sitemap2/sitemap/"
 GUARDAR_DIAS = 14
 RELER_DIAS = 7          # uma página do índice é relida depois disso (o organizador pode mudar a data ou o formato)
 PERTO_DIAS = 2          # as que começam na data ou até 2 dias depois dela são relidas sempre
-PROXIMOS_DIAS = 30      # até quantos dias à frente vai a lista das próximas semanas
+PROXIMOS_DIAS = 400     # todos os abertos (até 27/12/2026 eram 30 dias; pedido dele: acompanhar todos)
+PASSADOS_DIAS = 60      # quantos dias um evento que passou segue em `passados`, para ele ver os em que não se inscreveu
 PROXIMOS_MAX = 600      # páginas dessa lista abertas no máximo (as mais perto primeiro)
+LOTE = 60               # páginas por navegador
+PAGINA_S = 130          # segundos no máximo por página, com a 2ª tentativa
 LER_MAX = 400_000       # bytes (descompactados) lidos no máximo do começo de cada página
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36")
 
@@ -206,10 +209,21 @@ def atualizar_indice(urls: list[str], indice: dict, data: dt.date, prazo_s: floa
 
 
 async def abrir_paginas(cands: list[dict], paralelo: int, prazo_s: float) -> dict[str, dict]:
-    """Abre as páginas candidatas no Chromium: {url: {texto, url_final, ld}} (ou {erro})."""
+    """Abre as páginas candidatas no Chromium: {url: {texto, url_final, ld, programa}} (ou {erro}). Um navegador novo a cada
+    LOTE páginas: se ele cair no meio, só as daquele lote ficam sem ler."""
+    limite, res = time.time() + prazo_s, {}
+    for i in range(0, len(cands), LOTE):
+        lote = cands[i:i + LOTE]
+        try:
+            res |= await asyncio.wait_for(abrir_lote(lote, paralelo, limite), max(30, limite - time.time() + 60))
+        except Exception as e:
+            log(f"lote {i // LOTE + 1} das páginas parou: {str(e)[:150] or type(e).__name__}")
+    return res
+
+
+async def abrir_lote(cands: list[dict], paralelo: int, limite: float) -> dict[str, dict]:
     from playwright.async_api import async_playwright
     res: dict[str, dict] = {}
-    limite = time.time() + prazo_s
     async with async_playwright() as p:
         nav = await p.chromium.launch(args=["--disable-dev-shm-usage"])
         ctx = await nav.new_context(user_agent=UA, locale="pt-BR", timezone_id="America/Sao_Paulo", viewport={"width": 1280, "height": 900})
@@ -227,30 +241,36 @@ async def abrir_paginas(cands: list[dict], paralelo: int, prazo_s: float) -> dic
                 if time.time() > limite:
                     res[url] = {"erro": "prazo"}
                     return
-                pg = await ctx.new_page()
-                try:
-                    for tentativa in (1, 2):
+                try:  # o texto e o código da página não têm prazo próprio: com o navegador caído, esperariam para sempre
+                    await asyncio.wait_for(ler(url), PAGINA_S)
+                except Exception as e:
+                    res.setdefault(url, {"erro": str(e)[:200] or type(e).__name__})
+
+        async def ler(url: str):
+            pg = await ctx.new_page()
+            try:
+                for tentativa in (1, 2):
+                    try:
+                        await pg.goto(url, wait_until="domcontentloaded", timeout=45000)
                         try:
-                            await pg.goto(url, wait_until="domcontentloaded", timeout=45000)
-                            try:
-                                await pg.wait_for_load_state("networkidle", timeout=8000)
-                            except Exception:
-                                pass
+                            await pg.wait_for_load_state("networkidle", timeout=8000)
+                        except Exception:
+                            pass
+                        texto = await pg.evaluate("() => document.body ? document.body.innerText : ''")
+                        if len(texto) < 300:
+                            await pg.wait_for_timeout(3000)
                             texto = await pg.evaluate("() => document.body ? document.body.innerText : ''")
-                            if len(texto) < 300:
-                                await pg.wait_for_timeout(3000)
-                                texto = await pg.evaluate("() => document.body ? document.body.innerText : ''")
-                            lds = await pg.evaluate("() => [...document.querySelectorAll('script[type=\"application/ld+json\"]')].map(s => s.textContent)")
-                            ld = C.jsonld_evento("".join(f'<script type="application/ld+json">{x}</script>' for x in lds))
-                            res[url] = {"texto": texto, "url_final": pg.url, "ld": ld}
-                            return
-                        except Exception as e:
-                            if tentativa == 2:
-                                res[url] = {"erro": str(e)[:200]}
-                            else:
-                                await pg.wait_for_timeout(2500)
-                finally:
-                    await pg.close()
+                        lds = await pg.evaluate("() => [...document.querySelectorAll('script[type=\"application/ld+json\"]')].map(s => s.textContent)")
+                        ld = C.jsonld_evento("".join(f'<script type="application/ld+json">{x}</script>' for x in lds))
+                        res[url] = {"texto": texto, "url_final": pg.url, "ld": ld, "programa": C.trecho_programacao(await pg.content())}
+                        return
+                    except Exception as e:
+                        if tentativa == 2:
+                            res[url] = {"erro": str(e)[:200]}
+                        else:
+                            await pg.wait_for_timeout(2500)
+            finally:
+                await pg.close()
         await asyncio.gather(*(uma(c["url"]) for c in cands))
         await nav.close()
     return res
@@ -290,11 +310,19 @@ def ver_acompanhados(cands: list[dict], paralelo: int, prazo_s: float) -> list[d
     for c in cands:
         pag = paginas.get(c["url"]) or {"erro": "não abriu"}
         if not pag.get("erro"):
-            item = C.analisar(c, pag["texto"], c["d"], pag.get("ld"), agora_sp())
+            item = C.analisar(c, pag["texto"], c["d"], pag.get("ld"), agora_sp(), pag.get("programa", ""))
             if item["data"]:
-                saem.append({k: item.get(k) for k in ("id", "nome", "url", "data", "dataFim", "vaiAte", "inicio", "fim", "fuso")})
+                saem.append({k: item.get(k) for k in ("id", "nome", "url", "data", "dataFim", "vaiAte", "inicio", "fim", "fuso", "programacao")})
     log(f"acompanhados: {len(saem)} de {len(cands)} que saíram da lista")
     return saem
+
+
+def juntar_passados(velho: dict, hoje: str, corte: str) -> list[dict]:
+    """Os que estiveram na lista e já começaram, do mais novo para o mais velho: só o que a aba Passados mostra."""
+    todos = {e["id"]: e for k in ("passados", "eventos", "proximos") for e in velho.get(k) or [] if e.get("id")}
+    saem = [{**{k: e.get(k) for k in ("id", "nome", "url", "data", "dataFim", "vaiAte", "inicio", "fim")}, "odonto": {"sim": bool((e.get("odonto") or {}).get("sim"))}}
+            for e in todos.values() if corte <= (e.get("data") or "") < hoje]
+    return sorted(saem, key=lambda e: (e["data"], e["id"]), reverse=True)
 
 
 def ler_json(caminho: str):
@@ -324,7 +352,7 @@ def ver_proximos(indice: dict, data: dt.date, antes: dict, paralelo: int, prazo_
             m = "página não abriu"
         else:
             c["url_final"] = pag["url_final"]
-            item = C.analisar(c, pag["texto"], c["d"], pag.get("ld"), agora)
+            item = C.analisar(c, pag["texto"], c["d"], pag.get("ld"), agora, pag.get("programa", ""))
             if item["ok"]:
                 item.pop("ingressos", None)  # o app só mostra o preço
                 aceitos.append(item)
@@ -342,7 +370,7 @@ def rodar(data: dt.date, dados: str, depurar: bool, paralelo: int, prazo_min: fl
                    "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), "
                                 "certificado para o participante dito na página",
                    "totalLista": 0, "analisados": 0, "eventos": [], "descartados": {}, "foraLista": [], "proximos": [], "proximosDias": PROXIMOS_DIAS,
-                   "acompanhados": []}
+                   "acompanhados": [], "passados": []}
     cam_indice = os.path.join(dados, "even3", "indice.json")
     indice = ler_indice(cam_indice)
     prazo_s = prazo_min * 60
@@ -398,7 +426,7 @@ def rodar(data: dt.date, dados: str, depurar: bool, paralelo: int, prazo_min: fl
                 saida["erro"] = "O prazo acabou antes de abrir todas as páginas do dia."
             continue
         c["url_final"] = pag["url_final"]
-        item = C.analisar(c, pag["texto"], d, pag.get("ld"), agora)
+        item = C.analisar(c, pag["texto"], d, pag.get("ld"), agora, pag.get("programa", ""))
         saida["analisados"] += 1
         if depurar and len(amostras) < 40:
             amostras.append({"url": c["url"], "url_final": pag["url_final"], "item": item, "ld": pag.get("ld"), "texto": pag["texto"][:15000]})
@@ -416,6 +444,11 @@ def rodar(data: dt.date, dados: str, depurar: bool, paralelo: int, prazo_min: fl
     saida["odontologia"] = sum(1 for e in saida["eventos"] if e["odonto"]["sim"])
     velho = ler_json(os.path.join(dados, "even3", "ultimo.json")) or {}
     antes = {e["id"]: e for e in velho.get("proximos") or []}
+    hoje_d = agora_sp().date()
+    if "passados" not in velho:  # a 1ª vez: os dos arquivos de cada dia ainda guardados
+        dias = [ler_json(os.path.join(dados, "even3", n)) or {} for n in sorted(os.listdir(os.path.join(dados, "even3"))) if re.fullmatch(r"\d{4}-\d\d-\d\d\.json", n)]
+        velho = {**velho, "passados": [e for x in dias for e in x.get("eventos") or []]}
+    saida["passados"] = juntar_passados(velho, hoje_d.isoformat(), (hoje_d - dt.timedelta(days=PASSADOS_DIAS)).isoformat())
     try:
         resto = prazo_s - (time.time() - INICIO) - 30
         saida["proximos"], saida["proximosConta"] = ver_proximos(indice, data, antes, paralelo, max(60, resto))

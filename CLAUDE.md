@@ -42,7 +42,7 @@ acabavam; aqui os executores padrão não têm limite.
   `guardar` = não só confere) gravam o ramo órfão `dados` (`tools/dados/ramo.sh abrir|guardar`, commit único, nos
   mesmos caminhos do repositório do app, que puxa com `tools/publico.py puxar`); os três têm o grupo de concorrência
   `dados` (um por vez; disparar um de cada vez, porque um 2º na fila derruba o 1º que espera). `even3.yml` (3h30, pelo
-  vigia; o cron é a reserva) traz os eventos online de amanhã e dos próximos 30 dias no Even3 (`espelho/tools/eventos/`,
+  vigia; o cron é a reserva) traz todos os eventos online abertos e com certificado do Even3 (com a programação de cada dia) e os que passaram há até 60 dias (`espelho/tools/eventos/`,
   editado aqui desde 27/12/2026: o `odonto-quest`, de onde era cópia, parou) e grava o ramo órfão `eventos`, que o app lê
   sem token.
   Teste: `python3 espelho/tools/eventos/teste_even3.py`.

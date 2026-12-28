@@ -196,6 +196,7 @@ for antes, depois in [
     ("Imersão Online – Do Prompt ao Agente de IA", "Imersão Online — Do Prompt ao Agente de IA"),
     ("CRF TO Ensina + O Farmacêutico na Gestão", "CRF TO Ensina + O Farmacêutico na Gestão"),
     ("ODONTOLOGIA 360°", "Odontologia 360°"),
+    ("Encontro 1: do neurônio ao cérebro", "Encontro 1: Do Neurônio ao Cérebro"),
     ("Os Sistemas Coloniais Na África (Séc. Xvi Ao Xx)", "Os Sistemas Coloniais na África (Séc. XVI ao XX)"),
     ("Endodontia ii: o que eu vi", "Endodontia II: O que Eu Vi"),
 ]:
@@ -222,7 +223,7 @@ import even3 as E  # noqa: E402
 on = lambda d, **k: {"d": d, "m": "on", "a": 1, "n": "x", **k}
 ind = {"u/dia-1000/": on("2026-12-28"), "u/longe-1001/": on("2027-01-20"), "u/perto-1002/": on("2026-12-29"),
        "u/fechado-1003/": on("2027-01-05", a=None), "u/presencial-1004/": on("2027-01-05", m="off"),
-       "u/demais-1005/": on("2027-02-20"), "u/sem-data-1006/": {"m": "?", "a": 1}}
+       "u/demais-1005/": on("2028-02-20"), "u/sem-data-1006/": {"m": "?", "a": 1}}
 ps = E.separar_proximos(ind, dt.date(2026, 12, 28), dt.date(2026, 12, 27))
 ok([p["url"] for p in ps] == ["u/perto-1002/", "u/longe-1001/"], f"próximos: {ps}")
 evs = [{"id": "e3-1", "data": "2027-01-10"}]
@@ -244,6 +245,28 @@ ids = {e["n"]: C.id_do_link(u) for u, e in ind.items()}
 ac = E.separar_acompanhados(ind, vis, {ids["E1"]}, "2026-12-28")
 ok([c["titulo"] for c in ac] == ["E2", "E4"], f"na lista, passado e nunca visto ficam fora; adiado para longe entra: {[c['titulo'] for c in ac]}")
 ok(ac[1]["d"] == "2027-04-01", "a data é a do índice")
+
+# ---------- a programação de cada dia, do código da página
+PAG = ('x={programacaoAtividade:[{data:"quarta, 06/01",atividades:[{titulo:"WEBNÁRIO DE ABERTURA",descricao:"a ] \\"b\\"",palestrantes:[{nome:"X"}],'
+       'diasHorario:[{data:"2027-01-06T00:00:00",horaInicio:"10:00",horaFim:"11:30"}]}]},{data:"quarta, 13/01",atividades:[{titulo:"O diagnóstico - parte 1",'
+       'descricao:null,diasHorario:[{data:"2027-01-13T00:00:00",horaInicio:"15:00",horaFim:"16:30"},{data:"2027-01-20T00:00:00",horaInicio:null,horaFim:null}]}]}]};'
+       'y={programacaoAtividade:[{titulo:"OUTRA CÓPIA",descricao:"",diasHorario:[{data:"2027-02-01T00:00:00",horaInicio:"10:00",horaFim:"11:00"}]}]}')
+pr = C.programacao(C.trecho_programacao(PAG))
+ok([(a["data"], a["inicio"], a["fim"], a["titulo"]) for a in pr] == [
+    ("2027-01-06", "10:00", "11:30", "Webnário de Abertura"), ("2027-01-13", "15:00", "16:30", "O Diagnóstico — Parte 1"),
+    ("2027-01-20", "", "", "O Diagnóstico — Parte 1")], f"programação: {pr}")
+an = C.analisar({"id": "e3-1", "nome": "x", "url": "u"}, "", "2027-01-06", {"startDate": "2027-01-06T10:00:00-03:00", "endDate": "2027-01-13T17:00:00-03:00"}, programa=C.trecho_programacao(PAG))
+ok([a["data"] for a in an["programacao"]] == ["2027-01-06", "2027-01-13"], f"atividade fora dos dias do evento sai: {an['programacao']}")
+ok(C.programacao(C.trecho_programacao("sem nada")) == [], "página sem programação")
+it = {"data": "2027-01-06", "dataFim": None, "vaiAte": None, "inicio": "", "fim": "", "resumo": "", "programacao": pr[:1]}
+C.em_brasilia(it, 60)
+ok((it["programacao"][0]["inicio"], it["programacao"][0]["fim"]) == ("06:00", "07:30"), f"a programação também muda de fuso: {it}")
+
+# ---------- os que já passaram
+velho = {"eventos": [{"id": "a", "nome": "A", "data": "2026-12-27", "odonto": {"sim": True}}], "proximos": [{"id": "b", "data": "2027-01-04"}],
+         "passados": [{"id": "c", "data": "2026-12-01"}, {"id": "d", "data": "2026-10-01"}]}
+ps = E.juntar_passados(velho, "2026-12-28", "2026-10-29")
+ok([e["id"] for e in ps] == ["a", "c"] and ps[0]["odonto"]["sim"], f"passados: {ps}")
 
 print("ok" if not falhas else f"{falhas} falha(s)")
 sys.exit(1 if falhas else 0)

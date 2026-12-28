@@ -578,7 +578,7 @@ def padronizar_nome(nome: str) -> str:
     comeco, partes = True, []
     for p in re.split(r"([ /]+)", limpo):
         if not re.search(r"[^\W\d_]", p):
-            comeco = comeco or bool(re.search("[—?!]", p))
+            comeco = comeco or bool(re.search("[—?!]|:$", p))
             partes.append(p)
             continue
         nua = re.sub(r"^[\W_]+|[\W_]+$", "", p)
@@ -593,6 +593,48 @@ def padronizar_nome(nome: str) -> str:
     return "".join(partes)
 
 
+PROGRAMACAO_MAX = 120  # atividades guardadas por evento (um congresso grande tem dezenas)
+
+
+def trecho_programacao(html: str) -> str:
+    """A lista `programacaoAtividade:[…]` do código da página (a 1ª cópia), só até o colchete que a fecha."""
+    i = html.find("programacaoAtividade:[")
+    if i < 0:
+        return ""
+    i += len("programacaoAtividade:")
+    nivel, j, fim = 0, i, min(len(html), i + 3_000_000)
+    while j < fim:
+        c = html[j]
+        if c == '"':
+            j += 1
+            while j < fim and html[j] != '"':
+                j += 2 if html[j] == "\\" else 1
+        elif c in "[{":
+            nivel += 1
+        elif c in "]}":
+            nivel -= 1
+            if nivel == 0:
+                return html[i:j + 1]
+        j += 1
+    return ""
+
+
+def programacao(trecho: str) -> list[dict]:
+    """[{data, inicio, fim, titulo}], em ordem, do que `trecho_programacao` achou. Cada atividade traz o título no começo e
+    os dias e horas (`diasHorario`) no fim; é código da página, não JSON, então só esses campos são lidos."""
+    import json
+    saem = set()
+    for m in re.finditer(r'titulo:("(?:[^"\\]|\\.)*"),descricao:(.*?)diasHorario:\[(.*?)\]', trecho, re.S):
+        try:
+            titulo = padronizar_nome(json.loads(m[1]))
+        except ValueError:
+            continue
+        for d in re.finditer(r'data:"(\d{4}-\d{2}-\d{2})[^"]*",horaInicio:(?:"([^"]*)"|\w+),horaFim:(?:"([^"]*)"|\w+)', m[3]):
+            ini, fim = (h if h and re.fullmatch(r"\d{2}:\d{2}", h) else "" for h in (d[2], d[3]))
+            saem.add((d[1], ini, fim if fim != ini else "", curto(titulo, 160)))
+    return [dict(zip(("data", "inicio", "fim", "titulo"), x)) for x in sorted(saem)][:PROGRAMACAO_MAX]
+
+
 def fuso(texto: str) -> int | None:
     """O fuso da linha de data do cabeçalho, em minutos: "… - 18:00 - 21:00 GMT1" → 60; "GMT-3" → -180. O JSON-LD não
     serve: a página escreve -03:00 em todos, mesmo nos eventos de outro fuso."""
@@ -605,9 +647,17 @@ def fuso(texto: str) -> int | None:
 def em_brasilia(item: dict, minutos: int | None) -> None:
     """Passa a hora (e o dia, se virar) do evento para Brasília e diz no resumo como está na página."""
     import datetime as dt
-    if minutos in (None, -180) or not item["inicio"] or not item["data"]:
+    if minutos in (None, -180) or not item["data"]:
         return
     muda = dt.timedelta(minutes=-180 - minutos)
+    for a in item.get("programacao") or []:
+        if a["inicio"]:
+            quando = dt.datetime.fromisoformat(f"{a['data']}T{a['inicio']}") + muda
+            a["data"], a["inicio"] = quando.date().isoformat(), quando.strftime("%H:%M")
+            if a["fim"]:
+                a["fim"] = (dt.datetime.fromisoformat(f"2000-01-02T{a['fim']}") + muda).strftime("%H:%M")
+    if not item["inicio"]:
+        return
     como_esta = item["inicio"] + (f"–{item['fim']}" if item["fim"] else "")
     antes = dt.datetime.fromisoformat(f"{item['data']}T{item['inicio']}")
     dias = (antes + muda).date() - antes.date()
@@ -632,7 +682,7 @@ def longo(per: dict) -> bool:
     return (b - a).days >= 7
 
 
-def analisar(evento: dict, texto: str, data: str, ld: dict | None = None, agora=None) -> dict:
+def analisar(evento: dict, texto: str, data: str, ld: dict | None = None, agora=None, programa: str = "") -> dict:
     """Junta tudo para um evento: devolve {ok, motivo, ...campos do JSON}.
 
     `evento`: {titulo, url, resumo, url_final?}; `texto`: document.body.innerText da página do evento; `ld`: o JSON-LD
@@ -694,6 +744,8 @@ def analisar(evento: dict, texto: str, data: str, ld: dict | None = None, agora=
         "precoAte": lote if lote and lote < (per["dataInicio"] or "") else None,  # só interessa se acaba antes do evento
         "ingressos": [i for i in ins["ingressos"]][:8],
         "plataforma": plataforma(texto),
+        # atividade fora dos dias do evento é resto de data antiga (visto em 28/12/2026: congresso de fevereiro com palestra em dezembro)
+        "programacao": [a for a in programacao(programa) if (per["dataInicio"] or data) <= a["data"] <= (per.get("dataFim") or per["dataInicio"] or data)],
         "certificado": cert,
         "odonto": od,
     }
