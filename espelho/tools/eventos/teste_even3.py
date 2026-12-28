@@ -234,5 +234,14 @@ ok(evs[1]["novoEm"] == "2026-12-28", "o dia da novidade não muda")
 v = E.marcar_novos([], v, "2026-12-30")
 ok(list(v) == ["e3-1"], f"o que já passou sai: {v}")
 
+# ---------- os que saíram da lista e ainda vão acontecer continuam acompanhados
+ind = {f"https://www.even3.com.br/x-{n}/": {"d": d, "m": "on", "n": f"E{n}"} for n, d in
+       [(1, "2027-01-10"), (2, "2027-01-12"), (3, "2026-12-20"), (4, "2027-04-01"), (5, "2027-01-11")]}
+vis = {C.id_do_link(u): {"em": "", "d": "2027-01-05" if e["n"] != "E3" else "2026-12-20"} for u, e in ind.items() if e["n"] != "E5"}
+ids = {e["n"]: C.id_do_link(u) for u, e in ind.items()}
+ac = E.separar_acompanhados(ind, vis, {ids["E1"]}, "2026-12-28")
+ok([c["titulo"] for c in ac] == ["E2", "E4"], f"na lista, passado e nunca visto ficam fora; adiado para longe entra: {[c['titulo'] for c in ac]}")
+ok(ac[1]["d"] == "2027-04-01", "a data é a do índice")
+
 print("ok" if not falhas else f"{falhas} falha(s)")
 sys.exit(1 if falhas else 0)
