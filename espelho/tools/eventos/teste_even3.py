@@ -171,6 +171,21 @@ ok(C.analisar({"titulo": "x", "url": "u"}, TEXTO, DIA, ld_esg, AGORA)["motivo"].
 ok(C.id_do_link("https://www.even3.com.br/ICONAFROEDU-764690/") == "e3-764690", "id pelo número")
 ok(C.id_do_link("https://eventos.foar.unesp.br/jornada/") == "e3-jornada", "id sem número")
 
+# ---------- o horário de outro fuso vem para Brasília (a página diz GMT1, e o JSON-LD, -03:00 em todos)
+CORPO = "\nEste é um evento online\nOs participantes receberão certificado de 2 horas.\nREALIZAR INSCRIÇÃO"
+def no_fuso(linha, ini, fim, dia="2026-11-04", dia_fim=None):
+    l = dict(ld, startDate=f"{dia}T{ini}:00.000-03:00", endDate=f"{dia_fim or dia}T00:00{fim}:00.000-03:00")
+    x = C.analisar({"titulo": "x", "url": "u"}, f"LOGIN\nAula\n {linha}" + CORPO, dia, l, AGORA)
+    return x["ok"], x["data"], x["dataFim"], x["inicio"], x["fim"], x.get("fuso"), "Na página" in x["resumo"]
+for args, certo in [
+    (("04/11/2026 – 05/11/2026 - 18:00 - 21:00 GMT1", "18:00", "21:00", "2026-11-04", "2026-11-05"), (True, "2026-11-04", "2026-11-05", "14:00", "17:00", "GMT+1", True)),
+    (("04/11/2026 - 19:00 - 21:00 GMT-4", "19:00", "21:00"), (True, "2026-11-04", None, "20:00", "22:00", "GMT-4", True)),
+    (("04/11/2026 - 02:00 - 05:00 GMT1", "02:00", "05:00"), (True, "2026-11-03", None, "22:00", "01:00", "GMT+1", True)),
+    (("04/11/2026 - 15:00 - 16:00 GMT0", "15:00", "16:00"), (True, "2026-11-04", None, "12:00", "13:00", "GMT+0", True)),
+    (("04/11/2026 - 19:00 - 21:00 GMT-3", "19:00", "21:00"), (True, "2026-11-04", None, "19:00", "21:00", None, False)),
+]:
+    ok(no_fuso(*args) == certo, f"fuso: {no_fuso(*args)} era {certo}")
+
 # ---------- o nome no padrão dele (os mesmos casos de regras/src/nomes.rs, no app)
 for antes, depois in [
     ("JANEIRO ROXO - 2027", "Janeiro Roxo — 2027"),
