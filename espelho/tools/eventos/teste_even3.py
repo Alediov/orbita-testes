@@ -191,6 +191,7 @@ for antes, depois in [
     ("JANEIRO ROXO - 2027", "Janeiro Roxo — 2027"),
     ("Ciclo de Palestras em Dermatologia: Janeiro Roxo - combate à Hanseníase", "Ciclo de Palestras em Dermatologia: Janeiro Roxo — Combate à Hanseníase"),
     ("Curso de Pós-graduação On-line Da Clínica-Escola (6ª edição)", "Curso de Pós-graduação On-line da Clínica-Escola (6ª Edição)"),
+    ("Atenção À Saúde", "Atenção à Saúde"),
     ("A clínica com pessoas superdotadas/que têm hepatite A", "A Clínica com Pessoas Superdotadas/que Têm Hepatite A"),
     ("XV CONGRESSO DE ODONTOLOGIA DO CRTR", "XV Congresso de Odontologia do CRTR"),
     ("Imersão Online – Do Prompt ao Agente de IA", "Imersão Online — Do Prompt ao Agente de IA"),
