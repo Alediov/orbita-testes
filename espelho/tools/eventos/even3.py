@@ -275,6 +275,28 @@ def marcar_novos(eventos: list[dict], vistos: dict | None, hoje: str) -> dict:
     return {k: v for k, v in vistos.items() if v["d"] >= hoje}  # o que já passou sai
 
 
+def separar_acompanhados(indice: dict, vistos: dict, na_lista: set, hoje: str) -> list[dict]:
+    """Os que já estiveram na lista e saíram dela (inscrição encerrada, data adiada) mas ainda vão acontecer: ele pode ter
+    posto na Agenda, e o app confere se a data ou a hora mudou."""
+    por_id = {C.id_do_link(u): (u, e) for u, e in indice.items()}
+    return [{"url": por_id[i][0], "titulo": por_id[i][1].get("n", ""), "resumo": "", "d": por_id[i][1].get("d") or v["d"]}
+            for i, v in vistos.items() if i in por_id and i not in na_lista and max(v["d"], por_id[i][1].get("d") or "") >= hoje]
+
+
+def ver_acompanhados(cands: list[dict], paralelo: int, prazo_s: float) -> list[dict]:
+    """Só a data e a hora de cada um; página que não abriu fica de fora (nada muda na Agenda)."""
+    paginas = asyncio.run(abrir_paginas(cands, paralelo, prazo_s)) if cands else {}
+    saem = []
+    for c in cands:
+        pag = paginas.get(c["url"]) or {"erro": "não abriu"}
+        if not pag.get("erro"):
+            item = C.analisar(c, pag["texto"], c["d"], pag.get("ld"), agora_sp())
+            if item["data"]:
+                saem.append({k: item.get(k) for k in ("id", "nome", "url", "data", "dataFim", "vaiAte", "inicio", "fim", "fuso")})
+    log(f"acompanhados: {len(saem)} de {len(cands)} que saíram da lista")
+    return saem
+
+
 def ler_json(caminho: str):
     try:
         with open(caminho) as f:
@@ -319,7 +341,8 @@ def rodar(data: dt.date, dados: str, depurar: bool, paralelo: int, prazo_min: fl
                    "geradoEm": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "erro": None,
                    "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), "
                                 "certificado para o participante dito na página",
-                   "totalLista": 0, "analisados": 0, "eventos": [], "descartados": {}, "foraLista": [], "proximos": [], "proximosDias": PROXIMOS_DIAS}
+                   "totalLista": 0, "analisados": 0, "eventos": [], "descartados": {}, "foraLista": [], "proximos": [], "proximosDias": PROXIMOS_DIAS,
+                   "acompanhados": []}
     cam_indice = os.path.join(dados, "even3", "indice.json")
     indice = ler_indice(cam_indice)
     prazo_s = prazo_min * 60
@@ -401,6 +424,14 @@ def rodar(data: dt.date, dados: str, depurar: bool, paralelo: int, prazo_min: fl
         saida["proximos"] = [e for e in antes.values() if (e.get("data") or "") > d]
     cam_vistos = os.path.join(dados, "even3", "vistos.json")
     vistos = marcar_novos(saida["eventos"] + saida["proximos"], ler_json(cam_vistos), agora_sp().date().isoformat())
+    try:
+        hoje = agora_sp().date().isoformat()
+        fora = separar_acompanhados(indice, vistos, {e["id"] for e in saida["eventos"] + saida["proximos"]}, hoje)
+        saida["acompanhados"] = ver_acompanhados(fora[:PROXIMOS_MAX], paralelo, max(60, prazo_s - (time.time() - INICIO) - 30))
+        for e in saida["acompanhados"]:  # adiado: continua acompanhado até a data nova
+            vistos[e["id"]]["d"] = max(e["data"], hoje)
+    except Exception:
+        log("ERRO nos acompanhados: " + traceback.format_exc(limit=3))
     with open(cam_vistos, "w") as f:
         json.dump(vistos, f, ensure_ascii=False, separators=(",", ":"))
     if depurar:
