@@ -196,6 +196,8 @@ for antes, depois in [
     ("Imersão Online – Do Prompt ao Agente de IA", "Imersão Online — Do Prompt ao Agente de IA"),
     ("CRF TO Ensina + O Farmacêutico na Gestão", "CRF TO Ensina + O Farmacêutico na Gestão"),
     ("ODONTOLOGIA 360°", "Odontologia 360°"),
+    ("Os Sistemas Coloniais Na África (Séc. Xvi Ao Xx)", "Os Sistemas Coloniais na África (Séc. XVI ao XX)"),
+    ("Endodontia ii: o que eu vi", "Endodontia II: O que Eu Vi"),
 ]:
     ok(C.padronizar_nome(antes) == depois and C.padronizar_nome(depois) == depois, f"nome: {C.padronizar_nome(antes)}")
 

@@ -584,7 +584,9 @@ def padronizar_nome(nome: str) -> str:
         nua = re.sub(r"^[\W_]+|[\W_]+$", "", p)
         primeira = comeco or p[0] in '"“(['
         comeco = bool(re.search(r'[:.?!]["”)]*$', p))
-        if not primeira and nua.lower() in LIGACAO and (len(nua) > 1 or nua == nua.lower()):
+        if len(nua) > 1 and re.fullmatch(r"(?!(?:VI|XI)$)X{0,3}(?:IX|IV|V?I{0,3})", nua, re.I):
+            partes.append(p.upper())  # "Xvi" é número romano; "Vi" e "Xi" também são palavras
+        elif not primeira and nua.lower() in LIGACAO and (len(nua) > 1 or nua == nua.lower()):
             partes.append(p if len(nua) > 1 and nua == nua.upper() else p.lower())  # "CRF TO" fica
         else:
             partes.append(re.sub(r"^([\W_]*)([^\W\d_])", lambda m: m[1] + m[2].upper(), p))
