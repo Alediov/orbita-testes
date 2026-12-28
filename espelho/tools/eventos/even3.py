@@ -320,7 +320,7 @@ def ver_acompanhados(cands: list[dict], paralelo: int, prazo_s: float) -> list[d
 def juntar_passados(velho: dict, hoje: str, corte: str) -> list[dict]:
     """Os que estiveram na lista e já começaram, do mais novo para o mais velho: só o que a aba Passados mostra."""
     todos = {e["id"]: e for k in ("passados", "eventos", "proximos") for e in velho.get(k) or [] if e.get("id")}
-    saem = [{**{k: e.get(k) for k in ("id", "nome", "url", "data", "dataFim", "vaiAte", "inicio", "fim")}, "odonto": {"sim": bool((e.get("odonto") or {}).get("sim"))}}
+    saem = [{**{k: e.get(k) for k in ("id", "nome", "url", "data", "dataFim", "vaiAte", "inicio", "fim")}, "nome": C.padronizar_nome(C.arrumar_titulo(e.get("nome") or "")), "odonto": {"sim": bool((e.get("odonto") or {}).get("sim"))}}
             for e in todos.values() if corte <= (e.get("data") or "") < hoje]
     return sorted(saem, key=lambda e: (e["data"], e["id"]), reverse=True)
 

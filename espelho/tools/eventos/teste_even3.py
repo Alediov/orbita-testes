@@ -208,7 +208,9 @@ for antes, depois in [
 # ---------- o que o organizador digitou torto e as siglas (vistos no celular em 28/12/2026)
 for antes, depois in [("_ 8ª Jornada de Educação _ IFMS Campus Jardim", "8ª Jornada de Educação — IFMS Campus Jardim"),
                       ("Jogo de Pintar _ Turma 35", "Jogo de Pintar — Turma 35"), ("Palestra:Do Solo ao Silo", "Palestra: Do Solo ao Silo"),
-                      ("Palestra-O Professor", "Palestra: O Professor"), ("Mesa-redonda às 19:30", "Mesa-redonda às 19:30"), ("Veja https://x.br", "Veja https://x.br")]:
+                      ("Palestra-O Professor", "Palestra: O Professor"),
+                      ("Transição Econômica, A Política, as Fronteiras E os Desafios", "Transição Econômica, a Política, as Fronteiras e os Desafios"),
+                      ("Resistências E A Formação", "Resistências e a Formação"), ("Vitamina E na Saúde", "Vitamina E na Saúde"), ("Hepatite A e B", "Hepatite A e B"), ("Mesa-redonda às 19:30", "Mesa-redonda às 19:30"), ("Veja https://x.br", "Veja https://x.br")]:
     ok(C.arrumar_titulo(antes) == depois, f"arrumar: {C.arrumar_titulo(antes)}")
 for nome, apoio, depois in [
     ("IV Cobpit", "O COBPIT — Congresso Brasileiro de Pesquisa chega à sua quarta edição.", "IV COBPIT"),
@@ -217,7 +219,7 @@ for nome, apoio, depois in [
     ("Congresso de Ciência", "A CIÊNCIA CHEGA À ESCOLA. MAS A ESCOLA CHEGA À CIÊNCIA? A prática", "Congresso de Ciência"),
     ("Curso de Gestão", "O melhor CURSO para você. Este curso é online.", "Curso de Gestão"),
 ]:
-    ok(C.siglas(nome, apoio, apoio) == depois, f"siglas: {C.siglas(nome, apoio, apoio)}")
+    ok(C.siglas(nome, apoio, apoio + " unilogos.org") == depois, f"siglas: {C.siglas(nome, apoio, apoio)}")
 longo = "A Liberalização Econômica, a Transição Política, as Fronteiras e os Desafios da Integração Regional na África Centro-Oeste (Séc. XX ao XXI)"
 x = C.analisar({"titulo": longo[:120], "resumo": "", "url": "https://www.even3.com.br/x-1/"}, "", "2027-04-03", {"name": longo, "startDate": "2027-04-03T09:00:00-03:00"})
 ok(x["nome"].endswith("Centro-Oeste (Séc. XX ao XXI)"), f"nome inteiro, não o cortado do índice: {x['nome']}")
