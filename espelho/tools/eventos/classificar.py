@@ -606,17 +606,24 @@ def padronizar_nome(nome: str) -> str:
 _RE_TIPO_COLADO = re.compile(r"^((?:Palestra|Mini-?curso|Oficina|Workshop)(?: ao vivo)?) ?[-–](?=[^\W\d_])", re.I)
 
 
+# "Fronteiras E os Desafios", "Econômica, A Transição": a letra sozinha é ligação, menos em "Vitamina E" e parecidos
+_RE_E_SOZINHO = re.compile(r"(?<!vitamina)(?<!hepatite)(?<!classe)(?<!grupo)(?<!turma)(?<!tipo)(?<=[^\W\d_]{4}) E(?= [^\W\d_]+)(?! e\b)", re.I)
+
+
 def arrumar_titulo(t: str) -> str:
     """O que o organizador digitou torto: "_" no lugar do travessão e dois-pontos colado na palavra seguinte."""
     t = re.sub(r"\s+", " ", t).strip(" _")
     t = re.sub(r" _+ ", " — ", t)
+    if t != t.upper():
+        t = _RE_E_SOZINHO.sub(" e", t)
+        t = re.sub(r"(?<=,) ([AO])(?= [^\W\d_]{3,})|(?<= e) ([AO])(?= [^\W\d_]{3,})", lambda m: m[0].lower(), t)
     return re.sub(r"(?<=[^\W\d_]):(?=[^\W\d_])", ": ", _RE_TIPO_COLADO.sub(r"\1:", t))
 
 
 def siglas(nome: str, apoio: str, pagina: str) -> str:
     """Devolve às siglas a escrita do próprio evento: o Even3 passa o nome para "Iv Cobpit" e "No Aph", mas o resumo e a
     programação (`apoio`) dizem COBPIT e APH. Só vale a palavra que lá está em caixa alta no meio de texto comum (um título
-    todo em maiúsculas não prova nada) ou mista (UniLogos) e que a página nunca escreve em minúsculas."""
+    todo em maiúsculas não prova nada) e que a página nunca escreve em minúsculas, ou a mista (UniLogos)."""
     juntas = re.findall(r"[^\W\d_]+", pagina)
     minusculas = {p for p in juntas if p == p.lower()}
     formas = {}
@@ -626,7 +633,7 @@ def siglas(nome: str, apoio: str, pagina: str) -> str:
         p = m[0]
         mista = p != p.upper() and p[1:] != p[1:].lower()
         sozinha = alta[i] and sum(alta[max(0, i - 2):i + 3]) <= 2
-        if (mista or sozinha and p == sem_acento(p)) and 3 <= len(p) <= 10 and p.lower() not in minusculas and p.lower() not in LIGACAO:
+        if (mista or sozinha and p == sem_acento(p) and p.lower() not in minusculas) and 3 <= len(p) <= 10 and p.lower() not in LIGACAO:
             if mista or p.lower() not in formas:
                 formas[p.lower()] = p
     # o nome sem espaços: "Conteaunilogos2027" é o "CONTEA UNILOGOS 2027" do resumo
