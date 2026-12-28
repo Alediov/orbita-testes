@@ -494,7 +494,7 @@ def resumo_ld(ld: dict | None) -> dict:
     modo = norm(str(ld.get("eventAttendanceMode") or ""))
     m = next((v for k, v in MODOS.items() if k in modo), "?")
     hora = lambda v: (re.findall(r"(\d{2}:\d{2}):\d{2}", str(v or "")) or [None])[-1]  # "2026-11-04T00:0021:30:00.000" → 21:30
-    return {"d": data(ld.get("startDate")), "f": data(ld.get("endDate")), "m": m, "nome": str(ld.get("name") or "")[:200],
+    return {"d": data(ld.get("startDate")), "f": data(ld.get("endDate")), "m": m, "nome": str(ld.get("name") or "").strip()[:300],
             "hi": hora(ld.get("startDate")), "hf": hora(ld.get("endDate"))}
 
 
@@ -569,11 +569,20 @@ LIGACAO = set(("a à ao aos as às o os e ou que se com como da das de do dos em
                "pela pelas pelo pelos por sem sob sobre entre até desde and at by for from in of on or the to with").split())
 
 
+# "IV COBPIT": o número da edição e uma palavra só, que não é uma destas, é a sigla do evento
+COMUNS = set("AULA CICLO CONGRESSO CURSO ENCONTRO FEIRA FESTIVAL FORUM FÓRUM JORNADA MARATONA MOSTRA OFICINA PALESTRA SEMANA SEMINARIO SEMINÁRIO SIMPOSIO SIMPÓSIO WORKSHOP".split())
+
+
+def so_sigla(limpo: str) -> bool:
+    ps = [p for p in limpo.split(" ") if re.search(r"[^\W\d_]", p)]
+    return len(ps) == 2 and bool(re.fullmatch(r"X{0,3}(?:IX|IV|V?I{0,3})", ps[0])) and len(ps[1]) <= 10 and ps[1] not in COMUNS
+
+
 def padronizar_nome(nome: str) -> str:
     """O nome no padrão do Alediov: travessão no lugar do hífen solto e maiúscula no começo de cada palavra, menos nas
     de ligação. A mesma regra de `regras/src/nomes.rs` do app: mudou uma, mude a outra."""
     limpo = re.sub(r" [-–](?= )", " —", re.sub(r"\s+", " ", nome).strip())
-    if " " in limpo and limpo == limpo.upper():  # em caixa alta ficam os números romanos e as siglas sem vogal (CRTR)
+    if " " in limpo and limpo == limpo.upper() and not so_sigla(limpo):  # em caixa alta ficam os números romanos e as siglas sem vogal (CRTR)
         limpo = " ".join(p if re.fullmatch(r"[IVXLCDM]+|[^AEIOUÁÉÍÓÚÂÊÔÃÕ]{2,5}", p) else p.lower() for p in limpo.split(" "))
     comeco, partes = True, []
     for p in re.split(r"([ /]+)", limpo):
@@ -591,6 +600,41 @@ def padronizar_nome(nome: str) -> str:
         else:
             partes.append(re.sub(r"^([\W_]*)([^\W\d_])", lambda m: m[1] + m[2].upper(), p))
     return "".join(partes)
+
+
+# estas aparecem escritas de outro jeito, e "Aula-Show" ou "Mesa-redonda" são nomes: só o hífen colado depois destas vira ":"
+_RE_TIPO_COLADO = re.compile(r"^((?:Palestra|Mini-?curso|Oficina|Workshop)(?: ao vivo)?) ?[-–](?=[^\W\d_])", re.I)
+
+
+def arrumar_titulo(t: str) -> str:
+    """O que o organizador digitou torto: "_" no lugar do travessão e dois-pontos colado na palavra seguinte."""
+    t = re.sub(r"\s+", " ", t).strip(" _")
+    t = re.sub(r" _+ ", " — ", t)
+    return re.sub(r"(?<=[^\W\d_]):(?=[^\W\d_])", ": ", _RE_TIPO_COLADO.sub(r"\1:", t))
+
+
+def siglas(nome: str, apoio: str, pagina: str) -> str:
+    """Devolve às siglas a escrita do próprio evento: o Even3 passa o nome para "Iv Cobpit" e "No Aph", mas o resumo e a
+    programação (`apoio`) dizem COBPIT e APH. Só vale a palavra que lá está em caixa alta no meio de texto comum (um título
+    todo em maiúsculas não prova nada) ou mista (UniLogos) e que a página nunca escreve em minúsculas."""
+    juntas = re.findall(r"[^\W\d_]+", pagina)
+    minusculas = {p for p in juntas if p == p.lower()}
+    formas = {}
+    palavras = [m for m in re.finditer(r"[^\W\d_]+", apoio)]
+    alta = [m[0] == m[0].upper() for m in palavras]
+    for i, m in enumerate(palavras):
+        p = m[0]
+        mista = p != p.upper() and p[1:] != p[1:].lower()
+        sozinha = alta[i] and sum(alta[max(0, i - 2):i + 3]) <= 2
+        if (mista or sozinha and p == sem_acento(p)) and 3 <= len(p) <= 10 and p.lower() not in minusculas and p.lower() not in LIGACAO:
+            if mista or p.lower() not in formas:
+                formas[p.lower()] = p
+    # o nome sem espaços: "Conteaunilogos2027" é o "CONTEA UNILOGOS 2027" do resumo
+    if nome and " " not in nome and len(nome) > 9:
+        m = re.search(r"\b" + r"\s?".join(map(re.escape, nome)) + r"\b", apoio, re.I)
+        if m and " " in m[0]:
+            nome = m[0]
+    return re.sub(r"[^\W\d_]+", lambda m: formas.get(m[0].lower(), m[0]) if m[0] in (m[0].capitalize(), m[0].upper()) else m[0], nome)
 
 
 PROGRAMACAO_MAX = 120  # atividades guardadas por evento (um congresso grande tem dezenas)
@@ -626,7 +670,7 @@ def programacao(trecho: str) -> list[dict]:
     saem = set()
     for m in re.finditer(r'titulo:("(?:[^"\\]|\\.)*"),descricao:(.*?)diasHorario:\[(.*?)\]', trecho, re.S):
         try:
-            titulo = padronizar_nome(json.loads(m[1]))
+            titulo = padronizar_nome(arrumar_titulo(json.loads(m[1])))
         except ValueError:
             continue
         for d in re.finditer(r'data:"(\d{4}-\d{2}-\d{2})[^"]*",horaInicio:(?:"([^"]*)"|\w+),horaFim:(?:"([^"]*)"|\w+)', m[3]):
@@ -694,7 +738,11 @@ def analisar(evento: dict, texto: str, data: str, ld: dict | None = None, agora=
         agora = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).replace(tzinfo=None)
     rl = resumo_ld(ld)
     titulo = (evento.get("titulo") or rl["nome"] or "").strip()
-    resumo = (evento.get("resumo") or "").strip()
+    if titulo and rl["nome"].startswith(titulo):  # o índice corta o nome em 120 letras; o da página vem inteiro
+        titulo = rl["nome"]
+    resumo = (evento.get("resumo") or "").strip() or primeira_descricao(texto)
+    if norm(resumo) and norm(titulo).startswith(norm(resumo).rstrip(". ")):  # só repete o nome (às vezes parado no ponto de "Séc.")
+        resumo = ""
     per = periodo(texto, data)
     cab = cabecalho(texto)
     if cab:  # o cabeçalho do Even3 manda (datas e, quando tem, as horas)
@@ -723,11 +771,12 @@ def analisar(evento: dict, texto: str, data: str, ld: dict | None = None, agora=
                                                           "ingressos: " + ", ".join(sorted({o["situacao"] for o in ofs})))}
     cert = certificado(texto)
     pr, lote = preco(ins["ingressos"]), preco_ate(ins["ingressos"])
-    od = odontologia(titulo, resumo, texto)
+    od = odontologia(titulo, (evento.get("resumo") or "").strip(), texto)
+    atividades = programacao(programa)
     item = {
         "id": id_do_link(evento.get("url") or ""),
-        "nome": padronizar_nome(titulo),
-        "resumo": curto(resumo or primeira_descricao(texto), 300),
+        "nome": siglas(padronizar_nome(arrumar_titulo(titulo)), " . ".join([resumo, *(a["titulo"] for a in atividades)]), texto or ""),
+        "resumo": curto(resumo, 300),
         "url": evento.get("url"),
         "urlFinal": evento.get("url_final") if evento.get("url_final") != evento.get("url") else None,
         "data": per["dataInicio"],
@@ -745,7 +794,7 @@ def analisar(evento: dict, texto: str, data: str, ld: dict | None = None, agora=
         "ingressos": [i for i in ins["ingressos"]][:8],
         "plataforma": plataforma(texto),
         # atividade fora dos dias do evento é resto de data antiga (visto em 28/12/2026: congresso de fevereiro com palestra em dezembro)
-        "programacao": [a for a in programacao(programa) if (per["dataInicio"] or data) <= a["data"] <= (per.get("dataFim") or per["dataInicio"] or data)],
+        "programacao": [a for a in atividades if (per["dataInicio"] or data) <= a["data"] <= (per.get("dataFim") or per["dataInicio"] or data)],
         "certificado": cert,
         "odonto": od,
     }

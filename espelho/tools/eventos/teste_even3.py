@@ -200,8 +200,27 @@ for antes, depois in [
     ("Encontro 1: do neurônio ao cérebro", "Encontro 1: Do Neurônio ao Cérebro"),
     ("Os Sistemas Coloniais Na África (Séc. Xvi Ao Xx)", "Os Sistemas Coloniais na África (Séc. XVI ao XX)"),
     ("Endodontia ii: o que eu vi", "Endodontia II: O que Eu Vi"),
+    ("IV COBPIT", "IV COBPIT"),
+    ("IV MOSTRA", "IV Mostra"),
 ]:
     ok(C.padronizar_nome(antes) == depois and C.padronizar_nome(depois) == depois, f"nome: {C.padronizar_nome(antes)}")
+
+# ---------- o que o organizador digitou torto e as siglas (vistos no celular em 28/12/2026)
+for antes, depois in [("_ 8ª Jornada de Educação _ IFMS Campus Jardim", "8ª Jornada de Educação — IFMS Campus Jardim"),
+                      ("Jogo de Pintar _ Turma 35", "Jogo de Pintar — Turma 35"), ("Palestra:Do Solo ao Silo", "Palestra: Do Solo ao Silo"),
+                      ("Palestra-O Professor", "Palestra: O Professor"), ("Mesa-redonda às 19:30", "Mesa-redonda às 19:30"), ("Veja https://x.br", "Veja https://x.br")]:
+    ok(C.arrumar_titulo(antes) == depois, f"arrumar: {C.arrumar_titulo(antes)}")
+for nome, apoio, depois in [
+    ("IV Cobpit", "O COBPIT — Congresso Brasileiro de Pesquisa chega à sua quarta edição.", "IV COBPIT"),
+    ("Hemorragias no Aph", "Técnicas de Controle de Hemorragias — Dos Primeiros Socorros ao APH", "Hemorragias no APH"),
+    ("CONTEAUNILOGOS2027", "A UniLogos®, em parceria, convida você para o CONTEA UNILOGOS 2027 – Congresso Internacional de Autismo.", "CONTEA UniLogos 2027"),
+    ("Congresso de Ciência", "A CIÊNCIA CHEGA À ESCOLA. MAS A ESCOLA CHEGA À CIÊNCIA? A prática", "Congresso de Ciência"),
+    ("Curso de Gestão", "O melhor CURSO para você. Este curso é online.", "Curso de Gestão"),
+]:
+    ok(C.siglas(nome, apoio, apoio) == depois, f"siglas: {C.siglas(nome, apoio, apoio)}")
+longo = "A Liberalização Econômica, a Transição Política, as Fronteiras e os Desafios da Integração Regional na África Centro-Oeste (Séc. XX ao XXI)"
+x = C.analisar({"titulo": longo[:120], "resumo": "", "url": "https://www.even3.com.br/x-1/"}, "", "2027-04-03", {"name": longo, "startDate": "2027-04-03T09:00:00-03:00"})
+ok(x["nome"].endswith("Centro-Oeste (Séc. XX ao XXI)"), f"nome inteiro, não o cortado do índice: {x['nome']}")
 
 # ---------- sem horário na página e evento de várias semanas
 ld_longo = dict(ld, startDate="2026-11-04T :00.000-03:00", endDate="2026-12-16T :00.000-03:00")
