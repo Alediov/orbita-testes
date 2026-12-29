@@ -142,12 +142,15 @@ def ler_noticia(pagina: str) -> dict:
         raise ValueError("a notícia mudou de formato")
     corpo = pagina[i:]
     corpo = corpo[:corpo.find("</article>")] if "</article>" in corpo else corpo
-    cargos, grupo = [], []
+    cargos, grupo, local = [], [], ""
     for tipo, dentro in re.findall(r"<(p|ul|h[2-4])\b[^>]*>(.*?)</\1>", corpo, re.S):
         t = limpo(dentro)
         if tipo != "ul":
             # só um título curto muda o grupo; "...para os cargos de:" não diz a escolaridade e o zera
-            grupo = niveis(t) if len(t) < 90 else (niveis(t) if t.endswith(":") else [])
+            if len(t) < 90 or t.endswith(":"):
+                grupo, local = niveis(t), t.rstrip(":") if len(t) < 60 and not niveis(t) else ""
+            else:
+                grupo, local = [], ""
             continue
         for li in re.findall(r"<li[^>]*>(.*?)</li>", dentro, re.S):
             nome = limpo(li).rstrip(";.")
@@ -155,11 +158,13 @@ def ler_noticia(pagina: str) -> dict:
             proprio = niveis(nome) if re.search(r"n[íi]vel|ensino", nome.lower()) else []
             cargos.append({"nome": re.sub(r"\s*\((\d+ vagas?|cadastro)[^)]*\)", "", nome)[:160],
                            "nivel": nivel_do_cargo(nome, proprio or grupo), "vagas": int(v[1]) if v else None,
-                           "reserva": "reserva" in nome.lower()})
+                           "reserva": "reserva" in nome.lower(), "local": local})
     paragrafos = [limpo(x) for x in re.findall(r"<p\b[^>]*>(.*?)</p>", corpo, re.S)]
     texto = " ".join(paragrafos)
     frases = re.split(r"(?<=[.;])\s+(?=[A-ZÀ-Ú])", texto)
+    # "os locais das provas serão divulgados em 23 de fevereiro" não é a data da prova
     prova = sorted({d for f in frases if re.search(r"prova (escrita|objetiva)|provas (escritas|objetivas)", f, re.I)
+                    and not re.search(r"divulgad|publicad|gabarito|pagamento|inscri[çc][õo]es", f, re.I)
                     for d in datas(f) if d})
     taxa = [f for f in frases if re.search(r"\btaxas?\b", f, re.I) and "R$" in f]
     pub = re.search(r'class="published" title="(\d{4}-\d{2}-\d{2})', pagina)
