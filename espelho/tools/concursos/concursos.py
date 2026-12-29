@@ -8,6 +8,10 @@ Fonte: o PCI Concursos (páginas abertas a robôs no robots.txt dele; os PDFs e 
 De cada um, a notícia dá os cargos com a escolaridade, a taxa, as datas da prova e o texto. Os sites das bancas podem
 recusar robôs (a FAFIPA recusa): aqui não se tenta passar por cima, e o edital fica para quem o lê no navegador.
 
+De cada um saem também o `material`, para estudar: as provas passadas dos mesmos cargos no mesmo órgão (as páginas de provas
+do PCI; aqui vai só o endereço, o arquivo original fica lá) e, quando alguém já leu o edital, as explicações simples de
+materiais/*.json (um arquivo por concurso, achado pelo órgão e pela data da prova; formato no LEIA-ME de lá).
+
 Grava em <dados>/ (o ramo órfão `concursos`, commit único; nenhum segredo e nada sobre quem lê):
   concursos/ultimo.json   (o que o app lê)
   concursos/indice.json   (link → a notícia já lida; relida a cada RELER_DIAS)
@@ -23,12 +27,16 @@ import json
 import os
 import re
 import time
+import unicodedata
+import urllib.error
 import urllib.request
 
 VERSAO = 1
 BASE = "https://www.pciconcursos.com.br"
 CASCAVEL = BASE + "/concursos/pr/cascavel"
 OUTRAS = [(BASE + "/concursos/sul/", "PR"), (BASE + "/concursos/nacional/", "")]
+PROVAS_PAG = 5      # páginas de provas de um órgão
+MATERIAIS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "materiais")
 RELER_DIAS = 3      # prorrogação e retificação mudam a notícia
 LER_MAX = 150       # notícias lidas no máximo por rodada
 PAUSA_S = 1.0
@@ -50,7 +58,7 @@ def pegar(url: str) -> str:
             with urllib.request.urlopen(req, timeout=40) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:
-            if tentativa == 3:
+            if tentativa == 3 or getattr(e, "code", 0) == 404:
                 raise
             log(f"{url}: {str(e)[:100]} (tento de novo)")
             time.sleep(5 * tentativa)
@@ -173,6 +181,79 @@ def ler_noticia(pagina: str) -> dict:
             "publicadoEm": pub[1] if pub else "", "citaCascavel": [c[:300] for c in cita[:3]]}
 
 
+def sigla(t: str) -> str:
+    """"Prefeitura de Cascavel" → "prefeitura-de-cascavel"."""
+    t = unicodedata.normalize("NFD", t.lower()).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def paginas_de_provas(orgao: str, uf: str = "pr") -> list[str]:
+    """Os endereços possíveis do órgão nas provas do PCI: prefeitura vira "pref-cascavel-pr"; os outros, a sigla."""
+    m = re.match(r"prefeitura (?:municipal )?d[eo] (.+)", orgao, re.I)
+    if m:
+        return [f"pref-{sigla(m[1])}-{uf}"]
+    curto = sigla(re.split(r"\s+[-–]\s+", orgao)[0])
+    return [curto] if curto.endswith(f"-{uf}") else [curto, f"{curto}-{uf}"]
+
+
+def chave_do_cargo(s: str) -> str:
+    """Só as palavras que contam: "agente-de-combate-a-endemias" e "Agente de Combate às Endemias" são o mesmo."""
+    return "-".join(p for p in sigla(s).split("-") if p not in ("a", "as", "o", "os", "e", "de", "da", "do", "das", "dos", "em"))
+
+
+def provas_do_orgao(orgao: str, buscar, pausa: float) -> list[str]:
+    """Os nomes das páginas de prova do órgão ("agente-funerario-prefeitura-cascavel-pr-consulplan-2014")."""
+    for pagina in paginas_de_provas(orgao):
+        achadas: list[str] = []
+        for n in range(1, PROVAS_PAG + 1):
+            try:
+                novas = re.findall(r'/provas/download/([a-z0-9-]+-\d{4})"', buscar(f"{BASE}/provas/{pagina}" + (f"/{n}" if n > 1 else "")))
+            except urllib.error.HTTPError as e:
+                if e.code != 404:
+                    raise
+                novas = []
+            time.sleep(pausa)
+            novas = [x for x in dict.fromkeys(novas) if x not in achadas]
+            achadas += novas
+            if not novas:
+                break
+        if achadas:
+            return achadas
+    return []
+
+
+def provas_dos_cargos(orgao: str, cargos: list[dict], nomes: list[str]) -> list[dict]:
+    """As provas dos mesmos cargos, as mais novas primeiro."""
+    meio = [re.sub(r"^pref-", "prefeitura-", p) for p in paginas_de_provas(orgao)]
+    quero = {chave_do_cargo(c["nome"].split(",")[0]): c["nome"].split(",")[0].strip() for c in cargos}
+    saida = []
+    for nome in nomes:
+        m = re.match(rf"(.+?)-(?:{'|'.join(map(re.escape, meio))})-(.+)-(\d{{4}})$", nome)
+        cargo = quero.get(chave_do_cargo(m[1])) if m else None
+        if cargo:
+            saida.append({"tipo": "prova", "cargo": cargo, "ano": int(m[3]), "nome": f"{cargo} · {m[3]} · Prova e gabarito",
+                          "url": f"{BASE}/provas/download/{nome}"})
+    return sorted(saida, key=lambda p: (-p["ano"], p["cargo"]))
+
+
+def explicado(c: dict, pasta: str = MATERIAIS) -> dict:
+    """O edital já lido deste concurso: o mesmo órgão e a mesma data da prova."""
+    for nome in sorted(os.listdir(pasta)) if os.path.isdir(pasta) else []:
+        m = ler_json(os.path.join(pasta, nome), {}) if nome.endswith(".json") else {}
+        if m.get("orgao") and m["orgao"] == c["orgao"] and m.get("prova") == c.get("prova"):
+            return {k: v for k, v in m.items() if k not in ("orgao", "prova")}
+    return {}
+
+
+def mesmo_de_antes(c: dict, velhos: dict, cands: set) -> str:
+    """Notícia nova de um concurso conhecido (prorrogou, retificou) muda o endereço; o id continua o de antes, para as
+    escolhas feitas no app não se perderem."""
+    if c["id"] in velhos or not c.get("prova"):
+        return c["id"]
+    iguais = [k for k, v in velhos.items() if k not in cands and v["orgao"] == c["orgao"] and v.get("prova") == c["prova"]]
+    return iguais[0] if len(iguais) == 1 else c["id"]
+
+
 def ler_json(caminho: str, padrao):
     try:
         with open(caminho, encoding="utf-8") as f:
@@ -222,16 +303,29 @@ def rodar(hoje: str, dados: str, buscar=pegar, pausa: float = PAUSA_S) -> dict:
         n = {k: v for k, v in (guardada or {}).items() if k not in ("lidaEm", "ate")}
         if c["onde"] == "citado" and not n.get("citaCascavel"):
             continue
+        c = {**c, "id": mesmo_de_antes({**c, **n}, velhos, vistos)}
         velho = velhos.get(c["id"], {})
         novo = {**c, **n, "novoEm": velho.get("novoEm", hoje if antes else "")}
         if velho.get("prorrogadoDe") or (velho and velho["inscricaoAte"] != c["inscricaoAte"]):
             mudou = velho["inscricaoAte"] != c["inscricaoAte"]
             novo["prorrogadoDe"] = velho["inscricaoAte"] if mudou else velho["prorrogadoDe"]
+        chave = f"provas:{c['orgao']}"
+        guardadas = indice.get(chave)
+        if not guardadas or guardadas["lidaEm"] <= limite:
+            try:
+                guardadas = indice[chave] = {"lidaEm": hoje, "provas": provas_do_orgao(c["orgao"], buscar, pausa)}
+                log(f"{c['orgao']}: {len(guardadas['provas'])} provas passadas")
+            except Exception as e:  # sem elas, o concurso vai do mesmo jeito
+                log(f"provas de {c['orgao']}: {str(e)[:120]}")
+        material = explicado(novo)
+        arquivos = material.get("arquivos", []) + provas_dos_cargos(c["orgao"], n.get("cargos", []), (guardadas or {}).get("provas", []))
+        if material or arquivos:
+            novo["material"] = {**material, "arquivos": arquivos}
         saida.append(novo)
     if erros:  # o que a falha escondeu continua até o prazo acabar
         saida += [v for k, v in velhos.items() if v["inscricaoAte"] >= hoje and k not in {c["id"] for c in saida}]
     saida.sort(key=lambda c: (c["onde"] != "sede", c["inscricaoAte"], c["id"]))
-    links = {c["link"] for c in cands} | {c["link"] for c in saida}
+    links = {c["link"] for c in cands} | {c["link"] for c in saida} | {f"provas:{c['orgao']}" for c in saida}
     indice = {k: v for k, v in indice.items() if k in links}
     log(f"{lidas} notícias lidas; {len(saida)} concursos; {len(erros)} erros" + "".join(f"\n  {e}" for e in erros))
     fim = {"versao": VERSAO, "data": hoje, "geradoEm": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

@@ -1,0 +1,92 @@
+{
+ "orgao": "CRO/PR - Conselho Regional de Odontologia do Paraná",
+ "prova": "2027-02-28",
+ "conferidoEm": "2026-12-29",
+ "resumo": [
+  "Concurso do Conselho Regional de Odontologia, feito pela FGV. A inscrição vai até as 16h de 14/01.",
+  "A única vaga em Cascavel é a de Fiscal: 2 vagas, uma delas reservada a cotas.",
+  "A prova é em Curitiba, em 28/02, das 8h às 12h30. É o mesmo dia da prova da Prefeitura de Cascavel: dá para fazer só uma.",
+  "São 80 questões. Passa quem acertar metade de cada parte e não zerar nenhuma matéria.",
+  "A taxa é de R$ 70. O prazo para pedir isenção já acabou."
+ ],
+ "prazos": [],
+ "cargos": [
+  {
+   "nome": "Fiscal",
+   "nivel": "medio",
+   "exige": [
+    "CNH B",
+    "Informática básica"
+   ],
+   "materias": [
+    {
+     "nome": "Língua Portuguesa",
+     "questoes": 10,
+     "texto": "Entender textos, reescrever frases, pontuação e nova ortografia."
+    },
+    {
+     "nome": "Raciocínio Lógico e Matemático",
+     "questoes": 6,
+     "texto": "Proposições, deduções, tabelas e sequências."
+    },
+    {
+     "nome": "Noções de Informática",
+     "questoes": 6,
+     "texto": "Windows, editor de texto, planilhas, internet e segurança."
+    },
+    {
+     "nome": "Legislação do Conselho de Odontologia",
+     "questoes": 6,
+     "texto": "Regras do CFO: Código de Ética, publicidade e limites da profissão."
+    },
+    {
+     "nome": "Direito Constitucional",
+     "questoes": 6,
+     "texto": "Direitos e garantias, organização do Estado e administração pública."
+    },
+    {
+     "nome": "Direito Administrativo",
+     "questoes": 6,
+     "texto": "Atos, poderes, agentes públicos e a lei das licitações (14.133/2021)."
+    },
+    {
+     "nome": "Conhecimentos Específicos",
+     "questoes": 40,
+     "texto": "O trabalho do fiscal: leis da Odontologia, ética, inspeção de consultórios, denúncias, biossegurança e atendimento ao público."
+    }
+   ]
+  }
+ ],
+ "arquivos": [
+  {
+   "tipo": "edital",
+   "nome": "Edital do CRO-PR, já corrigido em 28/12 · PDF",
+   "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-retificado-cro-pr-2-retificacao.pdf"
+  },
+  {
+   "tipo": "edital",
+   "nome": "Página oficial na FGV · Inscrição e avisos",
+   "url": "https://conhecimento.fgv.br/concursos/cropr"
+  },
+  {
+   "tipo": "conteudo",
+   "nome": "Código de Ética Odontológica · PDF",
+   "url": "https://sites.usp.br/oflab/wp-content/uploads/sites/270/2023/03/Codigo-de-Etica-Odontologica.pdf"
+  },
+  {
+   "tipo": "conteudo",
+   "nome": "Lei do exercício da Odontologia (5.081/1966)",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l5081.htm"
+  },
+  {
+   "tipo": "conteudo",
+   "nome": "Lei dos conselhos de Odontologia (4.324/1964)",
+   "url": "https://planalto.gov.br/ccivil_03/LEIS/1950-1969/L4324.htm"
+  },
+  {
+   "tipo": "conteudo",
+   "nome": "Lei do TSB e do ASB (11.889/2008)",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11889.htm"
+  }
+ ]
+}

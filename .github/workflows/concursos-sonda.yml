@@ -13,3 +13,14 @@ jobs:
       - run: |
           python3 espelho/tools/concursos/concursos.py --dados d
           echo "== JSON"; cat d/concursos/ultimo.json
+          echo "== LINKS"
+          python3 - <<'P'
+          import json, urllib.request
+          for c in json.load(open("d/concursos/ultimo.json"))["concursos"]:
+              for a in c.get("material", {}).get("arquivos", []):
+                  try:
+                      r = urllib.request.urlopen(urllib.request.Request(a["url"], headers={"User-Agent": "Mozilla/5.0 (compatible; busca-de-concursos/1.0)"}), timeout=25)
+                      print(r.status, r.headers.get("Content-Type"), a["url"])
+                  except Exception as e:
+                      print("ERRO", str(e)[:80], a["url"])
+          P

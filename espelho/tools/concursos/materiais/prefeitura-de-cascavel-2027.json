@@ -1,0 +1,284 @@
+{
+ "orgao": "Prefeitura de Cascavel",
+ "prova": "2027-02-28",
+ "conferidoEm": "2026-12-29",
+ "resumo": [
+  "Concurso 440/2026, feito pela Fundação FAFIPA. A inscrição é no site dela, de 01/01 a 31/01.",
+  "A prova é em Cascavel, no dia 28/02, e dura 3 horas. O local e o horário saem em 23/02.",
+  "Nível médio: 40 questões, metade delas sobre o trabalho do cargo. Passa quem fizer 60 pontos de 100.",
+  "A taxa é de R$ 100 no nível médio e de R$ 60 no fundamental. Depois de pagar, não dá para trocar de cargo.",
+  "Nos cargos de nível fundamental há também uma prova prática, com nota mínima de 50."
+ ],
+ "prazos": [
+  {
+   "nome": "Pedir a isenção da taxa",
+   "tipo": "isencao",
+   "de": "2027-01-01",
+   "ate": "2027-01-05",
+   "texto": "Não paga quem está no CadÚnico, doa sangue com regularidade, é cadastrado para doar medula, doou cabelo ou foi mesário voluntário em duas eleições. Cada caso pede um comprovante."
+  },
+  {
+   "nome": "Pagar a taxa",
+   "tipo": "pagamento",
+   "de": "",
+   "ate": "2027-02-01",
+   "texto": "Confira a data no boleto."
+  }
+ ],
+ "cargos": [
+  {
+   "nome": "Agente Comunitário de Saúde",
+   "exige": [
+    "Morar na área desde a publicação do edital",
+    "Curso inicial de 40 h"
+   ],
+   "materias": [
+    {
+     "nome": "Língua Portuguesa",
+     "questoes": 5,
+     "texto": "Entender um texto, função das palavras na frase, figuras de linguagem. Em 2025 usaram a letra de uma canção."
+    },
+    {
+     "nome": "Raciocínio Lógico",
+     "questoes": 5,
+     "texto": "Porcentagem, regra de três, probabilidade, sequências e conjuntos. É a matemática do ensino médio."
+    },
+    {
+     "nome": "Noções de Informática",
+     "questoes": 5,
+     "texto": "Windows, atalhos, memória RAM, comandos básicos e, em 2025, uma questão sobre inteligência artificial."
+    },
+    {
+     "nome": "Legislação Geral",
+     "questoes": 5,
+     "texto": "Em 2025, as cinco saíram de uma lei só: a dos servidores de Cascavel (Lei 2.215/1991). Vale ler prazos e definições."
+    },
+    {
+     "nome": "Conhecimentos Específicos",
+     "questoes": 20,
+     "texto": "SUS, visitas às famílias, vacinas, pressão, hanseníase, sífilis, câncer de mama e de colo do útero, amamentação. Boa parte é matéria que se vê na Saúde Coletiva."
+    }
+   ]
+  },
+  {
+   "nome": "Agente de Combate às Endemias",
+   "materias": [
+    {
+     "nome": "Língua Portuguesa",
+     "questoes": 5,
+     "texto": "Entender um texto, função das palavras na frase, figuras de linguagem. Em 2025 usaram a letra de uma canção."
+    },
+    {
+     "nome": "Raciocínio Lógico",
+     "questoes": 5,
+     "texto": "Porcentagem, regra de três, probabilidade, sequências e conjuntos. É a matemática do ensino médio."
+    },
+    {
+     "nome": "Noções de Informática",
+     "questoes": 5,
+     "texto": "Windows, atalhos, memória RAM, comandos básicos e, em 2025, uma questão sobre inteligência artificial."
+    },
+    {
+     "nome": "Legislação Geral",
+     "questoes": 5,
+     "texto": "Em 2025, as cinco saíram de uma lei só: a dos servidores de Cascavel (Lei 2.215/1991). Vale ler prazos e definições."
+    },
+    {
+     "nome": "Conhecimentos Específicos",
+     "questoes": 20,
+     "texto": "O trabalho do cargo: as doenças levadas por mosquitos e outros animais, as visitas às casas e as regras do SUS. As provas antigas mostram o estilo."
+    }
+   ]
+  },
+  {
+   "nome": "Agente Funerário",
+   "exige": [
+    "CNH B",
+    "Informática básica"
+   ],
+   "materias": [
+    {
+     "nome": "Língua Portuguesa",
+     "questoes": 5,
+     "texto": "Entender um texto, função das palavras na frase, figuras de linguagem. Em 2025 usaram a letra de uma canção."
+    },
+    {
+     "nome": "Raciocínio Lógico",
+     "questoes": 5,
+     "texto": "Porcentagem, regra de três, probabilidade, sequências e conjuntos. É a matemática do ensino médio."
+    },
+    {
+     "nome": "Noções de Informática",
+     "questoes": 5,
+     "texto": "Windows, atalhos, memória RAM, comandos básicos e, em 2025, uma questão sobre inteligência artificial."
+    },
+    {
+     "nome": "Legislação Geral",
+     "questoes": 5,
+     "texto": "Em 2025, as cinco saíram de uma lei só: a dos servidores de Cascavel (Lei 2.215/1991). Vale ler prazos e definições."
+    },
+    {
+     "nome": "Conhecimentos Específicos",
+     "questoes": 20,
+     "texto": "O trabalho do cargo no serviço funerário. A prova de 2014 mostra o estilo."
+    }
+   ]
+  },
+  {
+   "nome": "Mecânico de Veículos",
+   "exige": [
+    "Prova prática"
+   ],
+   "materias": [
+    {
+     "nome": "Língua Portuguesa",
+     "questoes": 10,
+     "texto": "Entender um texto e o básico da gramática."
+    },
+    {
+     "nome": "Raciocínio Lógico",
+     "questoes": 10,
+     "texto": "Contas do dia a dia, porcentagem e regra de três."
+    },
+    {
+     "nome": "Legislação Geral",
+     "questoes": 5,
+     "texto": "Em 2025, no nível médio, foi a lei dos servidores de Cascavel (Lei 2.215/1991)."
+    },
+    {
+     "nome": "Conhecimentos Específicos",
+     "questoes": 5,
+     "texto": "Mecânica de veículos a diesel."
+    }
+   ]
+  },
+  {
+   "nome": "Operador de Máquinas Leves",
+   "exige": [
+    "CNH B",
+    "Prova prática"
+   ],
+   "materias": [
+    {
+     "nome": "Língua Portuguesa",
+     "questoes": 10,
+     "texto": "Entender um texto e o básico da gramática."
+    },
+    {
+     "nome": "Raciocínio Lógico",
+     "questoes": 10,
+     "texto": "Contas do dia a dia, porcentagem e regra de três."
+    },
+    {
+     "nome": "Legislação Geral",
+     "questoes": 5,
+     "texto": "Em 2025, no nível médio, foi a lei dos servidores de Cascavel (Lei 2.215/1991)."
+    },
+    {
+     "nome": "Conhecimentos Específicos",
+     "questoes": 5,
+     "texto": "Operação de máquinas leves."
+    }
+   ]
+  },
+  {
+   "nome": "Operador de Máquinas Pesadas",
+   "exige": [
+    "CNH C",
+    "Prova prática"
+   ],
+   "materias": [
+    {
+     "nome": "Língua Portuguesa",
+     "questoes": 10,
+     "texto": "Entender um texto e o básico da gramática."
+    },
+    {
+     "nome": "Raciocínio Lógico",
+     "questoes": 10,
+     "texto": "Contas do dia a dia, porcentagem e regra de três."
+    },
+    {
+     "nome": "Legislação Geral",
+     "questoes": 5,
+     "texto": "Em 2025, no nível médio, foi a lei dos servidores de Cascavel (Lei 2.215/1991)."
+    },
+    {
+     "nome": "Conhecimentos Específicos",
+     "questoes": 5,
+     "texto": "Operação de máquinas pesadas."
+    }
+   ]
+  },
+  {
+   "nome": "Pedreiro",
+   "exige": [
+    "Prova prática"
+   ],
+   "materias": [
+    {
+     "nome": "Língua Portuguesa",
+     "questoes": 10,
+     "texto": "Entender um texto e o básico da gramática."
+    },
+    {
+     "nome": "Raciocínio Lógico",
+     "questoes": 10,
+     "texto": "Contas do dia a dia, porcentagem e regra de três."
+    },
+    {
+     "nome": "Legislação Geral",
+     "questoes": 5,
+     "texto": "Em 2025, no nível médio, foi a lei dos servidores de Cascavel (Lei 2.215/1991)."
+    },
+    {
+     "nome": "Conhecimentos Específicos",
+     "questoes": 5,
+     "texto": "Construção e reparos."
+    }
+   ]
+  }
+ ],
+ "arquivos": [
+  {
+   "tipo": "edital",
+   "nome": "Edital 440/2026 completo · PDF",
+   "url": "https://blog-preparatorio-static.infra.grancursosonline.com.br/wp-content/uploads/2026/12/22140926/Edital-Cascavel-PR-2026.pdf"
+  },
+  {
+   "tipo": "edital",
+   "nome": "Página oficial na FAFIPA · Inscrição e avisos",
+   "url": "https://fafipa.selecao.net.br/concurso/4247-concurso-publico-do-municipio-de-cascavel-pr"
+  },
+  {
+   "tipo": "edital",
+   "cargo": "Agente Comunitário de Saúde",
+   "nome": "Mapa das áreas do Agente Comunitário · PDF",
+   "url": "https://anexos-r2.selecao.net.br/uploads/281/concursos/4247/anexos/f2e96394-c0f6-4849-bea3-c9ac5e9c4211.pdf"
+  },
+  {
+   "tipo": "prova",
+   "cargo": "Agente Comunitário de Saúde",
+   "nome": "Agente Comunitário de Saúde · 2025 · Mesma banca · Prova",
+   "url": "https://arquivos.qconcursos.com/prova/arquivo_prova/149036/fafipa-2025-prefeitura-de-cascavel-pr-agente-comunitario-de-saude-prova.pdf"
+  },
+  {
+   "tipo": "gabarito",
+   "cargo": "Agente Comunitário de Saúde",
+   "nome": "Agente Comunitário de Saúde · 2025 · Gabarito",
+   "url": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/149036/fafipa-2025-prefeitura-de-cascavel-pr-agente-comunitario-de-saude-gabarito.pdf"
+  },
+  {
+   "tipo": "conteudo",
+   "cargo": "Agente Comunitário de Saúde",
+   "nome": "Lei dos agentes de saúde e de endemias (11.350/2006)",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11350.htm"
+  },
+  {
+   "tipo": "conteudo",
+   "cargo": "Agente Comunitário de Saúde",
+   "nome": "Diretriz do Ministério da Saúde para ACS e ACE · PDF",
+   "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/vigilancia-ambiental/diretriz-nacional-para-atuacao-dos-ace-e-acs-no-territorio.pdf"
+  }
+ ]
+}
