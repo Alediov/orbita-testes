@@ -16,8 +16,8 @@
    "linha": 2.5,
    "selecao": "menos",
    "oddCitada": null,
-   "fora": false,
-   "motivo": null,
+   "fora": true,
+   "motivo": "retirado",
    "conviccao": "normal"
   },
   {
@@ -58,8 +58,8 @@
    "linha": null,
    "selecao": "mandante",
    "oddCitada": null,
-   "fora": false,
-   "motivo": null,
+   "fora": true,
+   "motivo": "retirado",
    "conviccao": "normal"
   },
   {
@@ -142,8 +142,8 @@
    "linha": null,
    "selecao": "mandante",
    "oddCitada": 1.36,
-   "fora": false,
-   "motivo": null,
+   "fora": true,
+   "motivo": "retirado",
    "conviccao": "normal"
   }
  ]
