@@ -9,15 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36'
-          n=0
-          for u in https://www.pciconcursos.com.br/robots.txt https://www.pciconcursos.com.br/concursos/pr/cascavel https://www.pciconcursos.com.br/concursos/sul/ https://www.pciconcursos.com.br/noticias/prefeitura-de-cascavel-pr-abre-concurso-publico-com-salarios-de-ate-27-6-mil https://www.acheconcursos.com.br/robots.txt https://www.acheconcursos.com.br/concursos-parana https://fafipa.selecao.net.br/ https://fafipa.selecao.net.br/concurso/4247-concurso-publico-do-municipio-de-cascavel-pr https://concursos.unioeste.br/ https://concursos.unioeste.br/concursos https://www.unioeste.br/portal/cogeps/correntes https://api.queridodiario.ok.org.br/cities/4104808 "https://api.queridodiario.ok.org.br/gazettes?territory_ids=4104808&querystring=concurso&size=2&sort_by=descending_date"; do
-            n=$((n+1)); r=$(curl -sL -m 40 -A "$UA" -o p$n -w '%{http_code} %{size_download} %{url_effective}' "$u" || true); echo "== $n $r"
-          done
-          echo "== ROBOTS PCI"; head -c 1500 p1; echo; echo "== ROBOTS ACHE"; head -c 1500 p5; echo
-          limpa() { python3 -c "import re,sys; t=open(sys.argv[1],encoding='utf-8',errors='ignore').read(); t=re.sub(r'(?s)<(script|style|svg|noscript).*?</\1>','',t); print(re.sub(r'\s+',' ',t)[int(sys.argv[2]):int(sys.argv[3])])" $1 $2 $3; }
-          echo "== PCI CASCAVEL"; python3 -c "t=open('p2',encoding='utf-8',errors='ignore').read(); i=t.find('27-6-mil'); print(i, t[max(0,i-2500):i+4000])"
-          echo "== PCI SUL"; python3 -c "t=open('p3',encoding='utf-8',errors='ignore').read(); i=t.find('27-6-mil'); print(i, t[max(0,i-1200):i+2000])"
-          echo "== PCI NOTICIA"; python3 -c "t=open('p4',encoding='utf-8',errors='ignore').read(); i=t.find('articleBody'); print(i, t[max(0,i-1500):i+6000])"
-          echo "== FAFIPA"; limpa p7 0 5000; echo "== UNIOESTE"; limpa p9 0 6000; echo "== UNIOESTE2"; limpa p10 0 4000; echo "== DIARIO"; head -c 700 p12; echo; head -c 1500 p13
+          python3 espelho/tools/concursos/concursos.py --dados d
+          echo "== JSON"; cat d/concursos/ultimo.json
