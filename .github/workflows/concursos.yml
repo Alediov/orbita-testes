@@ -1,0 +1,54 @@
+# Concursos de Cascavel (PR): todo dia, os que estão com a inscrição aberta e são daqui, ou citam a cidade. Lê o PCI
+# Concursos (aberto a robôs no robots.txt); regras em espelho/tools/concursos/concursos.py, teste sem rede:
+# python3 espelho/tools/concursos/teste_concursos.py. Grava concursos/ultimo.json (o app lê sem token) no ramo órfão
+# `concursos`, num commit único; nenhum segredo e nada sobre quem lê.
+name: Concursos de Cascavel
+on:
+  schedule:
+    - cron: "41 9 * * *"  # 6h41 em Brasília; o atraso do GitHub não atrapalha, os prazos são de dias
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: concursos
+  cancel-in-progress: false
+jobs:
+  concursos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: espelho/tools/concursos
+      - name: A busca de ontem (ramo concursos)
+        id: estado
+        run: |
+          mkdir -p dados
+          veio=nao
+          for i in 1 2 3 4; do if git fetch -q --depth=1 origin concursos; then veio=sim; break; fi; rc=0; git ls-remote --exit-code --heads origin concursos >/dev/null || rc=$?; [ "$rc" = 2 ] && { veio=novo; break; }; sleep $((i*15)); done
+          case "$veio" in
+            sim) git archive FETCH_HEAD | tar -x -C dados ;;
+            novo) echo "ramo concursos ainda não existe" ;;
+            *) echo "::error::não consegui baixar o ramo concursos (rede?): paro aqui para não apagar o estado"; exit 1 ;;
+          esac
+      - name: Busca
+        run: python3 espelho/tools/concursos/concursos.py --dados dados
+      - name: Guardar no ramo concursos
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd dados
+          git init -q
+          git checkout -q -b concursos
+          git config user.name "Órbita (concursos)"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A .
+          git commit -q -m "Concursos: busca de $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" concursos
+      - name: Manter o agendamento ligado
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/concursos.yml/enable" >/dev/null 2>&1 || echo "não deu para religar concursos.yml"
