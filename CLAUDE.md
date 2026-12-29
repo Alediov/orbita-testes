@@ -46,6 +46,12 @@ acabavam; aqui os executores padrão não têm limite.
   editado aqui desde 27/12/2026: o `odonto-quest`, de onde era cópia, parou) e grava o ramo órfão `eventos`, que o app lê
   sem token.
   Teste: `python3 espelho/tools/eventos/teste_even3.py`.
+- `concursos.yml` (29/12/2026, pedido do Alediov: os concursos de Cascavel chegando ao app como os eventos do Even3): todo dia,
+  os concursos com inscrição aberta da cidade ou que a citam, com cargos, escolaridade, taxa e data da prova, lidos do PCI
+  Concursos (`espelho/tools/concursos/`, editado aqui), no ramo órfão `concursos`. Traz todos; o que cada um pode fazer é
+  filtro do app. Cada um leva o `material`: as provas passadas dos mesmos cargos (endereço no PCI) e o edital explicado em frases
+  simples, com os links dos originais (`materiais/`, formato no LEIA-ME de lá; os do Cue chegam pelo ramo `cue-concursos`).
+  Teste: `python3 espelho/tools/concursos/teste_concursos.py`.
 
 - Copy trading: `mercado.yml`, ramo `mercado`. As outras formas: `papel.yml`, ramo `papel`.
 - `docs/regras/apostas.md` (+ `odds.md`): **Apostas** ("Apostas de valor" até 25/11/2026; pedido do Alediov,
