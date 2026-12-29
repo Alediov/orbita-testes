@@ -35,8 +35,14 @@ jobs:
           esac
       - name: Os editais que o Cue leu (ramo cue-concursos, pasta materiais/)
         run: |
-          mkdir -p cue
-          if git fetch -q --depth=1 origin cue-concursos 2>/dev/null; then git archive FETCH_HEAD materiais | tar -x -C cue || true; else echo "sem o ramo cue-concursos"; fi
+          mkdir -p cue/materiais
+          # ele grava em materiais/ ou na mesma pasta da main: valem as duas
+          if git fetch -q --depth=1 origin cue-concursos 2>/dev/null; then
+            for p in espelho/tools/concursos/materiais materiais; do
+              if git cat-file -e "FETCH_HEAD:$p" 2>/dev/null; then git archive "FETCH_HEAD:$p" | tar -x -C cue/materiais; fi
+            done
+            ls cue/materiais
+          else echo "sem o ramo cue-concursos"; fi
       - name: Busca
         run: python3 espelho/tools/concursos/concursos.py --dados dados --materiais cue/materiais
       - name: Guardar no ramo concursos
