@@ -103,14 +103,20 @@ class Busca(unittest.TestCase):
                 continue
             with open(os.path.join(C.MATERIAIS, nome), encoding="utf-8") as f:
                 m = json.load(f)
-            self.assertTrue(m["orgao"] and m["prova"] and m["resumo"], nome)
-            self.assertEqual(C.explicado({"orgao": m["orgao"], "prova": m["prova"]})["resumo"], m["resumo"])
-            for a in m["arquivos"]:
-                self.assertTrue(a["url"].startswith("https://") and a["tipo"] in ("edital", "prova", "gabarito", "conteudo") and a["nome"], a)
-            for p in m.get("prazos", []):
-                self.assertRegex(p["ate"], r"^\d{4}-\d\d-\d\d$")
-            for c in m.get("cargos", []):
-                self.assertTrue(c["nome"] and all(x["nome"] and x["questoes"] > 0 for x in c.get("materias", [])), c)
+            self.assertEqual(C.defeito(m), "", nome)
+            self.assertEqual(C.explicado(m, [C.MATERIAIS])["resumo"], m["resumo"])
+
+    def test_material_torto_fica_de_fora(self):
+        bom = {"orgao": "X", "prova": "2027-02-28", "resumo": ["Oi."], "arquivos": [{"tipo": "edital", "nome": "E", "url": "https://x/e"}]}
+        self.assertEqual(C.defeito(bom), "")
+        for torto in ([], {}, {**bom, "prova": "28/02"}, {**bom, "resumo": []}, {**bom, "resumo": "Oi"}, {**bom, "cargos": [{"nome": "A", "materias": [{"nome": "P", "questoes": "5"}]}]},
+                      {**bom, "arquivos": [{"tipo": "edital", "nome": "E", "url": "http://x"}]}, {**bom, "prazos": [{"nome": "P", "ate": "amanhã"}]}):
+            self.assertTrue(C.defeito(torto), torto)
+        with tempfile.TemporaryDirectory() as p:
+            for nome, m in (("a.json", {**bom, "resumo": []}), ("b.json", {**bom, "outra": 1})):
+                with open(os.path.join(p, nome), "w", encoding="utf-8") as f:
+                    json.dump(m, f)
+            self.assertEqual(set(C.explicado(bom, [p])), {"resumo", "arquivos"})
 
     def test_rodadas(self):
         with tempfile.TemporaryDirectory() as p:

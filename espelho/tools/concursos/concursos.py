@@ -236,12 +236,44 @@ def provas_dos_cargos(orgao: str, cargos: list[dict], nomes: list[str]) -> list[
     return sorted(saida, key=lambda p: (-p["ano"], p["cargo"]))
 
 
-def explicado(c: dict, pasta: str = MATERIAIS) -> dict:
+def defeito(m) -> str:
+    """O que há de errado num material ("" = nada): vale para os daqui e para os que chegam pelo ramo cue-concursos."""
+    data = lambda x: isinstance(x, str) and bool(re.fullmatch(r"\d{4}-\d\d-\d\d", x))  # noqa: E731
+    frase = lambda x, n=400: isinstance(x, str) and 0 < len(x) <= n  # noqa: E731
+    lista = lambda d, k: d.get(k, []) if isinstance(d.get(k, []), list) else [None]  # noqa: E731
+    if not isinstance(m, dict) or not frase(m.get("orgao")) or not data(m.get("prova")):
+        return "falta orgao ou prova"
+    if not lista(m, "resumo") or not all(frase(x) for x in lista(m, "resumo")):
+        return "resumo"
+    for p in lista(m, "prazos"):
+        if not isinstance(p, dict) or not frase(p.get("nome")) or not data(p.get("ate")) or (p.get("de") and not data(p["de"])):
+            return "prazos"
+    for c in lista(m, "cargos"):
+        if not isinstance(c, dict) or not frase(c.get("nome")) or c.get("nivel", "") not in ("", "fundamental", "medio", "tecnico", "magisterio", "superior"):
+            return "cargos"
+        if not all(frase(x, 80) for x in lista(c, "exige")):
+            return f"exige de {c['nome']}"
+        for x in lista(c, "materias"):
+            if not isinstance(x, dict) or not frase(x.get("nome")) or type(x.get("questoes")) is not int or x["questoes"] < 1 or not frase(x.get("texto", " ")):
+                return f"materias de {c['nome']}"
+    for a in lista(m, "arquivos"):
+        if not isinstance(a, dict) or a.get("tipo") not in ("edital", "prova", "gabarito", "conteudo") or not frase(a.get("nome")) \
+                or not re.match(r"https://[^\s]+$", str(a.get("url"))):
+            return "arquivos"
+    return ""
+
+
+def explicado(c: dict, pastas: list[str]) -> dict:
     """O edital já lido deste concurso: o mesmo órgão e a mesma data da prova."""
-    for nome in sorted(os.listdir(pasta)) if os.path.isdir(pasta) else []:
-        m = ler_json(os.path.join(pasta, nome), {}) if nome.endswith(".json") else {}
-        if m.get("orgao") and m["orgao"] == c["orgao"] and m.get("prova") == c.get("prova"):
-            return {k: v for k, v in m.items() if k not in ("orgao", "prova")}
+    for pasta in pastas:
+        for nome in sorted(os.listdir(pasta)) if os.path.isdir(pasta) else []:
+            if not nome.endswith(".json"):
+                continue
+            m = ler_json(os.path.join(pasta, nome), {})
+            if defeito(m):
+                log(f"material {nome} recusado: {defeito(m)}")
+            elif m["orgao"] == c["orgao"] and m["prova"] == c.get("prova"):
+                return {k: v for k, v in m.items() if k in ("resumo", "prazos", "cargos", "arquivos", "conferidoEm")}
     return {}
 
 
@@ -262,7 +294,7 @@ def ler_json(caminho: str, padrao):
         return padrao
 
 
-def rodar(hoje: str, dados: str, buscar=pegar, pausa: float = PAUSA_S) -> dict:
+def rodar(hoje: str, dados: str, buscar=pegar, pausa: float = PAUSA_S, extras: tuple = ()) -> dict:
     pasta = os.path.join(dados, "concursos")
     antes = ler_json(os.path.join(pasta, "ultimo.json"), {})
     indice = ler_json(os.path.join(pasta, "indice.json"), {})
@@ -317,7 +349,7 @@ def rodar(hoje: str, dados: str, buscar=pegar, pausa: float = PAUSA_S) -> dict:
                 log(f"{c['orgao']}: {len(guardadas['provas'])} provas passadas")
             except Exception as e:  # sem elas, o concurso vai do mesmo jeito
                 log(f"provas de {c['orgao']}: {str(e)[:120]}")
-        material = explicado(novo)
+        material = explicado(novo, [MATERIAIS, *extras])
         arquivos = material.get("arquivos", []) + provas_dos_cargos(c["orgao"], n.get("cargos", []), (guardadas or {}).get("provas", []))
         if material or arquivos:
             novo["material"] = {**material, "arquivos": arquivos}
@@ -341,9 +373,10 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--dados", required=True)
     p.add_argument("--hoje", default="")
+    p.add_argument("--materiais", default="", help="outra pasta de editais explicados (a do ramo cue-concursos)")
     a = p.parse_args()
     hoje = a.hoje or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).date().isoformat()
-    rodar(hoje, a.dados)
+    rodar(hoje, a.dados, extras=(a.materiais,) if a.materiais else ())
     caminho = os.path.join(a.dados, "log.txt")
     velho = open(caminho, encoding="utf-8").read().splitlines() if os.path.exists(caminho) else []
     with open(caminho, "w", encoding="utf-8") as f:
