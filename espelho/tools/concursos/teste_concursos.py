@@ -1,8 +1,10 @@
 """Testes da busca de concursos (sem rede): python3 espelho/tools/concursos/teste_concursos.py"""
+import json
 import os
 import sys
 import tempfile
 import unittest
+import urllib.error
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import concursos as C  # noqa: E402
@@ -70,8 +72,45 @@ class Busca(unittest.TestCase):
         def buscar(url):
             if url in cair:
                 raise OSError("fora do ar")
+            if "/provas/" in url and url not in paginas:
+                raise urllib.error.HTTPError(url, 404, "não existe", {}, None)
             return paginas[url]
         return C.rodar(hoje, pasta, buscar, 0)
+
+    def test_provas_passadas(self):
+        self.assertEqual(C.paginas_de_provas("Prefeitura de Cascavel"), ["pref-cascavel-pr"])
+        self.assertEqual(C.paginas_de_provas("CRO/PR - Conselho Regional de Odontologia do Paraná"), ["cro-pr"])
+        paginas = {f"{C.BASE}/provas/pref-cascavel-pr": '<a href="/provas/download/agente-de-combate-a-endemias-prefeitura-cascavel-pr-consulplan-2014">x</a>'
+                   '<a href="/provas/download/medico-prefeitura-cascavel-pr-consulplan-2016">x</a>',
+                   f"{C.BASE}/provas/pref-cascavel-pr/2": '<a href="/provas/download/agente-comunitario-de-saude-prefeitura-cascavel-pr-objetiva-concursos-2020">x</a>',
+                   f"{C.BASE}/provas/pref-cascavel-pr/3": ""}
+        nomes = C.provas_do_orgao("Prefeitura de Cascavel", paginas.__getitem__, 0)
+        self.assertEqual(len(nomes), 3)
+        cargos = [{"nome": "Agente Comunitário de Saúde, área Palmeiras"}, {"nome": "Agente de Combate às Endemias"}]
+        p = C.provas_dos_cargos("Prefeitura de Cascavel", cargos, nomes)
+        self.assertEqual([(x["cargo"], x["ano"]) for x in p], [("Agente Comunitário de Saúde", 2020), ("Agente de Combate às Endemias", 2014)])
+        self.assertTrue(p[0]["url"].endswith("objetiva-concursos-2020"))
+
+    def test_noticia_nova_do_mesmo_concurso_guarda_o_id(self):
+        c = {"id": "b", "orgao": "CRO", "prova": "2027-02-28"}
+        self.assertEqual(C.mesmo_de_antes(c, {"a": {**c, "id": "a"}}, {"b"}), "a")
+        self.assertEqual(C.mesmo_de_antes(c, {"a": {**c, "id": "a"}}, {"a", "b"}), "b")
+        self.assertEqual(C.mesmo_de_antes(c, {"a": {**c, "prova": "2027-03-01"}}, {"b"}), "b")
+
+    def test_materiais(self):
+        for nome in os.listdir(C.MATERIAIS):
+            if not nome.endswith(".json"):
+                continue
+            with open(os.path.join(C.MATERIAIS, nome), encoding="utf-8") as f:
+                m = json.load(f)
+            self.assertTrue(m["orgao"] and m["prova"] and m["resumo"], nome)
+            self.assertEqual(C.explicado({"orgao": m["orgao"], "prova": m["prova"]})["resumo"], m["resumo"])
+            for a in m["arquivos"]:
+                self.assertTrue(a["url"].startswith("https://") and a["tipo"] in ("edital", "prova", "gabarito", "conteudo") and a["nome"], a)
+            for p in m.get("prazos", []):
+                self.assertRegex(p["ate"], r"^\d{4}-\d\d-\d\d$")
+            for c in m.get("cargos", []):
+                self.assertTrue(c["nome"] and all(x["nome"] and x["questoes"] > 0 for x in c.get("materias", [])), c)
 
     def test_rodadas(self):
         with tempfile.TemporaryDirectory() as p:
