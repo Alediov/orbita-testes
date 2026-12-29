@@ -5,9 +5,9 @@
  "resumo": [
   "Concurso 440/2026, feito pela Fundação FAFIPA. A inscrição é no site dela, de 01/01 a 31/01.",
   "A prova é em Cascavel, no dia 28/02, e dura 3 horas. O local e o horário saem em 23/02.",
-  "Nível médio: 40 questões, metade delas sobre o trabalho do cargo. Passa quem fizer 60 pontos de 100.",
+  "Nível médio: 40 questões, metade delas sobre o trabalho do cargo, que valem 3 pontos cada (as outras valem 2). Passa quem fizer 60 pontos de 100.",
   "A taxa é de R$ 100 no nível médio e de R$ 60 no fundamental. Depois de pagar, não dá para trocar de cargo.",
-  "Nos cargos de nível fundamental há também uma prova prática, com nota mínima de 50."
+  "Nos cargos de nível fundamental há também uma prova prática, prevista para 25/04, com nota mínima de 50. Só vão a ela os 30 primeiros (50 no Operador de Máquinas Leves)."
  ],
  "prazos": [
   {
@@ -27,104 +27,6 @@
  ],
  "cargos": [
   {
-   "nome": "Agente Comunitário de Saúde",
-   "exige": [
-    "Morar na área desde a publicação do edital",
-    "Curso inicial de 40 h"
-   ],
-   "materias": [
-    {
-     "nome": "Língua Portuguesa",
-     "questoes": 5,
-     "texto": "Entender um texto, função das palavras na frase, figuras de linguagem. Em 2025 usaram a letra de uma canção."
-    },
-    {
-     "nome": "Raciocínio Lógico",
-     "questoes": 5,
-     "texto": "Porcentagem, regra de três, probabilidade, sequências e conjuntos. É a matemática do ensino médio."
-    },
-    {
-     "nome": "Noções de Informática",
-     "questoes": 5,
-     "texto": "Windows, atalhos, memória RAM, comandos básicos e, em 2025, uma questão sobre inteligência artificial."
-    },
-    {
-     "nome": "Legislação Geral",
-     "questoes": 5,
-     "texto": "Em 2025, as cinco saíram de uma lei só: a dos servidores de Cascavel (Lei 2.215/1991). Vale ler prazos e definições."
-    },
-    {
-     "nome": "Conhecimentos Específicos",
-     "questoes": 20,
-     "texto": "SUS, visitas às famílias, vacinas, pressão, hanseníase, sífilis, câncer de mama e de colo do útero, amamentação. Boa parte é matéria que se vê na Saúde Coletiva."
-    }
-   ]
-  },
-  {
-   "nome": "Agente de Combate às Endemias",
-   "materias": [
-    {
-     "nome": "Língua Portuguesa",
-     "questoes": 5,
-     "texto": "Entender um texto, função das palavras na frase, figuras de linguagem. Em 2025 usaram a letra de uma canção."
-    },
-    {
-     "nome": "Raciocínio Lógico",
-     "questoes": 5,
-     "texto": "Porcentagem, regra de três, probabilidade, sequências e conjuntos. É a matemática do ensino médio."
-    },
-    {
-     "nome": "Noções de Informática",
-     "questoes": 5,
-     "texto": "Windows, atalhos, memória RAM, comandos básicos e, em 2025, uma questão sobre inteligência artificial."
-    },
-    {
-     "nome": "Legislação Geral",
-     "questoes": 5,
-     "texto": "Em 2025, as cinco saíram de uma lei só: a dos servidores de Cascavel (Lei 2.215/1991). Vale ler prazos e definições."
-    },
-    {
-     "nome": "Conhecimentos Específicos",
-     "questoes": 20,
-     "texto": "O trabalho do cargo: as doenças levadas por mosquitos e outros animais, as visitas às casas e as regras do SUS. As provas antigas mostram o estilo."
-    }
-   ]
-  },
-  {
-   "nome": "Agente Funerário",
-   "exige": [
-    "CNH B",
-    "Informática básica"
-   ],
-   "materias": [
-    {
-     "nome": "Língua Portuguesa",
-     "questoes": 5,
-     "texto": "Entender um texto, função das palavras na frase, figuras de linguagem. Em 2025 usaram a letra de uma canção."
-    },
-    {
-     "nome": "Raciocínio Lógico",
-     "questoes": 5,
-     "texto": "Porcentagem, regra de três, probabilidade, sequências e conjuntos. É a matemática do ensino médio."
-    },
-    {
-     "nome": "Noções de Informática",
-     "questoes": 5,
-     "texto": "Windows, atalhos, memória RAM, comandos básicos e, em 2025, uma questão sobre inteligência artificial."
-    },
-    {
-     "nome": "Legislação Geral",
-     "questoes": 5,
-     "texto": "Em 2025, as cinco saíram de uma lei só: a dos servidores de Cascavel (Lei 2.215/1991). Vale ler prazos e definições."
-    },
-    {
-     "nome": "Conhecimentos Específicos",
-     "questoes": 20,
-     "texto": "O trabalho do cargo no serviço funerário. A prova de 2014 mostra o estilo."
-    }
-   ]
-  },
-  {
    "nome": "Mecânico de Veículos",
    "exige": [
     "Prova prática"
@@ -133,22 +35,22 @@
     {
      "nome": "Língua Portuguesa",
      "questoes": 10,
-     "texto": "Entender um texto e o básico da gramática."
+     "texto": "Interpretação de textos e ideias, coesão e coerência, ortografia, acentuação, sons e sílabas, encontros vocálicos e consonantais, dígrafos, classes de palavras e sentidos das palavras."
     },
     {
      "nome": "Raciocínio Lógico",
      "questoes": 10,
-     "texto": "Contas do dia a dia, porcentagem e regra de três."
+     "texto": "Sequências, conjuntos, equações, regra de três, porcentagem, probabilidade, contagem (análise combinatória), geometria, equivalências e diagramas lógicos."
     },
     {
      "nome": "Legislação Geral",
      "questoes": 5,
-     "texto": "Em 2025, no nível médio, foi a lei dos servidores de Cascavel (Lei 2.215/1991)."
+     "texto": "Princípios, direitos, organização do Estado e poderes na Constituição, nos artigos indicados; improbidade administrativa; Estatuto dos Servidores de Cascavel e Plano Municipal de Cargos e Carreiras."
     },
     {
      "nome": "Conhecimentos Específicos",
      "questoes": 5,
-     "texto": "Mecânica de veículos a diesel."
+     "texto": "Lei Orgânica; motores Otto e Diesel; componentes e manutenção; sistemas de combustível, arrefecimento, lubrificação, partida, elétrica e transmissão; direção, suspensão, freios e hidráulica; diagnóstico de falhas, ferramentas, segurança, primeiros socorros e ética."
     }
    ]
   },
@@ -162,22 +64,22 @@
     {
      "nome": "Língua Portuguesa",
      "questoes": 10,
-     "texto": "Entender um texto e o básico da gramática."
+     "texto": "Interpretação de textos e ideias, coesão e coerência, ortografia, acentuação, sons e sílabas, encontros vocálicos e consonantais, dígrafos, classes de palavras e sentidos das palavras."
     },
     {
      "nome": "Raciocínio Lógico",
      "questoes": 10,
-     "texto": "Contas do dia a dia, porcentagem e regra de três."
+     "texto": "Sequências, conjuntos, equações, regra de três, porcentagem, probabilidade, contagem (análise combinatória), geometria, equivalências e diagramas lógicos."
     },
     {
      "nome": "Legislação Geral",
      "questoes": 5,
-     "texto": "Em 2025, no nível médio, foi a lei dos servidores de Cascavel (Lei 2.215/1991)."
+     "texto": "Princípios, direitos, organização do Estado e poderes na Constituição, nos artigos indicados; improbidade administrativa; Estatuto dos Servidores de Cascavel e Plano Municipal de Cargos e Carreiras."
     },
     {
      "nome": "Conhecimentos Específicos",
      "questoes": 5,
-     "texto": "Operação de máquinas leves."
+     "texto": "Lei Orgânica; operação e inspeção de máquinas leves; partida, deslocamento e estacionamento; manutenção e sistemas mecânicos e hidráulicos; segurança, movimentação de materiais, primeiros socorros, Código de Trânsito, direção defensiva e ética."
     }
    ]
   },
@@ -191,22 +93,22 @@
     {
      "nome": "Língua Portuguesa",
      "questoes": 10,
-     "texto": "Entender um texto e o básico da gramática."
+     "texto": "Interpretação de textos e ideias, coesão e coerência, ortografia, acentuação, sons e sílabas, encontros vocálicos e consonantais, dígrafos, classes de palavras e sentidos das palavras."
     },
     {
      "nome": "Raciocínio Lógico",
      "questoes": 10,
-     "texto": "Contas do dia a dia, porcentagem e regra de três."
+     "texto": "Sequências, conjuntos, equações, regra de três, porcentagem, probabilidade, contagem (análise combinatória), geometria, equivalências e diagramas lógicos."
     },
     {
      "nome": "Legislação Geral",
      "questoes": 5,
-     "texto": "Em 2025, no nível médio, foi a lei dos servidores de Cascavel (Lei 2.215/1991)."
+     "texto": "Princípios, direitos, organização do Estado e poderes na Constituição, nos artigos indicados; improbidade administrativa; Estatuto dos Servidores de Cascavel e Plano Municipal de Cargos e Carreiras."
     },
     {
      "nome": "Conhecimentos Específicos",
      "questoes": 5,
-     "texto": "Operação de máquinas pesadas."
+     "texto": "Lei Orgânica; operação e inspeção de máquinas pesadas; partida, deslocamento e estacionamento; manutenção e sistemas mecânicos e hidráulicos; segurança, movimentação de materiais, primeiros socorros, Código de Trânsito, direção defensiva e ética."
     }
    ]
   },
@@ -219,23 +121,199 @@
     {
      "nome": "Língua Portuguesa",
      "questoes": 10,
-     "texto": "Entender um texto e o básico da gramática."
+     "texto": "Interpretação de textos e ideias, coesão e coerência, ortografia, acentuação, sons e sílabas, encontros vocálicos e consonantais, dígrafos, classes de palavras e sentidos das palavras."
     },
     {
      "nome": "Raciocínio Lógico",
      "questoes": 10,
-     "texto": "Contas do dia a dia, porcentagem e regra de três."
+     "texto": "Sequências, conjuntos, equações, regra de três, porcentagem, probabilidade, contagem (análise combinatória), geometria, equivalências e diagramas lógicos."
     },
     {
      "nome": "Legislação Geral",
      "questoes": 5,
-     "texto": "Em 2025, no nível médio, foi a lei dos servidores de Cascavel (Lei 2.215/1991)."
+     "texto": "Princípios, direitos, organização do Estado e poderes na Constituição, nos artigos indicados; improbidade administrativa; Estatuto dos Servidores de Cascavel e Plano Municipal de Cargos e Carreiras."
     },
     {
      "nome": "Conhecimentos Específicos",
      "questoes": 5,
-     "texto": "Construção e reparos."
+     "texto": "Lei Orgânica; leitura de projetos e medidas; geometria da construção; materiais, argamassa e concreto; fundações, alvenaria, lajes, pisos e revestimentos; impermeabilização; ferramentas, organização, segurança e primeiros socorros."
     }
+   ]
+  },
+  {
+   "nome": "Agente Comunitário de Saúde",
+   "exige": [
+    "Morar na área desde a publicação do edital",
+    "Curso inicial de 40 h"
+   ],
+   "materias": [
+    {
+     "nome": "Língua Portuguesa",
+     "questoes": 5,
+     "texto": "Interpretação, comunicação e variedades da língua, gêneros textuais, coesão, ortografia, classes de palavras, sentidos, sintaxe, concordância, regência, crase, pontuação, uso de que, se e porquês, literatura brasileira e figuras de linguagem. Em 2025 usaram a letra de uma canção."
+    },
+    {
+     "nome": "Raciocínio Lógico",
+     "questoes": 5,
+     "texto": "Sequências, conjuntos, equações, regra de três, porcentagem, probabilidade, contagem (análise combinatória), geometria, equivalências e diagramas lógicos. É a matemática do ensino médio."
+    },
+    {
+     "nome": "Noções de Informática",
+     "questoes": 5,
+     "texto": "Computadores, componentes, programas, atalhos, arquivos e segurança; Windows 10 e 11, Linux Ubuntu, Word e Excel 2016, navegadores, Google Drive, e-mail, pesquisa na internet e ferramentas de inteligência artificial."
+    },
+    {
+     "nome": "Legislação Geral",
+     "questoes": 5,
+     "texto": "Constituição; improbidade administrativa; acesso à informação; prioridade no atendimento; ECA; LINDB (arts. 20 a 30); LGPD (capítulo IV); Estatuto dos Servidores de Cascavel e Plano Municipal de Cargos e Carreiras. Em 2025, as cinco saíram da lei dos servidores (Lei 2.215/1991)."
+    },
+    {
+     "nome": "Conhecimentos Específicos",
+     "questoes": 20,
+     "texto": "Lei Orgânica, SUS e atenção básica; trabalho do agente, território, visitas, cadastro, mapeamento e indicadores; riscos, educação e planejamento em saúde; doenças e condições prioritárias, vacinação, saúde ao longo da vida, políticas públicas, ética, cidadania e violência doméstica. Boa parte se vê na Saúde Coletiva."
+    }
+   ]
+  },
+  {
+   "nome": "Agente de Combate às Endemias",
+   "materias": [
+    {
+     "nome": "Língua Portuguesa",
+     "questoes": 5,
+     "texto": "Interpretação, comunicação e variedades da língua, gêneros textuais, coesão, ortografia, classes de palavras, sentidos, sintaxe, concordância, regência, crase, pontuação, uso de que, se e porquês, literatura brasileira e figuras de linguagem. Em 2025 usaram a letra de uma canção."
+    },
+    {
+     "nome": "Raciocínio Lógico",
+     "questoes": 5,
+     "texto": "Sequências, conjuntos, equações, regra de três, porcentagem, probabilidade, contagem (análise combinatória), geometria, equivalências e diagramas lógicos. É a matemática do ensino médio."
+    },
+    {
+     "nome": "Noções de Informática",
+     "questoes": 5,
+     "texto": "Computadores, componentes, programas, atalhos, arquivos e segurança; Windows 10 e 11, Linux Ubuntu, Word e Excel 2016, navegadores, Google Drive, e-mail, pesquisa na internet e ferramentas de inteligência artificial."
+    },
+    {
+     "nome": "Legislação Geral",
+     "questoes": 5,
+     "texto": "Constituição; improbidade administrativa; acesso à informação; prioridade no atendimento; ECA; LINDB (arts. 20 a 30); LGPD (capítulo IV); Estatuto dos Servidores de Cascavel e Plano Municipal de Cargos e Carreiras. Em 2025, as cinco saíram da lei dos servidores (Lei 2.215/1991)."
+    },
+    {
+     "nome": "Conhecimentos Específicos",
+     "questoes": 20,
+     "texto": "Lei Orgânica, SUS e regras da profissão; visitas, vigilância e epidemiologia; saneamento, riscos ambientais e controle de vetores, especialmente dengue; equipamentos e proteção; integração com a atenção básica; doenças infecciosas e parasitárias, zoonoses, educação em saúde, ética e cidadania."
+    }
+   ]
+  },
+  {
+   "nome": "Agente Funerário",
+   "exige": [
+    "CNH B",
+    "Informática básica"
+   ],
+   "materias": [
+    {
+     "nome": "Língua Portuguesa",
+     "questoes": 5,
+     "texto": "Interpretação, comunicação e variedades da língua, gêneros textuais, coesão, ortografia, classes de palavras, sentidos, sintaxe, concordância, regência, crase, pontuação, uso de que, se e porquês, literatura brasileira e figuras de linguagem. Em 2025 usaram a letra de uma canção."
+    },
+    {
+     "nome": "Raciocínio Lógico",
+     "questoes": 5,
+     "texto": "Sequências, conjuntos, equações, regra de três, porcentagem, probabilidade, contagem (análise combinatória), geometria, equivalências e diagramas lógicos. É a matemática do ensino médio."
+    },
+    {
+     "nome": "Noções de Informática",
+     "questoes": 5,
+     "texto": "Computadores, componentes, programas, atalhos, arquivos e segurança; Windows 10 e 11, Linux Ubuntu, Word e Excel 2016, navegadores, Google Drive, e-mail, pesquisa na internet e ferramentas de inteligência artificial."
+    },
+    {
+     "nome": "Legislação Geral",
+     "questoes": 5,
+     "texto": "Constituição; improbidade administrativa; acesso à informação; prioridade no atendimento; ECA; LINDB (arts. 20 a 30); LGPD (capítulo IV); Estatuto dos Servidores de Cascavel e Plano Municipal de Cargos e Carreiras. Em 2025, as cinco saíram da lei dos servidores (Lei 2.215/1991)."
+    },
+    {
+     "nome": "Conhecimentos Específicos",
+     "questoes": 20,
+     "texto": "Lei Orgânica, administração e organização de documentos; serviço e legislação funerária; anatomia, antissepsia, embalsamamento e tanatopraxia; equipamentos, biossegurança e transporte; velório, cerimônia, sepultamento e documentos."
+    }
+   ]
+  },
+  {
+   "nome": "Técnico em Farmácia",
+   "materias": [
+    {
+     "nome": "Língua Portuguesa",
+     "questoes": 5,
+     "texto": "Interpretação, comunicação e variedades da língua, gêneros textuais, coesão, ortografia, classes de palavras, sentidos, sintaxe, concordância, regência, crase, pontuação, uso de que, se e porquês, literatura brasileira e figuras de linguagem. Em 2025 usaram a letra de uma canção."
+    },
+    {
+     "nome": "Raciocínio Lógico",
+     "questoes": 5,
+     "texto": "Sequências, conjuntos, equações, regra de três, porcentagem, probabilidade, contagem (análise combinatória), geometria, equivalências e diagramas lógicos. É a matemática do ensino médio."
+    },
+    {
+     "nome": "Noções de Informática",
+     "questoes": 5,
+     "texto": "Computadores, componentes, programas, atalhos, arquivos e segurança; Windows 10 e 11, Linux Ubuntu, Word e Excel 2016, navegadores, Google Drive, e-mail, pesquisa na internet e ferramentas de inteligência artificial."
+    },
+    {
+     "nome": "Legislação Geral",
+     "questoes": 5,
+     "texto": "Constituição; improbidade administrativa; acesso à informação; prioridade no atendimento; ECA; LINDB (arts. 20 a 30); LGPD (capítulo IV); Estatuto dos Servidores de Cascavel e Plano Municipal de Cargos e Carreiras. Em 2025, as cinco saíram da lei dos servidores (Lei 2.215/1991)."
+    },
+    {
+     "nome": "Conhecimentos Específicos",
+     "questoes": 20,
+     "texto": "Lei Orgânica e assistência farmacêutica no SUS; políticas de medicamentos, RENAME e etapas do ciclo farmacêutico; estoque, conservação e dispensação supervisionada; receitas, formas e vias; farmacologia, reações, interações, controlados, biossegurança, resíduos, atendimento e legislação sanitária."
+    }
+   ],
+   "exige": [
+    "Curso técnico em Farmácia de 1.200 h",
+    "Informática básica"
+   ]
+  },
+  {
+   "nome": "Professor de Educação Infantil",
+   "materias": [
+    {
+     "nome": "Língua Portuguesa",
+     "questoes": 5,
+     "texto": "Interpretação, comunicação e variedades linguísticas, gêneros, coesão, ortografia, classes de palavras, sentidos, funções sintáticas, concordância, pontuação, porquês, literatura brasileira e figuras de linguagem."
+    },
+    {
+     "nome": "Matemática",
+     "questoes": 5,
+     "texto": "Operações, estimativas, álgebra, equações, números e conjuntos, divisores, potências, raízes, funções e gráficos; medidas; geometria plana, espacial e analítica; tabelas, estatística, sequências, probabilidade, proporções, regra de três, dinheiro, porcentagem, juros simples e problemas."
+    },
+    {
+     "nome": "História",
+     "questoes": 5,
+     "texto": "História do Brasil colonial, Independência, Império e República; formação da sociedade, diversidade étnica e cultural, povos indígenas e população afro-brasileira, cidadania e temas de História previstos na BNCC para os anos iniciais."
+    },
+    {
+     "nome": "Geografia",
+     "questoes": 5,
+     "texto": "Espaço, território, lugar e paisagem; localização e mapas; regiões do Brasil e seus aspectos naturais, sociais e econômicos; população, migrações, atividades econômicas, meio ambiente, sustentabilidade e temas da BNCC."
+    },
+    {
+     "nome": "Ciências",
+     "questoes": 5,
+     "texto": "Seres vivos, corpo humano, saúde, higiene, alimentação e desenvolvimento; relações ecológicas, ecossistemas e cadeias alimentares; água, ar, solo, sustentabilidade, matéria, energia, sistema solar e temas da BNCC."
+    },
+    {
+     "nome": "Noções de Higiene, Primeiros Socorros e Cuidados Infantis",
+     "questoes": 5,
+     "texto": "Higiene e limpeza de crianças, prevenção de acidentes e noções de primeiros socorros."
+    },
+    {
+     "nome": "Conhecimentos Específicos - Fundamentos da Educação",
+     "questoes": 10,
+     "texto": "Teorias educacionais e fundamentos da rede de Cascavel; legislação escolar, LDB, ECA, DCNs e BNCC; equidade, relações étnico-raciais, inclusão e tecnologias; cuidado e educação na rotina infantil; desenvolvimento da criança, transição ao Ensino Fundamental, organização de espaços e tempos e avaliação."
+    }
+   ],
+   "exige": [
+    "Magistério, Pedagogia ou Normal Superior",
+    "Redação e prova de títulos"
    ]
   }
  ],
