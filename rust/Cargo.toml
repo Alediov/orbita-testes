@@ -8,6 +8,8 @@ description = "Testes de mercado do Órbita, no papel"
 
 [dependencies]
 csv = "1"
+# as páginas do Even3 e do PCI pedem olhar o que vem antes e depois, o que a regex comum não faz
+fancy-regex = "0.16"
 flate2 = "1"
 html-escape = "0.2"
 indexmap = { version = "2", features = ["serde"] }

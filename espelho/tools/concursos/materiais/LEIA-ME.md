@@ -10,7 +10,7 @@ Um arquivo `.json` por concurso, escrito por quem leu o edital. A busca o junta 
 - `arquivos`: `tipo` (`edital`, `prova`, `gabarito`, `conteudo`), `nome`, `url` do original e `cargo`, se for só de um. Os
   PDFs não são copiados para cá. As provas do PCI entram sozinhas; não repetir.
 
-Nada sobre quem vai fazer a prova. Conferir: `python3 espelho/tools/concursos/teste_concursos.py`.
+Nada sobre quem vai fazer a prova. Conferir: `cargo test --release concursos` em `rust/`.
 
 Os do agente que lê os editais chegam no ramo `cue-concursos`, pasta `materiais/`, neste mesmo formato: a busca os confere
 (`defeito`), só aproveita os campos daqui e recusa o arquivo torto, com o motivo no `log.txt`. Havendo os dois, vale o desta pasta.

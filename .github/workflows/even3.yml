@@ -1,13 +1,12 @@
 # Eventos do Even3 de amanhã (veio do repositório do app em 17/11/2026, quando os minutos do Actions de lá acabaram):
 # todo dia, os eventos ONLINE do dia seguinte com inscrições abertas e certificado para o participante, os de
-# Odontologia em destaque. Script e critérios em espelho/tools/eventos/ (even3.py + classificar.py; teste sem rede:
-# python3 espelho/tools/eventos/teste_even3.py). Grava even3/<data>.json, even3/ultimo.json (o app lê sem token,
-# Agenda → Even3) e log.txt no ramo órfão `eventos`, num commit único; nenhum segredo.
-# Desde 27/12/2026 traz também os dos próximos 30 dias (`proximos`) e o dia em que cada um apareceu (`novoEm`).
+# Odontologia em destaque. Código em rust/src/even3, regras em docs/regras/even3.md. Grava even3/<data>.json,
+# even3/ultimo.json (o app lê sem token, Agenda → Even3) e log.txt no ramo órfão `eventos`, num commit único; nenhum segredo.
+# Desde 27/12/2026 traz também os dos próximos 400 dias (`proximos`) e o dia em que cada um apareceu (`novoEm`).
 #
-# De onde vêm os eventos: a busca do site pede reCAPTCHA e devolve a lista vazia num servidor; por isso o script usa o
+# De onde vêm os eventos: a busca do site pede reCAPTCHA e devolve a lista vazia num servidor; por isso o programa usa o
 # sitemap de eventos futuros (~8 mil URLs) e lê só o começo de cada página (o JSON-LD com a data e o modo), guardando
-# um índice no ramo para não reler tudo todo dia; depois abre no Chromium só as online do dia.
+# um índice no ramo para não reler tudo todo dia; depois abre no Chrome só as online do dia.
 name: Eventos do Even3 (amanhã)
 on:
   schedule:
@@ -19,9 +18,6 @@ on:
       data:
         description: "Data dos eventos (AAAA-MM-DD; vazio = amanhã em Brasília)"
         default: ""
-      depurar:
-        description: "Guardar o texto das páginas candidatas em depuracao/ (sim/não)"
-        default: "não"
 permissions:
   contents: write
   actions: write
@@ -36,7 +32,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
-          sparse-checkout: espelho/tools/eventos
+          sparse-checkout: |
+            rust
+            .github/actions
       - name: Dias anteriores (ramo eventos)
         id: estado
         run: |
@@ -44,17 +42,13 @@ jobs:
           if true; then veio=nao; for i in 1 2 3 4; do if git fetch -q --depth=1 origin eventos; then veio=sim; break; fi; sleep $((i*15)); done; if [ "$veio" = sim ]; then git archive FETCH_HEAD | tar -x -C dados; else rc=0; git ls-remote --exit-code --heads origin eventos >/dev/null || rc=$?; if [ "$rc" = 2 ]; then echo "ramo eventos ainda não existe"; else echo "::error::não consegui baixar o ramo eventos (rede?): paro aqui para não apagar o estado"; exit 1; fi; fi; fi
           rm -rf dados/depuracao
           ls -la dados dados/even3 2>/dev/null || true
-      - name: Chromium
-        run: python3 -m pip install -q playwright==1.56.0 && python3 -m playwright install --with-deps chromium > pw.log 2>&1 || { tail -20 pw.log; exit 1; }
+      - uses: ./.github/actions/rust
       - name: Busca
         env:
           DATA: ${{ inputs.data }}
-          DEPURAR: ${{ inputs.depurar }}
-        run: |
-          if [ "$DEPURAR" = "sim" ]; then EXTRA="--depurar"; else EXTRA=""; fi
-          python3 espelho/tools/eventos/even3.py --dados dados --data "$DATA" $EXTRA
+        run: rust/bin/even3 --dados dados --data "$DATA"
       - name: Guardar no ramo eventos
-        if: always() && steps.estado.outcome == 'success'
+        if: always() && steps.estado.outcome == 'success' && github.ref == 'refs/heads/main'
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
