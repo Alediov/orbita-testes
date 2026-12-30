@@ -1,0 +1,3 @@
+2026-12-28 15:15 America/Sao_Paulo | Ideia 1 | rodou: sim | reprovada: falhou os gates de carteira simples, custos dobrados, controles e concentração por ativo.
+2026-12-28 15:37 America/Sao_Paulo | Ideia 2 | rodou: sim | reprovada: falhou nos gates da carteira 50/50, custos dobrados e controles.
+2026-12-30 10:00 America/Sao_Paulo | Ideia 3 | rodou: sim | reprovada: não superou o CDI líquido, a carteira simples nem os custos dobrados.
