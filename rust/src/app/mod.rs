@@ -401,7 +401,7 @@ fn montar(indice: &Indice, formas: &IndexMap<String, Forma>, evolucao: &Evolucao
             };
             let janelas = v.historico.as_ref().and_then(|h| h.janelas.as_ref());
             let ck = checklist(
-                &k,
+                k,
                 vivo.e.as_ref(),
                 &vivo.t,
                 vivo.semaforo,

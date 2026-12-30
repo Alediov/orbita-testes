@@ -1,7 +1,6 @@
 # Concursos de Cascavel (PR): todo dia, os que estão com a inscrição aberta e são daqui, ou citam a cidade. Lê o PCI
-# Concursos (aberto a robôs no robots.txt); regras em espelho/tools/concursos/concursos.py, teste sem rede:
-# python3 espelho/tools/concursos/teste_concursos.py. Grava concursos/ultimo.json (o app lê sem token) no ramo órfão
-# `concursos`, num commit único; nenhum segredo e nada sobre quem lê.
+# Concursos (aberto a robôs no robots.txt); código em rust/src/concursos.rs, regras em docs/regras/concursos.md. Grava
+# concursos/ultimo.json (o app lê sem token) no ramo órfão `concursos`, num commit único; nenhum segredo e nada sobre quem lê.
 name: Concursos de Cascavel
 on:
   schedule:
@@ -16,12 +15,15 @@ concurrency:
 jobs:
   concursos:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
-          sparse-checkout: espelho/tools/concursos
+          sparse-checkout: |
+            rust
+            .github/actions
+            espelho/tools/concursos/materiais
       - name: A busca de ontem (ramo concursos)
         id: estado
         run: |
@@ -43,9 +45,11 @@ jobs:
             done
             ls cue/materiais
           else echo "sem o ramo cue-concursos"; fi
+      - uses: ./.github/actions/rust
       - name: Busca
-        run: python3 espelho/tools/concursos/concursos.py --dados dados --materiais cue/materiais
+        run: rust/bin/concursos --dados dados --materiais espelho/tools/concursos/materiais --materiais cue/materiais
       - name: Guardar no ramo concursos
+        if: github.ref == 'refs/heads/main'
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
