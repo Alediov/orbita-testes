@@ -26,7 +26,7 @@ acabavam; aqui os executores padrão não têm limite.
 ## Estrutura
 
 - `rust/`: **todos os testes, só em Rust** (reescrita pedida pelo Alediov em 22/12/2026, ligada até 25/12; o Python foi apagado
-  em 25/12, a pedido dele: "usaremos somente Rust"). Programas em `rust/src/bin`: `papel`, `mercado`, `intervalo`,
+  em 25/12, a pedido dele: "usaremos somente Rust"). Programas em `rust/src/bin`: `papel`, `mercado`, `intervalo`, `even3`, `concursos`,
   `ideias` e `app` (as rodadas dos workflows), `vigia` e `conferir`; compilados e guardados por `.github/actions/rust`. O
   código de cada forma está em `rust/src/<forma>`.
 - **As regras e o porquê dos números**: `docs/regras/<nome>.md` (uma por módulo; vieram do código antigo), o formato dos
@@ -42,16 +42,13 @@ acabavam; aqui os executores padrão não têm limite.
   `guardar` = não só confere) gravam o ramo órfão `dados` (`tools/dados/ramo.sh abrir|guardar`, commit único, nos
   mesmos caminhos do repositório do app, que puxa com `tools/publico.py puxar`); os três têm o grupo de concorrência
   `dados` (um por vez; disparar um de cada vez, porque um 2º na fila derruba o 1º que espera). `even3.yml` (3h30, pelo
-  vigia; o cron é a reserva) traz todos os eventos online abertos e com certificado do Even3 (com a programação de cada dia) e os que passaram há até 60 dias (`espelho/tools/eventos/`,
-  editado aqui desde 27/12/2026: o `odonto-quest`, de onde era cópia, parou) e grava o ramo órfão `eventos`, que o app lê
-  sem token.
-  Teste: `python3 espelho/tools/eventos/teste_even3.py`.
+  vigia; o cron é a reserva) traz todos os eventos online abertos e com certificado do Even3 (com a programação de cada dia) e os que passaram há até 60 dias (`rust/src/even3`, regras em `docs/regras/even3.md`;
+  em Rust desde 30/12/2026) e grava o ramo órfão `eventos`, que o app lê sem token.
 - `concursos.yml` (29/12/2026, pedido do Alediov: os concursos de Cascavel chegando ao app como os eventos do Even3): todo dia,
   os concursos com inscrição aberta da cidade ou que a citam, com cargos, escolaridade, taxa e data da prova, lidos do PCI
-  Concursos (`espelho/tools/concursos/`, editado aqui), no ramo órfão `concursos`. Traz todos; o que cada um pode fazer é
+  Concursos (`rust/src/concursos.rs`, regras em `docs/regras/concursos.md`), no ramo órfão `concursos`. Traz todos; o que cada um pode fazer é
   filtro do app. Cada um leva o `material`: as provas passadas dos mesmos cargos (endereço no PCI) e o edital explicado em frases
-  simples, com os links dos originais (`materiais/`, formato no LEIA-ME de lá; os do Cue chegam pelo ramo `cue-concursos`).
-  Teste: `python3 espelho/tools/concursos/teste_concursos.py`.
+  simples, com os links dos originais (`espelho/tools/concursos/materiais/`, formato no LEIA-ME de lá; os do Cue chegam pelo ramo `cue-concursos`).
 
 - Copy trading: `mercado.yml`, ramo `mercado`. As outras formas: `papel.yml`, ramo `papel`.
 - `docs/regras/apostas.md` (+ `odds.md`): **Apostas** ("Apostas de valor" até 25/11/2026; pedido do Alediov,
