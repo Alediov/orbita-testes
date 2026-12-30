@@ -1,0 +1,122 @@
+{
+ "versao": 1,
+ "data": "2026-12-30",
+ "video": {
+  "id": "q__zvqX6YLY",
+  "publicado": "2026-12-29T22:13:58+00:00"
+ },
+ "palpites": [
+  {
+   "id": "q__zvqX6YLY-1",
+   "mandante": "Fulham",
+   "visitante": "Arsenal",
+   "competicao": "Premier League",
+   "inicio": "2026-12-30",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "visitante",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "baixa"
+  },
+  {
+   "id": "q__zvqX6YLY-2",
+   "mandante": "Fulham",
+   "visitante": "Arsenal",
+   "competicao": "Premier League",
+   "inicio": "2026-12-30",
+   "mercado": "ou",
+   "linha": 2.5,
+   "selecao": "menos",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "q__zvqX6YLY-3",
+   "mandante": "Manchester United",
+   "visitante": "Sunderland",
+   "competicao": "Premier League",
+   "inicio": "2026-12-30",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "baixa"
+  },
+  {
+   "id": "q__zvqX6YLY-4",
+   "mandante": "Dundee",
+   "visitante": "Celtic",
+   "competicao": "Premiership",
+   "inicio": "2026-12-30",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "visitante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "baixa"
+  },
+  {
+   "id": "q__zvqX6YLY-5",
+   "mandante": "Rangers",
+   "visitante": "Dundee",
+   "competicao": "Premiership",
+   "inicio": "2026-12-30",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "mandante",
+   "oddCitada": 1.14,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "alta"
+  },
+  {
+   "id": "q__zvqX6YLY-6",
+   "mandante": "Ipswich Town",
+   "visitante": "Chelsea",
+   "competicao": "Premier League",
+   "inicio": "2026-12-30",
+   "mercado": "1x2",
+   "linha": null,
+   "selecao": "visitante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "normal"
+  },
+  {
+   "id": "q__zvqX6YLY-7",
+   "mandante": "Aston Villa",
+   "visitante": "Liverpool",
+   "competicao": "Premier League",
+   "inicio": "2026-12-30",
+   "mercado": "ou",
+   "linha": 2.5,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  },
+  {
+   "id": "q__zvqX6YLY-8",
+   "mandante": "Aston Villa",
+   "visitante": "Liverpool",
+   "competicao": "Premier League",
+   "inicio": "2026-12-30",
+   "mercado": "btts",
+   "linha": null,
+   "selecao": "sim",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  }
+ ]
+}
