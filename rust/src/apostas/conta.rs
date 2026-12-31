@@ -22,6 +22,8 @@ const FAIXAS: [(f64, &str); 4] = [(1.5, "até 1,49"), (2.0, "1,50 a 1,99"), (3.0
 /// A confiança do Theo no palpite: o nome e quantas vezes o valor normal.
 pub const CONFIANCA: [(&str, &str, f64); 3] =
     [("alta", "Muito seguro (R$ 30)", 1.5), ("normal", "Normal (R$ 20)", 1.0), ("baixa", "Hesitando (R$ 10)", 0.5)];
+/// Quem leu o palpite na transcrição: a Íris extrai, o Claude confere (31/12/2026).
+pub const LEITURA: [(&str, &str); 3] = [("duas", "As duas leram"), ("claude", "Só Claude"), ("iris", "Só Íris")];
 
 /// Como uma versão que segue os palpites do Theo decide.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -135,6 +137,9 @@ pub struct Aposta {
     pub aprox: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub conf: Option<String>,
+    /// quem leu o palpite
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub leit: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ph: Option<f64>,
 }
@@ -178,6 +183,7 @@ impl Aposta {
             t: None,
             aprox: None,
             conf: None,
+            leit: None,
             ph: None,
         }
     }
@@ -472,6 +478,7 @@ impl Conta {
             ("liga", ap.l.clone()),
         ];
         chaves.extend(ap.conf.clone().map(|c| ("confianca", c)));
+        chaves.extend(ap.leit.clone().map(|c| ("leitura", c)));
         for (tipo, k) in chaves {
             let v = self.e.rec.entry(tipo.into()).or_default().entry(k).or_default();
             let clv = ap.clv.map_or((0.0, 0.0), |c| (c, 1.0));
@@ -486,12 +493,14 @@ impl Conta {
             let posicao = |k: &str| match tipo {
                 "faixa" => FAIXAS.iter().position(|f| f.1 == k),
                 "confianca" => CONFIANCA.iter().position(|c| c.0 == k),
+                "leitura" => LEITURA.iter().position(|c| c.0 == k),
                 _ => None,
             };
             let nome = |k: &str| match tipo {
                 "selecao" => tipo_da_selecao(k).unwrap_or(k).to_string(),
                 "liga" => nome_da_liga(k).to_string(),
                 "confianca" => CONFIANCA.iter().find(|c| c.0 == k).map_or(k, |c| c.1).to_string(),
+                "leitura" => LEITURA.iter().find(|c| c.0 == k).map_or(k, |c| c.1).to_string(),
                 _ => k.to_string(),
             };
             let mut linhas: Vec<_> = d.iter().map(|(k, v)| (posicao(k), -v[0] as i64, nome(k), k, v)).collect();

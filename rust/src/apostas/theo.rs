@@ -1,7 +1,7 @@
 //! Os palpites do Theo Borges (config/bdm/<data>.json, extraídos no repositório do app): a leitura, o jogo de cada um,
 //! as apostas das contas que os seguem e o que se conta deles.
 
-use super::conta::{Aposta, CONFIANCA, Conta, Modo, Partida, Regra};
+use super::conta::{Aposta, CONFIANCA, Conta, LEITURA, Modo, Partida, Regra};
 use super::leitura::{cheio, curto, em_texto, instante, num};
 use super::mercados::{Precos, momentos, preco_em, precos_em, sintetico};
 use super::nomes::{mesmo_time, norm};
@@ -39,6 +39,9 @@ const DEPOIS_DO_INICIO: &str = "visto depois do início do jogo";
 /// o motivo, no arquivo, do palpite tirado por correção, e como ele aparece no teste
 const RETIRADO: &str = "retirado";
 const SAIU_ANTES: &str = "retirado antes do jogo";
+/// o motivo, no arquivo, do palpite que só a Íris leu na transcrição: fica registrado, sem aposta
+const SO_IRIS: &str = "so_iris";
+const SO_A_IRIS: &str = "só a Íris leu";
 const SEM_ODDS: &str = "sem odds antes do jogo";
 const SEM_HISTORICO: &str = "sem histórico";
 const SEM_SALDO: &str = "sem saldo na conta";
@@ -119,6 +122,9 @@ pub struct Palpite {
     motivo: Option<String>,
     #[serde(default)]
     conf: Option<String>,
+    /// quem leu o palpite na transcrição (LEITURA)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    leit: Option<String>,
     /// quando a rodada o viu
     #[serde(default)]
     visto: i64,
@@ -189,6 +195,7 @@ impl Palpite {
             fora: cheio(&x["fora"]),
             motivo: x["motivo"].as_str().map(Into::into),
             conf: Some(palavra("conviccao")).filter(|c| CONFIANCA.iter().any(|k| k.0 == c)),
+            leit: Some(palavra("leitura")).filter(|c| LEITURA.iter().any(|k| k.0 == c)),
             visto: 0,
             st: Situacao::Esperando,
             fx: None,
@@ -278,6 +285,7 @@ impl Palpite {
                 Some("cartoes") => "cartões",
                 Some("sem_jogo") => "sem jogo definido",
                 Some(RETIRADO) => SAIU_ANTES,
+                Some(SO_IRIS) => SO_A_IRIS,
                 _ => "fora do plano",
             }
             .into());
@@ -331,7 +339,7 @@ impl Palpite {
     }
 
     fn retirado(&self) -> bool {
-        self.st == Situacao::Fora && self.motivo.as_deref() == Some(SAIU_ANTES)
+        self.st == Situacao::Fora && matches!(self.motivo.as_deref(), Some(SAIU_ANTES | SO_A_IRIS))
     }
 
     fn vezes(&self) -> f64 {
@@ -407,10 +415,18 @@ impl Palpites {
             for bruto in crate::fonte::lista(&arq["palpites"]) {
                 let Some(mut pk) = Palpite::ler(bruto, &dia, video.as_deref()) else { continue };
                 if let Some(visto) = self.p.get_mut(&pk.id) {
+                    // a conferência pode vir depois da 1ª leitura
+                    if pk.leit.is_some() {
+                        visto.leit.clone_from(&pk.leit);
+                    }
                     // o arquivo corrigido tira o palpite que ainda espera, só antes do jogo
-                    let retirado = pk.fora && pk.motivo.as_deref() == Some(RETIRADO);
-                    if retirado && visto.st == Situacao::Esperando && visto.limite() > agora {
-                        self.cont.deixar_fora(visto, SAIU_ANTES);
+                    let retirado = match pk.motivo.as_deref().filter(|_| pk.fora) {
+                        Some(RETIRADO) => Some(SAIU_ANTES),
+                        Some(SO_IRIS) => Some(SO_A_IRIS),
+                        _ => None,
+                    };
+                    if let Some(motivo) = retirado.filter(|_| visto.st == Situacao::Esperando && visto.limite() > agora) {
+                        self.cont.deixar_fora(visto, motivo);
                     }
                     continue;
                 }
@@ -562,6 +578,7 @@ impl Palpites {
                     t: Some(t),
                     aprox: mk.sintetico().then_some(true),
                     conf: confianca.then(|| pk.conf.clone().unwrap_or_else(|| "normal".into())),
+                    leit: pk.leit.clone(),
                     ph: hist.as_ref().filter(|_| matches!(modo, Modo::Historico(_))).map(|h| h.p),
                     ..Aposta::nova(&onde, (mk, s), (o, p), fechamento, st, rotulo)
                 };
@@ -707,13 +724,17 @@ impl Palpites {
             do_theo().filter(|c| c.v.id != "bdmFav").filter_map(na_conta).collect()
         };
         let palpite = |x: &&Palpite| {
-            json!({"id": x.id, "dia": x.dia, "video": x.vid, "mandante": x.m, "visitante": x.v, "competicao": x.comp,
+            let mut v = json!({"id": x.id, "dia": x.dia, "video": x.vid, "mandante": x.m, "visitante": x.v, "competicao": x.comp,
                 "inicio": x.i, "mk": x.mk, "mercado": x.mercado(), "selecao": x.selecao(), "linha": x.ln,
                 "oddCitada": x.oc, "conviccao": x.conf, "situacao": x.st, "motivo": x.motivo, "visto": x.visto,
                 "odd": x.o, "casa": x.casa, "oddEm": x.t, "justa": x.pj,
                 "valor": x.o.zip(x.pj).map(|(o, j)| arred(o / j - 1.0, 4)), "fechamento": x.pfj, "clv": x.clv,
                 "aprox": x.aprox.unwrap_or(false), "resultado": x.r, "placar": x.pl, "historico": x.hist,
-                "contas": nas_contas(x), "agora": null})
+                "contas": nas_contas(x), "agora": null});
+            if let Some(l) = &x.leit {
+                v["leitura"] = json!(l);
+            }
+            v
         };
         let conta = |c: &Conta| {
             let x = c.extra(None);
@@ -723,10 +744,16 @@ impl Palpites {
         };
         let ps = self.em_ordem();
         let recentes = ps.iter().rev().filter(|x| x.dia >= corte).take(PLACAR_MAX);
-        json!({"v": 1, "agora": agora, "dias": PLACAR_DIAS, "palpites": recentes.map(palpite).collect::<Vec<_>>(),
+        let mut v = json!({"v": 1, "agora": agora, "dias": PLACAR_DIAS, "palpites": recentes.map(palpite).collect::<Vec<_>>(),
             "contas": do_theo().map(conta).collect::<Vec<_>>(),
             "nota": "Depois do jogo, a conta do teste: a odd da casa na hora em que o palpite apareceu, a justa pela \
-                     Pinnacle sem a margem, o fechamento e o CLV."})
+                     Pinnacle sem a margem, o fechamento e o CLV."});
+        // por quem leu o palpite, na conta "Seguir o Theo"
+        let principal = contas.iter().find(|c| c.v.id == super::DO_THEO);
+        if let Some(l) = principal.and_then(|c| c.extra(None).get("recortes")?.get("leitura").cloned()) {
+            v["leituras"] = l;
+        }
+        v
     }
 }
 
@@ -878,6 +905,30 @@ mod testes {
         // ver de novo não conta duas vezes
         t.ver(&[arquivo(Some(RETIRADO))], t.p["v-1"].i.unwrap() - HORA / 2);
         assert_eq!(t.cont.fora[SAIU_ANTES], 1);
+    }
+
+    #[test]
+    fn a_conferencia_marca_quem_leu() {
+        let jogo = instante(&json!("2026-12-27T11:00:00-03:00")).unwrap();
+        let mut t = Palpites::default();
+        t.ver(&[arquivo(None)], jogo - 3 * HORA);
+        assert_eq!(t.p["v-1"].leit, None);
+        let mut a = arquivo(Some(SO_IRIS));
+        a["palpites"][0]["leitura"] = json!("iris");
+        a["palpites"][1]["leitura"] = json!("duas");
+        let mut novo = a["palpites"][1].clone();
+        (novo["id"], novo["leitura"]) = (json!("v-c1"), json!("claude"));
+        a["palpites"].as_array_mut().unwrap().push(novo);
+        t.ver(&[a], jogo - HORA);
+        let de = |id: &str| (t.p[id].st, t.p[id].leit.as_deref(), t.p[id].motivo.as_deref());
+        assert_eq!(de("v-1"), (Situacao::Fora, Some("iris"), Some(SO_A_IRIS)));
+        assert_eq!(de("v-2"), (Situacao::Esperando, Some("duas"), None));
+        assert_eq!(de("v-c1"), (Situacao::Esperando, Some("claude"), None));
+        let placar = t.placar(&[], jogo);
+        assert_eq!(placar["palpites"].as_array().unwrap().iter().filter(|p| p["leitura"] == "duas").count(), 1);
+        // o arquivo de antes, sem a marca, não apaga a que já veio
+        t.ver(&[arquivo(None)], jogo - HORA / 2);
+        assert_eq!(t.p["v-2"].leit.as_deref(), Some("duas"));
     }
 
     #[test]

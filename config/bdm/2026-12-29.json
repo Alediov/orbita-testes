@@ -18,7 +18,8 @@
    "oddCitada": null,
    "fora": true,
    "motivo": "retirado",
-   "conviccao": "normal"
+   "conviccao": "normal",
+   "leitura": "iris"
   },
   {
    "id": "tUIkVQVxBlc-2",
@@ -32,7 +33,8 @@
    "oddCitada": null,
    "fora": true,
    "motivo": "ao_vivo",
-   "conviccao": "baixa"
+   "conviccao": "baixa",
+   "leitura": "duas"
   },
   {
    "id": "tUIkVQVxBlc-3",
@@ -46,7 +48,8 @@
    "oddCitada": null,
    "fora": false,
    "motivo": null,
-   "conviccao": "normal"
+   "conviccao": "normal",
+   "leitura": "duas"
   },
   {
    "id": "tUIkVQVxBlc-4",
@@ -60,7 +63,8 @@
    "oddCitada": null,
    "fora": true,
    "motivo": "retirado",
-   "conviccao": "normal"
+   "conviccao": "normal",
+   "leitura": "iris"
   },
   {
    "id": "tUIkVQVxBlc-5",
@@ -74,7 +78,8 @@
    "oddCitada": null,
    "fora": true,
    "motivo": "ao_vivo",
-   "conviccao": "normal"
+   "conviccao": "normal",
+   "leitura": "duas"
   },
   {
    "id": "tUIkVQVxBlc-6",
@@ -88,7 +93,8 @@
    "oddCitada": 1.61,
    "fora": false,
    "motivo": null,
-   "conviccao": "normal"
+   "conviccao": "normal",
+   "leitura": "duas"
   },
   {
    "id": "tUIkVQVxBlc-7",
@@ -102,7 +108,8 @@
    "oddCitada": null,
    "fora": false,
    "motivo": null,
-   "conviccao": "normal"
+   "conviccao": "normal",
+   "leitura": "duas"
   },
   {
    "id": "tUIkVQVxBlc-8",
@@ -116,7 +123,8 @@
    "oddCitada": null,
    "fora": false,
    "motivo": null,
-   "conviccao": "normal"
+   "conviccao": "normal",
+   "leitura": "duas"
   },
   {
    "id": "tUIkVQVxBlc-9",
@@ -130,7 +138,8 @@
    "oddCitada": null,
    "fora": true,
    "motivo": "cartoes",
-   "conviccao": "normal"
+   "conviccao": "normal",
+   "leitura": "duas"
   },
   {
    "id": "tUIkVQVxBlc-10",
@@ -144,7 +153,8 @@
    "oddCitada": 1.36,
    "fora": true,
    "motivo": "retirado",
-   "conviccao": "normal"
+   "conviccao": "normal",
+   "leitura": "iris"
   }
  ]
 }

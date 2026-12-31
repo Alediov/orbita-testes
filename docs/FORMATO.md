@@ -430,6 +430,13 @@ Futebol, só no papel (`apostas.md`). Diferenças das outras formas:
   `bdmConf` "Theo pela confiança": R$ 30, 20 ou 10 pela `conviccao` do palpite (`alta` | `normal` | `baixa`, publicada
   pela extração desde 22/11; sem ela, normal); a aposta guarda `conf` e os recortes ganham `confianca` (na ordem alta,
   normal, baixa).
+- **Quem leu o palpite** (31/12/2026, pedido dele: o Theo às vezes é ambíguo). A Íris extrai e o Claude confere a
+  transcrição todo dia; vale a leitura do Claude. O arquivo do dia ganha `leitura` em cada palpite: `duas` | `claude` |
+  `iris` (sem ela: ainda não conferido). O que só o Claude leu entra com id próprio (`<vídeo>-c1`…); o que só a Íris leu vai
+  com `fora: true` e `motivo: "so_iris"` ("só a Íris leu") e não vira aposta; se já tinha sido visto, sai do teste
+  enquanto o jogo não começou. A marca chega também ao palpite já visto. A aposta guarda `leit`, os `recortes` das contas do
+  Theo ganham `leitura` (daqui para a frente) e o `theo.json`, `leitura` no palpite e `leituras` (o recorte da conta
+  "Seguir o Theo"). Não há conta nova: as divergências são poucas.
 - **O árbitro nos cartões** (22/11/2026, o filtro do prompt "Cartões" do Alediov): o árbitro principal vem do resumo do
   jogo (`gameInfo.officials`, pelo cargo; sem cargo, o 1º; assistente e VAR nunca) e vai na 9ª posição do jogo no
   estado (os jogos de antes ficam sem). `filtro_do_prompt`: um jogo passa quando a expectativa (a média de cartões dos
