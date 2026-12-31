@@ -5,3 +5,4 @@
 2026-12-31 10:09 America/Sao_Paulo | Rodou: turno sim, sem simulação | ideia 4 em conferência.
 2026-12-31 16:46 | não rodou | teste pendente
 2026-12-31 16:50 | não rodou | regra fechada; teste pendente
+2026-12-31 16:57 | não rodou | critério das metades corrigido; teste pendente
