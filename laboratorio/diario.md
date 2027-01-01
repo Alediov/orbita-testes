@@ -8,3 +8,4 @@
 2026-12-31 16:57 | não rodou | critério das metades corrigido; teste pendente
 2026-12-31 22:00 | turno registrado | teste pendente por falta de histórico oficial.
 2027-01-01 10:00 | não rodou | dado primário de aquecimento ausente; teste pendente
+2027-01-01 10:26 America/Sao_Paulo | Ideia 4 | inconclusiva antes da simulação: os arquivos locais não completam a validação independente de retorno total/eventos corporativos para todos os ativos e toda a janela; não foram calculados sinais, gates ou controles. Próxima ideia sem fila local definida.
