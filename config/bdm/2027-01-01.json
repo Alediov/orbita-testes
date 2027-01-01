@@ -1,0 +1,52 @@
+{
+ "versao": 1,
+ "data": "2027-01-01",
+ "video": {
+  "id": "CJAnjNIUsGQ",
+  "publicado": "2026-12-31T14:00:02+00:00"
+ },
+ "palpites": [
+  {
+   "id": "CJAnjNIUsGQ-c1",
+   "mandante": "Leeds United",
+   "visitante": "Everton",
+   "competicao": "Premier League",
+   "inicio": "2027-01-01",
+   "mercado": "dnb",
+   "linha": null,
+   "selecao": "mandante",
+   "oddCitada": null,
+   "fora": false,
+   "motivo": null,
+   "conviccao": "baixa"
+  },
+  {
+   "id": "CJAnjNIUsGQ-c2",
+   "mandante": "Al-Nassr",
+   "visitante": "Al-Hilal",
+   "competicao": "Saudi Pro League",
+   "inicio": "2027-01-01",
+   "mercado": "btts",
+   "linha": null,
+   "selecao": "sim",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "baixa"
+  },
+  {
+   "id": "CJAnjNIUsGQ-c3",
+   "mandante": "Neom",
+   "visitante": "Al-Ahli",
+   "competicao": "Saudi Pro League",
+   "inicio": "2027-01-01",
+   "mercado": "ou",
+   "linha": null,
+   "selecao": "mais",
+   "oddCitada": null,
+   "fora": true,
+   "motivo": "ao_vivo",
+   "conviccao": "normal"
+  }
+ ]
+}
