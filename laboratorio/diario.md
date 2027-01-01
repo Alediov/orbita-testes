@@ -7,3 +7,4 @@
 2026-12-31 16:50 | não rodou | regra fechada; teste pendente
 2026-12-31 16:57 | não rodou | critério das metades corrigido; teste pendente
 2026-12-31 22:00 | turno registrado | teste pendente por falta de histórico oficial.
+2027-01-01 10:00 | não rodou | dado primário de aquecimento ausente; teste pendente
