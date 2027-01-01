@@ -1,0 +1,6559 @@
+{
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-cascavel-pr-abre-concurso-publico-com-salarios-de-ate-27-6-mil": {
+  "cargos": [
+   {
+    "nome": "Mecânico de Veículos à Diesel",
+    "nivel": "fundamental",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Operador de Máquinas Leves",
+    "nivel": "fundamental",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Operador de Máquinas Pesadas",
+    "nivel": "fundamental",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Pedreiro",
+    "nivel": "fundamental",
+    "vagas": 2,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Agente Comunitário de Saúde, área Palmeiras",
+    "nivel": "medio",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Agente Comunitário de Saúde, área Vila Tolentino",
+    "nivel": "medio",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Agente Comunitário de Saúde, demais áreas previstas no edital",
+    "nivel": "medio",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Agente de Combate às Endemias",
+    "nivel": "medio",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Agente Funerário",
+    "nivel": "medio",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Professor de Educação Infantil",
+    "nivel": "magisterio",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico em Farmácia",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Administrador Hospitalar",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Analista de Laboratório em Análises Clínicas",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Arquiteto",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Auditor Fiscal de Tributos Municipais",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Enfermeiro",
+    "nivel": "superior",
+    "vagas": 2,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Engenheiro Agrônomo",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Engenheiro Ambiental",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Engenheiro Civil",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Engenheiro Eletricista",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico Especialista, Cardiologista",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico Especialista, Dermatologista",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico Especialista, Generalista",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico Especialista, Infectologista",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico Especialista, Neuropediatria",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico 40h, Generalista",
+    "nivel": "superior",
+    "vagas": 3,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico 40h, Medicina da Família e Comunidade",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Orientador Técnico Esportivo",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Professor",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Psicólogo",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   }
+  ],
+  "prova": "2027-02-28",
+  "taxa": "A taxa é de R$ 60,00 para nível fundamental, R$ 100,00 para níveis médio e técnico e R$ 120,00 para nível superior.",
+  "publicadoEm": "2026-12-22",
+  "citaCascavel": [
+   "Em Cascavel (PR), a Prefeitura Municipal de Cascavel abriu concurso público para preencher 10 vagas e formar cadastro de reserva.",
+   "A seleção terá prova objetiva para todos os cargos, prevista para 28 de fevereiro de 2027, em Cascavel (PR)."
+  ],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-31"
+ },
+ "provas:Prefeitura de Cascavel": {
+  "lidaEm": "2027-01-01",
+  "provas": [
+   "administrador-prefeitura-cascavel-pr-consulplan-2014",
+   "administrador-hospitalar-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "agente-comunitario-de-saude-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "agente-comunitario-de-saude-prefeitura-cascavel-pr-consulplan-2016",
+   "agente-comunitario-de-saude-prefeitura-cascavel-pr-consulplan-2014",
+   "agente-de-apoio-prefeitura-cascavel-pr-consulplan-2016",
+   "agente-de-apoio-prefeitura-cascavel-pr-consulplan-2014",
+   "agente-de-apoio-temporario-prefeitura-cascavel-pr-prefeitura-cascavel-pr-2023",
+   "agente-de-combate-a-endemias-prefeitura-cascavel-pr-consulplan-2014",
+   "agente-de-combate-as-endemias-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "agente-de-combate-as-endemias-prefeitura-cascavel-pr-consulplan-2016",
+   "agente-de-seguranca-patrimonial-prefeitura-cascavel-pr-consulplan-2014",
+   "agente-de-suporte-administrativo-cettrans-prefeitura-cascavel-pr-fundep-2006",
+   "agente-de-suporte-administrativo-desenhista-cettrans-prefeitura-cascavel-pr-fundep-2006",
+   "agente-de-transito-cettrans-prefeitura-cascavel-pr-fundep-2006",
+   "agente-de-transporte-cettrans-prefeitura-cascavel-pr-fundep-2006",
+   "agente-funerario-prefeitura-cascavel-pr-consulplan-2014",
+   "agente-operacional-cettrans-prefeitura-cascavel-pr-fundep-2006",
+   "analista-de-tributos-prefeitura-cascavel-pr-consulplan-2014",
+   "arquiteto-prefeitura-cascavel-pr-consulplan-2016",
+   "assistente-social-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "assistente-tecnico-cettrans-prefeitura-cascavel-pr-fundep-2006",
+   "auxiliar-de-manutencao-de-instalacoes-prefeitura-cascavel-pr-consulplan-2014",
+   "auxiliar-de-manutencao-de-veiculos-prefeitura-cascavel-pr-consulplan-2014",
+   "auxiliar-de-servicos-gerais-prefeitura-cascavel-pr-consulplan-2016",
+   "auxiliar-de-servicos-gerais-prefeitura-cascavel-pr-consulplan-2014",
+   "auxiliar-em-saude-bucal-prefeitura-cascavel-pr-consulplan-2016",
+   "auxiliar-em-saude-bucal-prefeitura-cascavel-pr-consulplan-2014",
+   "auxiliar-em-saude-bucal-prefeitura-cascavel-pr-cpsrcas-2014",
+   "bibliotecario-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "bibliotecario-prefeitura-cascavel-pr-consulplan-2016",
+   "bioquimico-prefeitura-cascavel-pr-consulplan-2016",
+   "carpinteiro-prefeitura-cascavel-pr-consulplan-2016",
+   "carpinteiro-prefeitura-cascavel-pr-consulplan-2014",
+   "cirurgiao-dentista-prefeitura-cascavel-pr-cpsrcas-2014",
+   "contador-cettrans-prefeitura-cascavel-pr-fundep-2006",
+   "coveiro-prefeitura-cascavel-pr-consulplan-2016",
+   "coveiro-prefeitura-cascavel-pr-consulplan-2014",
+   "cuidador-prefeitura-cascavel-pr-consulplan-2016",
+   "dentista-40-horas-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "educador-social-masculino-prefeitura-cascavel-pr-consulplan-2014",
+   "eletricista-prefeitura-cascavel-pr-consulplan-2016",
+   "enfermeiro-prefeitura-cascavel-pr-consulplan-2016",
+   "enfermeiro-prefeitura-cascavel-pr-cpsrcas-2014",
+   "engenheiro-civil-cettrans-prefeitura-cascavel-pr-fundep-2006",
+   "engenheiro-de-seguranca-do-trabalho-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "engenheiro-eletricista-prefeitura-cascavel-pr-consulplan-2016",
+   "farmaceutico-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "farmaceutico-prefeitura-cascavel-pr-consulplan-2016",
+   "fonoaudiologo-prefeitura-cascavel-pr-consulplan-2016",
+   "guarda-municipal-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "guarda-municipal-prefeitura-cascavel-pr-consulplan-2016",
+   "instrutor-de-informatica-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "instrutor-de-informatica-prefeitura-cascavel-pr-consulplan-2016",
+   "instrutor-de-informatica-temporario-prefeitura-cascavel-pr-prefeitura-cascavel-pr-2023",
+   "medico-40-horas-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "medico-do-trabalho-prefeitura-cascavel-pr-consulplan-2014",
+   "medico-do-trabalho-40-horas-prefeitura-cascavel-pr-consulplan-2016",
+   "medico-especialista-generalista-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "medico-especialista-ginecologista-obstetra-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "medico-especialista-infectologista-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "medico-especialista-neurologista-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "medico-especialista-ortopedista-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "medico-especialista-pneumologista-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "medico-especialista-psiquiatra-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "medico-generalista-20-horas-prefeitura-cascavel-pr-consulplan-2014",
+   "medico-generalista-40-horas-prefeitura-cascavel-pr-consulplan-2014",
+   "medico-generalista-20-horas-prefeitura-cascavel-pr-consulplan-2016",
+   "medico-generalista-40-horas-prefeitura-cascavel-pr-consulplan-2016",
+   "medico-infectologista-20-horas-prefeitura-cascavel-pr-consulplan-2016",
+   "medico-neurologista-prefeitura-cascavel-pr-consulplan-2014",
+   "medico-ortopedista-prefeitura-cascavel-pr-consulplan-2014",
+   "medico-ortopedista-20-horas-prefeitura-cascavel-pr-consulplan-2016",
+   "medico-pediatra-prefeitura-cascavel-pr-consulplan-2014",
+   "medico-pediatra-20-horas-prefeitura-cascavel-pr-consulplan-2016",
+   "monitor-de-biblioteca-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "monitor-de-biblioteca-prefeitura-cascavel-pr-consulplan-2014",
+   "monitor-de-biblioteca-temporario-prefeitura-cascavel-pr-prefeitura-cascavel-pr-2023",
+   "motorista-i-prefeitura-cascavel-pr-consulplan-2016",
+   "motorista-ii-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "nutricionista-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "nutricionista-prefeitura-cascavel-pr-cpsrcas-2014",
+   "operador-de-motoniveladora-prefeitura-cascavel-pr-consulplan-2016",
+   "operador-de-motoniveladora-prefeitura-cascavel-pr-consulplan-2014",
+   "operador-de-pa-carregadeira-prefeitura-cascavel-pr-consulplan-2016",
+   "operador-de-retroescavadeira-prefeitura-cascavel-pr-consulplan-2016",
+   "operador-de-retroescavadeira-prefeitura-cascavel-pr-consulplan-2014",
+   "operador-de-trator-de-esteira-prefeitura-cascavel-pr-consulplan-2016",
+   "operador-de-trator-de-esteira-prefeitura-cascavel-pr-consulplan-2014",
+   "operador-de-trator-de-pneu-prefeitura-cascavel-pr-consulplan-2014",
+   "pedreiro-prefeitura-cascavel-pr-consulplan-2014",
+   "professor-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "professor-prefeitura-cascavel-pr-consulplan-2016",
+   "professor-prefeitura-cascavel-pr-consulplan-2014",
+   "professor-de-educacao-infantil-prefeitura-cascavel-pr-consulplan-2016",
+   "professor-de-educacao-infantil-prefeitura-cascavel-pr-consulplan-2014",
+   "professor-de-educacao-infantil-temporario-prefeitura-cascavel-pr-prefeitura-cascavel-pr-2023",
+   "professor-temporario-prefeitura-cascavel-pr-prefeitura-cascavel-pr-2023",
+   "secretario-a-escolar-temporario-prefeitura-cascavel-pr-prefeitura-cascavel-pr-2023",
+   "tecnico-em-edificacoes-prefeitura-cascavel-pr-consulplan-2014",
+   "tecnico-em-enfermagem-prefeitura-cascavel-pr-prefeitura-cascavel-pr-2023",
+   "tecnico-em-enfermagem-prefeitura-cascavel-pr-consulplan-2016",
+   "tecnico-em-enfermagem-prefeitura-cascavel-pr-consulplan-2014",
+   "tecnico-em-enfermagem-prefeitura-cascavel-pr-cpsrcas-2014",
+   "tecnico-em-farmacia-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "tecnico-em-farmacia-prefeitura-cascavel-pr-consulplan-2016",
+   "tecnico-em-informatica-prefeitura-cascavel-pr-consulplan-2016",
+   "tecnico-em-laboratorio-de-analises-clinicas-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "tecnico-em-laboratorio-de-analises-clinicas-prefeitura-cascavel-pr-consulplan-2016",
+   "tecnico-em-meio-ambiente-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "tecnico-em-meio-ambiente-prefeitura-cascavel-pr-consulplan-2016",
+   "tecnico-em-programacao-e-manutencao-de-computadores-cettrans-prefeitura-cascavel-pr-fundep-2006",
+   "tecnico-em-saude-bucal-prefeitura-cascavel-pr-consulplan-2016",
+   "tecnico-em-saude-bucal-prefeitura-cascavel-pr-cpsrcas-2014",
+   "tecnico-em-seguranca-do-trabalho-prefeitura-cascavel-pr-consulplan-2016",
+   "tecnico-em-topografia-prefeitura-cascavel-pr-consulplan-2016",
+   "tecnico-em-topografia-prefeitura-cascavel-pr-consulplan-2014",
+   "telefonista-prefeitura-cascavel-pr-consulplan-2016",
+   "terapeuta-ocupacional-prefeitura-cascavel-pr-objetiva-concursos-2020",
+   "terapeuta-ocupacional-prefeitura-cascavel-pr-consulplan-2016",
+   "zelador-prefeitura-cascavel-pr-consulplan-2016",
+   "zelador-cettrans-prefeitura-cascavel-pr-fundep-2006"
+  ]
+ },
+ "https://www.pciconcursos.com.br/noticias/camara-de-paranagua-pr-abre-concurso-publico-com-20-vagas-efetivas": {
+  "cargos": [
+   {
+    "nome": "Auxiliar Administrativo",
+    "nivel": "medio",
+    "vagas": 4,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Editor de Vídeo",
+    "nivel": "medio",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Operador de Equipamentos Audiovisuais",
+    "nivel": "medio",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Técnico Administrativo",
+    "nivel": "tecnico",
+    "vagas": 2,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico em Contabilidade",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico em Informática",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico em Produção Audiovisual/Transmissão",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Advogado",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Analista Contábil",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Analista Jurídico",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Analista Administrativo",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Analista Administrativo (RH)",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Analista Legislativo",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Analista de Tecnologia da Informação",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Contador",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Jornalista",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 80,00 para cargos de nível médio e técnico e de R$ 120,00 para os de nível superior.",
+  "publicadoEm": "2026-12-01",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-06"
+ },
+ "https://www.pciconcursos.com.br/noticias/cimvap-pr-abre-processo-seletivo-com-salarios-de-ate-5340-e-inscricoes-gratuitas": {
+  "cargos": [
+   {
+    "nome": "Advogado",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Agente Administrativo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": true,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Analista Ambiental",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Contador",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Médico Veterinário",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "2027-02-20",
+  "taxa": "",
+  "publicadoEm": "2026-12-16",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-14"
+ },
+ "https://www.pciconcursos.com.br/noticias/cro-pr-prorroga-inscricoes-de-concurso-publico-com-12-vagas-e-salarios-de-ate-14318": {
+  "cargos": [
+   {
+    "nome": "Auxiliar Administrativo",
+    "nivel": "",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Curitiba"
+   },
+   {
+    "nome": "Técnico em Informática",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Curitiba"
+   },
+   {
+    "nome": "Analista de Conteúdo e IA",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Curitiba"
+   },
+   {
+    "nome": "Analista de Recursos Humanos",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Curitiba"
+   },
+   {
+    "nome": "Contador",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Curitiba"
+   },
+   {
+    "nome": "Procurador Jurídico",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Curitiba"
+   },
+   {
+    "nome": "Auxiliar Administrativo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Foz do Iguaçu"
+   },
+   {
+    "nome": "Fiscal",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Cascavel"
+   },
+   {
+    "nome": "Fiscal",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Londrina"
+   }
+  ],
+  "prova": "2027-02-28",
+  "taxa": "A taxa é de R$ 70,00 para cargos de nível médio e de R$ 100,00 para cargos de nível superior, com pagamento até 15 de janeiro de 2027.",
+  "publicadoEm": "2026-12-29",
+  "citaCascavel": [
+   "Segundo o edital, as oportunidades são para os cargos de: Curitiba Foz do Iguaçu Cascavel Londrina A jornada é de 40 horas semanais."
+  ],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-14"
+ },
+ "provas:CRO/PR - Conselho Regional de Odontologia do Paraná": {
+  "lidaEm": "2027-01-01",
+  "provas": [
+   "agente-operacional-cro-pr-instituto-quadrix-2016",
+   "agente-operacional-cro-pr-instituto-quadrix-2012",
+   "analista-de-informatica-cro-pr-instituto-quadrix-2016",
+   "analista-de-recursos-humanos-cro-pr-instituto-quadrix-2016",
+   "assessor-juridico-cro-pr-instituto-quadrix-2016",
+   "assessor-juridico-cro-pr-instituto-quadrix-2012",
+   "assistente-de-departamento-cro-pr-instituto-quadrix-2016",
+   "auxiliar-de-departamento-cro-pr-instituto-quadrix-2016",
+   "auxiliar-de-departamento-cro-pr-instituto-quadrix-2012",
+   "auxiliar-de-servicos-gerais-cro-pr-instituto-quadrix-2016",
+   "auxiliar-de-servicos-gerais-cro-pr-instituto-quadrix-2012",
+   "contador-cro-pr-instituto-quadrix-2016",
+   "contador-cro-pr-instituto-quadrix-2012",
+   "fiscal-cro-pr-instituto-quadrix-2016",
+   "fiscal-cro-pr-instituto-quadrix-2012",
+   "porteiro-cro-pr-instituto-quadrix-2012",
+   "procurador-juridico-cro-pr-instituto-quadrix-2016",
+   "recepcionista-cro-pr-instituto-quadrix-2016",
+   "recepcionista-cro-pr-instituto-quadrix-2012",
+   "secretario-executivo-cro-pr-instituto-quadrix-2016",
+   "secretario-executivo-cro-pr-instituto-quadrix-2012",
+   "tecnico-de-arquivo-cro-pr-instituto-quadrix-2016",
+   "tecnico-em-arquivologia-cro-pr-instituto-quadrix-2012",
+   "tecnico-em-informatica-cro-pr-instituto-quadrix-2016",
+   "tecnico-em-informatica-cro-pr-instituto-quadrix-2012"
+  ]
+ },
+ "https://www.pciconcursos.com.br/noticias/feas-de-curitiba-pr-abre-dois-processos-seletivos-com-31-vagas-e-cadastro-reserva": {
+  "cargos": [
+   {
+    "nome": "Analista Contábil",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Analista Jurídico",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Cirurgião Dentista Endodontista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Cirurgião Dentista Bucomaxilofacial",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Enfermeiro do Trabalho",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Farmacêutico",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Fisioterapeuta",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Musicoterapeuta",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Terapeuta Ocupacional",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Engenheiro de Segurança do Trabalho",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Médico Cirurgião Vascular com Especialidade em Ecodoppler",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Médico Emergencista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Médico Endocrinologista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Médico Especialista em Endoscopia Digestiva",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Médico Gastroenterologista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Médico Geriatra",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Médico Ginecologista e Obstetra",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Médico Ortopedista Traumatologista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Médico Pediatra",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Médico Proctologista / Coloproctologista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Médico Radiologista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Médico para atuação em Diagnóstico por Imagem com ênfase em Ultrassonografia Geral",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Médico para atuação em Ultrassonografia em Ginecologia e Obstetrícia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 004/2026"
+   },
+   {
+    "nome": "Assistente Administrativo (180h a 200h)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 005/2026"
+   },
+   {
+    "nome": "Auxiliar de Manutenção Predial",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 005/2026"
+   },
+   {
+    "nome": "Eletricista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 005/2026"
+   },
+   {
+    "nome": "Técnico de Enfermagem do Trabalho",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 005/2026"
+   },
+   {
+    "nome": "Técnico de Segurança do Trabalho",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 005/2026"
+   },
+   {
+    "nome": "Técnico de Enfermagem Instrumentador Cirúrgico",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 005/2026"
+   },
+   {
+    "nome": "Técnico em Eletrotécnica",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 005/2026"
+   },
+   {
+    "nome": "Técnico em Radiologia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 005/2026"
+   }
+  ],
+  "prova": "",
+  "taxa": "",
+  "publicadoEm": "2026-12-10",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-04"
+ },
+ "https://www.pciconcursos.com.br/noticias/hutec-pr-abre-processo-seletivo-para-cadastro-de-reserva-em-londrina": {
+  "cargos": [
+   {
+    "nome": "Profissional de Suporte Escolar (PES)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "",
+  "publicadoEm": "2026-12-26",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-03"
+ },
+ "https://www.pciconcursos.com.br/noticias/ifpr-pr-abre-processo-seletivo-para-professor-substituto-de-engenharia-de-pesca-e-areas-afins": {
+  "cargos": [
+   {
+    "nome": "Professor substituto na área de Engenharia de Pesca, Aquicultura, Engenharias e áreas afins",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 67,17.",
+  "publicadoEm": "2026-12-10",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-13"
+ },
+ "https://www.pciconcursos.com.br/noticias/ifpr-pr-selecao-aberta-para-professor-substituto-com-salario-de-ate-8340": {
+  "cargos": [
+   {
+    "nome": "Professor substituto de Biologia",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "",
+  "publicadoEm": "2026-12-11",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-25"
+ },
+ "https://www.pciconcursos.com.br/noticias/ifpr-pr-abre-processo-seletivo-para-professor-substituto-de-enfermagem-em-palmas": {
+  "cargos": [
+   {
+    "nome": "Professor substituto de Enfermagem",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "",
+  "publicadoEm": "2026-12-11",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-25"
+ },
+ "https://www.pciconcursos.com.br/noticias/ifpr-pr-abre-processos-seletivos-para-professores-substitutos-no-campus-palmas": {
+  "cargos": [
+   {
+    "nome": "Professor substituto na área de Ciências Agrárias: Agronomia",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Edital nº 222"
+   },
+   {
+    "nome": "Professor substituto na área de Engenharia de Alimentos, Ciência e Tecnologia de Alimentos, Química de Alimentos e Tecnologia de Alimentos",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Edital nº 223"
+   }
+  ],
+  "prova": "",
+  "taxa": "",
+  "publicadoEm": "2026-12-14",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-25"
+ },
+ "https://www.pciconcursos.com.br/noticias/ifpr-pr-abre-selecao-para-interpretes-de-libras-e-cuidadores": {
+  "cargos": [
+   {
+    "nome": "Tradutor e intérprete de Língua Brasileira de Sinais (TILSP)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Cuidador (apoio escolar)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "",
+  "publicadoEm": "2026-12-14",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-30"
+ },
+ "https://www.pciconcursos.com.br/noticias/ifpr-pr-abre-selecao-para-professor-visitante-em-barracao": {
+  "cargos": [
+   {
+    "nome": "Professor visitante ou professor visitante estrangeiro na área de Letras Português-Espanhol ou Letras Espanhol",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 67,17.",
+  "publicadoEm": "2026-12-07",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-29"
+ },
+ "https://www.pciconcursos.com.br/noticias/ifpr-abre-selecao-para-professor-visitante-de-biologia-em-ivaipora": {
+  "cargos": [
+   {
+    "nome": "Professor visitante ou visitante estrangeiro na área de Biologia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 67,17.",
+  "publicadoEm": "2026-12-19",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-20"
+ },
+ "https://www.pciconcursos.com.br/noticias/ifpr-pr-abre-selecao-com-5-vagas-para-professor-visitante-em-campo-largo": {
+  "cargos": [
+   {
+    "nome": "Professor visitante ou visitante estrangeiro na área de Matemática",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor visitante ou visitante estrangeiro na área de Línguas Espanhola e Portuguesa",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor visitante ou visitante estrangeiro na área de Materiais Poliméricos",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor visitante ou visitante estrangeiro na área de Materiais Metálicos",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor visitante ou visitante estrangeiro na área de Agroecologia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 67,17.",
+  "publicadoEm": "2026-12-19",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-15"
+ },
+ "https://www.pciconcursos.com.br/noticias/ifpr-pr-abre-processos-seletivos-para-professor-substituto-em-capanema": {
+  "cargos": [
+   {
+    "nome": "Professor substituto na área de Ciências Sociais Aplicadas",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Edital nº 108/2026"
+   },
+   {
+    "nome": "Professor substituto na área de Informática",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Edital nº 107/2026"
+   }
+  ],
+  "prova": "",
+  "taxa": "Para Ciências Sociais Aplicadas, a taxa é de R$ 67,17, com pedidos de isenção de 7 a 21 de dezembro de 2026.",
+  "publicadoEm": "2026-12-22",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-11"
+ },
+ "https://www.pciconcursos.com.br/noticias/ifpr-pr-abre-processos-seletivos-para-professores-de-artes-e-matematica-em-assis-chateaubriand": {
+  "cargos": [
+   {
+    "nome": "Professor substituto de Artes",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor substituto de Matemática",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 67,17.",
+  "publicadoEm": "2026-12-24",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-29"
+ },
+ "https://www.pciconcursos.com.br/noticias/ifpr-pr-abre-processos-seletivos-para-professores-substitutos-em-jaguariaiva": {
+  "cargos": [
+   {
+    "nome": "Professor substituto de Biologia",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor substituto de Matemática",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 67,17.",
+  "publicadoEm": "2026-12-24",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-15"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-andira-pr-abre-processo-seletivo-para-engenheiro-civil-com-salario-de-7113": {
+  "cargos": [
+   {
+    "nome": "Engenheiro Civil",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "",
+  "publicadoEm": "2026-12-18",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-21"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-bandeirantes-pr-abre-selecao-com-43-vagas-e-reserva-para-o-setor-de-ensino": {
+  "cargos": [
+   {
+    "nome": "Professor Mediador",
+    "nivel": "",
+    "vagas": 18,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Profissional de Apoio Escolar",
+    "nivel": "",
+    "vagas": 25,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "",
+  "publicadoEm": "2026-12-22",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-08"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-bom-jesus-do-sul-pr-abre-processo-seletivo-para-profissional-de-apoio-escolar": {
+  "cargos": [
+   {
+    "nome": "Profissional de Apoio Escolar",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "",
+  "publicadoEm": "2026-12-21",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-15"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-cafelandia-pr-abre-concurso-publico-com-166-vagas-e-salarios-de-ate-26-mil": {
+  "cargos": [
+   {
+    "nome": "Coveiro",
+    "nivel": "fundamental",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Cozinheira",
+    "nivel": "fundamental",
+    "vagas": 7,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Cuidador de Idosos",
+    "nivel": "fundamental",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Motorista (Leves)",
+    "nivel": "fundamental",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Motorista I (Carro Pesado)",
+    "nivel": "fundamental",
+    "vagas": 8,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Operador de Máquinas (Pesado)",
+    "nivel": "fundamental",
+    "vagas": 6,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Operador de Máquinas I (Leve)",
+    "nivel": "fundamental",
+    "vagas": 2,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Servente de Serviços Gerais",
+    "nivel": "fundamental",
+    "vagas": 19,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Serviços Gerais",
+    "nivel": "fundamental",
+    "vagas": 3,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Vigia",
+    "nivel": "fundamental",
+    "vagas": 7,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Agente Comunitário de Saúde",
+    "nivel": "medio",
+    "vagas": 5,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Agente de Endemias",
+    "nivel": "medio",
+    "vagas": 5,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Auxiliar Administrativo",
+    "nivel": "medio",
+    "vagas": 6,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Auxiliar em Saúde Bucal",
+    "nivel": "tecnico",
+    "vagas": 2,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Auxiliar Técnico Administrativo",
+    "nivel": "medio",
+    "vagas": 7,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Educador Social",
+    "nivel": "medio",
+    "vagas": 2,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Fiscal de Obras",
+    "nivel": "medio",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Recepcionista",
+    "nivel": "medio",
+    "vagas": 3,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico em Administração",
+    "nivel": "tecnico",
+    "vagas": 2,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico em Agropecuária",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico em Contabilidade",
+    "nivel": "tecnico",
+    "vagas": 2,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico em Enfermagem",
+    "nivel": "tecnico",
+    "vagas": 4,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico em Enfermagem (Plantonista)",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico em Farmácia",
+    "nivel": "tecnico",
+    "vagas": 2,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico em Saúde Bucal",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico de Segurança do Trabalho",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Arquiteto 40 horas",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Assistente Social 30h",
+    "nivel": "superior",
+    "vagas": 4,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Auditor Fiscal da Receita Municipal",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Auditor Tributário da Receita Municipal",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Contador",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Enfermeiro",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Engenheiro Civil (40 Horas)",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Farmacêutico",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Fisioterapeuta",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Fonoaudiólogo",
+    "nivel": "superior",
+    "vagas": 2,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico Clínico Geral",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico Veterinário",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Nutricionista",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Odontólogo",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Procurador Jurídico",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Professor de Arte",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Professor de Educação Básica (20 Horas)",
+    "nivel": "superior",
+    "vagas": 35,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Professor de Educação Básica (40 Horas)",
+    "nivel": "superior",
+    "vagas": 10,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Professor de Educação Física",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Professor de Língua Estrangeira Inglês",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Psicólogo 20h",
+    "nivel": "superior",
+    "vagas": 3,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Psicólogo 40h",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico Desportivo 20h",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico Desportivo 40h",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Terapeuta Ocupacional",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Topógrafo",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   }
+  ],
+  "prova": "2027-02-21",
+  "taxa": "As taxas são de R$ 60,00 para cargos de nível fundamental, R$ 100,00 para nível médio e técnico e R$ 150,00 para nível superior.",
+  "publicadoEm": "2026-12-29",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-02-04"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-candido-de-abreu-pr-abre-processo-seletivo-com-salarios-de-ate-5-mil": {
+  "cargos": [
+   {
+    "nome": "Agente de Combate às Endemias",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Auxiliar em Saúde Bucal",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Enfermeiro",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Farmacêutico-Bioquímico",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Técnico em Enfermagem",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "2027-01-17",
+  "taxa": "",
+  "publicadoEm": "2026-12-21",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-12"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-curiuva-pr-abre-selecao-com-remuneracoes-de-ate-5130": {
+  "cargos": [
+   {
+    "nome": "Atendente de Farmácia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Agente Comunitário de Saúde, Microárea 34",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Assistente de Educação",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor de Educação Infantil",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "2027-01-17",
+  "taxa": "",
+  "publicadoEm": "2026-12-28",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-10"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-dois-vizinhos-pr-abre-processo-seletivo-para-o-cargo-de-mae-social": {
+  "cargos": [
+   {
+    "nome": "Mãe Social",
+    "nivel": "",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "",
+  "publicadoEm": "2026-12-04",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-05"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-formosa-do-oeste-pr-abre-concurso-publico-com-23-vagas-e-salarios-de-ate-15484": {
+  "cargos": [
+   {
+    "nome": "Agente Comunitário de Saúde",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Assistente Social",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Auxiliar de Serviços Gerais",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Dentista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Eletricista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Enfermeiro",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Farmacêutico",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Fiscal de Tributos, Obras e Posturas Públicas",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Médico",
+    "nivel": "",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Médico Veterinário",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Motorista",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Nutricionista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Operador de Máquinas",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Operário Braçal",
+    "nivel": "",
+    "vagas": 6,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Pedreiro",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Procurador Jurídico",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor (20 horas semanais)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor (40 horas semanais)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor de Educação Infantil",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Técnico de Enfermagem",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Técnico em Radiologia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Vigia",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "2027-03-07",
+  "taxa": "As taxas são de R$ 60,00 para nível fundamental, R$ 80,00 para níveis médio e técnico e R$ 120,00 para nível superior.",
+  "publicadoEm": "2026-12-29",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-31"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-goioxim-pr-abre-selecao-com-21-vagas-e-cadastro-reserva-para-professores": {
+  "cargos": [
+   {
+    "nome": "Professor na Escola do Campo Ari Barroso",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor na Escola do Campo Colônia Piquiri",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor na Escola do Campo Manoel da Nóbrega",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor na Escola do Campo Rodrigues Alves",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor na Escola do Campo Santa Catarina",
+    "nivel": "",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor nas Escolas do Centro",
+    "nivel": "",
+    "vagas": 10,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor na Sala de Recursos do Centro",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 100,00.",
+  "publicadoEm": "2026-12-09",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-03"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-itaguaje-pr-abre-concurso-publico-com-10-vagas-e-cadastro-reserva": {
+  "cargos": [
+   {
+    "nome": "Agente de Veículos Automotores",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Agente Operador de Máquinas Pesadas",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Agente de Construção e Manutenção / Lavador de Autos",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Agente Oficial Administrativo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Assistente Social",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Educador Social",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Monitor Escolar",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Psicólogo, 40 horas semanais",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Psicólogo, 20 horas semanais",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "2027-01-31",
+  "taxa": "As taxas são de R$ 60,00 para candidatos alfabetizados ou com ensino fundamental, R$ 80,00 para ensino médio e R$ 120,00 para ensino superior.",
+  "publicadoEm": "2026-12-15",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-14"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-jaguariaiva-pr-abre-selecao-com-36-vagas-e-salarios-de-ate-4-5-mil": {
+  "cargos": [
+   {
+    "nome": "Agente de Limpeza e Conservação",
+    "nivel": "",
+    "vagas": 30,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Auxiliar de Serviços Administrativos",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Coveiro",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Educador Social",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Eletricista Predial",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Fonoaudiólogo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Psicólogo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "2027-01-24",
+  "taxa": "",
+  "publicadoEm": "2026-12-23",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-13"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-jesuitas-pr-abre-concurso-publico-com-34-vagas-e-salarios-de-ate-15574": {
+  "cargos": [
+   {
+    "nome": "Motorista",
+    "nivel": "medio",
+    "vagas": 5,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Operador de Máquinas",
+    "nivel": "medio",
+    "vagas": 2,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Agente Administrativo",
+    "nivel": "medio",
+    "vagas": 3,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Agente de Apoio Escolar",
+    "nivel": "medio",
+    "vagas": 2,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Agente de Combate a Endemias",
+    "nivel": "medio",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico Enfermagem",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Técnico Saúde Bucal",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Advogado",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Analista Administrativo",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Assistente Social I",
+    "nivel": "superior",
+    "vagas": 2,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Auditor Fiscal Municipal",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Dentista II",
+    "nivel": "superior",
+    "vagas": 2,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Enfermeiro",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Engenheiro Civil",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Farmacêutico / Bioquímico",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Professor",
+    "nivel": "superior",
+    "vagas": 7,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Professor de Educação Infantil",
+    "nivel": "superior",
+    "vagas": 3,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Psicólogo I",
+    "nivel": "superior",
+    "vagas": 2,
+    "reserva": false,
+    "local": ""
+   }
+  ],
+  "prova": "2027-02-28",
+  "taxa": "A taxa é de R$ 80,00, R$ 100,00 ou R$ 120,00, conforme o cargo, com pagamento até 4 de fevereiro de 2027.",
+  "publicadoEm": "2026-12-16",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-02-03"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-kalore-pr-abre-concurso-com-69-vagas-e-salarios-de-ate-14-mil": {
+  "cargos": [
+   {
+    "nome": "Agente Comunitário de Saúde (Distrito de Jussiara)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Agente Comunitário de Saúde (Município, sede)",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Agente de Endemias (Distrito de Jussiara)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Agente de Endemias (Município, sede)",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Assistente Social",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Auditor Fiscal de Tributos",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Auxiliar Administrativo",
+    "nivel": "",
+    "vagas": 4,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Auxiliar de Consultório Dentário",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Auxiliar de Cozinha",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Auxiliar de Mecânico",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Auxiliar de Serviços Gerais (Distrito de Jussiara)",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Auxiliar de Serviços Gerais (Município, sede)",
+    "nivel": "",
+    "vagas": 4,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Bioquímico",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Condutor de Ambulância (Distrito de Jussiara)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Condutor de Ambulância (Município, sede)",
+    "nivel": "",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Coveiro",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Cozinheiro",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Educador Físico",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Eletricista de Manutenção",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Enfermeiro",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Engenheiro Civil",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Farmacêutico I",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Fiscal de Obras, Postura e Urbanismo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Fisioterapeuta",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Fonoaudiólogo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Guarda Patrimonial",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Mecânico",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Médico",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Médico PSF",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Monitor de Educação Infantil (Distrito de Jussiara)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Monitor de Educação Infantil (Município, sede)",
+    "nivel": "",
+    "vagas": 4,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Monitor de Transporte Escolar e de Pátio de Escola",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Motorista (Distrito de Jussiara)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Motorista (Município, sede)",
+    "nivel": "",
+    "vagas": 4,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Nutricionista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Nutricionista Escolar",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Odontólogo I",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Odontólogo II",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Operador de Máquinas (Distrito de Jussiara)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Operador de Máquinas (Município, sede)",
+    "nivel": "",
+    "vagas": 4,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Operador de Recursos Humanos",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Pedreiro",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor",
+    "nivel": "",
+    "vagas": 10,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Psicólogo I",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Psicólogo II",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Recepcionista",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Técnico em Enfermagem (Distrito de Jussiara)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Técnico em Enfermagem (Município, sede)",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Técnico em Higiene Dental",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Técnico em Radiologia",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Técnico em Segurança do Trabalho",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Terapeuta Ocupacional",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Zeladora",
+    "nivel": "",
+    "vagas": 5,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "2027-02-28",
+  "taxa": "As taxas são de R$ 60,00, R$ 90,00 ou R$ 130,00, conforme o cargo, e poderão ser pagas até 2 de fevereiro de 2027.",
+  "publicadoEm": "2026-12-23",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-02-01"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-mallet-pr-abre-selecao-para-assistente-social-com-salario-de-5051": {
+  "cargos": [
+   {
+    "nome": "Assistente Social",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": true,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "2027-01-24",
+  "taxa": "",
+  "publicadoEm": "2026-12-18",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-12"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-mandaguacu-pr-abre-concurso-publico-para-todos-os-niveis-de-escolaridade": {
+  "cargos": [
+   {
+    "nome": "Operador de Máquina Pesada",
+    "nivel": "fundamental",
+    "vagas": 5,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Agente Administrativo",
+    "nivel": "medio",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Agente de Endemias",
+    "nivel": "medio",
+    "vagas": 5,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Auxiliar de Consultório Dentário",
+    "nivel": "medio",
+    "vagas": 2,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Técnico de Enfermagem",
+    "nivel": "tecnico",
+    "vagas": 10,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Técnico em Raio X",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Técnico/Instrutor de Informática",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Técnico Agrícola",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Educador Social",
+    "nivel": "medio",
+    "vagas": 2,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Assistente Social",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Enfermeiro",
+    "nivel": "superior",
+    "vagas": 4,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Engenheiro Civil",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Farmacêutico",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Fisioterapeuta",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Fonoaudiólogo",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Médico Ortopedista",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Médico Cardiologista",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Médico Clínico Geral",
+    "nivel": "superior",
+    "vagas": 5,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Médico Pediatra",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Médico Veterinário",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Nutricionista",
+    "nivel": "superior",
+    "vagas": 2,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Odontólogo",
+    "nivel": "superior",
+    "vagas": 2,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Psicólogo",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Técnico/Instrutor de Basquetebol",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Técnico/Instrutor de Handebol",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Técnico/Instrutor de Voleibol",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   }
+  ],
+  "prova": "",
+  "taxa": "As taxas são de R$ 60,00 para o nível fundamental, R$ 80,00 para os níveis médio e técnico e R$ 100,00 para o nível superior.",
+  "publicadoEm": "2026-12-29",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-27"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-mandaguacu-pr-abre-concurso-publico-com-111-vagas-imediatas": {
+  "cargos": [
+   {
+    "nome": "Agente de Apoio de Transporte e Inspetoria Escolar",
+    "nivel": "fundamental",
+    "vagas": 10,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Merendeira",
+    "nivel": "fundamental",
+    "vagas": 5,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Motorista",
+    "nivel": "fundamental",
+    "vagas": 15,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Atendente de Creche",
+    "nivel": "medio",
+    "vagas": 15,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Auxiliar de Berçário",
+    "nivel": "medio",
+    "vagas": 5,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Profissional de Apoio Escolar",
+    "nivel": "medio",
+    "vagas": 10,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Professor de Educação Artística",
+    "nivel": "superior",
+    "vagas": 2,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Professor de Educação Especial",
+    "nivel": "superior",
+    "vagas": 2,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Professor de Educação Física",
+    "nivel": "superior",
+    "vagas": 2,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Professor de Educação Infantil",
+    "nivel": "superior",
+    "vagas": 20,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Professor de Ensino Fundamental",
+    "nivel": "fundamental",
+    "vagas": 20,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Professor de Língua Inglesa",
+    "nivel": "superior",
+    "vagas": 5,
+    "reserva": false,
+    "local": ""
+   }
+  ],
+  "prova": "",
+  "taxa": "As taxas são de R$ 60,00 para nível fundamental, R$ 80,00 para nível médio e R$ 100,00 para nível superior.",
+  "publicadoEm": "2026-12-29",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-12"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-mandaguacu-pr-abre-concurso-com-20-vagas-para-guarda-civil-municipal": {
+  "cargos": [
+   {
+    "nome": "Guarda Civil Municipal",
+    "nivel": "",
+    "vagas": 20,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 80,00, com pagamento até 27 de janeiro de 2027.",
+  "publicadoEm": "2026-12-29",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-26"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-manfrinopolis-pr-abre-processo-seletivo-para-professores-com-salarios-de-2565": {
+  "cargos": [
+   {
+    "nome": "Professor de Educação Infantil",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor de Educação Física",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "",
+  "publicadoEm": "2026-12-24",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-05"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-paicandu-pr-abre-concurso-publico-com-salarios-de-ate-7643": {
+  "cargos": [
+   {
+    "nome": "Advogado",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Agrônomo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Assistente Administrativo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Assistente Social",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Auxiliar Administrativo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Auxiliar de Serviços Gerais",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Borracheiro",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Contador",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Dentista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Educador Social",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Eletricista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Enfermeiro",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Engenheiro Civil",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Farmacêutico",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Fiscal de Tributos",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Fisioterapeuta",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Fonoaudiólogo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Lavador",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Merendeira(o)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Motorista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Nutricionista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Operador de Máquinas Pesadas",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Operário",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Pintor",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor 20 horas",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor de Arte 20 horas",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor de Educação Física 20 horas",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor de Educação Infantil 40 horas",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Psicólogo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Terapeuta Ocupacional",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Técnico Desportivo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Técnico de Enfermagem",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Técnico em Raio X",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Técnico em Saúde Bucal",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Técnico de Segurança no Trabalho",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Veterinário",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Vigia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "2027-01-24",
+  "taxa": "As taxas são de R$ 60,00 para nível fundamental, R$ 80,00 para níveis médio e técnico e R$ 120,00 para nível superior.",
+  "publicadoEm": "2026-12-14",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-08"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-palmeira-pr-retifica-selecao-da-assistencia-social": {
+  "cargos": [
+   {
+    "nome": "Auxiliar de Cuidador de Acolhimento Institucional",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Cuidador de Acolhimento Institucional",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Educador Social",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Motorista II",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Psicólogo",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "",
+  "publicadoEm": "2026-12-27",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-20"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-peabiru-pr-reabre-inscricoes-do-processo-seletivo-para-professor": {
+  "cargos": [
+   {
+    "nome": "Professor",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": true,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "2027-01-17",
+  "taxa": "A taxa é de R$ 60,00, com pagamento por boleto bancário até 4 de janeiro de 2027.",
+  "publicadoEm": "2026-12-23",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-03"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-rio-negro-pr-abre-selecao-para-auxiliar-de-saude-bucal": {
+  "cargos": [
+   {
+    "nome": "Auxiliar de Saúde Bucal, em Lageado dos Vieiras",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": true,
+    "local": "Segundo o edital, a oportunidade é para o cargo de"
+   }
+  ],
+  "prova": "2027-01-10",
+  "taxa": "",
+  "publicadoEm": "2026-12-09",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-03"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-joao-do-triunfo-pr-abre-processo-seletivo-para-saude-com-salarios-de-ate-5794": {
+  "cargos": [
+   {
+    "nome": "Dentista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Enfermeiro",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Farmacêutico Bioquímico",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Agente Comunitário de Saúde, para as comunidades de Guaiaca dos Pretos e Boa Vista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "",
+  "publicadoEm": "2026-12-18",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-05"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-jorge-do-ivai-pr-abre-concurso-publico-com-salarios-de-ate-10314": {
+  "cargos": [
+   {
+    "nome": "Motorista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Operador de Pá Carregadeira",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Técnico em Saúde Bucal",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Contador",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Engenheiro Civil",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Fonoaudiólogo",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Médico Clínico Geral",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Procurador Municipal",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "As taxas são de R$ 60,00 para nível fundamental, R$ 80,00 para nível médio ou técnico e R$ 100,00 para nível superior, com pagamento até 11 de janeiro de 2027.",
+  "publicadoEm": "2026-12-03",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-10"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-sao-jose-dos-pinhais-pr-abre-concurso-com-83-vagas-e-cadastro-reserva": {
+  "cargos": [
+   {
+    "nome": "Auxiliar de Saúde Bucal",
+    "nivel": "fundamental",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Agente Administrativo",
+    "nivel": "medio",
+    "vagas": 15,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Auxiliar de Enfermagem",
+    "nivel": "medio",
+    "vagas": 10,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Agente Educacional",
+    "nivel": "magisterio",
+    "vagas": 10,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Educador Social",
+    "nivel": "magisterio",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico em Laboratório",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Advogado",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Arquiteto",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Assistente Social",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Cirurgião Dentista",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Contador",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Economista",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Enfermeiro",
+    "nivel": "superior",
+    "vagas": 10,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Engenheiro Civil",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Engenheiro Eletricista",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Engenheiro Florestal",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Engenheiro Químico",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Farmacêutico Bioquímico",
+    "nivel": "superior",
+    "vagas": 5,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Fisioterapeuta",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Fonoaudiólogo",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico Clínico Geral",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Nutricionista",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Pedagogo",
+    "nivel": "superior",
+    "vagas": 3,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Professor de Educação Infantil",
+    "nivel": "superior",
+    "vagas": 10,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Psicólogo",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Técnico Esportivo",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Terapeuta Ocupacional",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico (Anestesiologista)",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico (Cirurgião Geral)",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico (Gineco/Obstetra)",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico (Medicina Intensiva)",
+    "nivel": "superior",
+    "vagas": null,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico (Neurologista Geral)",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico (Ortopedista Geral)",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   },
+   {
+    "nome": "Médico (Pediatra)",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": true,
+    "local": ""
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 100,00 para os níveis fundamental e médio, R$ 125,00 para o técnico, R$ 150,00 para o superior e R$ 200,00 para o superior com especialização.",
+  "publicadoEm": "2026-12-11",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-02-11"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-senges-pr-abre-concurso-publico-para-guarda-civil-municipal-com-salarios-de-5097": {
+  "cargos": [
+   {
+    "nome": "Guarda Civil Municipal",
+    "nivel": "",
+    "vagas": 8,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para o cargo de"
+   }
+  ],
+  "prova": "2027-01-31",
+  "taxa": "A taxa é de R$ 100,00.",
+  "publicadoEm": "2026-12-23",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-08"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-pinhais-pr-abre-tres-novos-concursos-publicos-com-salarios-iniciais-de-ate-21-mil": {
+  "cargos": [
+   {
+    "nome": "Auxiliar de Enfermagem",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 01.002/2026"
+   },
+   {
+    "nome": "Agente Municipal de Obras e Posturas",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Edital nº 01.002/2026"
+   },
+   {
+    "nome": "Educador Social",
+    "nivel": "",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Edital nº 01.002/2026"
+   },
+   {
+    "nome": "Técnico em Edificações",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 01.002/2026"
+   },
+   {
+    "nome": "Técnico em Informática",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 01.002/2026"
+   },
+   {
+    "nome": "Técnico em Segurança do Trabalho",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Edital nº 01.002/2026"
+   },
+   {
+    "nome": "Bibliotecário",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Edital nº 01.002/2026"
+   },
+   {
+    "nome": "Designer Gráfico",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 01.002/2026"
+   },
+   {
+    "nome": "Engenheiro Ambiental",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Edital nº 01.002/2026"
+   },
+   {
+    "nome": "Fisioterapeuta",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 01.002/2026"
+   },
+   {
+    "nome": "Fonoaudiólogo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 01.002/2026"
+   },
+   {
+    "nome": "Médico Infectologista",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Edital nº 01.002/2026"
+   },
+   {
+    "nome": "Médico Psiquiatra",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 01.002/2026"
+   },
+   {
+    "nome": "Nutricionista",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 01.002/2026"
+   },
+   {
+    "nome": "Técnico Operador de Audiovisual",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 01.002/2026"
+   },
+   {
+    "nome": "Terapeuta Ocupacional",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Edital nº 01.002/2026"
+   },
+   {
+    "nome": "Auxiliar Operacional",
+    "nivel": "",
+    "vagas": 10,
+    "reserva": false,
+    "local": "Edital nº 01.003/2026"
+   },
+   {
+    "nome": "Cuidador I",
+    "nivel": "",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Edital nº 01.003/2026"
+   },
+   {
+    "nome": "Assistente Administrativo",
+    "nivel": "",
+    "vagas": 10,
+    "reserva": false,
+    "local": "Edital nº 01.003/2026"
+   },
+   {
+    "nome": "Pedagogo",
+    "nivel": "",
+    "vagas": 5,
+    "reserva": false,
+    "local": "Edital nº 01.003/2026"
+   },
+   {
+    "nome": "Pedagogo da Educação Especial",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 01.003/2026"
+   },
+   {
+    "nome": "Procurador",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 01.003/2026"
+   },
+   {
+    "nome": "Agente Comunitário de Saúde, UBS Perneta",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 01.004/2026"
+   },
+   {
+    "nome": "Médico da Família, 20 horas semanais",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 01.004/2026"
+   },
+   {
+    "nome": "Médico da Família, 40 horas semanais",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 01.004/2026"
+   }
+  ],
+  "prova": "2027-01-24",
+  "taxa": "As taxas são de R$ 100,00 ou R$ 150,00, conforme o edital e o nível do cargo.",
+  "publicadoEm": "2026-12-04",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-07"
+ },
+ "https://www.pciconcursos.com.br/noticias/saaek-de-kalore-pr-abre-concurso-publico-para-diversos-cargos": {
+  "cargos": [
+   {
+    "nome": "Auxiliar Administrativo",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Auxiliar de Serviços Gerais",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Encanador",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "2027-02-28",
+  "taxa": "A taxa é de R$ 90,00 para Auxiliar Administrativo e de R$ 60,00 para os demais cargos.",
+  "publicadoEm": "2026-12-23",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-02-01"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-itaipulandia-pr-abre-processo-seletivo-para-professores-com-salarios-de-ate-5143": {
+  "cargos": [
+   {
+    "nome": "Professor 20 horas",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor 30 horas",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor 40 horas",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor de Educação Física 20 horas",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "",
+  "publicadoEm": "2026-12-17",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-04"
+ },
+ "https://www.pciconcursos.com.br/noticias/uem-pr-abre-concurso-publico-com-60-vagas-em-diferentes-areas-profissionais": {
+  "cargos": [
+   {
+    "nome": "Técnico Administrativo (Cidade Gaúcha)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 485/2026"
+   },
+   {
+    "nome": "Técnico Administrativo (Ivaiporã)",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Edital nº 485/2026"
+   },
+   {
+    "nome": "Técnico em Segurança do Trabalho",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 485/2026"
+   },
+   {
+    "nome": "Administrador",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Biólogo (Gestão Laboratorial e Técnicas Analíticas Avançadas)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Biomédico",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Bioquímico (Análises Clínicas)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Bioquímico (Bioquímica Experimental)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Engenheiro Químico",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Físico (Extensionista)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Fonoaudiólogo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Geógrafo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Nutricionista",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Psicólogo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Químico (Gestão Laboratorial e Técnicas Analíticas Avançadas)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Químico (Técnico dos Aparelhos de Ressonância Magnética Nuclear)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Técnico em Informática (Cianorte)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Técnico em Informática (Maringá)",
+    "nivel": "",
+    "vagas": 4,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Técnico em Informática (Goioerê)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Técnico em Laboratório (Análises Clínicas)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Técnico em Laboratório (Botânica)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Técnico em Laboratório (Ciências Naturais)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Técnico em Laboratório (Entomologia Agrícola)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Técnico em Laboratório (Estruturas e Materiais de Construção)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Técnico em Laboratório (Química)",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Edital nº 486/2026"
+   },
+   {
+    "nome": "Biólogo (Herbário)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Biólogo (Ictiologia)",
+    "nivel": "",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Biólogo (Zoologia)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Comunicador Social",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Engenheiro Agrônomo",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Físico (Apoio Técnico-Científico)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Instrutor de idiomas (Língua Inglesa)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Instrutor de idiomas (Língua Japonesa)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Médico Veterinário",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Músico (Clarinete)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Músico (Flauta Transversal)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Músico (Regência)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Músico (Violão)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Técnico em Laboratório (Anatomia Humana)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Técnico em Laboratório (Assistente Veterinário)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Técnico em Laboratório (Farmacologia)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Técnico em Laboratório (Histologia)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Técnico em Laboratório (Mecânica)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Técnico em Laboratório (Microbiologia e Botânica)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Técnico em Laboratório (Têxtil)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Técnico em Laboratório (Zoologia)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Edital nº 487/2026"
+   },
+   {
+    "nome": "Advogado",
+    "nivel": "",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Edital nº 496/2026"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 177,72 para funções de nível médio e técnico e de R$ 319,90 para as de nível superior, com pagamento até 5 de março de 2027.",
+  "publicadoEm": "2026-12-17",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-03-04"
+ },
+ "https://www.pciconcursos.com.br/noticias/uenp-pr-abre-concurso-com-20-vagas-para-professores-de-ensino-superior": {
+  "cargos": [
+   {
+    "nome": "Professor de Ensino Superior em Ciências Contábeis, Contabilidade Geral",
+    "nivel": "superior",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Letras, Literaturas Estrangeiras Modernas, Inglês",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Medicina, Cardiologia",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Medicina, Endocrinologia",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Medicina, Infectologia",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Medicina, Nefrologia",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Medicina, Reumatologia",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Educação, Tópicos Específicos de Educação",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Educação Física, Pedagogia dos Esportes",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Agronomia, Fisiologia Vegetal",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel de Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Agronomia, Mecanização",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel de Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Agronomia, Manejo Biológico do Solo",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel de Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Agronomia, Agricultura Digital e Geoprocessamento",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel de Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Ciências Biológicas, Biologia Evolutiva",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel de Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Ciência da Computação, Linguagens de Programação",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel de Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Ciência da Computação, Matemática, Análise",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel de Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Ciência da Computação, Banco de Dados",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel de Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Ciência da Computação, Sistemas de Informação",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel de Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Ciência da Computação, Análise de Algoritmos e Complexidade de Computação",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel de Bandeirantes"
+   }
+  ],
+  "prova": "2027-05-31",
+  "taxa": "A taxa é de R$ 400,00 por vaga, com pagamento até 11 de março de 2027.",
+  "publicadoEm": "2026-12-22",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-03-10"
+ },
+ "https://www.pciconcursos.com.br/noticias/uenp-pr-abre-57-vagas-para-professor-de-ensino-superior": {
+  "cargos": [
+   {
+    "nome": "Professor de Ensino Superior em Matemática Aplicada",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Teoria Geral do Direito",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Contabilidade Geral",
+    "nivel": "superior",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Contabilidade de Custos",
+    "nivel": "superior",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Teoria Econômica",
+    "nivel": "superior",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Economia Monetária e Fiscal",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Biologia Geral I",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Geografia Humana",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Ensino de Geografia",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Ensino e Aprendizagem",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Política, Planejamento e Avaliação Educacional",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Ensino de Matemática",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Álgebra Linear",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Clínica Médica",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Fisiologia Humana",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Imunologia e Patologia Geral",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Psicologia da Saúde",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Saúde Coletiva",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Cornélio Procópio"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Ensino de Ciência",
+    "nivel": "superior",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Biologia Geral",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em História da Filosofia",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Prática do Ensino de História",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Metodologia da Pesquisa em Educação",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Língua Brasileira de Sinais",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Linguística Aplicada e Ensino de Língua Inglesa",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Teoria e Análise Linguística",
+    "nivel": "superior",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Anatomia e Cinesiologia",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Dança e Ginástica",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Empreendedorismo",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Esportes",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Esportes complementares e atividades em contato com a natureza",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Psicologia do ensino e da aprendizagem",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Recursos Eletrotermofísicos e manuais aplicados à fisioterapia",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Ciências Morfofuncionais Aplicadas à Fisioterapia",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Fisioterapia Cardiovascular",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Fisioterapia Comunitária",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Clínica Integrada",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Anatomia, na área de Odontologia",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Educação Especial",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus de Jacarezinho"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Clínica e Cirurgia Animal",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel, em Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Técnica Cirúrgica Animal",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel, em Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Radiologia de animais",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel, em Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Anatomia Patológica Animal",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel, em Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Toxicologia Animal",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel, em Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Biologia Geral e Geociências",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel, em Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Genética",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel, em Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Libras",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel, em Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Enfermagem Fundamental",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel, em Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Metodologia e Técnicas da Computação",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel, em Bandeirantes"
+   },
+   {
+    "nome": "Professor de Ensino Superior em Análise, na área de Matemática",
+    "nivel": "superior",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Luiz Meneghel, em Bandeirantes"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 150,00, com pagamento até 12 de fevereiro de 2027.",
+  "publicadoEm": "2026-12-22",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-02-11"
+ },
+ "https://www.pciconcursos.com.br/noticias/ufpr-pr-abre-concurso-para-professor-de-radiologia-odontologica-e-imaginologia": {
+  "cargos": [
+   {
+    "nome": "Professor de Magistério Superior na área de Radiologia Odontológica e Imaginologia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 88,00.",
+  "publicadoEm": "2026-12-22",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-20"
+ },
+ "https://www.pciconcursos.com.br/noticias/unila-pr-abre-concurso-publico-unificado-para-professores-do-magisterio-superior": {
+  "cargos": [
+   {
+    "nome": "Professor de Magistério Superior - Ciências Biológicas, subárea Morfologia/Anatomia Humana",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor de Magistério Superior - Ciências Biológicas, subárea Farmacologia/Farmacologia Clínica",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor de Magistério Superior - Ciências da Saúde, subárea Saúde Coletiva/Saúde da Família",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa de inscrição é de R$ 215,00.",
+  "publicadoEm": "2026-12-14",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-14"
+ },
+ "https://www.pciconcursos.com.br/noticias/utfpr-pr-abre-selecao-para-professor-substituto-no-campus-de-toledo": {
+  "cargos": [
+   {
+    "nome": "Professor substituto na área de Tecnologia em Processos Químicos",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 118,00, com pagamento até 2 de fevereiro de 2027.",
+  "publicadoEm": "2026-12-21",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-02-01"
+ },
+ "https://www.pciconcursos.com.br/noticias/utfpr-pr-abre-selecao-para-professor-substituto-com-salario-de-ate-8340": {
+  "cargos": [
+   {
+    "nome": "Professor substituto de Química",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": true,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor substituto de Engenharias IV/Engenharia Elétrica",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 99,00, com pagamento até 21 de janeiro de 2027.",
+  "publicadoEm": "2026-12-21",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-20"
+ },
+ "https://www.pciconcursos.com.br/noticias/utfpr-pr-abre-processo-seletivo-para-professores-substitutos-de-engenharia-e-matematica": {
+  "cargos": [
+   {
+    "nome": "Professor do Magistério Federal Substituto, nas áreas de Engenharias II e III e Matemática",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 99,00 para a vaga que exige pós-graduação e de R$ 118,00 para a vaga que exige mestrado.",
+  "publicadoEm": "2026-12-23",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-02-04"
+ },
+ "https://www.pciconcursos.com.br/noticias/anpd-abre-concurso-com-50-vagas-de-especialista-e-salario-de-17726": {
+  "cargos": [
+   {
+    "nome": "Especialista em Regulação de Proteção de Dados, formação em Dados e Regulação",
+    "nivel": "",
+    "vagas": 10,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Especialista em Regulação de Proteção de Dados, formação em Direito",
+    "nivel": "",
+    "vagas": 25,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Especialista em Regulação de Proteção de Dados, qualquer formação",
+    "nivel": "",
+    "vagas": 10,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Especialista em Regulação de Proteção de Dados, formação em Tecnologia da Informação",
+    "nivel": "",
+    "vagas": 5,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 160,00, com pagamento até 19 de fevereiro de 2027.",
+  "publicadoEm": "2026-12-21",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-25"
+ },
+ "https://www.pciconcursos.com.br/noticias/banco-central-do-brasil-abre-concurso-com-100-vagas-de-auditor-no-df-rj-e-sp": {
+  "cargos": [
+   {
+    "nome": "Auditor, perfil Supervisão",
+    "nivel": "",
+    "vagas": 19,
+    "reserva": false,
+    "local": "Brasília/DF"
+   },
+   {
+    "nome": "Auditor, perfil Política Econômica",
+    "nivel": "",
+    "vagas": 10,
+    "reserva": false,
+    "local": "Brasília/DF"
+   },
+   {
+    "nome": "Auditor, perfil Inteligência de Dados",
+    "nivel": "",
+    "vagas": 26,
+    "reserva": false,
+    "local": "Brasília/DF"
+   },
+   {
+    "nome": "Auditor, perfil Segurança Cibernética",
+    "nivel": "",
+    "vagas": 15,
+    "reserva": false,
+    "local": "Brasília/DF"
+   },
+   {
+    "nome": "Auditor, perfil Inteligência de Dados",
+    "nivel": "",
+    "vagas": 5,
+    "reserva": false,
+    "local": "Rio de Janeiro/RJ"
+   },
+   {
+    "nome": "Auditor, perfil Supervisão",
+    "nivel": "",
+    "vagas": 18,
+    "reserva": false,
+    "local": "São Paulo/SP"
+   },
+   {
+    "nome": "Auditor, perfil Inteligência de Dados",
+    "nivel": "",
+    "vagas": 7,
+    "reserva": false,
+    "local": "São Paulo/SP"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 100,00.",
+  "publicadoEm": "2026-12-28",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-02-04"
+ },
+ "https://www.pciconcursos.com.br/noticias/banco-central-do-brasil-abre-concurso-com-50-vagas-para-tecnico": {
+  "cargos": [
+   {
+    "nome": "Técnico do Banco Central do Brasil, área de Suporte Técnico Administrativo",
+    "nivel": "",
+    "vagas": 50,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 70,00, com pagamento até 5 de fevereiro de 2027.",
+  "publicadoEm": "2026-12-28",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-02-04"
+ },
+ "https://www.pciconcursos.com.br/noticias/receita-federal-do-brasil-concurso-abre-146-vagas-para-auditor-e-analista-com-salarios-de-ate-22921": {
+  "cargos": [
+   {
+    "nome": "Auditor-Fiscal da Receita Federal do Brasil",
+    "nivel": "",
+    "vagas": 30,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Analista-Tributário da Receita Federal do Brasil",
+    "nivel": "",
+    "vagas": 116,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 130,00 para Analista-Tributário e R$ 230,00 para Auditor-Fiscal, com pagamento até 5 de fevereiro de 2027.",
+  "publicadoEm": "2026-12-18",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-02-04"
+ },
+ "https://www.pciconcursos.com.br/noticias/agsus-brasil-processo-seletivo-oferece-500-vagas-imediatas-para-medicos-com-salarios-de-17269": {
+  "cargos": [
+   {
+    "nome": "Médico de Família e Comunidade",
+    "nivel": "",
+    "vagas": 500,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "2027-01-24",
+  "taxa": "A taxa é de R$ 350,00, com pagamento até às 23h59 de 4 de janeiro de 2027.",
+  "publicadoEm": "2026-12-18",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-04"
+ },
+ "https://www.pciconcursos.com.br/noticias/comando-do-1-distrito-naval-rj-mg-prorroga-selecao-para-oficiais-temporarios": {
+  "cargos": [
+   {
+    "nome": "Medicina",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Medicina Rio de Janeiro/RJ"
+   },
+   {
+    "nome": "Medicina - Ginecologia e Obstetrícia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Medicina Rio de Janeiro/RJ"
+   },
+   {
+    "nome": "Medicina - Radiologia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Medicina Rio de Janeiro/RJ"
+   },
+   {
+    "nome": "Medicina - Endocrinologia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Medicina Rio de Janeiro/RJ"
+   },
+   {
+    "nome": "Medicina - Pediatria",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Medicina Rio de Janeiro/RJ"
+   },
+   {
+    "nome": "Medicina - Cardiologia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Medicina Rio de Janeiro/RJ"
+   },
+   {
+    "nome": "Medicina - Geriatria",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Medicina Rio de Janeiro/RJ"
+   },
+   {
+    "nome": "Medicina - Oftalmologia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Medicina Rio de Janeiro/RJ"
+   },
+   {
+    "nome": "Medicina - Otorrinolaringologia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Medicina Rio de Janeiro/RJ"
+   },
+   {
+    "nome": "Medicina - Clínica Médica",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Medicina Rio de Janeiro/RJ"
+   },
+   {
+    "nome": "Medicina - Dermatologia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Medicina Rio de Janeiro/RJ"
+   },
+   {
+    "nome": "Odontologia (São Pedro da Aldeia/RJ - 2 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Saúde"
+   },
+   {
+    "nome": "Odontologia (Rio de Janeiro/RJ - 3 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Saúde"
+   },
+   {
+    "nome": "Odontologia - Endodontia (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Saúde"
+   },
+   {
+    "nome": "Odontologia - Periodontia (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Saúde"
+   },
+   {
+    "nome": "Odontologia - Ortodontia (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Saúde"
+   },
+   {
+    "nome": "Odontologia - Prótese Dentária (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Saúde"
+   },
+   {
+    "nome": "Odontologia - Disfunção Temporomandibular e Dor Orofacial (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Saúde"
+   },
+   {
+    "nome": "Farmácia - Análises Clínicas (Rio de Janeiro/RJ - 5 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Saúde"
+   },
+   {
+    "nome": "Farmácia - Farmácia Industrial (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Saúde"
+   },
+   {
+    "nome": "Veterinária (Arraial do Cabo/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Saúde"
+   },
+   {
+    "nome": "Biologia (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Enfermagem (Rio de Janeiro/RJ - 4 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Enfermagem - Oncologia (Rio de Janeiro/RJ - 2 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Enfermagem - Neonatologia (Rio de Janeiro/RJ - 2 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Enfermagem - Centro Cirúrgico (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Fisioterapia (Rio de Janeiro/RJ - 7 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Fisioterapia - Neurofuncional (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Fisioterapia - Esportiva (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Fisioterapia - Traumato Ortopédica (Rio de Janeiro/RJ - 2 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Fisioterapia - Terapia Intensiva (Rio de Janeiro/RJ - 2 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Nutrição (Rio de Janeiro/RJ - 6 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Terapia Ocupacional (Rio de Janeiro/RJ - 2 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Administração (Rio de Janeiro/RJ - 16 vagas)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Administração (São Pedro da Aldeia/RJ - 1 vaga)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Administração (Itaguaí/RJ - 1 vaga)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Administração (Arraial do Cabo/RJ - 1 vaga)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Arquivologia (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Biologia Marinha (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Biblioteconomia (Rio de Janeiro/RJ - 4 vagas)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Ciências Contábeis (Rio de Janeiro/RJ - 2 vagas)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Ciências Contábeis (São Pedro da Aldeia/RJ - 1 vaga)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Comunicação Social (Rio de Janeiro/RJ - 10 vagas)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Comunicação Social (São Pedro da Aldeia/RJ - 1 vaga)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Direito (Rio de Janeiro/RJ - 6 vagas)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Direito (São Pedro da Aldeia/RJ - 2 vagas)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Estatística (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Informática - Banco de Dados (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Informática - Infraestrutura (Rio de Janeiro/RJ - 4 vagas)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Informática - Desenvolvimento de Sistemas (Rio de Janeiro/RJ - 7 vagas)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Informática - Infraestrutura (São Pedro da Aldeia/RJ - 1 vaga)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "STA Segurança do Tráfego Aquaviário (Rio de Janeiro/RJ - 3 vagas)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Meteorologia (São Pedro da Aldeia/RJ - 1 vaga)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Psicologia (Rio de Janeiro/RJ - 3 vagas)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Química (Arraial do Cabo/RJ - 1 vaga)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Oceanografia (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Serviço Social (Rio de Janeiro/RJ - 5 vagas)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Teologia Católica (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "tecnico",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Enfermagem (Rio de Janeiro/RJ - 3 vagas)",
+    "nivel": "magisterio",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Português - Letras (Rio de Janeiro/RJ - 2 vagas)",
+    "nivel": "magisterio",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Português - Letras (Angra dos Reis/RJ - 1 vaga)",
+    "nivel": "magisterio",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Inglês - Letras (São Pedro da Aldeia/RJ - 1 vaga)",
+    "nivel": "magisterio",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Inglês - Letras (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "magisterio",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Inglês - Letras (Angra dos Reis/RJ - 1 vaga)",
+    "nivel": "magisterio",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Pedagogia (Rio de Janeiro/RJ - 5 vagas)",
+    "nivel": "magisterio",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Pedagogia (Pirapora/MG - 1 vaga)",
+    "nivel": "magisterio",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Matemática (Angra dos Reis/RJ - 2 vagas)",
+    "nivel": "magisterio",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Química (Angra dos Reis/RJ - 1 vaga)",
+    "nivel": "magisterio",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Relações Internacionais (Rio de Janeiro/RJ - 2 vagas)",
+    "nivel": "magisterio",
+    "vagas": null,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Engenharia Ambiental (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Engenharia Cartográfica (Rio de Janeiro/RJ - 2 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Engenharia Civil (Rio de Janeiro/RJ - 3 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Engenharia Civil (Itaguaí/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Engenharia Elétrica (Rio de Janeiro/RJ - 6 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Engenharia Eletrônica (Rio de Janeiro/RJ - 3 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Engenharia de Sistemas de Computação (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Engenharia Química (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Engenharia Mecânica (Rio de Janeiro/RJ - 2 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Engenharia Mecatrônica (Itaguaí/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Engenharia Naval (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Engenharia de Petróleo (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Engenharia de Produção (Rio de Janeiro/RJ - 2 vagas)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Engenharia de Telecomunicações (Rio de Janeiro/RJ - 1 vaga)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   }
+  ],
+  "prova": "2027-02-21",
+  "taxa": "A taxa de inscrição é de R$ 150,00.",
+  "publicadoEm": "2026-12-25",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-11"
+ },
+ "https://www.pciconcursos.com.br/noticias/marinha-do-brasil-am-e-ro-prorroga-inscricoes-de-selecao-para-oficiais-temporarios": {
+  "cargos": [
+   {
+    "nome": "Odontologia - Cirurgia e Traumatologia Bucomaxilofacial (Manaus-AM)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Enfermagem (Manaus-AM)",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Administração (Manaus-AM)",
+    "nivel": "",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Direito (Manaus-AM)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Direito (Porto Velho-RO)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Direito (Tabatinga-AM)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Informática (Manaus-AM)",
+    "nivel": "",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Psicologia (Manaus-AM)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Serviço Social (Manaus-AM)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Biologia (Manaus-AM)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Pedagogia (Manaus-AM)",
+    "nivel": "",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Pedagogia (Porto Velho-RO)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Química (Manaus-AM)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Arquitetura e Urbanismo (Manaus-AM)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Engenharia Civil (Manaus-AM)",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa é de R$ 150,00.",
+  "publicadoEm": "2026-12-25",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-11"
+ },
+ "https://www.pciconcursos.com.br/noticias/marinha-do-brasil-7-distrito-naval-prorroga-processo-seletivo-para-18-vagas-de-oficiais-temporarios": {
+  "cargos": [
+   {
+    "nome": "Farmácia com especialização em Farmácia Oncológica - Brasília/DF",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Enfermagem - Brasília/DF",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Áreas de Apoio à Saúde"
+   },
+   {
+    "nome": "Nutrição - Brasília/DF",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Áreas de Apoio à Saúde"
+   },
+   {
+    "nome": "Administração - Brasília/DF",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Biblioteconomia - Brasília/DF",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Comunicação Social - Brasília/DF",
+    "nivel": "tecnico",
+    "vagas": 2,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Psicologia - Brasília/DF",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Informática - Brasília/DF",
+    "nivel": "tecnico",
+    "vagas": 3,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Direito - Brasília/DF",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Ciências Contábeis - Brasília/DF",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Serviço Social - Brasília/DF",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Pedagogia em Goiânia/GO",
+    "nivel": "magisterio",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Pedagogia em Palmas/TO",
+    "nivel": "magisterio",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Engenharia Agronômica Brasília/DF",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Engenharia com especialização em Engenharia Clínica Brasília/DF",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa de inscrição é de R$ 150,00, com pagamento até 12 de janeiro de 2027.",
+  "publicadoEm": "2026-12-25",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-11"
+ },
+ "https://www.pciconcursos.com.br/noticias/marinha-do-brasil-sspm-abre-concurso-com-1000-vagas-para-escolas-de-aprendizes-marinheiros": {
+  "cargos": [
+   {
+    "nome": "Militar da ativa, área de Apoio",
+    "nivel": "",
+    "vagas": 127,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Eletroeletrônica",
+    "nivel": "",
+    "vagas": 130,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Mecânica",
+    "nivel": "",
+    "vagas": 93,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Apoio",
+    "nivel": "",
+    "vagas": 75,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Eletroeletrônica",
+    "nivel": "",
+    "vagas": 77,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Mecânica",
+    "nivel": "",
+    "vagas": 55,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Apoio, sexo masculino",
+    "nivel": "",
+    "vagas": 33,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Apoio, sexo feminino",
+    "nivel": "",
+    "vagas": 29,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Eletroeletrônica, sexo masculino",
+    "nivel": "",
+    "vagas": 35,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Eletroeletrônica, sexo feminino",
+    "nivel": "",
+    "vagas": 30,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Mecânica, sexo masculino",
+    "nivel": "",
+    "vagas": 25,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Mecânica, sexo feminino",
+    "nivel": "",
+    "vagas": 21,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Apoio, sexo masculino",
+    "nivel": "",
+    "vagas": 69,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Apoio, sexo feminino",
+    "nivel": "",
+    "vagas": 29,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Eletroeletrônica, sexo masculino",
+    "nivel": "",
+    "vagas": 71,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Eletroeletrônica, sexo feminino",
+    "nivel": "",
+    "vagas": 30,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Mecânica, sexo masculino",
+    "nivel": "",
+    "vagas": 50,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Militar da ativa, área de Mecânica, sexo feminino",
+    "nivel": "",
+    "vagas": 21,
+    "reserva": false,
+    "local": ""
+   }
+  ],
+  "prova": "2027-04-25",
+  "taxa": "A taxa é de R$ 56,00, com pagamento até 9 de março de 2027.",
+  "publicadoEm": "2026-12-27",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-03-08"
+ },
+ "https://www.pciconcursos.com.br/noticias/marinha-do-brasil-3-distrito-naval-prorroga-selecao-para-oficiais-temporarios": {
+  "cargos": [
+   {
+    "nome": "Cirurgião-Dentista (Ortodontia) - Natal-RN",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Saúde"
+   },
+   {
+    "nome": "Cirurgião-Dentista (Cirurgia e Traumatologia Bucomaxilofacial) - Fortaleza-CE",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Saúde"
+   },
+   {
+    "nome": "Cirurgião-Dentista (Prótese Dentária) - Recife-PE",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Saúde"
+   },
+   {
+    "nome": "Farmácia - Natal-RN",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Saúde"
+   },
+   {
+    "nome": "Enfermagem - Natal-RN",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Enfermagem - João Pessoa-PB",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Enfermagem - Recife-PE",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Fisioterapia - Fortaleza-CE",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Fisioterapia - Recife-PE",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Fisioterapia - Natal-RN",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Nutrição - Natal-RN",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Nutrição - Recife-PE",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Apoio à Saúde"
+   },
+   {
+    "nome": "Administração - Natal-RN",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Biblioteconomia - Recife-PE",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Ciências Contábeis - Recife-PE",
+    "nivel": "tecnico",
+    "vagas": 3,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Comunicação Social - Recife-PE",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Comunicação Social - Fortaleza-CE",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Psicologia - Recife-PE",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Segurança do Tráfego Aquaviário (STA) - Natal-RN",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Segurança do Tráfego Aquaviário (STA) - Recife-PE",
+    "nivel": "tecnico",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Engenharia Civil - Natal-RN",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Engenharia de Produção - Natal-RN",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Engenharia de Telecomunicações - Natal-RN",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Área de Engenharia"
+   },
+   {
+    "nome": "Física - Recife-PE",
+    "nivel": "magisterio",
+    "vagas": 2,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "História - Fortaleza-CE",
+    "nivel": "magisterio",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Matemática - Recife-PE",
+    "nivel": "magisterio",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Pedagogia - Recife-PE",
+    "nivel": "magisterio",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Pedagogia - Natal-RN",
+    "nivel": "magisterio",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Pedagogia - Maceió-AL",
+    "nivel": "magisterio",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   },
+   {
+    "nome": "Letras (Português) - Fortaleza-CE",
+    "nivel": "magisterio",
+    "vagas": 1,
+    "reserva": false,
+    "local": ""
+   }
+  ],
+  "prova": "2027-02-21",
+  "taxa": "A taxa é de R$ 150,00, com pagamento até 12 de janeiro de 2027.",
+  "publicadoEm": "2026-12-25",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-11"
+ },
+ "https://www.pciconcursos.com.br/noticias/marinha-do-brasil-4-distrito-naval-prorroga-selecao-para-oficiais-temporarios-com-26-vagas": {
+  "cargos": [
+   {
+    "nome": "Médico - Ortopedia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Médico - Clínica Médica",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Médico - Psiquiatria",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Odontologia - Periodontia",
+    "nivel": "",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Odontologia - Odontopediatria",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Odontologia - Endodontia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Farmácia Hospitalar",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Enfermagem (Generalista)",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Nutrição",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "STA Inspetor Naval Nível 1",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "STA Vistoriador Naval Nível 1",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Ciências Contábeis",
+    "nivel": "",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Direito",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Informática",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Psicologia",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Serviço Social",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Pedagogia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Engenharia Cartográfica",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Engenharia Civil",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Engenharia Mecânica",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa de inscrição é de R$ 150,00.",
+  "publicadoEm": "2026-12-25",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-11"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-diamante-doeste-pr-abre-processo-seletivo-para-professores-substitutos": {
+  "cargos": [
+   {
+    "nome": "Professor",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor de Educação Infantil",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Professor de Educação Física",
+    "nivel": "",
+    "vagas": null,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "",
+  "publicadoEm": "2026-12-30",
+  "citaCascavel": [],
+  "lidaEm": "2026-12-30",
+  "ate": "2027-01-15"
+ },
+ "https://www.pciconcursos.com.br/noticias/prefeitura-de-icaraima-pr-abre-processo-seletivo-com-salarios-de-ate-4937": {
+  "cargos": [
+   {
+    "nome": "Professor (17 em cadastro reserva)",
+    "nivel": "",
+    "vagas": null,
+    "reserva": true,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Psicóloga",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Técnico em Enfermagem",
+    "nivel": "",
+    "vagas": 2,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   },
+   {
+    "nome": "Enfermeiro",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "A taxa de inscrição é de R$ 30,00.",
+  "publicadoEm": "2026-12-30",
+  "citaCascavel": [],
+  "lidaEm": "2026-12-30",
+  "ate": "2027-01-22"
+ },
+ "https://www.pciconcursos.com.br/noticias/utfpr-pr-processo-seletivo-abre-vaga-para-professor-com-salario-de-ate-8340": {
+  "cargos": [
+   {
+    "nome": "Professor substituto de Matemática",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Segundo o edital, as oportunidades são para os cargos de"
+   }
+  ],
+  "prova": "",
+  "taxa": "De acordo com o documento (Retificação do Edital nº 002/2026-PS-LD), a taxa de inscrição foi reduzida de R$ 123,00 para R$ 118,00.",
+  "publicadoEm": "2026-12-31",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-24"
+ },
+ "https://www.pciconcursos.com.br/noticias/ifmt-mt-retifica-processo-seletivo-e-amplia-oferta-para-25-vagas-de-professores-substitutos": {
+  "cargos": [
+   {
+    "nome": "Professor substituto de Artes/Música",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Alta Floresta"
+   },
+   {
+    "nome": "Professor substituto de Linguagens",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Alta Floresta"
+   },
+   {
+    "nome": "Professor substituto de Matemática",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Barra do Garças"
+   },
+   {
+    "nome": "Professor substituto de Geografia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Cáceres, Prof. Olegário Baldo"
+   },
+   {
+    "nome": "Professor substituto de Linguagens",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Campo Novo do Parecis"
+   },
+   {
+    "nome": "Professor substituto de Educação Física",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Campo Verde"
+   },
+   {
+    "nome": "Professor substituto de Física",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Confresa"
+   },
+   {
+    "nome": "Professor substituto de Informática",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Confresa"
+   },
+   {
+    "nome": "Professor substituto de Alimentos",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Confresa"
+   },
+   {
+    "nome": "Professor substituto de Educação Especial",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Confresa"
+   },
+   {
+    "nome": "Professor substituto de Sociologia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Cuiabá, Bela Vista"
+   },
+   {
+    "nome": "Professor substituto de Engenharia Elétrica",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Cuiabá, Octayde Jorge da Silva"
+   },
+   {
+    "nome": "Professor substituto de Biologia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Cuiabá, Octayde Jorge da Silva"
+   },
+   {
+    "nome": "Professor substituto de Filosofia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Cuiabá, Octayde Jorge da Silva"
+   },
+   {
+    "nome": "Professor substituto de Informática",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Juína"
+   },
+   {
+    "nome": "Professor substituto de Linguagens",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Lucas do Rio Verde"
+   },
+   {
+    "nome": "Professor substituto de Artes/Música",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Lucas do Rio Verde"
+   },
+   {
+    "nome": "Professor substituto de Engenharia Elétrica ou Eletrotécnica Industrial",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Pontes e Lacerda"
+   },
+   {
+    "nome": "Professor substituto de Biologia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus São Vicente"
+   },
+   {
+    "nome": "Professor substituto de História",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Sorriso"
+   },
+   {
+    "nome": "Professor substituto de Filosofia",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Sorriso"
+   },
+   {
+    "nome": "Professor substituto de Informática",
+    "nivel": "",
+    "vagas": 3,
+    "reserva": false,
+    "local": "Campus Sorriso"
+   },
+   {
+    "nome": "Professor substituto de Química",
+    "nivel": "",
+    "vagas": 1,
+    "reserva": false,
+    "local": "Campus Várzea Grande"
+   }
+  ],
+  "prova": "",
+  "taxa": "",
+  "publicadoEm": "2027-01-01",
+  "citaCascavel": [],
+  "lidaEm": "2027-01-01",
+  "ate": "2027-01-18"
+ }
+}
