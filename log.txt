@@ -1,0 +1,400 @@
+  robos: gvol2 349 velas de 1m, patrimônio 726,55
+  robos: gvol4 349 velas de 1m, patrimônio 748,88
+  robos: dcaC 349 velas de 1m, patrimônio 963,64
+  robos: tcruz 349 velas de 1m, patrimônio 800,61
+  robos: trompe 349 velas de 1m, patrimônio 968,91
+  robos: tmovel 349 velas de 1m, patrimônio 1.021,53
+  robos: rfaixa 349 velas de 1m, patrimônio 831,74
+  robos: rfaixavol 349 velas de 1m, patrimônio 994,70
+  robos: rbandas 349 velas de 1m, patrimônio 854,82
+  robos: rbandastend 349 velas de 1m, patrimônio 998,61
+  robos: rrsi 349 velas de 1m, patrimônio 839,08
+  robos: indichi 349 velas de 1m, patrimônio 873,64
+  robos: inddmi 349 velas de 1m, patrimônio 929,35
+  robos: indvwap 349 velas de 1m, patrimônio 931,85
+  robos: indkst 349 velas de 1m, patrimônio 1.036,52
+  robos: indck 349 velas de 1m, patrimônio 1.163,35
+  robos: indpivo 349 velas de 1m, patrimônio 1.100,01
+  robos: indmm 349 velas de 1m, patrimônio 1.026,33
+  robos: segbtc 349 velas de 1m, patrimônio 652,57
+  robos: geth10 349 velas de 1m, patrimônio 730,98
+  robos: tcruzeth 349 velas de 1m, patrimônio 780,40
+  robos: segeth 349 velas de 1m, patrimônio 755,14
+  robos: gneutra1 349 velas de 1m, patrimônio 699,34
+  robos: gneutra3 349 velas de 1m, patrimônio 0,00
+  robos: dcam3 349 velas de 1m, patrimônio 0,00
+  robos: gsaida1 349 velas de 1m, patrimônio 966,81
+  robos: gsaida3 349 velas de 1m, patrimônio 877,08
+  robos: tcruzls 349 velas de 1m, patrimônio 834,43
+  robos: rbandasls 349 velas de 1m, patrimônio 912,03
+  robos: irbandas 349 velas de 1m, patrimônio 1.024,02
+  robos: irsi 349 velas de 1m, patrimônio 839,92
+  robos: icruzls 349 velas de 1m, patrimônio 1.088,88
+  robos: gsol1 349 velas de 1m, patrimônio 770,83
+  robos: ghype1 349 velas de 1m, patrimônio 1.091,44
+  robos: ok (39 versões, 12 pedidos, 12.9 s)
+  bolsa: orompe 349 velas de 1m, patrimônio 1.000,00
+  bolsa: ocruz 349 velas de 1m, patrimônio 983,79
+  bolsa: orompeS 349 velas de 1m, patrimônio 1.000,00
+  bolsa: ouro 349 velas de 1m, patrimônio 979,13
+  bolsa: srompe 349 velas de 1m, patrimônio 1.000,00
+  bolsa: scruz 349 velas de 1m, patrimônio 988,80
+  bolsa: sp500 349 velas de 1m, patrimônio 976,21
+  bolsa: nrompe 349 velas de 1m, patrimônio 1.000,00
+  bolsa: ncruz 349 velas de 1m, patrimônio 974,97
+  bolsa: nrompeS 349 velas de 1m, patrimônio 1.000,00
+  bolsa: nasdaq 349 velas de 1m, patrimônio 972,01
+  bolsa: nvrompe 349 velas de 1m, patrimônio 1.000,00
+  bolsa: nvcruz 349 velas de 1m, patrimônio 950,91
+  bolsa: nvidia 349 velas de 1m, patrimônio 958,88
+  bolsa: tsrompe 349 velas de 1m, patrimônio 1.000,30
+  bolsa: tscruz 349 velas de 1m, patrimônio 1.006,16
+  bolsa: tesla 349 velas de 1m, patrimônio 1.002,72
+  bolsa: btcseg 349 velas de 1m, patrimônio 975,59
+  bolsa: btcrompe 349 velas de 1m, patrimônio 960,72
+  bolsa: ok (21 versões, 28 pedidos, 52.7 s)
+  apostas: ok (12 versões, 1 pedidos, 0.2 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC de US$ 1 mi ou mais na Base do projeto moonwell
+  looping: teste no passado refeito (2025-12-31 a 2026-12-31)
+  looping: staking − juro do ether no ano: média 0,15% ao ano (de -1,56% a 13,01%); montar custa ~0,13% do dinheiro por × a mais
+  looping: ok (16 versões, 6 pedidos, 5.3 s)
+  opcoes: ok (18 versões, 14 pedidos, 3.6 s)
+  pools: pedaço de 60105 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 30052
+  pools: pedaço de 90156 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 45078
+  pools: pedaço de 94982 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 47491
+  pools: pedaço de 94982 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 47491
+  pools: gauge: RPC eth_call: execution reverted
+  pools: pedaço de 94982 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 47491
+  pools: pedaço de 94982 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 47491
+  pools: ok (73 versões, 48 pedidos, 7.8 s)
+  previsao: ok (6 versões, 528 pedidos, 162.7 s)
+  amanhã: 2 apostas de preço entre 483 abertas
+  amanha: ok (4 versões, 9 pedidos, 1.3 s)
+fim: 767 pedidos, 334 s
+rodada 2027-01-01 21:30Z
+  apostas: ok (12 versões, 1 pedidos, 0.2 s)
+fim: 2 pedidos, 3 s
+rodada 2027-01-01 21:51Z
+  memes: amostra nova: 40 de 78 lançamentos em 360 s
+  memes: amostra de 2026-12-31: 40 tokens analisados
+  memes: ok (8 versões, 324 pedidos, 1424.7 s)
+fim: 325 pedidos, 1427 s
+rodada 2027-01-01 22:52Z
+  apostas: ok (12 versões, 1 pedidos, 0.2 s)
+fim: 2 pedidos, 2 s
+rodada 2027-01-02 00:13Z
+  cartões: planilha dos árbitros: 560 jogos, 25 árbitros, 0 jogos daqui preenchidos; escanteios de 2516 jogos em 5 ligas
+  cartões: football-data.org 2027-01-01–2027-01-10: 0 árbitros
+  cartões: 12 listas de jogos e 1 resumos; 649 jogos guardados, 0 esperando o resumo
+  apostas: ok (12 versões, 29 pedidos, 11.7 s)
+fim: 30 pedidos, 14 s
+rodada 2027-01-02 00:17Z
+  cartões: football-data.org 2027-01-01–2027-01-10: 0 árbitros
+  cartões: 12 listas de jogos e 0 resumos; 649 jogos guardados, 0 esperando o resumo
+  apostas: ok (12 versões, 14 pedidos, 2.8 s)
+fim: 15 pedidos, 5 s
+rodada 2027-01-02 00:55Z
+  memes: 13 tokens vistos de novo depois de 7 dias
+  memes: ok (8 versões, 16 pedidos, 149.4 s)
+fim: 17 pedidos, 152 s
+rodada 2027-01-02 01:39Z
+  cartões: football-data.org 2027-01-01–2027-01-10: 1 árbitros
+  cartões: 12 listas de jogos e 0 resumos; 649 jogos guardados, 0 esperando o resumo
+  apostas: ok (12 versões, 14 pedidos, 2.5 s)
+fim: 15 pedidos, 5 s
+rodada 2027-01-02 03:00Z
+  evolução (apostas): laboratório na geração 370, melhor 0.00453
+  cartões: 12 listas de jogos e 0 resumos; 649 jogos guardados, 0 esperando o resumo
+  apostas: ok (12 versões, 13 pedidos, 0.8 s)
+fim: 14 pedidos, 4 s
+rodada 2027-01-02 03:31Z
+  cofre × líder: 5 de 5 cofres em dia
+  evolução (cofres): banco com 83 cofres; 80 andaram até hoje
+  evolução (cofres): laboratório na geração 450, melhor 0.03143
+  cofres: ok (10 versões, 99 pedidos, 53.4 s)
+  evolução (funding): laboratório na geração 450, melhor 0.00458
+  funding: ok (13 versões, 30 pedidos, 43.3 s)
+  robos: gbtc10 444 velas de 1m, patrimônio 633,73
+  robos: gbtc20r 444 velas de 1m, patrimônio 755,76
+  robos: dca 444 velas de 1m, patrimônio 932,98
+  robos: dcaqueda 444 velas de 1m, patrimônio 929,00
+  robos: dcam1 444 velas de 1m, patrimônio 636,02
+  robos: gvol2 444 velas de 1m, patrimônio 712,66
+  robos: gvol4 444 velas de 1m, patrimônio 734,60
+  robos: dcaC 444 velas de 1m, patrimônio 950,21
+  robos: tcruz 444 velas de 1m, patrimônio 778,93
+  robos: trompe 444 velas de 1m, patrimônio 922,65
+  robos: tmovel 444 velas de 1m, patrimônio 993,87
+  robos: rfaixa 444 velas de 1m, patrimônio 821,13
+  robos: rfaixavol 444 velas de 1m, patrimônio 982,02
+  robos: rbandas 444 velas de 1m, patrimônio 843,92
+  robos: rbandastend 444 velas de 1m, patrimônio 998,61
+  robos: rrsi 444 velas de 1m, patrimônio 828,38
+  robos: indichi 444 velas de 1m, patrimônio 873,64
+  robos: inddmi 444 velas de 1m, patrimônio 929,35
+  robos: indvwap 444 velas de 1m, patrimônio 931,85
+  robos: indkst 444 velas de 1m, patrimônio 1.036,52
+  robos: indck 444 velas de 1m, patrimônio 1.155,48
+  robos: indpivo 444 velas de 1m, patrimônio 1.085,99
+  robos: indmm 444 velas de 1m, patrimônio 1.026,33
+  robos: segbtc 444 velas de 1m, patrimônio 628,26
+  robos: geth10 444 velas de 1m, patrimônio 701,70
+  robos: tcruzeth 444 velas de 1m, patrimônio 746,53
+  robos: segeth 444 velas de 1m, patrimônio 724,43
+  robos: gneutra1 444 velas de 1m, patrimônio 675,97
+  robos: gneutra3 444 velas de 1m, patrimônio 0,00
+  robos: dcam3 444 velas de 1m, patrimônio 0,00
+  robos: gsaida1 444 velas de 1m, patrimônio 973,98
+  robos: gsaida3 444 velas de 1m, patrimônio 893,64
+  robos: tcruzls 444 velas de 1m, patrimônio 820,01
+  robos: rbandasls 444 velas de 1m, patrimônio 901,06
+  robos: irbandas 444 velas de 1m, patrimônio 1.034,39
+  robos: irsi 444 velas de 1m, patrimônio 820,95
+  robos: icruzls 444 velas de 1m, patrimônio 1.103,30
+  robos: gsol1 444 velas de 1m, patrimônio 738,01
+  robos: ghype1 444 velas de 1m, patrimônio 1.065,21
+  robos: ok (39 versões, 10 pedidos, 11.2 s)
+  bolsa: orompe 444 velas de 1m, patrimônio 1.000,00
+  bolsa: ocruz 444 velas de 1m, patrimônio 983,79
+  bolsa: orompeS 444 velas de 1m, patrimônio 1.000,00
+  bolsa: ouro 444 velas de 1m, patrimônio 972,29
+  bolsa: srompe 444 velas de 1m, patrimônio 1.000,00
+  bolsa: scruz 444 velas de 1m, patrimônio 988,80
+  bolsa: sp500 444 velas de 1m, patrimônio 969,41
+  bolsa: nrompe 444 velas de 1m, patrimônio 1.000,00
+  bolsa: ncruz 444 velas de 1m, patrimônio 974,97
+  bolsa: nrompeS 444 velas de 1m, patrimônio 1.000,00
+  bolsa: nasdaq 444 velas de 1m, patrimônio 962,88
+  bolsa: nvrompe 444 velas de 1m, patrimônio 1.000,00
+  bolsa: nvcruz 444 velas de 1m, patrimônio 950,91
+  bolsa: nvidia 444 velas de 1m, patrimônio 942,61
+  bolsa: tsrompe 444 velas de 1m, patrimônio 988,72
+  bolsa: tscruz 444 velas de 1m, patrimônio 994,51
+  bolsa: tesla 444 velas de 1m, patrimônio 991,08
+  bolsa: btcseg 444 velas de 1m, patrimônio 939,40
+  bolsa: btcrompe 444 velas de 1m, patrimônio 914,81
+  bolsa: ok (21 versões, 13 pedidos, 17.1 s)
+  apostas: ok (12 versões, 1 pedidos, 0.2 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC de US$ 1 mi ou mais na Base do projeto moonwell
+  evolução (looping, laço): laboratório na geração 370, melhor 0.00189
+  evolução (looping, ether alavancado): laboratório na geração 370, melhor 0.0089
+  looping: ok (16 versões, 18 pedidos, 4.2 s)
+  evolução (opções): laboratório na geração 430, melhor 0.00803
+  opcoes: ok (18 versões, 14 pedidos, 3.2 s)
+  pools: pedaço de 90156 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 45078
+  pools: pedaço de 67617 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 33808
+  pools: pedaço de 50712 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 25356
+  pools: pedaço de 71236 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 35618
+  pools: pedaço de 53427 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 26713
+  pools: pedaço de 71236 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 35618
+  pools: pedaço de 53427 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 26713
+  pools: gauge: RPC eth_call: execution reverted
+  pools: pedaço de 71236 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 35618
+  pools: pedaço de 53427 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 26713
+  pools: pedaço de 71236 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 35618
+  pools: pedaço de 53427 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 26713
+  pools arrojadas: 40 na lista, 16 no pré-filtro, 2 no filtro; do dia: ICNT / USDC 0.05% (controle: VVV / USDC 0.178%)
+  pools arrojadas: os 10 maiores donos têm demais em ORCLc / USDC 0.334% 95%, SNDKc / USDC 0.336% 86%, VVV / USDC 0.178% 85%, NVDAc / USDC 0.487% 83%, AMZNc / USDC 0.44% 82%, METAc / USDC 0.244% 91%
+  evolução (pools): laboratório na geração 120, melhor 2.62587
+  pools: ok (73 versões, 106 pedidos, 519.1 s)
+  evolução (previsão): laboratório na geração 430, melhor 0.97051
+  previsao: ok (6 versões, 619 pedidos, 179.8 s)
+  amanhã: 2 apostas de preço entre 481 abertas
+  amanha: ok (4 versões, 9 pedidos, 1.7 s)
+fim: 920 pedidos, 836 s
+rodada 2027-01-02 04:52Z
+  apostas: ok (12 versões, 1 pedidos, 0.3 s)
+fim: 2 pedidos, 3 s
+rodada 2027-01-02 06:13Z
+  apostas: ok (12 versões, 1 pedidos, 0.3 s)
+fim: 2 pedidos, 3 s
+rodada 2027-01-02 06:49Z
+  cofre × líder: 5 de 5 cofres em dia
+  cofres: ok (10 versões, 96 pedidos, 49.6 s)
+  funding: ok (13 versões, 30 pedidos, 43.3 s)
+  robos: gbtc10 198 velas de 1m, patrimônio 629,08
+  robos: gbtc20r 198 velas de 1m, patrimônio 752,17
+  robos: dca 198 velas de 1m, patrimônio 930,13
+  robos: dcaqueda 198 velas de 1m, patrimônio 926,18
+  robos: dcam1 198 velas de 1m, patrimônio 631,30
+  robos: gvol2 198 velas de 1m, patrimônio 708,77
+  robos: gvol4 198 velas de 1m, patrimônio 730,99
+  robos: dcaC 198 velas de 1m, patrimônio 947,63
+  robos: tcruz 198 velas de 1m, patrimônio 778,93
+  robos: trompe 198 velas de 1m, patrimônio 922,65
+  robos: tmovel 198 velas de 1m, patrimônio 993,87
+  robos: rfaixa 198 velas de 1m, patrimônio 815,03
+  robos: rfaixavol 198 velas de 1m, patrimônio 974,72
+  robos: rbandas 198 velas de 1m, patrimônio 837,65
+  robos: rbandastend 198 velas de 1m, patrimônio 998,61
+  robos: rrsi 198 velas de 1m, patrimônio 822,22
+  robos: indichi 198 velas de 1m, patrimônio 873,64
+  robos: inddmi 198 velas de 1m, patrimônio 929,35
+  robos: indvwap 198 velas de 1m, patrimônio 931,85
+  robos: indkst 198 velas de 1m, patrimônio 1.036,52
+  robos: indck 198 velas de 1m, patrimônio 1.155,48
+  robos: indpivo 198 velas de 1m, patrimônio 1.077,91
+  robos: indmm 198 velas de 1m, patrimônio 1.026,33
+  robos: segbtc 198 velas de 1m, patrimônio 623,58
+  robos: geth10 198 velas de 1m, patrimônio 691,87
+  robos: tcruzeth 198 velas de 1m, patrimônio 746,53
+  robos: segeth 198 velas de 1m, patrimônio 714,12
+  robos: gneutra1 198 velas de 1m, patrimônio 671,32
+  robos: gneutra3 198 velas de 1m, patrimônio 0,00
+  robos: dcam3 198 velas de 1m, patrimônio 0,00
+  robos: gsaida1 198 velas de 1m, patrimônio 973,31
+  robos: gsaida3 198 velas de 1m, patrimônio 892,09
+  robos: tcruzls 198 velas de 1m, patrimônio 826,14
+  robos: rbandasls 198 velas de 1m, patrimônio 894,17
+  robos: irbandas 198 velas de 1m, patrimônio 1.042,13
+  robos: irsi 198 velas de 1m, patrimônio 827,16
+  robos: icruzls 198 velas de 1m, patrimônio 1.094,86
+  robos: gsol1 198 velas de 1m, patrimônio 732,33
+  robos: ghype1 198 velas de 1m, patrimônio 1.060,74
+  robos: ok (39 versões, 10 pedidos, 10.1 s)
+  bolsa: orompe 198 velas de 1m, patrimônio 1.000,00
+  bolsa: ocruz 198 velas de 1m, patrimônio 983,79
+  bolsa: orompeS 198 velas de 1m, patrimônio 1.000,00
+  bolsa: ouro 198 velas de 1m, patrimônio 973,78
+  bolsa: srompe 198 velas de 1m, patrimônio 1.000,00
+  bolsa: scruz 198 velas de 1m, patrimônio 988,80
+  bolsa: sp500 198 velas de 1m, patrimônio 964,42
+  bolsa: nrompe 198 velas de 1m, patrimônio 1.000,00
+  bolsa: ncruz 198 velas de 1m, patrimônio 974,97
+  bolsa: nrompeS 198 velas de 1m, patrimônio 1.000,00
+  bolsa: nasdaq 198 velas de 1m, patrimônio 957,33
+  bolsa: nvrompe 198 velas de 1m, patrimônio 1.000,00
+  bolsa: nvcruz 198 velas de 1m, patrimônio 950,91
+  bolsa: nvidia 198 velas de 1m, patrimônio 930,02
+  bolsa: tsrompe 198 velas de 1m, patrimônio 979,46
+  bolsa: tscruz 198 velas de 1m, patrimônio 985,19
+  bolsa: tesla 198 velas de 1m, patrimônio 981,78
+  bolsa: btcseg 198 velas de 1m, patrimônio 932,19
+  bolsa: btcrompe 198 velas de 1m, patrimônio 914,81
+  bolsa: ok (21 versões, 13 pedidos, 15.8 s)
+  apostas: ok (12 versões, 1 pedidos, 0.2 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC de US$ 1 mi ou mais na Base do projeto moonwell
+  looping: ok (16 versões, 5 pedidos, 3.7 s)
+  opcoes: ok (18 versões, 14 pedidos, 4.0 s)
+  pools: pedaço de 67617 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 33808
+  pools: gauge: RPC eth_call: execution reverted
+  pools: ok (73 versões, 36 pedidos, 6.6 s)
+  previsao: ok (6 versões, 578 pedidos, 176.1 s)
+  amanhã: 2 apostas de preço entre 480 abertas
+  amanha: ok (4 versões, 11 pedidos, 2.1 s)
+fim: 795 pedidos, 313 s
+rodada 2027-01-02 07:16Z
+  apostas: ok (12 versões, 1 pedidos, 0.2 s)
+fim: 2 pedidos, 2 s
+rodada 2027-01-02 08:40Z
+  apostas: ok (12 versões, 1 pedidos, 0.2 s)
+fim: 2 pedidos, 3 s
+rodada 2027-01-02 10:01Z
+  apostas: ok (12 versões, 1 pedidos, 0.3 s)
+fim: 2 pedidos, 3 s
+rodada 2027-01-02 10:46Z
+  memes: amostra nova: 40 de 62 lançamentos em 351 s
+  memes: 9 tokens vistos de novo depois de 7 dias
+  evolução (memecoins): laboratório na geração 240, melhor 1.61348
+  memes: ok (8 versões, 261 pedidos, 954.3 s)
+fim: 262 pedidos, 956 s
+rodada 2027-01-02 11:46Z
+  apostas: ok (12 versões, 1 pedidos, 0.2 s)
+fim: 2 pedidos, 2 s
+rodada 2027-01-02 13:30Z
+  apostas: ok (12 versões, 1 pedidos, 0.2 s)
+fim: 2 pedidos, 3 s
+rodada 2027-01-02 14:00Z
+  cofre × líder: 5 de 5 cofres em dia
+  cofres: ok (10 versões, 102 pedidos, 56.3 s)
+  funding: ok (13 versões, 30 pedidos, 43.5 s)
+  robos: gbtc10 431 velas de 1m, patrimônio 628,38
+  robos: gbtc20r 431 velas de 1m, patrimônio 751,63
+  robos: dca 431 velas de 1m, patrimônio 929,70
+  robos: dcaqueda 431 velas de 1m, patrimônio 925,75
+  robos: dcam1 431 velas de 1m, patrimônio 630,59
+  robos: gvol2 431 velas de 1m, patrimônio 708,30
+  robos: gvol4 431 velas de 1m, patrimônio 730,45
+  robos: dcaC 431 velas de 1m, patrimônio 947,25
+  robos: tcruz 431 velas de 1m, patrimônio 778,93
+  robos: trompe 431 velas de 1m, patrimônio 922,65
+  robos: tmovel 431 velas de 1m, patrimônio 993,87
+  robos: rfaixa 431 velas de 1m, patrimônio 814,11
+  robos: rfaixavol 431 velas de 1m, patrimônio 973,62
+  robos: rbandas 431 velas de 1m, patrimônio 836,70
+  robos: rbandastend 431 velas de 1m, patrimônio 998,61
+  robos: rrsi 431 velas de 1m, patrimônio 821,29
+  robos: indichi 431 velas de 1m, patrimônio 873,64
+  robos: inddmi 431 velas de 1m, patrimônio 929,35
+  robos: indvwap 431 velas de 1m, patrimônio 931,85
+  robos: indkst 431 velas de 1m, patrimônio 1.035,28
+  robos: indck 431 velas de 1m, patrimônio 1.155,48
+  robos: indpivo 431 velas de 1m, patrimônio 1.076,70
+  robos: indmm 431 velas de 1m, patrimônio 1.026,33
+  robos: segbtc 431 velas de 1m, patrimônio 622,88
+  robos: geth10 431 velas de 1m, patrimônio 691,24
+  robos: tcruzeth 431 velas de 1m, patrimônio 746,53
+  robos: segeth 431 velas de 1m, patrimônio 713,46
+  robos: gneutra1 431 velas de 1m, patrimônio 670,66
+  robos: gneutra3 431 velas de 1m, patrimônio 0,00
+  robos: dcam3 431 velas de 1m, patrimônio 0,00
+  robos: gsaida1 431 velas de 1m, patrimônio 973,22
+  robos: gsaida3 431 velas de 1m, patrimônio 891,88
+  robos: tcruzls 431 velas de 1m, patrimônio 827,01
+  robos: rbandasls 431 velas de 1m, patrimônio 893,20
+  robos: irbandas 431 velas de 1m, patrimônio 1.043,21
+  robos: irsi 431 velas de 1m, patrimônio 828,03
+  robos: icruzls 431 velas de 1m, patrimônio 1.093,67
+  robos: gsol1 431 velas de 1m, patrimônio 732,41
+  robos: ghype1 431 velas de 1m, patrimônio 1.052,52
+  robos: ok (39 versões, 10 pedidos, 11.2 s)
+  bolsa: orompe 431 velas de 1m, patrimônio 1.000,00
+  bolsa: ocruz 431 velas de 1m, patrimônio 983,79
+  bolsa: orompeS 431 velas de 1m, patrimônio 1.000,00
+  bolsa: ouro 431 velas de 1m, patrimônio 973,85
+  bolsa: srompe 431 velas de 1m, patrimônio 1.000,00
+  bolsa: scruz 431 velas de 1m, patrimônio 988,80
+  bolsa: sp500 431 velas de 1m, patrimônio 964,27
+  bolsa: nrompe 431 velas de 1m, patrimônio 1.000,00
+  bolsa: ncruz 431 velas de 1m, patrimônio 974,97
+  bolsa: nrompeS 431 velas de 1m, patrimônio 1.000,00
+  bolsa: nasdaq 431 velas de 1m, patrimônio 955,83
+  bolsa: nvrompe 431 velas de 1m, patrimônio 1.000,00
+  bolsa: nvcruz 431 velas de 1m, patrimônio 950,91
+  bolsa: nvidia 431 velas de 1m, patrimônio 932,15
+  bolsa: tsrompe 431 velas de 1m, patrimônio 979,77
+  bolsa: tscruz 431 velas de 1m, patrimônio 982,22
+  bolsa: tesla 431 velas de 1m, patrimônio 982,10
+  bolsa: btcseg 431 velas de 1m, patrimônio 931,18
+  bolsa: btcrompe 431 velas de 1m, patrimônio 914,81
+  bolsa: ok (21 versões, 13 pedidos, 17.1 s)
+  apostas: ok (12 versões, 1 pedidos, 0.2 s)
+  looping: moonwell: DefiLlama: nenhum pool de USDC de US$ 1 mi ou mais na Base do projeto moonwell
+  looping: ok (16 versões, 5 pedidos, 3.7 s)
+  opcoes: ok (18 versões, 14 pedidos, 3.9 s)
+  pools: pedaço de 50712 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 25356
+  pools: pedaço de 152136 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 76068
+  pools: pedaço de 76068 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 38034
+  pools: pedaço de 57051 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 28525
+  pools: pedaço de 160280 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 80140
+  pools: pedaço de 80140 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 40070
+  pools: pedaço de 60105 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 30052
+  pools: pedaço de 160280 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 80140
+  pools: pedaço de 80140 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 40070
+  pools: pedaço de 60105 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 30052
+  pools: gauge: RPC eth_call: execution reverted
+  pools: pedaço de 160280 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 80140
+  pools: pedaço de 80140 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 40070
+  pools: pedaço de 60105 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 30052
+  pools: pedaço de 160280 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 80140
+  pools: pedaço de 80140 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 40070
+  pools: pedaço de 60105 blocos recusado (RPC eth_getLogs: exceed maximum block range: 50000); tentando com 30052
+  pools: ok (73 versões, 64 pedidos, 12.4 s)
+  previsao: ok (6 versões, 522 pedidos, 157.8 s)
+  amanhã: 2 apostas de preço entre 541 abertas
+  amanha: ok (4 versões, 9 pedidos, 2.2 s)
+fim: 771 pedidos, 311 s
+rodada 2027-01-02 14:52Z
+  apostas: evolução: banco posto em dia (967 jogos da temporada de agora; 5284 no total)
+  apostas: ok (12 versões, 9 pedidos, 6.9 s)
+fim: 10 pedidos, 9 s
