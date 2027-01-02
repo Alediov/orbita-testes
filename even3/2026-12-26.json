@@ -1,0 +1,180 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-26",
+ "geradoEm": "2026-12-25T14:47:40+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 26,
+ "analisados": 26,
+ "eventos": [],
+ "descartados": {
+  "formato presencial": 134,
+  "inscrições fechadas": 26
+ },
+ "foraLista": [
+  {
+   "nome": "Even3 - Perguntas pendentes da inscrição",
+   "url": "https://www.even3.com.br/even3-perguntas-pendentes-da-inscricao-814002/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Curso de manutenção predial",
+   "url": "https://www.even3.com.br/curso-de-manutencao-predial-813852/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Cartinha de melhor amiga",
+   "url": "https://www.even3.com.br/cartinha-de-melhor-amiga-813855/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Festa das cores",
+   "url": "https://www.even3.com.br/festa-das-cores-813905/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "teste",
+   "url": "https://www.even3.com.br/teste-813822/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "teste brenda",
+   "url": "https://www.even3.com.br/teste-brenda-813961/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Sorteio premiado",
+   "url": "https://www.even3.com.br/sorteio-premiado-813910/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Formação PPRCIC",
+   "url": "https://www.even3.com.br/formacao-pprcic-813778/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "AGE - CMDCA - 27/11/2026",
+   "url": "https://www.even3.com.br/age-cmdca-27112026-813997/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Congresso",
+   "url": "https://www.even3.com.br/congresso-813932/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Amigo oculto Natal",
+   "url": "https://www.even3.com.br/amigo-oculto-natal-814050/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "X Aniversário do Núcleo de Pesquisa Saúde, Trabalho e Educação",
+   "url": "https://www.even3.com.br/x-aniversario-do-nucleo-de-pesquisa-saude-trabalho-e-educacao-814057/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Incubadora de transporte",
+   "url": "https://www.even3.com.br/incubadora-de-transporte-813979/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Capacitação famílias acolhedoras",
+   "url": "https://www.even3.com.br/capacitacao-familias-acolhedoras-813830/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Aulas Particulares de Língua Inglesa",
+   "url": "https://www.even3.com.br/aulas-particulares-de-lingua-inglesa-813845/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Comida Navideña",
+   "url": "https://www.even3.com.br/comida-navidena-814028/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Amigo secreto",
+   "url": "https://www.even3.com.br/amigo-secreto-814030/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "CMT - DESPERTAR DO INCONSCIENTE",
+   "url": "https://www.even3.com.br/cmt-despertar-do-inconsciente-814062/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Concurso Meu Equilibrio",
+   "url": "https://www.even3.com.br/concurso-meu-equilibrio-813948/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Corrida rua",
+   "url": "https://www.even3.com.br/corrida-rua-814004/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Amigo secreto",
+   "url": "https://www.even3.com.br/amigo-secreto-813853/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Aniversário do Aleff 1 ano",
+   "url": "https://www.even3.com.br/aniversario-do-aleff-1-ano-813935/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Conecta EaD",
+   "url": "https://www.even3.com.br/conecta-ead-814067/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "FONO EM AÇÃO",
+   "url": "https://www.even3.com.br/fono-em-acao-813842/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Enalic",
+   "url": "https://www.even3.com.br/enalic-813737/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Palestra",
+   "url": "https://www.even3.com.br/palestra-813825/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  }
+ ],
+ "totalDia": 160,
+ "modos": {
+  "on": 26,
+  "off": 134
+ },
+ "odontologia": 0,
+ "duracaoS": 37
+}

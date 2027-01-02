@@ -1,0 +1,193 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-24",
+ "geradoEm": "2026-12-23T14:55:01+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 28,
+ "analisados": 28,
+ "eventos": [],
+ "descartados": {
+  "formato presencial": 116,
+  "inscrições fechadas": 24,
+  "sem certificado para o participante": 4
+ },
+ "foraLista": [
+  {
+   "nome": "Palhaçaria para escolas",
+   "url": "https://www.even3.com.br/palhacaria-para-escolas-812948/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Sorteio",
+   "url": "https://www.even3.com.br/sorteio-813012/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Urgência e emergência",
+   "url": "https://www.even3.com.br/urgencia-e-emergencia-813112/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Semana de Conscientização Antirracista Faculdade Unyleya 2026. 2|Palestra: Combate ao racismo estrutural: representativi",
+   "url": "https://www.even3.com.br/semana-de-conscientizacao-antirracista-faculdade-unyleya-2026-2palestra-combate-ao-racismo-estrutural-representatividade-importa-813068/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Intensivo de Epidemiologia",
+   "url": "https://www.even3.com.br/intensivo-de-epidemiologia-812918/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Simpósio",
+   "url": "https://www.even3.com.br/simposio-812960/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Sintrajud",
+   "url": "https://www.even3.com.br/sintrajud-813296/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Rumo ao sun chalenge",
+   "url": "https://www.even3.com.br/rumo-ao-sun-chalenge-813007/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Roda de conversa",
+   "url": "https://www.even3.com.br/roda-de-conversa-812939/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Amigo oculto dos lira",
+   "url": "https://www.even3.com.br/amigo-oculto-dos-lira-812928/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Festa De Aniversário",
+   "url": "https://www.even3.com.br/festa-de-aniversario-813276/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Evento Teste",
+   "url": "https://www.even3.com.br/evento-teste-812925/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Mentoria vip em restaurações indiretas",
+   "url": "https://www.even3.com.br/mentoria-vip-em-restauracoes-indiretas-813010/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "capacitação em hipertensão arterial na atenção primária à saúde",
+   "url": "https://www.even3.com.br/capacitacao-em-hipertensao-arterial-na-atencao-primaria-a-saude-813027/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Webnário sobre Estudos Metodológicos",
+   "url": "https://www.even3.com.br/webnario-sobre-estudos-metodologicos-812974/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Amigo oculto dos lira",
+   "url": "https://www.even3.com.br/amigo-oculto-dos-lira-812927/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Sorteio de Natal",
+   "url": "https://www.even3.com.br/sorteio-de-natal-813259/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "PET Talks - Uma conversa com a TECSOL sobre tecnologia, transformação social e oportunidades!",
+   "url": "https://www.even3.com.br/pet-talks-uma-conversa-com-a-tecsol-sobre-tecnologia-transformacao-social-e-oportunidades-812781/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Bar do rubro negro",
+   "url": "https://www.even3.com.br/bar-do-rubro-negro-813154/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Sorteio de Natal",
+   "url": "https://www.even3.com.br/sorteio-de-natal-813256/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Vanda Saraiva",
+   "url": "https://www.even3.com.br/vanda-saraiva-813090/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Corpo, Cuidados e higiene pessoal",
+   "url": "https://www.even3.com.br/corpo-de-cuidados-813299/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "DESIGUALDAD Y DESCONOCIMIENTO EN EL ACCESO A LA TECNOLOGÍA",
+   "url": "https://www.even3.com.br/desigualdad-y-desconocimiento-en-el-acceso-a-la-tecnologia-812929/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "RALLY BEBER LAMA",
+   "url": "https://www.even3.com.br/rally-beber-lama-813163/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "NOME FUNÇÃO",
+   "url": "https://www.even3.com.br/nome-funcao-813263/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Caminhos da Aprendizagem",
+   "url": "https://www.even3.com.br/caminhos-da-aprendizagem-813166/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Gestão financeira no mundo globalizado",
+   "url": "https://www.even3.com.br/gestao-financeira-no-mundo-globalizado-813073/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Palestra internacional: Existe relação entre Qualidade do Sono e Doença Cardiovascular?",
+   "url": "https://www.even3.com.br/palestra-internacional-existe-relacao-entre-qualidade-do-sono-e-doenca-cardiovascular-813062/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  }
+ ],
+ "totalDia": 144,
+ "modos": {
+  "on": 28,
+  "off": 116
+ },
+ "odontologia": 0,
+ "duracaoS": 52
+}

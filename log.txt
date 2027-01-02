@@ -1,0 +1,800 @@
+===== 2027-01-02T14:29:41+00:00 =====
+[   1.4s] índice: 3493 no sitemap, 3493 já conhecidas, 991 para ler
+[  33.7s] índice: 991 lidas, 0 erros
+[  33.7s] 2027-01-03: 126 eventos (on 22, off 104); abro 22
+[  52.8s] · Super Curso CTB Brasileiro com Johnlemos: inscrições fechadas (ingressos: não disponível)
+[  52.8s] · Seminário de Internacionalização: Mecanismo de Permanência e Êxito: inscrições fechadas (ingressos: não disponível)
+[  52.8s] · Amigo Secreto: inscrições fechadas (ingressos: não disponível)
+[  52.8s] · Sustentabilidade no Ambiente de Trabalho: inscrições fechadas (ingressos: não disponível)
+[  52.8s] · Christmas Party: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  52.8s] · O Drama: Neurose, Performance & Quebra de Expectativa nos Relacionamentos: inscrições fechadas (ingressos: não disponível)
+[  52.8s] · Meta ADS na Prática: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  52.8s] · Barbara: inscrições fechadas (ingressos: não disponível)
+[  52.8s] · Natal: inscrições fechadas (ingressos: não disponível)
+[  52.8s] · Oscar da Família Rodrigues: inscrições fechadas (ingressos: não disponível)
+[  52.8s] · Advento AMADAS LAVANDA: inscrições fechadas (ingressos: não disponível)
+[  52.8s] · Cuidado Pós Óbito: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  52.8s] · Desafio 15 Dias — Mais Leve: inscrições fechadas (ingressos: não disponível)
+[  52.8s] · Teste: sem certificado para o participante
+[  52.8s] · Carlos: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  52.8s] · Academia do Elias Motos: inscrições fechadas (ingressos: não disponível)
+[  52.8s] · Palestra: Planejamento Sucessório no Agronegócio: inscrições fechadas (ingressos: não disponível)
+[  52.8s] · Integração HRMS 2026: inscrições fechadas (ingressos: não disponível)
+[  52.8s] · Desospitalizacão: inscrições fechadas (ingressos: não disponível)
+[  52.8s] · Teste: inscrições fechadas (ingressos: não disponível)
+[  52.8s] · Campanha Regional PE Black Friday: inscrições fechadas (ingressos: não disponível)
+[  52.8s] · Projeto: inscrições fechadas (ingressos: não disponível)
+[ 192.7s] próximas semanas: 130 aceitos de 299 com ingresso aberto; fora: sem certificado para o participante 164, inscrições fechadas 5
+[ 197.2s] acompanhados: 5 de 5 que saíram da lista
+[ 197.2s] fim: 0 eventos do dia, 130 próximos; erro: nenhum
+
+===== 2027-01-02T06:33:24+00:00 =====
+[   1.1s] índice: 3493 no sitemap, 3444 já conhecidas, 1264 para ler
+[ 145.9s] índice: 1264 lidas, 0 erros
+[ 145.9s] 2027-01-03: 126 eventos (on 22, off 104); abro 22
+[ 173.1s] · Super Curso CTB Brasileiro com Johnlemos: inscrições fechadas (ingressos: não disponível)
+[ 173.1s] · Seminário de Internacionalização: Mecanismo de Permanência e Êxito: inscrições fechadas (ingressos: não disponível)
+[ 173.1s] · Amigo Secreto: inscrições fechadas (ingressos: não disponível)
+[ 173.1s] · Sustentabilidade no Ambiente de Trabalho: inscrições fechadas (ingressos: não disponível)
+[ 173.1s] · Christmas Party: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 173.1s] · O Drama: Neurose, Performance & Quebra de Expectativa nos Relacionamentos: inscrições fechadas (ingressos: não disponível)
+[ 173.1s] · Meta ADS na Prática: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 173.1s] · Barbara: inscrições fechadas (ingressos: não disponível)
+[ 173.1s] · Natal: inscrições fechadas (ingressos: não disponível)
+[ 173.1s] · Oscar da Família Rodrigues: inscrições fechadas (ingressos: não disponível)
+[ 173.1s] · Advento AMADAS LAVANDA: inscrições fechadas (ingressos: não disponível)
+[ 173.1s] · Cuidado Pós Óbito: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 173.1s] · Desafio 15 Dias — Mais Leve: inscrições fechadas (ingressos: não disponível)
+[ 173.1s] · Teste: sem certificado para o participante
+[ 173.1s] · Carlos: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 173.1s] · Academia do Elias Motos: inscrições fechadas (ingressos: não disponível)
+[ 173.1s] · Palestra: Planejamento Sucessório no Agronegócio: inscrições fechadas (ingressos: não disponível)
+[ 173.1s] · Integração HRMS 2026: inscrições fechadas (ingressos: não disponível)
+[ 173.1s] · Desospitalizacão: inscrições fechadas (ingressos: não disponível)
+[ 173.1s] · Teste: inscrições fechadas (ingressos: não disponível)
+[ 173.1s] · Campanha Regional PE Black Friday: inscrições fechadas (ingressos: não disponível)
+[ 173.1s] · Projeto: inscrições fechadas (ingressos: não disponível)
+[ 341.8s] próximas semanas: 131 aceitos de 300 com ingresso aberto; fora: sem certificado para o participante 164, inscrições fechadas 5
+[ 345.3s] acompanhados: 4 de 4 que saíram da lista
+[ 345.3s] fim: 0 eventos do dia, 131 próximos; erro: nenhum
+
+===== 2027-01-01T15:50:18+00:00 =====
+[   0.5s] índice: 3608 no sitemap, 3608 já conhecidas, 1057 para ler
+[  24.2s] índice: 1057 lidas, 0 erros
+[  24.2s] 2027-01-02: 143 eventos (off 106, on 37); abro 37
+[  51.9s] · Natal 26: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Sorteio Up Natal: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Maria Clara e Rai: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Curso de Libras: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  51.9s] · LIM 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  51.9s] · Licirg 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  51.9s] · Teste Credenciamento Pré-simpósio: inscrições fechadas (ingressos: encerrado)
+[  51.9s] · Geriatria nos Cuidados de Fim de Vida: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  51.9s] · Vivencia 17 Dic. 26: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  51.9s] · Um Bom Vendedor: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Seminário Evangélico de Capacitação Fundamentada em Cristo: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Foto Modelo 3x 4: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Linc 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  51.9s] · Lihema 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  51.9s] · Educação: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Utilização da Inteligência Artificial na Pesquisa Científica: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Teclas: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Como Preencher Pci e PLS da Caixa 2026: inscrições fechadas (ingressos: encerrado)
+[  51.9s] · Lidip 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  51.9s] · Geometria Sagrada: inscrições fechadas (ingressos: em breve)
+[  51.9s] · Herederos Forzosos Y Legatarios: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  51.9s] · Rifa Moto Elétrica: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Loft 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  51.9s] · Natal com Mais Cuidado — 20 Dias por Você: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Chá Rifa da Maria Cecília: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Retiro: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Chá Rifa da Maria Cecília: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Liend 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  51.9s] · Liderma 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  51.9s] · Licor 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  51.9s] · Olimpíada Brasileira de Biologia Marinha: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Entertainment with Nazim Lashari: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  51.9s] · Noite sem Lei: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Emagrecimento em 30 Dias: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · 1ª CORRIDA DE FIM DE ANO. Povoado: São Paulo Apóstolo.: inscrições fechadas (ingressos: não disponível)
+[  51.9s] · Lort 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  51.9s] · DIVAS GYM CLUB | Desafio de Janeiro: inscrições fechadas (ingressos: encerrado)
+[ 186.4s] próximas semanas: 132 aceitos de 301 com ingresso aberto; fora: sem certificado para o participante 164, inscrições fechadas 5
+[ 188.7s] acompanhados: 2 de 2 que saíram da lista
+[ 188.7s] fim: 0 eventos do dia, 132 próximos; erro: nenhum
+
+===== 2027-01-01T06:32:14+00:00 =====
+[   0.8s] índice: 3608 no sitemap, 3574 já conhecidas, 1306 para ler
+[  97.3s] índice: 1306 lidas, 0 erros
+[  97.3s] 2027-01-02: 143 eventos (off 106, on 37); abro 37
+[ 131.8s] · Natal 26: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Sorteio Up Natal: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Maria Clara e Rai: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Curso de Libras: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 131.8s] · LIM 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 131.8s] · Licirg 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 131.8s] · Teste Credenciamento Pré-simpósio: inscrições fechadas (ingressos: encerrado)
+[ 131.8s] · Geriatria nos Cuidados de Fim de Vida: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 131.8s] · Vivencia 17 Dic. 26: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 131.8s] · Um Bom Vendedor: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Seminário Evangélico de Capacitação Fundamentada em Cristo: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Foto Modelo 3x 4: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Linc 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 131.8s] · Lihema 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 131.8s] · Educação: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Utilização da Inteligência Artificial na Pesquisa Científica: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Teclas: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Como Preencher Pci e PLS da Caixa 2026: inscrições fechadas (ingressos: encerrado)
+[ 131.8s] · Lidip 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 131.8s] · Geometria Sagrada: inscrições fechadas (ingressos: em breve)
+[ 131.8s] · Herederos Forzosos Y Legatarios: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 131.8s] · Rifa Moto Elétrica: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Loft 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 131.8s] · Natal com Mais Cuidado — 20 Dias por Você: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Chá Rifa da Maria Cecília: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Retiro: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Chá Rifa da Maria Cecília: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Liend 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 131.8s] · Liderma 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 131.8s] · Licor 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 131.8s] · Olimpíada Brasileira de Biologia Marinha: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Entertainment with Nazim Lashari: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 131.8s] · Noite sem Lei: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Emagrecimento em 30 Dias: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · 1ª CORRIDA DE FIM DE ANO. Povoado: São Paulo Apóstolo.: inscrições fechadas (ingressos: não disponível)
+[ 131.8s] · Lort 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 131.8s] · DIVAS GYM CLUB | Desafio de Janeiro: inscrições fechadas (ingressos: encerrado)
+[ 325.4s] próximas semanas: 132 aceitos de 301 com ingresso aberto; fora: sem certificado para o participante 164, inscrições fechadas 5
+[ 327.3s] acompanhados: 2 de 2 que saíram da lista
+[ 327.3s] fim: 0 eventos do dia, 132 próximos; erro: nenhum
+
+===== 2026-12-31T15:18:12+00:00 =====
+[   0.4s] índice: 3606 no sitemap, 3606 já conhecidas, 1138 para ler
+[  28.8s] índice: 1138 lidas, 0 erros
+[  28.8s] 2027-01-01: 163 eventos (off 129, on 34); abro 34
+[  60.2s] · Vida 360º: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  60.2s] · Arena Camp BR: inscrições fechadas (ingressos: não disponível)
+[  60.2s] · Jungwon Brasil Awards 2026: inscrições fechadas (ingressos: não disponível)
+[  60.2s] · Inscrição StankoKids 2027: inscrições fechadas (ingressos: em breve)
+[  60.2s] · Lasfac 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  60.2s] · Palestra para as Mães: inscrições fechadas (ingressos: não disponível)
+[  60.2s] · Jornadas Lac-ato Ano II — 2026: inscrições fechadas (ingressos: não disponível)
+[  60.2s] · @Useelllis: inscrições fechadas (ingressos: não disponível)
+[  60.2s] · Vigiando Impressão 3D: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  60.2s] · Liad 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  60.2s] · LCT 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  60.2s] · Tendências e Tecnologias na Experiência do Colaborador: inscrições fechadas (ingressos: não disponível)
+[  60.2s] · Direito na Prática: Desvendando o Artigo 5º: inscrições fechadas (ingressos: não disponível)
+[  60.2s] · Encontros de Ciência Cidadã com o Projeto Botos da Barra: inscrições fechadas (ingressos: não disponível)
+[  60.2s] · Games e Controles Físicos: Criando Interfaces Interativas com Código e Eletrônica: inscrições fechadas (ingressos: não disponível)
+[  60.2s] · Encuesta: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  60.2s] · Nr 01 — Riscos Psicossociais: inscrições fechadas (ingressos: não disponível)
+[  60.2s] · Mesas — I Seminário Nacional de História Pública Digital: inscrições fechadas (ingressos: encerrado)
+[  60.2s] · Let 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  60.2s] · Laciped 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  60.2s] · Imersão Raízes: inscrições fechadas (ingressos: não disponível)
+[  60.2s] · Imersão Talt 10 de Novembro: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  60.2s] · 1° Velocross Fast: inscrições fechadas (ingressos: encerrado)
+[  60.2s] · Eleição do Cpa Conanda: inscrições fechadas (ingressos: não disponível)
+[  60.2s] · Semana da Estética: sem certificado para o participante
+[  60.2s] · Hellen Brenda Vera de Souza: inscrições fechadas (ingressos: não disponível)
+[  60.2s] · Ser Quem Você É: inscrições fechadas (ingressos: não disponível)
+[  60.2s] · Amigo Secreto: inscrições fechadas (ingressos: não disponível)
+[  60.2s] · Palestra: (Com) Ciência Negra: De Objeto de Pesquisa a Pesquisador(a). Diálogos sobre as Transformações Promovidas pelas Ações Afirmativas | Semana de Conscientização Antirracista da Faculdade Unyleya 2026. 2.: inscrições fechadas (ingressos: não disponível)
+[  60.2s] · Laped 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  60.2s] · Laclim 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  60.2s] · Açaí Run: inscrições fechadas (ingressos: em breve)
+[  60.2s] · Teste Teste: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  60.2s] · Nome do Evento (SIGLA): inscrições fechadas (ingressos: em breve)
+[ 186.9s] próximas semanas: 97 aceitos de 256 com ingresso aberto; fora: sem certificado para o participante 154, inscrições fechadas 5
+[ 193.2s] acompanhados: 11 de 11 que saíram da lista
+[ 193.2s] fim: 0 eventos do dia, 97 próximos; erro: nenhum
+
+===== 2026-12-31T06:30:57+00:00 =====
+[   1.3s] índice: 3606 no sitemap, 3544 já conhecidas, 1488 para ler
+[ 134.1s] índice: 1488 lidas, 0 erros
+[ 134.1s] 2027-01-01: 163 eventos (off 129, on 34); abro 34
+[ 170.7s] · Vida 360º: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 170.7s] · Arena Camp BR: inscrições fechadas (ingressos: não disponível)
+[ 170.7s] · Jungwon Brasil Awards 2026: inscrições fechadas (ingressos: não disponível)
+[ 170.7s] · Lasfac 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 170.7s] · Palestra para as Mães: inscrições fechadas (ingressos: não disponível)
+[ 170.7s] · Jornadas Lac-ato Ano II — 2026: inscrições fechadas (ingressos: não disponível)
+[ 170.7s] · @Useelllis: inscrições fechadas (ingressos: não disponível)
+[ 170.7s] · Vigiando Impressão 3D: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 170.7s] · Liad 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 170.7s] · LCT 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 170.7s] · Tendências e Tecnologias na Experiência do Colaborador: inscrições fechadas (ingressos: não disponível)
+[ 170.7s] · Direito na Prática: Desvendando o Artigo 5º: inscrições fechadas (ingressos: não disponível)
+[ 170.7s] · Encontros de Ciência Cidadã com o Projeto Botos da Barra: inscrições fechadas (ingressos: não disponível)
+[ 170.7s] · Games e Controles Físicos: Criando Interfaces Interativas com Código e Eletrônica: inscrições fechadas (ingressos: não disponível)
+[ 170.7s] · Encuesta: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 170.7s] · Nr 01 — Riscos Psicossociais: inscrições fechadas (ingressos: não disponível)
+[ 170.7s] · Mesas — I Seminário Nacional de História Pública Digital: inscrições fechadas (ingressos: encerrado)
+[ 170.7s] · Let 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 170.7s] · Laciped 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 170.7s] · Imersão Raízes: inscrições fechadas (ingressos: não disponível)
+[ 170.7s] · Imersão Talt 10 de Novembro: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 170.7s] · 1° Velocross Fast: inscrições fechadas (ingressos: encerrado)
+[ 170.7s] · Eleição do Cpa Conanda: inscrições fechadas (ingressos: não disponível)
+[ 170.7s] · Semana da Estética: sem certificado para o participante
+[ 170.7s] · Hellen Brenda Vera de Souza: inscrições fechadas (ingressos: não disponível)
+[ 170.7s] · Ser Quem Você É: inscrições fechadas (ingressos: não disponível)
+[ 170.7s] · Amigo Secreto: inscrições fechadas (ingressos: não disponível)
+[ 170.7s] · Palestra: (Com) Ciência Negra: De Objeto de Pesquisa a Pesquisador(a). Diálogos sobre as Transformações Promovidas pelas Ações Afirmativas | Semana de Conscientização Antirracista da Faculdade Unyleya 2026. 2.: inscrições fechadas (ingressos: não disponível)
+[ 170.7s] · Laped 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 170.7s] · Laclim 2026. 2: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 170.7s] · Açaí Run: inscrições fechadas (ingressos: em breve)
+[ 170.7s] · Teste Teste: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 170.7s] · Nome do Evento (SIGLA): inscrições fechadas (ingressos: em breve)
+[ 170.7s] · Inscrição StankoKids 2027: inscrições fechadas (ingressos: em breve)
+[ 307.1s] próximas semanas: 97 aceitos de 256 com ingresso aberto; fora: sem certificado para o participante 154, inscrições fechadas 5
+[ 313.6s] acompanhados: 11 de 11 que saíram da lista
+[ 313.6s] fim: 0 eventos do dia, 97 próximos; erro: nenhum
+
+===== 2026-12-30T18:43:09+00:00 =====
+[   1.0s] índice: 3671 no sitemap, 3671 já conhecidas, 1048 para ler
+[   3.5s]   erro em https://www.even3.com.br/culto-da-virada-2026-817593/: http status: 404
+[  26.6s] índice: 1047 lidas, 1 erros
+[  26.6s] 2026-12-31: 29 eventos (off 20, on 9); abro 9
+[  47.0s] · Grande Rio: sem certificado para o participante
+[  47.0s] · AEE e Inclusão, Cursos e Eventos: inscrições fechadas (ingressos: em breve)
+[  47.0s] · Canal Horas Enfermagem: inscrições fechadas (ingressos: em breve)
+[  47.0s] ✓ Certificado Gestão Ablad 2026: 19:30–22:30, Gratuito
+[  47.0s] · Topa Tudo: inscrições fechadas (ingressos: em breve)
+[  47.0s] · Curso Educação Inclusiva: Práticas Pedagógicas Contemporâneas: inscrições fechadas (ingressos: encerrado)
+[  47.0s] · Cadastro Habilitados com Exigência 2026: sem certificado para o participante
+[  47.0s] · Amigo Secreto: inscrições fechadas (ingressos: em breve)
+[  47.0s] · Curso Reforma Tributária: Da Teoria à Prática | Aulas Gravadas (Realizadas de 13 de Maio de 2025 a 9 de Dezembro de 2025): inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 145.0s] próximas semanas: 104 aceitos de 276 com ingresso aberto; fora: sem certificado para o participante 166, inscrições fechadas 6
+[ 148.2s] acompanhados: 3 de 3 que saíram da lista
+[ 148.2s] fim: 1 eventos do dia, 104 próximos; erro: nenhum
+
+===== 2026-12-30T18:42:47+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-31 (agora em Brasília: 2026-12-30 15:39)
+[   0.6s] sitemap: 3671 eventos futuros
+[   0.6s] índice: 3671 no sitemap, 3671 já conhecidas, 1048 para ler
+[   2.1s]   erro em https://www.even3.com.br/culto-da-virada-2026-817593/: HTTP Error 404: Not Found
+[  34.4s] índice: 1047 lidas, 1 erros
+[  34.4s] 2026-12-31: 29 eventos começam no dia (modos {'off': 20, 'on': 9}); sem data no índice: 7
+[  34.4s] abrindo 9 páginas online do dia
+[  43.8s] · Grande Rio — fora: sem certificado para o participante
+[  43.8s] · AEE e Inclusão, Cursos e Eventos — fora: inscrições fechadas (ingressos: em breve)
+[  43.8s] · Canal Horas Enfermagem — fora: inscrições fechadas (ingressos: em breve)
+[  43.8s] ✓ Certificado Gestão Ablad 2026 — 19:30–22:30 · Gratuito · None · cert None
+[  43.8s] · Topa Tudo — fora: inscrições fechadas (ingressos: em breve)
+[  43.8s] · Curso Educação Inclusiva: Práticas Pedagógicas Contemporâneas — fora: inscrições fechadas (ingressos: encerrado)
+[  43.8s] · Cadastro Habilitados com Exigência 2026 — fora: sem certificado para o participante
+[  43.8s] · Amigo Secreto — fora: inscrições fechadas (ingressos: em breve)
+[  43.8s] · Curso Reforma Tributária: Da Teoria à Prática | Aulas Gravadas (Realiz — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 184.0s] próximas semanas: 104 aceitos de 276 com ingresso aberto; fora {'sem certificado para o participante': 166, 'inscrições fechadas': 6}
+[ 186.6s] acompanhados: 3 de 3 que saíram da lista
+[ 186.6s] fim: 1 eventos aceitos (0 de Odontologia) de 9 online no dia; descartados {'formato presencial': 20, 'sem certificado para o participante': 2, 'inscrições fechadas': 6}; erro: None
+
+===== 2026-12-30T15:16:40+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-31 (agora em Brasília: 2026-12-30 12:13)
+[   0.6s] sitemap: 3671 eventos futuros
+[   0.6s] índice: 3671 no sitemap, 3671 já conhecidas, 1048 para ler
+[   2.5s]   erro em https://www.even3.com.br/culto-da-virada-2026-817593/: HTTP Error 404: Not Found
+[  24.7s] índice: 1047 lidas, 1 erros
+[  24.8s] 2026-12-31: 29 eventos começam no dia (modos {'off': 20, 'on': 9}); sem data no índice: 7
+[  24.8s] abrindo 9 páginas online do dia
+[  34.2s] · Grande Rio — fora: sem certificado para o participante
+[  34.2s] · AEE e Inclusão, Cursos e Eventos — fora: inscrições fechadas (ingressos: em breve)
+[  34.2s] · Canal Horas Enfermagem — fora: inscrições fechadas (ingressos: em breve)
+[  34.2s] ✓ Certificado Gestão Ablad 2026 — 19:30–22:30 · Gratuito · None · cert None
+[  34.2s] · Topa Tudo — fora: inscrições fechadas (ingressos: em breve)
+[  34.2s] · Curso Educação Inclusiva: Práticas Pedagógicas Contemporâneas — fora: inscrições fechadas (ingressos: encerrado)
+[  34.2s] · Cadastro Habilitados com Exigência 2026 — fora: sem certificado para o participante
+[  34.2s] · Amigo Secreto — fora: inscrições fechadas (ingressos: em breve)
+[  34.2s] · Curso Reforma Tributária: Da Teoria à Prática | Aulas Gravadas (Realiz — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 210.8s] próximas semanas: 104 aceitos de 276 com ingresso aberto; fora {'sem certificado para o participante': 166, 'inscrições fechadas': 6}
+[ 214.3s] acompanhados: 3 de 3 que saíram da lista
+[ 214.3s] fim: 1 eventos aceitos (0 de Odontologia) de 9 online no dia; descartados {'formato presencial': 20, 'sem certificado para o participante': 2, 'inscrições fechadas': 6}; erro: None
+
+===== 2026-12-30T06:39:30+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-31 (agora em Brasília: 2026-12-30 03:34)
+[   0.7s] sitemap: 3671 eventos futuros
+[   0.7s] índice: 3671 no sitemap, 3604 já conhecidas, 1392 para ler
+[  77.5s] índice: 1392 lidas, 0 erros
+[  77.5s] 2026-12-31: 29 eventos começam no dia (modos {'off': 20, 'on': 9}); sem data no índice: 7
+[  77.5s] abrindo 9 páginas online do dia
+[  87.7s] · Grande Rio — fora: sem certificado para o participante
+[  87.7s] · AEE e Inclusão, Cursos e Eventos — fora: inscrições fechadas (ingressos: em breve)
+[  87.7s] · Canal Horas Enfermagem — fora: inscrições fechadas (ingressos: em breve)
+[  87.7s] ✓ Certificado Gestão Ablad 2026 — 19:30–22:30 · Gratuito · None · cert None
+[  87.7s] · Topa Tudo — fora: inscrições fechadas (ingressos: em breve)
+[  87.7s] · Curso Educação Inclusiva: Práticas Pedagógicas Contemporâneas — fora: inscrições fechadas (ingressos: encerrado)
+[  87.7s] · Cadastro Habilitados com Exigência 2026 — fora: sem certificado para o participante
+[  87.7s] · Amigo Secreto — fora: inscrições fechadas (ingressos: em breve)
+[  87.7s] · Curso Reforma Tributária: Da Teoria à Prática | Aulas Gravadas (Realiz — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 275.7s] próximas semanas: 104 aceitos de 276 com ingresso aberto; fora {'sem certificado para o participante': 166, 'inscrições fechadas': 6}
+[ 279.1s] acompanhados: 3 de 3 que saíram da lista
+[ 279.1s] fim: 1 eventos aceitos (0 de Odontologia) de 9 online no dia; descartados {'formato presencial': 20, 'sem certificado para o participante': 2, 'inscrições fechadas': 6}; erro: None
+[ 279.1s] apaguei 2026-12-15.json (mais de 14 dias)
+
+===== 2026-12-29T15:52:25+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-30 (agora em Brasília: 2026-12-29 12:48)
+[   1.7s] sitemap: 3667 eventos futuros
+[   1.7s] índice: 3667 no sitemap, 3667 já conhecidas, 1049 para ler
+[  43.6s] índice: 1049 lidas, 0 erros
+[  43.6s] 2026-12-30: 123 eventos começam no dia (modos {'on': 24, 'off': 99}); sem data no índice: 7
+[  43.6s] abrindo 24 páginas online do dia
+[  65.5s] · Língua Italiana — fora: inscrições fechadas (ingressos: não disponível)
+[  65.5s] · Libras Insere — fora: inscrições fechadas (ingressos: não disponível)
+[  65.5s] · I Jornada da Massoterapia- On-line — fora: inscrições fechadas (ingressos: não disponível)
+[  65.5s] · I Congresso Internacional — Educação, Discurso e Letramentos — fora: inscrições fechadas (ingressos: não disponível)
+[  65.5s] · Prova de Sociologia — fora: inscrições fechadas (ingressos: não disponível)
+[  65.5s] · Simposio Atualidades em Nutrição Esportiva — fora: inscrições fechadas (ingressos: não disponível)
+[  65.5s] · Formação | Voluntariado Summer Course 2027 — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  65.5s] · Autismo — fora: inscrições fechadas (ingressos: não disponível)
+[  65.5s] · Despedoda da Nossa Diretora Danielle Barretto — fora: inscrições fechadas (ingressos: não disponível)
+[  65.5s] · Taller de Fortalecimiento Pedagógico — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  65.5s] · Webinar: Prevenção de Lesão por Pressão — fora: inscrições fechadas (ingressos: encerrado)
+[  65.5s] · Sabores e Tradições de Quatro Marcos Resgatar Receitas Antigas, Comida — fora: inscrições fechadas (ingressos: não disponível)
+[  65.5s] · Museu Itinerante — fora: inscrições fechadas (ingressos: não disponível)
+[  65.5s] · Amigo Secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  65.5s] · Webinar Reforma Tributária — fora: inscrições fechadas (ingressos: não disponível)
+[  65.5s] · Lego — fora: inscrições fechadas (ingressos: em breve)
+[  65.5s] · Live Processo de Enfermagem no Modelo HMECG — Dominio Nutrição — fora: inscrições fechadas (ingressos: não disponível)
+[  65.5s] · Filosofia — fora: inscrições fechadas (ingressos: não disponível)
+[  65.5s] · Certificado Carga Horaria — fora: inscrições fechadas (ingressos: em breve)
+[  65.5s] · Dominio no Prompt — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  65.5s] · Curso de Processo Criativo em Artes — fora: inscrições fechadas (ingressos: não disponível)
+[  65.5s] · Livro — LUTAS/ARTES MARCIAIS EM UMA EDUCAÇÃO FÍSICA DA PERGUNTA — fora: sem certificado para o participante
+[  65.5s] · [Larissa] Exemplo Cursos — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  65.5s] · Ritual de Banimento na Última Lua Minguante de 2026 — fora: sem certificado para o participante
+[ 263.9s] próximas semanas: 106 aceitos de 279 com ingresso aberto; fora {'sem certificado para o participante': 168, 'inscrições fechadas': 5}
+[ 263.9s] acompanhados: 0 de 0 que saíram da lista
+[ 263.9s] fim: 0 eventos aceitos (0 de Odontologia) de 24 online no dia; descartados {'formato presencial': 99, 'inscrições fechadas': 22, 'sem certificado para o participante': 2}; erro: None
+
+===== 2026-12-29T06:38:38+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-30 (agora em Brasília: 2026-12-29 03:32)
+[   0.6s] sitemap: 3667 eventos futuros
+[   0.6s] índice: 3667 no sitemap, 3589 já conhecidas, 1894 para ler
+[ 136.1s] índice: 1894 lidas, 0 erros
+[ 136.1s] 2026-12-30: 123 eventos começam no dia (modos {'on': 24, 'off': 99}); sem data no índice: 7
+[ 136.1s] abrindo 24 páginas online do dia
+[ 159.0s] · Língua Italiana — fora: inscrições fechadas (ingressos: não disponível)
+[ 159.0s] · Libras Insere — fora: inscrições fechadas (ingressos: não disponível)
+[ 159.0s] · I Jornada da Massoterapia- On-line — fora: inscrições fechadas (ingressos: não disponível)
+[ 159.0s] · I Congresso Internacional — Educação, Discurso e Letramentos — fora: inscrições fechadas (ingressos: não disponível)
+[ 159.0s] · Prova de Sociologia — fora: inscrições fechadas (ingressos: não disponível)
+[ 159.0s] · Simposio Atualidades em Nutrição Esportiva — fora: inscrições fechadas (ingressos: não disponível)
+[ 159.0s] · Formação | Voluntariado Summer Course 2027 — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 159.0s] · Autismo — fora: inscrições fechadas (ingressos: não disponível)
+[ 159.0s] · Despedoda da Nossa Diretora Danielle Barretto — fora: inscrições fechadas (ingressos: não disponível)
+[ 159.0s] · Taller de Fortalecimiento Pedagógico — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 159.0s] · Webinar: Prevenção de Lesão por Pressão — fora: inscrições fechadas (ingressos: encerrado)
+[ 159.0s] · Sabores e Tradições de Quatro Marcos Resgatar Receitas Antigas, Comida — fora: inscrições fechadas (ingressos: não disponível)
+[ 159.0s] · Museu Itinerante — fora: inscrições fechadas (ingressos: não disponível)
+[ 159.0s] · Amigo Secreto — fora: inscrições fechadas (ingressos: não disponível)
+[ 159.0s] · Webinar Reforma Tributária — fora: inscrições fechadas (ingressos: não disponível)
+[ 159.0s] · Lego — fora: inscrições fechadas (ingressos: em breve)
+[ 159.0s] · Live Processo de Enfermagem no Modelo HMECG — Dominio Nutrição — fora: inscrições fechadas (ingressos: não disponível)
+[ 159.0s] · Filosofia — fora: inscrições fechadas (ingressos: não disponível)
+[ 159.0s] · Certificado Carga Horaria — fora: inscrições fechadas (ingressos: em breve)
+[ 159.0s] · Dominio no Prompt — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 159.1s] · Curso de Processo Criativo em Artes — fora: inscrições fechadas (ingressos: não disponível)
+[ 159.1s] · Livro — LUTAS/ARTES MARCIAIS EM UMA EDUCAÇÃO FÍSICA DA PERGUNTA — fora: sem certificado para o participante
+[ 159.1s] · [Larissa] Exemplo Cursos — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[ 159.1s] · Ritual de Banimento na Última Lua Minguante de 2026 — fora: sem certificado para o participante
+[ 354.1s] próximas semanas: 106 aceitos de 279 com ingresso aberto; fora {'sem certificado para o participante': 168, 'inscrições fechadas': 5}
+[ 354.1s] acompanhados: 0 de 0 que saíram da lista
+[ 354.1s] fim: 0 eventos aceitos (0 de Odontologia) de 24 online no dia; descartados {'formato presencial': 99, 'inscrições fechadas': 22, 'sem certificado para o participante': 2}; erro: None
+[ 354.1s] apaguei 2026-12-14.json (mais de 14 dias)
+
+===== 2026-12-28T17:54:17+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-29 (agora em Brasília: 2026-12-28 14:51)
+[   1.3s] sitemap: 3657 eventos futuros
+[   1.3s] índice: 3657 no sitemap, 3657 já conhecidas, 966 para ler
+[  28.5s] índice: 966 lidas, 0 erros
+[  28.6s] 2026-12-29: 63 eventos começam no dia (modos {'off': 53, 'on': 10}); sem data no índice: 7
+[  28.6s] abrindo 10 páginas online do dia
+[  38.0s] · Sua Cotação Agora — fora: inscrições fechadas (ingressos: não disponível)
+[  38.0s] · Amigo Secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  38.0s] · Boas Práticas na Manipulação de Alimentos — Curso Online — fora: inscrições fechadas (ingressos: não disponível)
+[  38.0s] · Amigos do Mundo Unidos pela Oração — fora: sem certificado para o participante
+[  38.0s] · Ressignificar — fora: inscrições fechadas (ingressos: não disponível)
+[  38.0s] · Minha Escola Tem História — fora: inscrições fechadas (ingressos: não disponível)
+[  38.0s] · Congreso — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  38.0s] · Teste Integrcao — fora: inscrições fechadas (ingressos: não disponível)
+[  38.0s] · Aconselhamento — Vistas — Discipulado — fora: inscrições fechadas (ingressos: não disponível)
+[  38.0s] · As 4 Chaves para 2027 — fora: inscrições fechadas (ingressos: em breve)
+[ 183.5s] próximas semanas: 103 aceitos de 273 com ingresso aberto; fora {'sem certificado para o participante': 165, 'inscrições fechadas': 5}
+[ 183.5s] acompanhados: 0 de 0 que saíram da lista
+[ 183.5s] fim: 0 eventos aceitos (0 de Odontologia) de 10 online no dia; descartados {'formato presencial': 53, 'inscrições fechadas': 9, 'sem certificado para o participante': 1}; erro: None
+
+===== 2026-12-28T06:39:52+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-29 (agora em Brasília: 2026-12-28 03:35)
+[   0.6s] sitemap: 3657 eventos futuros
+[   0.6s] índice: 3657 no sitemap, 3609 já conhecidas, 1003 para ler
+[  57.6s] índice: 1003 lidas, 0 erros
+[  57.6s] 2026-12-29: 64 eventos começam no dia (modos {'off': 53, 'on': 11}); sem data no índice: 7
+[  57.6s] abrindo 11 páginas online do dia
+[  69.3s] · Sua Cotação Agora — fora: inscrições fechadas (ingressos: não disponível)
+[  69.3s] · Amigo Secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  69.3s] · Boas Práticas na Manipulação de Alimentos — Curso Online — fora: inscrições fechadas (ingressos: não disponível)
+[  69.3s] · Amigos do Mundo Unidos pela Oração — fora: sem certificado para o participante
+[  69.3s] · Ressignificar — fora: inscrições fechadas (ingressos: não disponível)
+[  69.3s] · Minha Escola Tem História — fora: inscrições fechadas (ingressos: não disponível)
+[  69.3s] · CONHECIMENTOS SOBRE FORTALEZA — Teoria em Questões com Prof. Ticyano L — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  69.3s] · Congreso — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  69.3s] · Teste Integrcao — fora: inscrições fechadas (ingressos: não disponível)
+[  69.3s] · Aconselhamento — Vistas — Discipulado — fora: inscrições fechadas (ingressos: não disponível)
+[  69.3s] · As 4 Chaves para 2027 — fora: inscrições fechadas (ingressos: em breve)
+[ 264.6s] próximas semanas: 103 aceitos de 273 com ingresso aberto; fora {'sem certificado para o participante': 165, 'inscrições fechadas': 5}
+[ 264.6s] acompanhados: 0 de 0 que saíram da lista
+[ 264.6s] fim: 0 eventos aceitos (0 de Odontologia) de 11 online no dia; descartados {'formato presencial': 53, 'inscrições fechadas': 10, 'sem certificado para o participante': 1}; erro: None
+
+===== 2026-12-28T03:57:48+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-29 (agora em Brasília: 2026-12-28 00:54)
+[   0.7s] sitemap: 3710 eventos futuros
+[   0.7s] índice: 3710 no sitemap, 3710 já conhecidas, 957 para ler
+[  18.9s] índice: 957 lidas, 0 erros
+[  18.9s] 2026-12-29: 63 eventos começam no dia (modos {'off': 53, 'on': 10}); sem data no índice: 7
+[  18.9s] abrindo 10 páginas online do dia
+[  29.0s] · Amigo Secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  29.0s] · Sua Cotação Agora — fora: inscrições fechadas (ingressos: não disponível)
+[  29.0s] · Boas Práticas na Manipulação de Alimentos — Curso Online — fora: inscrições fechadas (ingressos: não disponível)
+[  29.0s] · Amigos do Mundo Unidos pela Oração — fora: sem certificado para o participante
+[  29.0s] · Ressignificar — fora: inscrições fechadas (ingressos: não disponível)
+[  29.0s] · Minha Escola Tem História — fora: inscrições fechadas (ingressos: não disponível)
+[  29.0s] · Congreso — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  29.0s] · CONHECIMENTOS SOBRE FORTALEZA — Teoria em Questões com Prof. Ticyano L — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  29.0s] · Teste Integrcao — fora: inscrições fechadas (ingressos: não disponível)
+[  29.0s] · Aconselhamento — Vistas — Discipulado — fora: inscrições fechadas (ingressos: não disponível)
+[ 173.9s] próximas semanas: 103 aceitos de 273 com ingresso aberto; fora {'sem certificado para o participante': 165, 'inscrições fechadas': 5}
+[ 173.9s] acompanhados: 0 de 0 que saíram da lista
+[ 173.9s] fim: 0 eventos aceitos (0 de Odontologia) de 10 online no dia; descartados {'formato presencial': 53, 'inscrições fechadas': 9, 'sem certificado para o participante': 1}; erro: None
+
+===== 2026-12-28T03:43:39+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-29 (agora em Brasília: 2026-12-28 00:40)
+[   2.5s] sitemap: 3710 eventos futuros
+[   2.5s] índice: 3710 no sitemap, 3710 já conhecidas, 1110 para ler
+[  35.1s] índice: 1110 lidas, 0 erros
+[  35.1s] 2026-12-29: 63 eventos começam no dia (modos {'off': 53, 'on': 10}); sem data no índice: 7
+[  35.1s] abrindo 10 páginas online do dia
+[  46.0s] · Amigo Secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  46.0s] · Sua Cotação Agora — fora: inscrições fechadas (ingressos: não disponível)
+[  46.0s] · Boas Práticas na Manipulação de Alimentos — Curso Online — fora: inscrições fechadas (ingressos: não disponível)
+[  46.0s] · Amigos do Mundo Unidos pela Oração — fora: sem certificado para o participante
+[  46.0s] · Ressignificar — fora: inscrições fechadas (ingressos: não disponível)
+[  46.0s] · Minha Escola Tem História — fora: inscrições fechadas (ingressos: não disponível)
+[  46.0s] · Congreso — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  46.1s] · CONHECIMENTOS SOBRE FORTALEZA — Teoria em Questões com Prof. Ticyano L — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  46.1s] · Teste Integrcao — fora: inscrições fechadas (ingressos: não disponível)
+[  46.1s] · Aconselhamento — Vistas — Discipulado — fora: inscrições fechadas (ingressos: não disponível)
+[ 205.3s] próximas semanas: 103 aceitos de 273 com ingresso aberto; fora {'sem certificado para o participante': 165, 'inscrições fechadas': 5}
+[ 205.3s] acompanhados: 0 de 0 que saíram da lista
+[ 205.3s] fim: 0 eventos aceitos (0 de Odontologia) de 10 online no dia; descartados {'formato presencial': 53, 'inscrições fechadas': 9, 'sem certificado para o participante': 1}; erro: None
+[ 205.3s] apaguei 2026-12-13.json (mais de 14 dias)
+
+===== 2026-12-28T01:50:23+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-28 (agora em Brasília: 2026-12-27 22:47)
+[   0.6s] sitemap: 3710 eventos futuros
+[   0.6s] índice: 3710 no sitemap, 3710 já conhecidas, 998 para ler
+[  18.7s] índice: 998 lidas, 0 erros
+[  18.7s] 2026-12-28: 60 eventos começam no dia (modos {'off': 44, 'on': 16}); sem data no índice: 7
+[  18.7s] abrindo 16 páginas online do dia
+[  31.1s] · Amigo Secreto da Família — fora: inscrições fechadas (ingressos: não disponível)
+[  31.1s] · Julia Nascimento — DV — fora: inscrições fechadas (ingressos: em breve)
+[  31.1s] · Reprovet Experience — Edição Especial de Encerramento — fora: sem certificado para o participante
+[  31.1s] · I Simpósio Avançado de Trauma e Aph — fora: inscrições fechadas (ingressos: não disponível)
+[  31.1s] · Quórum Concursos — fora: inscrições fechadas (ingressos: não disponível)
+[  31.1s] · Estratégias Shoppe com a Nine — fora: inscrições fechadas (ingressos: não disponível)
+[  31.1s] · Amigo Secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  31.1s] · Etnozoologia Natalina: Os Animais (E Sua Biologia) em Tradições Natali — fora: inscrições fechadas (ingressos: encerrado)
+[  31.1s] · Reunião de Associação — fora: inscrições fechadas (ingressos: não disponível)
+[  31.1s] · Treinamento de Sst — fora: inscrições fechadas (ingressos: não disponível)
+[  31.1s] · Certificado | Lélia Gonzalez e a Psicologia Antirracista — fora: inscrições fechadas (ingressos: encerrado)
+[  31.1s] · Matrix Mental — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  31.1s] · Paraibano — fora: inscrições fechadas (ingressos: não disponível)
+[  31.1s] · ESCALA 5x2 EM ACADEMIAS — fora: sem certificado para o participante
+[  31.1s] · Curso Express — fora: inscrições fechadas (ingressos: não disponível)
+[  31.1s] · Certificado Assinantes | Lélia Gonzalez e a Psicologia Antirracista — fora: inscrições fechadas (ingressos: encerrado)
+[ 189.4s] próximas semanas: 103 aceitos de 275 com ingresso aberto; fora {'sem certificado para o participante': 166, 'inscrições fechadas': 6}
+[ 189.4s] acompanhados: 0 de 0 que saíram da lista
+[ 189.4s] fim: 0 eventos aceitos (0 de Odontologia) de 16 online no dia; descartados {'formato presencial': 44, 'inscrições fechadas': 14, 'sem certificado para o participante': 2}; erro: None
+
+===== 2026-12-28T01:12:57+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-28 (agora em Brasília: 2026-12-27 22:11)
+[   1.6s] sitemap: 3710 eventos futuros
+[   1.6s] índice: 3710 no sitemap, 3710 já conhecidas, 765 para ler
+[  16.2s] índice: 765 lidas, 0 erros
+[  16.3s] 2026-12-28: 60 eventos começam no dia (modos {'off': 44, 'on': 16}); sem data no índice: 7
+[  16.3s] abrindo 16 páginas online do dia
+[  28.7s] · Amigo Secreto da Família — fora: inscrições fechadas (ingressos: não disponível)
+[  28.7s] · Julia Nascimento — DV — fora: inscrições fechadas (ingressos: em breve)
+[  28.7s] · Reprovet Experience — Edição Especial de Encerramento — fora: sem certificado para o participante
+[  28.7s] · I Simpósio Avançado de Trauma e Aph — fora: inscrições fechadas (ingressos: não disponível)
+[  28.7s] · Quórum Concursos — fora: inscrições fechadas (ingressos: não disponível)
+[  28.7s] · Estratégias Shoppe com a Nine — fora: inscrições fechadas (ingressos: não disponível)
+[  28.7s] · Amigo Secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  28.7s] · Etnozoologia Natalina: Os Animais (E Sua Biologia) em Tradições Natali — fora: inscrições fechadas (ingressos: encerrado)
+[  28.7s] · Reunião de Associação — fora: inscrições fechadas (ingressos: não disponível)
+[  28.7s] · Treinamento de Sst — fora: inscrições fechadas (ingressos: não disponível)
+[  28.7s] · Certificado | Lélia Gonzalez e a Psicologia Antirracista — fora: inscrições fechadas (ingressos: encerrado)
+[  28.7s] · Matrix Mental — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  28.7s] · Paraibano — fora: inscrições fechadas (ingressos: não disponível)
+[  28.7s] · ESCALA 5x2 EM ACADEMIAS — fora: sem certificado para o participante
+[  28.7s] · Curso Express — fora: inscrições fechadas (ingressos: não disponível)
+[  28.7s] · Certificado Assinantes | Lélia Gonzalez e a Psicologia Antirracista — fora: inscrições fechadas (ingressos: encerrado)
+[  95.0s] próximas semanas: 38 aceitos de 126 com ingresso aberto; fora {'sem certificado para o participante': 84, 'inscrições fechadas': 4}
+[  95.0s] acompanhados: 0 de 0 que saíram da lista
+[  95.0s] fim: 0 eventos aceitos (0 de Odontologia) de 16 online no dia; descartados {'formato presencial': 44, 'inscrições fechadas': 14, 'sem certificado para o participante': 2}; erro: None
+
+===== 2026-12-28T01:05:56+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-28 (agora em Brasília: 2026-12-27 22:03)
+[   2.2s] sitemap: 3710 eventos futuros
+[   2.2s] índice: 3710 no sitemap, 3710 já conhecidas, 765 para ler
+[  20.4s] índice: 765 lidas, 0 erros
+[  20.5s] 2026-12-28: 60 eventos começam no dia (modos {'off': 44, 'on': 16}); sem data no índice: 7
+[  20.5s] abrindo 16 páginas online do dia
+[  36.5s] · Amigo Secreto da Família — fora: inscrições fechadas (ingressos: não disponível)
+[  36.5s] · Julia Nascimento — DV — fora: inscrições fechadas (ingressos: em breve)
+[  36.6s] · Reprovet Experience — Edição Especial de Encerramento — fora: sem certificado para o participante
+[  36.6s] · I Simpósio Avançado de Trauma e Aph — fora: inscrições fechadas (ingressos: não disponível)
+[  36.6s] · Quórum Concursos — fora: inscrições fechadas (ingressos: não disponível)
+[  36.6s] · Estratégias Shoppe com a Nine — fora: inscrições fechadas (ingressos: não disponível)
+[  36.6s] · Amigo Secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  36.6s] · Etnozoologia Natalina: Os Animais (E Sua Biologia) em Tradições Natali — fora: inscrições fechadas (ingressos: encerrado)
+[  36.6s] · Reunião de Associação — fora: inscrições fechadas (ingressos: não disponível)
+[  36.6s] · Treinamento de Sst — fora: inscrições fechadas (ingressos: não disponível)
+[  36.6s] · Certificado | Lélia Gonzalez e a Psicologia Antirracista — fora: inscrições fechadas (ingressos: encerrado)
+[  36.6s] · Matrix Mental — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  36.6s] · Paraibano — fora: inscrições fechadas (ingressos: não disponível)
+[  36.6s] · ESCALA 5x2 EM ACADEMIAS — fora: sem certificado para o participante
+[  36.6s] · Curso Express — fora: inscrições fechadas (ingressos: não disponível)
+[  36.6s] · Certificado Assinantes | Lélia Gonzalez e a Psicologia Antirracista — fora: inscrições fechadas (ingressos: encerrado)
+[ 121.0s] próximas semanas: 38 aceitos de 126 com ingresso aberto; fora {'sem certificado para o participante': 84, 'inscrições fechadas': 4}
+[ 121.0s] acompanhados: 0 de 0 que saíram da lista
+[ 121.0s] fim: 0 eventos aceitos (0 de Odontologia) de 16 online no dia; descartados {'formato presencial': 44, 'inscrições fechadas': 14, 'sem certificado para o participante': 2}; erro: None
+
+===== 2026-12-28T00:58:20+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-28 (agora em Brasília: 2026-12-27 21:56)
+[   2.5s] sitemap: 3710 eventos futuros
+[   2.5s] índice: 3710 no sitemap, 3710 já conhecidas, 766 para ler
+[  24.9s] índice: 766 lidas, 0 erros
+[  24.9s] 2026-12-28: 60 eventos começam no dia (modos {'off': 44, 'on': 16}); sem data no índice: 7
+[  24.9s] abrindo 16 páginas online do dia
+[  39.5s] · Amigo Secreto da Família — fora: inscrições fechadas (ingressos: não disponível)
+[  39.5s] · Julia Nascimento — DV — fora: inscrições fechadas (ingressos: em breve)
+[  39.5s] · Reprovet Experience — Edição Especial de Encerramento — fora: sem certificado para o participante
+[  39.5s] · I Simpósio Avançado de Trauma e Aph — fora: inscrições fechadas (ingressos: não disponível)
+[  39.5s] · Quórum Concursos — fora: inscrições fechadas (ingressos: não disponível)
+[  39.5s] · Estratégias Shoppe com a Nine — fora: inscrições fechadas (ingressos: não disponível)
+[  39.5s] · Amigo Secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  39.5s] · Etnozoologia Natalina: Os Animais (E Sua Biologia) em Tradições Natali — fora: inscrições fechadas (ingressos: encerrado)
+[  39.5s] · Reunião de Associação — fora: inscrições fechadas (ingressos: não disponível)
+[  39.5s] · Treinamento de Sst — fora: inscrições fechadas (ingressos: não disponível)
+[  39.5s] · Certificado | Lélia Gonzalez e a Psicologia Antirracista — fora: inscrições fechadas (ingressos: encerrado)
+[  39.5s] · Matrix Mental — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  39.5s] · Paraibano — fora: inscrições fechadas (ingressos: não disponível)
+[  39.5s] · ESCALA 5x2 EM ACADEMIAS — fora: sem certificado para o participante
+[  39.5s] · Curso Express — fora: inscrições fechadas (ingressos: não disponível)
+[  39.5s] · Certificado Assinantes | Lélia Gonzalez e a Psicologia Antirracista — fora: inscrições fechadas (ingressos: encerrado)
+[ 122.2s] próximas semanas: 38 aceitos de 126 com ingresso aberto; fora {'sem certificado para o participante': 84, 'inscrições fechadas': 4}
+[ 122.2s] fim: 0 eventos aceitos (0 de Odontologia) de 16 online no dia; descartados {'formato presencial': 44, 'inscrições fechadas': 14, 'sem certificado para o participante': 2}; erro: None
+
+===== 2026-12-27T19:57:36+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-28 (agora em Brasília: 2026-12-27 16:55)
+[   0.5s] sitemap: 3710 eventos futuros
+[   0.5s] índice: 3710 no sitemap, 3710 já conhecidas, 766 para ler
+[  16.2s] índice: 766 lidas, 0 erros
+[  16.2s] 2026-12-28: 60 eventos começam no dia (modos {'off': 44, 'on': 16}); sem data no índice: 7
+[  16.2s] abrindo 16 páginas online do dia
+[  29.2s] · Amigo Secreto da Família — fora: inscrições fechadas (ingressos: não disponível)
+[  29.2s] · Julia Nascimento — DV — fora: inscrições fechadas (ingressos: em breve)
+[  29.2s] · Reprovet Experience — Edição Especial de Encerramento — fora: sem certificado para o participante
+[  29.2s] · I Simpósio Avançado de Trauma e Aph — fora: inscrições fechadas (ingressos: não disponível)
+[  29.2s] · Quórum Concursos — fora: inscrições fechadas (ingressos: não disponível)
+[  29.2s] · Estratégias Shoppe com a Nine — fora: inscrições fechadas (ingressos: não disponível)
+[  29.2s] · Amigo Secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  29.2s] · Etnozoologia Natalina: Os Animais (E Sua Biologia) em Tradições Natali — fora: inscrições fechadas (ingressos: encerrado)
+[  29.2s] · Reunião de Associação — fora: inscrições fechadas (ingressos: não disponível)
+[  29.2s] · Treinamento de Sst — fora: inscrições fechadas (ingressos: não disponível)
+[  29.2s] · Certificado | Lélia Gonzalez e a Psicologia Antirracista — fora: inscrições fechadas (ingressos: encerrado)
+[  29.2s] · Matrix Mental — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  29.2s] · Paraibano — fora: inscrições fechadas (ingressos: não disponível)
+[  29.3s] · ESCALA 5x2 EM ACADEMIAS — fora: sem certificado para o participante
+[  29.3s] · Curso Express — fora: inscrições fechadas (ingressos: não disponível)
+[  29.3s] · Certificado Assinantes | Lélia Gonzalez e a Psicologia Antirracista — fora: inscrições fechadas (ingressos: encerrado)
+[  98.7s] próximas semanas: 38 aceitos de 127 com ingresso aberto; fora {'sem certificado para o participante': 85, 'inscrições fechadas': 4}
+[  98.7s] fim: 0 eventos aceitos (0 de Odontologia) de 16 online no dia; descartados {'formato presencial': 44, 'inscrições fechadas': 14, 'sem certificado para o participante': 2}; erro: None
+
+===== 2026-12-27T19:48:29+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-28 (agora em Brasília: 2026-12-27 16:46)
+[   1.0s] sitemap: 3710 eventos futuros
+[   1.0s] índice: 3710 no sitemap, 3710 já conhecidas, 766 para ler
+[  20.7s] índice: 766 lidas, 0 erros
+[  20.7s] 2026-12-28: 60 eventos começam no dia (modos {'off': 44, 'on': 16}); sem data no índice: 7
+[  20.7s] abrindo 16 páginas online do dia
+[  35.7s] · Amigo secreto da família — fora: inscrições fechadas (ingressos: não disponível)
+[  35.7s] · Julia Nascimento - DV — fora: inscrições fechadas (ingressos: em breve)
+[  35.7s] · Reprovet Experience – Edição Especial de Encerramento — fora: sem certificado para o participante
+[  35.7s] · I SIMPÓSIO AVANÇADO DE TRAUMA E APH — fora: inscrições fechadas (ingressos: não disponível)
+[  35.7s] · Quórum Concursos — fora: inscrições fechadas (ingressos: não disponível)
+[  35.7s] · Estratégias Shoppe com a Nine — fora: inscrições fechadas (ingressos: não disponível)
+[  35.7s] · Amigo secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  35.7s] · Etnozoologia natalina: os animais (e sua biologia) em tradições natali — fora: inscrições fechadas (ingressos: encerrado)
+[  35.7s] · REUNIÃO DE ASSOCIAÇÃO — fora: inscrições fechadas (ingressos: não disponível)
+[  35.7s] · Treinamento de sst — fora: inscrições fechadas (ingressos: não disponível)
+[  35.7s] · Certificado | Lélia Gonzalez e a Psicologia Antirracista — fora: inscrições fechadas (ingressos: encerrado)
+[  35.7s] · Matrix Mental — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  35.7s] · Paraibano — fora: inscrições fechadas (ingressos: não disponível)
+[  35.7s] · ESCALA 5x2 EM ACADEMIAS — fora: sem certificado para o participante
+[  35.7s] · Curso Express — fora: inscrições fechadas (ingressos: não disponível)
+[  35.7s] · Certificado Assinantes | Lélia Gonzalez e a Psicologia Antirracista — fora: inscrições fechadas (ingressos: encerrado)
+[ 117.2s] próximas semanas: 38 aceitos de 127 com ingresso aberto; fora {'sem certificado para o participante': 85, 'inscrições fechadas': 4}
+[ 117.2s] fim: 0 eventos aceitos (0 de Odontologia) de 16 online no dia; descartados {'formato presencial': 44, 'inscrições fechadas': 14, 'sem certificado para o participante': 2}; erro: None
+
+===== 2026-12-27T17:02:39+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-28 (agora em Brasília: 2026-12-27 14:01)
+[   0.7s] sitemap: 3710 eventos futuros
+[   0.7s] índice: 3710 no sitemap, 3710 já conhecidas, 766 para ler
+[  13.1s] índice: 766 lidas, 0 erros
+[  13.1s] 2026-12-28: 60 eventos começam no dia (modos {'off': 44, 'on': 16}); sem data no índice: 7
+[  13.1s] abrindo 16 páginas online do dia
+[  25.9s] · Amigo secreto da família — fora: inscrições fechadas (ingressos: não disponível)
+[  25.9s] · Julia Nascimento - DV — fora: inscrições fechadas (ingressos: em breve)
+[  25.9s] · Reprovet Experience – Edição Especial de Encerramento — fora: sem certificado para o participante
+[  25.9s] · I SIMPÓSIO AVANÇADO DE TRAUMA E APH — fora: inscrições fechadas (ingressos: não disponível)
+[  25.9s] · Quórum Concursos — fora: inscrições fechadas (ingressos: não disponível)
+[  25.9s] · Estratégias Shoppe com a Nine — fora: inscrições fechadas (ingressos: não disponível)
+[  25.9s] · Amigo secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  25.9s] · Etnozoologia natalina: os animais (e sua biologia) em tradições natali — fora: inscrições fechadas (ingressos: encerrado)
+[  25.9s] · REUNIÃO DE ASSOCIAÇÃO — fora: inscrições fechadas (ingressos: não disponível)
+[  25.9s] · Treinamento de sst — fora: inscrições fechadas (ingressos: não disponível)
+[  25.9s] · Certificado | Lélia Gonzalez e a Psicologia Antirracista — fora: inscrições fechadas (ingressos: encerrado)
+[  25.9s] · Matrix Mental — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  25.9s] · Paraibano — fora: inscrições fechadas (ingressos: não disponível)
+[  25.9s] · ESCALA 5x2 EM ACADEMIAS — fora: sem certificado para o participante
+[  25.9s] · Curso Express — fora: inscrições fechadas (ingressos: não disponível)
+[  25.9s] · Certificado Assinantes | Lélia Gonzalez e a Psicologia Antirracista — fora: inscrições fechadas (ingressos: encerrado)
+[  91.8s] próximas semanas: 38 aceitos de 127 com ingresso aberto; fora {'sem certificado para o participante': 85, 'inscrições fechadas': 4}
+[  91.8s] fim: 0 eventos aceitos (0 de Odontologia) de 16 online no dia; descartados {'formato presencial': 44, 'inscrições fechadas': 14, 'sem certificado para o participante': 2}; erro: None
+
+===== 2026-12-27T14:37:05+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-28 (agora em Brasília: 2026-12-27 11:36)
+[   2.8s] sitemap: 3710 eventos futuros
+[   2.8s] índice: 3710 no sitemap, 3669 já conhecidas, 484 para ler
+[  18.6s] índice: 484 lidas, 0 erros
+[  18.6s] 2026-12-28: 60 eventos começam no dia (modos {'off': 44, 'on': 16}); sem data no índice: 7
+[  18.6s] abrindo 16 páginas online do dia
+[  33.0s] · Amigo secreto da família — fora: inscrições fechadas (ingressos: não disponível)
+[  33.0s] · Julia Nascimento - DV — fora: inscrições fechadas (ingressos: em breve)
+[  33.0s] · Reprovet Experience – Edição Especial de Encerramento — fora: sem certificado para o participante
+[  33.0s] · I SIMPÓSIO AVANÇADO DE TRAUMA E APH — fora: inscrições fechadas (ingressos: não disponível)
+[  33.0s] · Quórum Concursos — fora: inscrições fechadas (ingressos: não disponível)
+[  33.0s] · Estratégias Shoppe com a Nine — fora: inscrições fechadas (ingressos: não disponível)
+[  33.0s] · Amigo secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  33.0s] · Etnozoologia natalina: os animais (e sua biologia) em tradições natali — fora: inscrições fechadas (ingressos: encerrado)
+[  33.0s] · REUNIÃO DE ASSOCIAÇÃO — fora: inscrições fechadas (ingressos: não disponível)
+[  33.0s] · Treinamento de sst — fora: inscrições fechadas (ingressos: não disponível)
+[  33.0s] · Certificado | Lélia Gonzalez e a Psicologia Antirracista — fora: inscrições fechadas (ingressos: encerrado)
+[  33.0s] · Matrix Mental — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  33.0s] · Paraibano — fora: inscrições fechadas (ingressos: não disponível)
+[  33.0s] · Curso Express — fora: inscrições fechadas (ingressos: não disponível)
+[  33.0s] · Certificado Assinantes | Lélia Gonzalez e a Psicologia Antirracista — fora: inscrições fechadas (ingressos: encerrado)
+[  33.0s] · ESCALA 5x2 EM ACADEMIAS — fora: sem certificado para o participante
+[  33.0s] fim: 0 eventos aceitos (0 de Odontologia) de 16 online no dia; descartados {'formato presencial': 44, 'inscrições fechadas': 14, 'sem certificado para o participante': 2}; erro: None
+[  33.0s] apaguei 2026-12-12.json (mais de 14 dias)
+
+===== 2026-12-26T14:12:56+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-27 (agora em Brasília: 2026-12-26 11:12)
+[   2.7s] sitemap: 3833 eventos futuros
+[   2.7s] índice: 3833 no sitemap, 3817 já conhecidas, 628 para ler
+[  22.4s] índice: 628 lidas, 0 erros
+[  22.4s] 2026-12-27: 100 eventos começam no dia (modos {'off': 80, 'on': 20}); sem data no índice: 7
+[  22.4s] abrindo 20 páginas online do dia
+[  39.9s] · Amigo Secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  39.9s] · Taller prenatal celes pueri — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  39.9s] · Semana Acadêmica dos Cursos de TI - Afya Unigranrio — fora: inscrições fechadas (ingressos: não disponível)
+[  39.9s] · Formação de Monitores do Ensino Médio — fora: inscrições fechadas (ingressos: não disponível)
+[  39.9s] · Café com Gestão — fora: inscrições fechadas (ingressos: não disponível)
+[  39.9s] · EVENTO 2026 1 — fora: inscrições fechadas (ingressos: não disponível)
+[  39.9s] · Teste — fora: inscrições fechadas (ingressos: não disponível)
+[  39.9s] · debate pec 221/2019 — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  39.9s] · POROTOCOLO DE PROFILAXIA PÓS EXPOSIÇÃO — fora: sem certificado para o participante
+[  39.9s] · Escrita Acadêmica para Iniciantes Da primeira ideia à publicação de ar — fora: inscrições fechadas (ingressos: não disponível)
+[  39.9s] · LANÇAMENTO REFERENCIAL EDUCAÇÃO DIGITAL ESCOLAR ENSINO MÉDIO — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  39.9s] · Psicologia — fora: inscrições fechadas (ingressos: não disponível)
+[  39.9s] · O Despertar — fora: inscrições fechadas (ingressos: em breve)
+[  39.9s] · Capacitação SISREG - Gestão do Cuidado/PMVV — fora: inscrições fechadas (ingressos: não disponível)
+[  39.9s] · NR 01 na prática: saúde mental, assédio e fim da escala 6x1 — fora: sem certificado para o participante
+[  39.9s] · A MARCA QUE EXISTE EM VOCÊ — fora: inscrições fechadas (ingressos: não disponível)
+[  39.9s] · AULA MAGNA DE ENCERRAMENTO DO ANO LETIVO 2026 — fora: sem certificado para o participante
+[  39.9s] · TESTE — fora: inscrições fechadas (ingressos: encerrado)
+[  39.9s] · AACEL - Capacitação — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  39.9s] · XXIII Semana de Engenharia Aeronáutica — fora: inscrições fechadas (ingressos: encerrado)
+[  39.9s] fim: 0 eventos aceitos (0 de Odontologia) de 20 online no dia; descartados {'formato presencial': 80, 'inscrições fechadas': 17, 'sem certificado para o participante': 3}; erro: None
+[  39.9s] apaguei 2026-12-11.json (mais de 14 dias)
+
+===== 2026-12-25T14:48:17+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-26 (agora em Brasília: 2026-12-25 11:47)
+[   0.6s] sitemap: 4010 eventos futuros
+[   0.6s] índice: 4010 no sitemap, 3988 já conhecidas, 735 para ler
+[  17.4s] índice: 735 lidas, 0 erros
+[  17.5s] 2026-12-26: 160 eventos começam no dia (modos {'on': 26, 'off': 134}); sem data no índice: 7
+[  17.5s] abrindo 26 páginas online do dia
+[  37.2s] · Even3 - Perguntas pendentes da inscrição — fora: inscrições fechadas (ingressos: não disponível)
+[  37.2s] · Curso de manutenção predial — fora: inscrições fechadas (ingressos: não disponível)
+[  37.2s] · Cartinha de melhor amiga — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  37.2s] · Festa das cores — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  37.2s] · teste — fora: inscrições fechadas (ingressos: não disponível)
+[  37.2s] · teste brenda — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  37.2s] · Sorteio premiado — fora: inscrições fechadas (ingressos: não disponível)
+[  37.2s] · Formação PPRCIC — fora: inscrições fechadas (ingressos: não disponível)
+[  37.2s] · AGE - CMDCA - 27/11/2026 — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  37.2s] · Congresso — fora: inscrições fechadas (ingressos: não disponível)
+[  37.2s] · Amigo oculto Natal — fora: inscrições fechadas (ingressos: não disponível)
+[  37.2s] · X Aniversário do Núcleo de Pesquisa Saúde, Trabalho e Educação — fora: inscrições fechadas (ingressos: encerrado)
+[  37.2s] · Incubadora de transporte — fora: inscrições fechadas (ingressos: encerrado)
+[  37.2s] · Capacitação famílias acolhedoras — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  37.2s] · Aulas Particulares de Língua Inglesa — fora: inscrições fechadas (ingressos: não disponível)
+[  37.2s] · Comida Navideña — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  37.2s] · Amigo secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  37.2s] · CMT - DESPERTAR DO INCONSCIENTE — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  37.2s] · Concurso Meu Equilibrio — fora: inscrições fechadas (ingressos: não disponível)
+[  37.2s] · Corrida rua — fora: inscrições fechadas (ingressos: não disponível)
+[  37.2s] · Amigo secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  37.2s] · Aniversário do Aleff 1 ano — fora: inscrições fechadas (ingressos: não disponível)
+[  37.2s] · Conecta EaD — fora: inscrições fechadas (ingressos: encerrado)
+[  37.2s] · FONO EM AÇÃO — fora: inscrições fechadas (ingressos: não disponível)
+[  37.2s] · Enalic — fora: inscrições fechadas (ingressos: não disponível)
+[  37.2s] · Palestra — fora: inscrições fechadas (ingressos: não disponível)
+[  37.2s] fim: 0 eventos aceitos (0 de Odontologia) de 26 online no dia; descartados {'formato presencial': 134, 'inscrições fechadas': 26}; erro: None
+[  37.2s] apaguei 2026-12-10.json (mais de 14 dias)
+
+===== 2026-12-24T14:53:06+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-25 (agora em Brasília: 2026-12-24 11:52)
+[   0.9s] sitemap: 4135 eventos futuros
+[   1.0s] índice: 4135 no sitemap, 4066 já conhecidas, 1146 para ler
+[  29.0s] índice: 1146 lidas, 0 erros
+[  29.0s] 2026-12-25: 189 eventos começam no dia (modos {'off': 162, 'on': 27}); sem data no índice: 7
+[  29.0s] abrindo 27 páginas online do dia
+[  52.7s] · Unecongresso - Edital de Fornecedores — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · canut — fora: inscrições fechadas (ingressos: encerrado)
+[  52.7s] · Aniversário da Bia — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · Quem você pensa que ser? — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · familia jovelina e agregados — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · Teste de reunião — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · Amigo secreto — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · PJ SORTEIO — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · Infâncias Negras: experiências e saberes docentes como fundamentos da  — fora: inscrições fechadas (ingressos: encerrado)
+[  52.7s] · amizades e sentimentos — fora: sem certificado para o participante
+[  52.7s] · Curso de português para turismo — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  52.7s] · Amigo Oculto Irmãos De Fé — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · Mentoria em Comunicação e Oratória — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · Apresentação TCC1 (26. 11. 26) - Elena Barreto. — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · Melhores do ano 2026 — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · reunião — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · Semana de Conscientização Antirracista Faculdade Unyleya 2026. 2|Encon — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · Aula 10 | Curso de Formação Política para Psicólogas — fora: inscrições fechadas (ingressos: encerrado)
+[  52.7s] · III Encontro Nacional da Rede Pode Falar – Há que se cuidar do broto.  — fora: inscrições fechadas (ingressos: encerrado)
+[  52.7s] · 14 dias em movimento — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · Reuniao de alinhamento visa-cis e visas municipais — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · brincadeira das cores — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · Christmas Party/Year End Party — fora: inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)
+[  52.7s] · 41992784009 — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · Trabalha de terça a sábado — fora: inscrições fechadas (ingressos: não disponível)
+[  52.7s] · alimentação saudável — fora: sem certificado para o participante
+[  52.7s] · Avanços em oncologia ginecológica: o papel da cirurgia robótica no tra — fora: inscrições fechadas (ingressos: encerrado)
+[  52.7s] fim: 0 eventos aceitos (0 de Odontologia) de 27 online no dia; descartados {'formato presencial': 162, 'inscrições fechadas': 25, 'sem certificado para o participante': 2}; erro: None
+[  52.7s] apaguei 2026-12-09.json (mais de 14 dias)
+
+===== 2026-12-23T14:55:53+00:00 =====
+[   0.0s] Even3 · eventos de 2026-12-24 (agora em Brasília: 2026-12-23 11:55)
+[   3.2s] sitemap: 4188 eventos futuros
+[   3.2s] índice: 4188 no sitemap, 4115 já conhecidas, 883 para ler
+[  31.0s] índice: 883 lidas, 0 erros
+[  31.0s] 2026-12-24: 144 eventos começam no dia (modos {'on': 28, 'off': 116}); sem data no índice: 7
+[  31.0s] abrindo 28 páginas online do dia
+[  52.0s] · Palhaçaria para escolas — fora: inscrições fechadas (ingressos: não disponível)
+[  52.0s] · Sorteio — fora: inscrições fechadas (ingressos: não disponível)
+[  52.0s] · Urgência e emergência — fora: inscrições fechadas (ingressos: não disponível)
+[  52.0s] · Semana de Conscientização Antirracista Faculdade Unyleya 2026. 2|Pales — fora: inscrições fechadas (ingressos: não disponível)
+[  52.0s] · Intensivo de Epidemiologia — fora: inscrições fechadas (ingressos: encerrado)
+[  52.0s] · Simpósio — fora: inscrições fechadas (ingressos: não disponível)
+[  52.0s] · Sintrajud — fora: sem certificado para o participante

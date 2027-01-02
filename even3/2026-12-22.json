@@ -1,0 +1,102 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-22",
+ "geradoEm": "2026-12-21T16:53:16+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 13,
+ "analisados": 13,
+ "eventos": [],
+ "descartados": {
+  "formato presencial": 63,
+  "inscrições fechadas": 13
+ },
+ "foraLista": [
+  {
+   "nome": "WEBINÁRIO: BLUEPRINT DE INOVAÇÃO E EMPREENDEDORISMO NA UNIVERSIDADE NILTON LINS: VISÃO GERAL E APLICAÇÕES",
+   "url": "https://www.even3.com.br/webinario-blueprint-de-inovacao-e-empreendedorismo-na-universidade-nilton-lins-visao-geral-e-aplicacoes-817384/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Exposição virtual",
+   "url": "https://www.even3.com.br/exposicao-virtual-812472/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Curso Mechas rápidas Morena iluminada",
+   "url": "https://www.even3.com.br/curso-mechas-rapidas-morena-iluminada-812463/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Webinário: Laringe Eletrônica no SUS – Acesso e Fluxo Assistencial",
+   "url": "https://www.even3.com.br/capacitacao-oferta-laringe-eletronica-807623/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Jhessy",
+   "url": "https://www.even3.com.br/jhessy-812485/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Ser & Crescer Consultoria Empresarial e Jurídica",
+   "url": "https://www.even3.com.br/ser-crescer-consultoria-empresarial-e-juridica-812453/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Matrícula Raiz que Ginga Palmares 2027",
+   "url": "https://www.even3.com.br/matricula-raiz-que-ginga-palmares-2027-812492/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Workshop Medicina de Animais Silvestres e Exóticos - Da avaliação clínica à estabilização do paciente.",
+   "url": "https://www.even3.com.br/workshop-medicina-de-animais-silvestres-e-exoticos-da-avaliacao-clinica-a-estabilizacao-do-paciente-812493/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Do sufoco ao lucro: como construir uma confeitaria que cresce!",
+   "url": "https://www.even3.com.br/do-sufoco-ao-lucro-como-construir-uma-confeitaria-que-cresce-812382/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "RÁDIO WEB UNIDOS EM CRISTO",
+   "url": "https://www.even3.com.br/radio-web-unidos-em-cristo-812482/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Aprenda a se maquiar em casa",
+   "url": "https://www.even3.com.br/aprenda-a-se-maquiar-em-casa-812481/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Legislação do SUS Prof. Conrado Augusto - Pré-Edital EBSERH HUB Brasil",
+   "url": "https://www.even3.com.br/legislacao-do-sus-prof-conrado-augusto-pre-edital-ebserh-hub-brasil-812501/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Aquatlo extremo",
+   "url": "https://www.even3.com.br/aquatlo-extremo-804449/",
+   "motivo": "inscrições fechadas (ingressos: em breve, encerrado)",
+   "odonto": false
+  }
+ ],
+ "totalDia": 76,
+ "modos": {
+  "off": 63,
+  "on": 13
+ },
+ "odontologia": 0,
+ "duracaoS": 23
+}

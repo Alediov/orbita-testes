@@ -1,0 +1,145 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-27",
+ "geradoEm": "2026-12-26T14:12:17+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 20,
+ "analisados": 20,
+ "eventos": [],
+ "descartados": {
+  "formato presencial": 80,
+  "inscrições fechadas": 17,
+  "sem certificado para o participante": 3
+ },
+ "foraLista": [
+  {
+   "nome": "Amigo Secreto",
+   "url": "https://www.even3.com.br/amigo-secreto-814105/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Taller prenatal celes pueri",
+   "url": "https://www.even3.com.br/taller-prenatal-celes-pueri-814126/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Semana Acadêmica dos Cursos de TI - Afya Unigranrio",
+   "url": "https://www.even3.com.br/semana-academica-dos-cursos-de-ti-afya-unigranrio-814289/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Formação de Monitores do Ensino Médio",
+   "url": "https://www.even3.com.br/formacao-de-monitores-do-ensino-medio-814304/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Café com Gestão",
+   "url": "https://www.even3.com.br/cafe-com-gestao-814243/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "EVENTO 2026 1",
+   "url": "https://www.even3.com.br/evento-2026-1-814250/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Teste",
+   "url": "https://www.even3.com.br/teste-814082/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "debate pec 221/2019",
+   "url": "https://www.even3.com.br/debate-pec-2212019-814312/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "POROTOCOLO DE PROFILAXIA PÓS EXPOSIÇÃO",
+   "url": "https://www.even3.com.br/porotocolo-de-profilaxia-pos-exposicao-814248/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "Escrita Acadêmica para Iniciantes Da primeira ideia à publicação de artigos científicos nas Humanidades",
+   "url": "https://www.even3.com.br/escrita-academica-para-iniciantes-da-primeira-ideia-a-publicacao-de-artigos-cientificos-nas-humanidades-814231/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "LANÇAMENTO REFERENCIAL EDUCAÇÃO DIGITAL ESCOLAR ENSINO MÉDIO",
+   "url": "https://www.even3.com.br/lancamento-referencial-educacao-digital-escolar-ensino-medio-814131/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Psicologia",
+   "url": "https://www.even3.com.br/psicologia-814112/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "O Despertar",
+   "url": "https://www.even3.com.br/o-despertar-803331/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Capacitação SISREG - Gestão do Cuidado/PMVV",
+   "url": "https://www.even3.com.br/capacitacao-sisreg-gestao-do-cuidadopmvv-814266/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "NR 01 na prática: saúde mental, assédio e fim da escala 6x1",
+   "url": "https://www.even3.com.br/nr-01-na-pratica-saude-mental-assedio-e-fim-da-escala-6x1-814134/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "A MARCA QUE EXISTE EM VOCÊ",
+   "url": "https://www.even3.com.br/a-marca-que-existe-em-voce-814252/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "AULA MAGNA DE ENCERRAMENTO DO ANO LETIVO 2026",
+   "url": "https://www.even3.com.br/aula-magna-de-encerramento-do-ano-letivo-2026-818788/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "TESTE",
+   "url": "https://www.even3.com.br/teste-814110/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "AACEL - Capacitação",
+   "url": "https://www.even3.com.br/aacel-capacitacao-814174/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "XXIII Semana de Engenharia Aeronáutica",
+   "url": "https://www.even3.com.br/minicurso-analise-do-impacto-economico-de-regulacoes-sobre-novos-sistemas-de-seguranca-aerea-814265/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  }
+ ],
+ "totalDia": 100,
+ "modos": {
+  "off": 80,
+  "on": 20
+ },
+ "odontologia": 0,
+ "duracaoS": 40
+}

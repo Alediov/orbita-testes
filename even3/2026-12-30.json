@@ -1,0 +1,4927 @@
+{
+ "versao": 1,
+ "fonte": "even3",
+ "data": "2026-12-30",
+ "geradoEm": "2026-12-29T15:48:01+00:00",
+ "erro": null,
+ "criterios": "online, começa na data, inscrições abertas (REALIZAR INSCRIÇÃO e um ingresso vigente), certificado para o participante dito na página",
+ "totalLista": 24,
+ "analisados": 24,
+ "eventos": [],
+ "descartados": {
+  "formato presencial": 99,
+  "inscrições fechadas": 22,
+  "sem certificado para o participante": 2
+ },
+ "foraLista": [
+  {
+   "nome": "Língua Italiana",
+   "url": "https://www.even3.com.br/lingua-italiana-814733/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Libras Insere",
+   "url": "https://www.even3.com.br/libras-insere-814642/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "I Jornada da Massoterapia- On-line",
+   "url": "https://www.even3.com.br/i-jornada-da-massoterapia-on-line-814776/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "I Congresso Internacional — Educação, Discurso e Letramentos",
+   "url": "https://www.even3.com.br/i-congresso-internacional-educacao-discurso-e-letramentos-814603/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Prova de Sociologia",
+   "url": "https://www.even3.com.br/prova-de-sociologia-814610/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Simposio Atualidades em Nutrição Esportiva",
+   "url": "https://www.even3.com.br/simposio-atualidades-em-nutricao-esportiva-814708/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Formação | Voluntariado Summer Course 2027",
+   "url": "https://www.even3.com.br/formacao-voluntariado-summer-course-2027-814830/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Autismo",
+   "url": "https://www.even3.com.br/autismo-814611/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Despedoda da Nossa Diretora Danielle Barretto",
+   "url": "https://www.even3.com.br/despedoda-da-nossa-diretora-danielle-barretto-814586/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Taller de Fortalecimiento Pedagógico",
+   "url": "https://www.even3.com.br/taller-de-fortalecimiento-pedagogico-814570/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Webinar: Prevenção de Lesão por Pressão",
+   "url": "https://www.even3.com.br/prevencao-de-lesao-por-pressao-814620/",
+   "motivo": "inscrições fechadas (ingressos: encerrado)",
+   "odonto": false
+  },
+  {
+   "nome": "Sabores e Tradições de Quatro Marcos Resgatar Receitas Antigas, Comidas Típicas e Histórias das Famílias, Criando um Livro Digital de Receitas.",
+   "url": "https://www.even3.com.br/sabores-e-tradicoes-de-quatro-marcos-resgatar-receitas-antigas-comidas-tipicas-e-historias-das-familias-criando-um-livro-digital-de-receitas-814853/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Museu Itinerante",
+   "url": "https://www.even3.com.br/museu-itinerante-814617/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Amigo Secreto",
+   "url": "https://www.even3.com.br/amigo-secreto-814558/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Webinar Reforma Tributária",
+   "url": "https://www.even3.com.br/webinar-reforma-tributaria-814819/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Lego",
+   "url": "https://www.even3.com.br/lego-677316/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Live Processo de Enfermagem no Modelo HMECG — Dominio Nutrição",
+   "url": "https://www.even3.com.br/live-processo-de-enfermagem-no-modelo-hmecg-dominio-nutricao-814590/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Filosofia",
+   "url": "https://www.even3.com.br/filosofia-814709/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Certificado Carga Horaria",
+   "url": "https://www.even3.com.br/certificado-carga-horaria-814820/",
+   "motivo": "inscrições fechadas (ingressos: em breve)",
+   "odonto": false
+  },
+  {
+   "nome": "Dominio no Prompt",
+   "url": "https://www.even3.com.br/dominio-no-prompt-814616/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Curso de Processo Criativo em Artes",
+   "url": "https://www.even3.com.br/curso-de-processo-criativo-em-artes-814577/",
+   "motivo": "inscrições fechadas (ingressos: não disponível)",
+   "odonto": false
+  },
+  {
+   "nome": "Livro — LUTAS/ARTES MARCIAIS EM UMA EDUCAÇÃO FÍSICA DA PERGUNTA",
+   "url": "https://www.even3.com.br/livro-lutasartes-marciais-em-uma-educacao-fisica-da-pergunta-469897/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  },
+  {
+   "nome": "[Larissa] Exemplo Cursos",
+   "url": "https://www.even3.com.br/larissa-exemplo-cursos-814746/",
+   "motivo": "inscrições fechadas (sem o botão REALIZAR INSCRIÇÃO)",
+   "odonto": false
+  },
+  {
+   "nome": "Ritual de Banimento na Última Lua Minguante de 2026",
+   "url": "https://www.even3.com.br/ritual-de-banimento-na-ultima-lua-minguante-de-2026-816276/",
+   "motivo": "sem certificado para o participante",
+   "odonto": false
+  }
+ ],
+ "proximos": [
+  {
+   "id": "e3-818417",
+   "nome": "Certificado Gestão Ablad 2026",
+   "resumo": "",
+   "url": "https://www.even3.com.br/certificado-das-ligas-filiadas-a-ablad-2026-1-818417/",
+   "urlFinal": null,
+   "data": "2026-12-31",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:30",
+   "fim": "22:30",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Link destinado para a emissão de certificado da gestão ablad do ano de 2026.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-818780",
+   "nome": "Palestra Saúde Mental e as Atualizações da NR1",
+   "resumo": "Com as atualizações da NR-1, as empresas precisam ampliar o olhar para os riscos psicossociais e compreender a importância de promover ambientes de trabalho mais saudáveis e seguros.",
+   "url": "https://www.even3.com.br/saudemental2027-818780/",
+   "urlFinal": null,
+   "data": "2027-01-04",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:25",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "YouTube",
+   "programacao": [],
+   "certificado": {
+    "trecho": "PARTICIPAR COM CERTIFICADO - 02H",
+    "horas": 2
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-818869",
+   "nome": "Turma 02 — André Viana: Ética e Tributação CBS e IBS",
+   "resumo": "",
+   "url": "https://www.even3.com.br/turma-02-andre-viana-etica-e-tributacao-cbs-e-ibs-818869/",
+   "urlFinal": null,
+   "data": "2027-01-05",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 27,00",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": "Even3 (área do participante)",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificado de 3 horas.",
+    "horas": 3
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-807748",
+   "nome": "Infantário: Um Portal para o Fantástico Universo da Literatura Infantojuvenil",
+   "resumo": "E se existisse um portal que levasse você ao coração da literatura infantojuvenil?",
+   "url": "https://www.even3.com.br/infantario-um-portal-para-o-fantastico-universo-da-literatura-infantojuvenil-807748/",
+   "urlFinal": null,
+   "data": "2027-01-05",
+   "dataFim": null,
+   "vaiAte": "2027-02-02",
+   "inicio": "19:30",
+   "fim": "21:30",
+   "formato": "online",
+   "preco": "R$ 33,00",
+   "gratuito": false,
+   "precoAte": "2026-12-31",
+   "plataforma": "Google Meet",
+   "programacao": [
+    {
+     "data": "2027-01-05",
+     "inicio": "19:30",
+     "fim": "21:30",
+     "titulo": "Módulo 1 · O Portal das Origens — Primeiras Páginas: Conceitos e Formação Histórica"
+    },
+    {
+     "data": "2027-01-12",
+     "inicio": "19:30",
+     "fim": "21:30",
+     "titulo": "Módulo 2 · Novos Caminhos — Modernização e Tendências Contemporâneas"
+    },
+    {
+     "data": "2027-01-19",
+     "inicio": "19:30",
+     "fim": "21:30",
+     "titulo": "Módulo 3 · Mundos Literários — Gêneros, Formas e Categorias"
+    },
+    {
+     "data": "2027-01-26",
+     "inicio": "19:30",
+     "fim": "21:30",
+     "titulo": "Módulo 4 · entre o Real e o Insólito — O Fantástico na Literatura Infantojuvenil"
+    },
+    {
+     "data": "2027-02-02",
+     "inicio": "19:30",
+     "fim": "21:30",
+     "titulo": "Módulo 5 · Literatura e Infância — Formação, Leitura e Mediação"
+    }
+   ],
+   "certificado": {
+    "trecho": "Ao final, quem cumprir os critérios de participação recebe certificado de 30 horas.",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-817909",
+   "nome": "Janeiro Roxo — 2027",
+   "resumo": "A Secretaria de Estado de Saúde de Minas Gerais (SES/MG), por meio da Coordenação Estadual de Hanseníase, convida você para um webinário de abertura e cinco encontros online, do diagnóstico ao enfrentamento do estigma.",
+   "url": "https://www.even3.com.br/janeiro-roxo-2027-817909/",
+   "urlFinal": null,
+   "data": "2027-01-06",
+   "dataFim": null,
+   "vaiAte": "2027-02-17",
+   "inicio": "",
+   "fim": "",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "Google Meet, Microsoft Teams",
+   "programacao": [
+    {
+     "data": "2027-01-06",
+     "inicio": "10:00",
+     "fim": "11:30",
+     "titulo": "Webnário de Abertura"
+    },
+    {
+     "data": "2027-01-13",
+     "inicio": "15:00",
+     "fim": "16:30",
+     "titulo": "Fortalecendo o Diagnóstico e o Tratamento na Rede de Atenção à Saúde"
+    },
+    {
+     "data": "2027-01-20",
+     "inicio": "15:00",
+     "fim": "16:30",
+     "titulo": "Prevenção de Incapacidades na Hanseníase: Avaliação Neural, Autocuidado e Intervenção Oportuna"
+    },
+    {
+     "data": "2027-01-27",
+     "inicio": "15:00",
+     "fim": "16:30",
+     "titulo": "Cuidado Farmacêutico na Hanseníase"
+    },
+    {
+     "data": "2027-02-03",
+     "inicio": "15:00",
+     "fim": "16:30",
+     "titulo": "Hanseníase na Atenção Primária: Da Busca Ativa ao Monitoramento do Cuidado, com Registro no E-SUS APS e Apoio da Teleconsultoria"
+    },
+    {
+     "data": "2027-02-17",
+     "inicio": "15:00",
+     "fim": "16:30",
+     "titulo": "Hanseníase, Estigma e Discriminação: Construindo Caminhos para o Respeito e a Inclusão"
+    }
+   ],
+   "certificado": {
+    "trecho": "Como receber o certificado de cada encontro",
+    "horas": 2
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-805363",
+   "nome": "Congresso Psicopatologia Integrada",
+   "resumo": "O Congresso Psicopatologia Integrada acontece nos dias 7, 8 e 9 e será uma oportunidade para estudantes e profissionais da Psicologia ampliarem seus conhecimentos, entrarem em contato com diferentes perspectivas e se atualizarem sobre a área.",
+   "url": "https://www.even3.com.br/psicopatologiaintegrada-805363/",
+   "urlFinal": null,
+   "data": "2027-01-07",
+   "dataFim": "2027-01-09",
+   "vaiAte": null,
+   "inicio": "16:00",
+   "fim": "23:59",
+   "formato": "online",
+   "preco": "R$ 11,40 a R$ 55,00",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": "Google Meet",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Serão até 50 horas de conteúdo com certificação, para você aproveitar uma experiência de aprendizado, troca de conhecimentos e desenvolvimento acadêmico e profissional.",
+    "horas": 50
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-816416",
+   "nome": "Doutorado Livre em Psicanálise",
+   "resumo": "Pague apenas a taxa de inscrição por R$ 150,00 Apostilas e certificado de conclusão gratuitos.BASE LEGAL:Conforme a Lei nº.",
+   "url": "https://www.even3.com.br/doutorado-livre-em-psicanalise-816416/",
+   "urlFinal": null,
+   "data": "2027-01-07",
+   "dataFim": null,
+   "vaiAte": "2028-03-07",
+   "inicio": "",
+   "fim": "",
+   "formato": "online",
+   "preco": "R$ 7,50",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Pague apenas a taxa de inscrição por R$ 150,00 Apostilas e certificado de conclusão gratuitos.BASE LEGAL:Conforme a Lei nº.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-818820",
+   "nome": "Aula Magna sobre Medicina Offshore",
+   "resumo": "Na página: 18:00–21:00 (GMT+1); aqui, no horário de Brasília. Aulas Magnas 2027: Medicina Offshore — Coordenação do Curso de Medicina (Universidade Jean Piaget de Angola)",
+   "url": "https://www.even3.com.br/offshore-818820/",
+   "urlFinal": null,
+   "data": "2027-01-08",
+   "dataFim": "2027-01-09",
+   "vaiAte": null,
+   "inicio": "14:00",
+   "fim": "17:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "Zoom",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Direito ao Certificado",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "fuso": "GMT+1",
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-794709",
+   "nome": "I Jornada Transdisciplinar de Saúde e Educação do Gertdisciplinar",
+   "resumo": "O evento contará com palestras , mesa redonda e minicursos em diversas áreas,todas ministradas pro profissionais qualificados e com formação na área de cada eixo temático .A inscrição deste evento será gratuita com certificação para todos os participantes que alcançarem 75% de frequência, os inscri…",
+   "url": "https://www.even3.com.br/i-jornada-transdisciplinar-de-saude-e-educacao-do-gertdisciplinar-794709/",
+   "urlFinal": null,
+   "data": "2027-01-08",
+   "dataFim": "2027-01-10",
+   "vaiAte": null,
+   "inicio": "",
+   "fim": "",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": "2027-01-02",
+   "plataforma": null,
+   "programacao": [
+    {
+     "data": "2027-01-08",
+     "inicio": "08:00",
+     "fim": "08:30",
+     "titulo": "Palestra de Abertura: A Importancia dos Eventos Acadêmicos"
+    }
+   ],
+   "certificado": {
+    "trecho": "O evento contará com palestras , mesa redonda e minicursos em diversas áreas,todas ministradas pro profissionais qualificados e com formação na área de cada eixo temático .A inscrição deste evento será gratuita com cert…",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-804811",
+   "nome": "Curso de Férias: Fundamentos da Neurociência",
+   "resumo": "Muita gente consome neurociência em manchetes como \"a área do cérebro da felicidade\", \"o centro do medo\", \"21 dias para reprogramar o cérebro\".",
+   "url": "https://www.even3.com.br/curso-de-ferias-fundamentos-da-neurociencia-804811/",
+   "urlFinal": null,
+   "data": "2027-01-09",
+   "dataFim": null,
+   "vaiAte": "2027-01-16",
+   "inicio": "09:00",
+   "fim": "16:00",
+   "formato": "online",
+   "preco": "R$ 67,50 a R$ 135,00",
+   "gratuito": false,
+   "precoAte": "2026-12-31",
+   "plataforma": "YouTube, WhatsApp",
+   "programacao": [
+    {
+     "data": "2027-01-09",
+     "inicio": "09:00",
+     "fim": "11:00",
+     "titulo": "Encontro 1: Do Neurônio ao Cérebro"
+    },
+    {
+     "data": "2027-01-09",
+     "inicio": "14:00",
+     "fim": "16:00",
+     "titulo": "Encontro 2: Como o Cérebro Muda?"
+    },
+    {
+     "data": "2027-01-16",
+     "inicio": "09:00",
+     "fim": "11:00",
+     "titulo": "Encontro 3: Do Cérebro ao Comportamento"
+    },
+    {
+     "data": "2027-01-16",
+     "inicio": "14:00",
+     "fim": "16:00",
+     "titulo": "Encontro 4: Como Sabemos?"
+    }
+   ],
+   "certificado": {
+    "trecho": "Certificado de 10 horas para quem participar ao vivo de pelo menos 3 dos 4 encontros.",
+    "horas": 10
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-744634",
+   "nome": "Os Processos de Ocupações e os Sistemas Coloniais dos Estados Europeus na África Centro-Oeste (Séc. XVI ao XX)",
+   "resumo": "",
+   "url": "https://www.even3.com.br/os-processos-de-ocupacoes-e-os-sistemas-coloniais-dos-estados-europeus-na-africa-centro-oeste-sec-xvi-ao-xx-744634/",
+   "urlFinal": null,
+   "data": "2027-01-09",
+   "dataFim": null,
+   "vaiAte": "2027-02-13",
+   "inicio": "09:00",
+   "fim": "12:00",
+   "formato": "online",
+   "preco": "R$ 220,00",
+   "gratuito": false,
+   "precoAte": "2027-01-08",
+   "plataforma": "Google Meet",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificação: Os alunos que tiverem 75% de presença nas aulas receberão certificado de participação de 18 horas em cada curso.",
+    "horas": 18
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-815878",
+   "nome": "Curso de Férias de Biologia Molecular",
+   "resumo": "Prepare-se para aprofundar seus conhecimentos em Biologia Molecular durante o mês de janeiro!",
+   "url": "https://www.even3.com.br/curso-de-ferias-de-biologia-molecular-815878/",
+   "urlFinal": null,
+   "data": "2027-01-09",
+   "dataFim": null,
+   "vaiAte": "2027-01-30",
+   "inicio": "19:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "YouTube",
+   "programacao": [
+    {
+     "data": "2027-01-09",
+     "inicio": "19:00",
+     "fim": "22:00",
+     "titulo": "Introdução à Biologia Molecular."
+    },
+    {
+     "data": "2027-01-16",
+     "inicio": "19:00",
+     "fim": "22:00",
+     "titulo": "Replicação do DNA."
+    },
+    {
+     "data": "2027-01-23",
+     "inicio": "19:00",
+     "fim": "22:00",
+     "titulo": "Transcrição."
+    },
+    {
+     "data": "2027-01-30",
+     "inicio": "19:00",
+     "fim": "22:00",
+     "titulo": "Tradução e Introdução à Engenharia Genética."
+    }
+   ],
+   "certificado": {
+    "trecho": "Certificado: 30 horas complementares.",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-816880",
+   "nome": "Curso Gratuito | Novembro Acadêmico",
+   "resumo": "Após a inscrição, seu certificado passará por uma análise da nossa equipe, pois a aprovação não é automática.",
+   "url": "https://www.even3.com.br/curso-gratuito-novembro-academico-816880/",
+   "urlFinal": null,
+   "data": "2027-01-09",
+   "dataFim": null,
+   "vaiAte": "2027-03-09",
+   "inicio": "",
+   "fim": "",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Esse processo leva até 3 dias úteis e, após a aprovação, você receberá o certificado no e-mail cadastrado.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-819006",
+   "nome": "Curso de Italiano para Iniciantes com Professor Nativo — AleRus News TV",
+   "resumo": "Na página: 15:00–16:00 (GMT+1); aqui, no horário de Brasília. Curso de italiano para iniciantes com professor nativo, organizado pela AleRus News TV.",
+   "url": "https://www.even3.com.br/curso-de-italiano-para-iniciantes-com-professor-nativo-alerus-news-tv-819006/",
+   "urlFinal": null,
+   "data": "2027-01-12",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "11:00",
+   "fim": "12:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "Google Meet",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificado: os participantes receberão um certificado de participação por e-mail.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "fuso": "GMT+1",
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-818351",
+   "nome": "CRF TO Ensina + O Farmacêutico na Gestão do Negócio Liderança, Gestão de Vendas e Lucratividade na Farmácia",
+   "resumo": "",
+   "url": "https://www.even3.com.br/crf-to-ensina-o-farmaceutico-na-gestao-do-negocio-lideranca-gestao-de-vendas-e-lucratividade-na-farmacia-818351/",
+   "urlFinal": null,
+   "data": "2027-01-13",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "14:30",
+   "fim": "17:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "Google Meet",
+   "programacao": [],
+   "certificado": {
+    "trecho": "CERTIFICADO: 03 horas",
+    "horas": 3
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-813810",
+   "nome": "Curso de Últimos Socorros (14/01, Online)",
+   "resumo": "Empoderando pessoas a se apoiarem durante condições graves de saúde, na finitude e no luto.",
+   "url": "https://www.even3.com.br/curso-de-ultimos-socorros-1401-online-813810/",
+   "urlFinal": null,
+   "data": "2027-01-14",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "09:00",
+   "fim": "13:00",
+   "formato": "online",
+   "preco": "R$ 90,00",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "● Certificado incluso",
+    "horas": 4
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-814022",
+   "nome": "Formação de Facilitadores de Jogo de Pintar — Turma 35",
+   "resumo": "A formação de Facilitadores de Jogo de Pintar pelo Ateliê Cloliê é composta por uma etapa teórica e uma experiência prática.",
+   "url": "https://www.even3.com.br/formacao-de-facilitadores-de-jogo-de-pintar-turma-35-814022/",
+   "urlFinal": null,
+   "data": "2027-01-14",
+   "dataFim": null,
+   "vaiAte": "2027-01-31",
+   "inicio": "09:00",
+   "fim": "17:00",
+   "formato": "online",
+   "preco": "R$ 882,00",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Após cumprir as etapas teórica e prática, você receberá o certificado de Facilitador(a) de Jogo de Pintar pelo Ateliê Cloliê.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-817796",
+   "nome": "Imersão Online — Do Prompt ao Agente de IA",
+   "resumo": "Você já utiliza inteligência artificial, mas sente que poderia aproveitar muito mais dessa tecnologia?",
+   "url": "https://www.even3.com.br/imersao-online-do-prompt-ao-agente-de-ia-817796/",
+   "urlFinal": null,
+   "data": "2027-01-14",
+   "dataFim": "2027-01-16",
+   "vaiAte": null,
+   "inicio": "14:00",
+   "fim": "16:00",
+   "formato": "online",
+   "preco": "R$ 60,30",
+   "gratuito": false,
+   "precoAte": "2026-12-31",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificado de participação de 6 horas.",
+    "horas": 6
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-814428",
+   "nome": "IA para Educadores: ChatGPT e Claude na Prática",
+   "resumo": "E não é só sobre dar aula: você sai com assistentes que organizam também a sua vida fora da escola.",
+   "url": "https://www.even3.com.br/ia-para-educadores-chatgpt-e-claude-na-pratica-814428/",
+   "urlFinal": null,
+   "data": "2027-01-14",
+   "dataFim": null,
+   "vaiAte": "2027-01-27",
+   "inicio": "19:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 106,70",
+   "gratuito": false,
+   "precoAte": "2026-12-31",
+   "plataforma": "WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificado de 40 horas, somando encontros ao vivo, aulas gravadas e materiais de estudo, para quem participar de pelo menos três das quatro noites.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-818557",
+   "nome": "Inteligência Artificial na Gestão Empresarial",
+   "resumo": "A live tem como objetivo apresentar as aplicações práticas da Inteligência Artificial na gestão empresarial, destacando como essa tecnologia pode contribuir para a tomada de decisões, a automação de processos, a produtividade, a inovação e a competitividade das organizações.",
+   "url": "https://www.even3.com.br/inteligencia-artificial-na-gestao-empresarial-818557/",
+   "urlFinal": null,
+   "data": "2027-01-14",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:30",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "Microsoft Teams",
+   "programacao": [],
+   "certificado": {
+    "trecho": "🎓 Certificado de participação.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-818709",
+   "nome": "Currículo na Prática",
+   "resumo": "Na página: 19:00–21:00 (GMT-4); aqui, no horário de Brasília. O Currículo na Prática é uma oficina online, ao vivo e aberta ao público, promovida pela Nolasco Consultoria, para profissionais que desejam aprender a elaborar, revisar e atualizar seus currículos de maneira mais estratégica.",
+   "url": "https://www.even3.com.br/curriculo-na-pratica-818709/",
+   "urlFinal": null,
+   "data": "2027-01-14",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "20:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "Google Meet",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificado: Emissão do certificado de participação de 2 horas",
+    "horas": 2
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "fuso": "GMT-4",
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-686492",
+   "nome": "Congresso Nacional de Psicologia 2027 — CNP | Psicologia Positiva",
+   "resumo": "Evento 100% online sobre Psicologia Positiva, com palestras, certificado e submissão de trabalhos.",
+   "url": "https://www.even3.com.br/psicologia-positiva-cnp-congresso-nacional-de-psicologia-686492/",
+   "urlFinal": null,
+   "data": "2027-01-15",
+   "dataFim": "2027-01-17",
+   "vaiAte": null,
+   "inicio": "09:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "R$ 49,50 a R$ 71,50",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": "Even3 (área do participante)",
+   "programacao": [
+    {
+     "data": "2027-01-15",
+     "inicio": "11:00",
+     "fim": "12:00",
+     "titulo": "Psicologia Positiva Além da Felicidade."
+    },
+    {
+     "data": "2027-01-15",
+     "inicio": "13:00",
+     "fim": "14:00",
+     "titulo": "Quando Somos Nossos Maiores Críticos: O Papel da Autocompaixão"
+    },
+    {
+     "data": "2027-01-15",
+     "inicio": "14:00",
+     "fim": "15:00",
+     "titulo": "Quando a Vida Sai do Rumo: Reconstrução Emocional para Além da Positividade Tóxica — Contribuições da Terapia Cognitivo-Comportamental."
+    },
+    {
+     "data": "2027-01-16",
+     "inicio": "10:00",
+     "fim": "11:00",
+     "titulo": "Bem-estar Não É Ausência de Sofrimento."
+    },
+    {
+     "data": "2027-01-16",
+     "inicio": "11:00",
+     "fim": "12:00",
+     "titulo": "Conquistar sem se Perder nas Cobranças."
+    },
+    {
+     "data": "2027-01-16",
+     "inicio": "18:00",
+     "fim": "19:00",
+     "titulo": "Por que Sentimos o que Sentimos? A Neurociência das Emoções"
+    },
+    {
+     "data": "2027-01-17",
+     "inicio": "10:00",
+     "fim": "11:00",
+     "titulo": "O Poder da Escuta na Clínica Contemporânea"
+    },
+    {
+     "data": "2027-01-17",
+     "inicio": "11:00",
+     "fim": "12:00",
+     "titulo": "A Medicina e a Ciência da Felicidade: Perspectivas para um Envelhecimento Saudável."
+    },
+    {
+     "data": "2027-01-17",
+     "inicio": "19:00",
+     "fim": "20:00",
+     "titulo": "O Mercado da Felicidade: Onde Termina a Ciência e Começa a Promessa?"
+    }
+   ],
+   "certificado": {
+    "trecho": "Certificados digitais com validação de autenticidade e carga horária de até 40 horas, emitidos para:",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-819247",
+   "nome": "HARMONIA NA PRÁTICA — Da Formação de Acordes à Transposição Tonal",
+   "resumo": "Você sabe tocar acordes, mas gostaria de compreender como eles são construídos, como se relacionam e como utilizá-los em diferentes tonalidades?",
+   "url": "https://www.even3.com.br/harmonia-na-pratica-da-formacao-de-acordes-a-transposicao-tonal-819247/",
+   "urlFinal": null,
+   "data": "2027-01-15",
+   "dataFim": null,
+   "vaiAte": "2027-01-29",
+   "inicio": "20:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "R$ 43,11",
+   "gratuito": false,
+   "precoAte": "2027-01-13",
+   "plataforma": null,
+   "programacao": [
+    {
+     "data": "2027-01-15",
+     "inicio": "20:00",
+     "fim": "21:00",
+     "titulo": "Aula 1 — Formação de Acordes"
+    },
+    {
+     "data": "2027-01-22",
+     "inicio": "20:00",
+     "fim": "21:00",
+     "titulo": "Aula 2 — Campo Harmônico"
+    },
+    {
+     "data": "2027-01-29",
+     "inicio": "20:00",
+     "fim": "21:00",
+     "titulo": "Aula 3 — Transposição Tonal"
+    }
+   ],
+   "certificado": {
+    "trecho": "Certificado para os participantes dos três encontros ao vivo.",
+    "horas": 3
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-29"
+  },
+  {
+   "id": "e3-817698",
+   "nome": "Workshop de Férias | TCC para Crianças e Adolescentes: Da Teoria à Prática Clínica",
+   "resumo": "",
+   "url": "https://www.even3.com.br/workshop-em-terapia-cognitivo-comportamental-com-criancas-e-adolescentes-817698/",
+   "urlFinal": null,
+   "data": "2027-01-16",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "12:00",
+   "formato": "online",
+   "preco": "R$ 87,30",
+   "gratuito": false,
+   "precoAte": "2027-01-15",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "A inscrição inclui material de apoio e certificado de participação",
+    "horas": 4
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-817505",
+   "nome": "Patentes na Era dos Agentes de IA",
+   "resumo": "A inteligência artificial está transformando a maneira como pesquisadores acessam, organizam e analisam informações científicas e tecnológicas.",
+   "url": "https://www.even3.com.br/patentesia-817505/",
+   "urlFinal": null,
+   "data": "2027-01-16",
+   "dataFim": null,
+   "vaiAte": "2027-01-23",
+   "inicio": "08:30",
+   "fim": "12:00",
+   "formato": "online",
+   "preco": "R$ 132,30 a R$ 384,30",
+   "gratuito": false,
+   "precoAte": "2026-12-31",
+   "plataforma": null,
+   "programacao": [
+    {
+     "data": "2027-01-16",
+     "inicio": "08:30",
+     "fim": "12:00",
+     "titulo": "Estratégias de Busca de Patentes. Prospecção Tecnológica com Apoio da IA"
+    },
+    {
+     "data": "2027-01-23",
+     "inicio": "08:30",
+     "fim": "12:00",
+     "titulo": "Introdução aos Agentes de IA. Criação de um Agente de IA para Prospecção Tecnológica"
+    }
+   ],
+   "certificado": {
+    "trecho": "Os participantes receberão certificado de 8 horas, emitido pela Associação Acadêmica de Propriedade Intelectual (API), contemplando 7 horas de atividades on-line e ao vivo e 1 hora de atividade prática complementar.",
+    "horas": 8
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-817499",
+   "nome": "RH X DP na Prática",
+   "resumo": "RH x DP na Prática é microlearning on-line para entendermos as diferenças e conexões entre Recursos Humanos e Departamento Pessoal, com exemplos e atividades práticas.",
+   "url": "https://www.even3.com.br/rh-x-dp-na-pratica-817499/",
+   "urlFinal": null,
+   "data": "2027-01-16",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "10:00",
+   "fim": "11:00",
+   "formato": "online",
+   "preco": "R$ 27,50",
+   "gratuito": false,
+   "precoAte": "2027-01-15",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "📅 16/01/2027, das 10h às 11h | 📜 Com certificado",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-779507",
+   "nome": "I Congresso Internacional de Avanços e Pesquisa em Saúde — CIAPS 2026",
+   "resumo": "O CIAPS 2026 é um congresso científico internacional, totalmente on-line, realizado nos dias 18 e 19 de janeiro de 2027, no horário de Brasília.",
+   "url": "https://www.even3.com.br/i-congresso-internacional-de-avancos-e-pesquisa-em-saude-ciaps-2026-779507/",
+   "urlFinal": null,
+   "data": "2027-01-18",
+   "dataFim": "2027-01-19",
+   "vaiAte": null,
+   "inicio": "14:00",
+   "fim": "20:00",
+   "formato": "online",
+   "preco": "R$ 22,40 a R$ 32,89",
+   "gratuito": false,
+   "precoAte": "2027-01-17",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Percurso de 40 horas e certificados emitidos pelo congresso",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": true,
+    "nivel": "forte",
+    "motivos": [
+     "texto: “odontologia” (odontologia)",
+     "texto: “bucal” (bucal)",
+     "texto: “saude bucal” (saúde bucal)"
+    ],
+    "porque": "o texto fala de odontologia, saúde bucal"
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-819101",
+   "nome": "DESTRAVE",
+   "resumo": "O DESTRAVE é um workshop executivo voltado para gestores, empresários, empreendedores e líderes que desejam transformar planejamento estratégico em ações concretas e resultados mensuráveis.",
+   "url": "https://www.even3.com.br/destrave-819101/",
+   "urlFinal": null,
+   "data": "2027-01-18",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:30",
+   "fim": "22:30",
+   "formato": "online",
+   "preco": "R$ 53,91",
+   "gratuito": false,
+   "precoAte": "2027-01-02",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificado digital de participação.",
+    "horas": 2
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-777364",
+   "nome": "I Congresso Nacional de Ciência do Solo, Fertilidade e Manejo Sustentável On-line (I APROSOLO)",
+   "resumo": "",
+   "url": "https://www.even3.com.br/aprosolo-777364/",
+   "urlFinal": null,
+   "data": "2027-01-19",
+   "dataFim": "2027-01-22",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "22:30",
+   "formato": "online",
+   "preco": "R$ 35,91 a R$ 71,91",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": "YouTube, Google Meet, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [
+    {
+     "data": "2027-01-19",
+     "inicio": "18:30",
+     "fim": "19:00",
+     "titulo": "Abertura do I APROSOLO"
+    },
+    {
+     "data": "2027-01-19",
+     "inicio": "19:00",
+     "fim": "20:00",
+     "titulo": "Palestra: Do Solo ao Silo: O Impacto da Adubação na Produtividade e no Valor Nutritivo da Silagem de Cereais"
+    },
+    {
+     "data": "2027-01-20",
+     "inicio": "18:00",
+     "fim": "19:00",
+     "titulo": "Palestra: Da Análise ao Manejo: Como Transformar Informações do Solo em Decisões no Campo"
+    },
+    {
+     "data": "2027-01-20",
+     "inicio": "19:00",
+     "fim": "20:00",
+     "titulo": "Palestra: Saneamento Básico e Conservação do Solo: Relato de Experiência no Agreste Pernambucano"
+    },
+    {
+     "data": "2027-01-21",
+     "inicio": "14:00",
+     "fim": "18:00",
+     "titulo": "Minicurso ao Vivo: Interação Plantas e Microbiota do Solo: As Novas Implicações, Considerando a Wood Wide Web"
+    },
+    {
+     "data": "2027-01-21",
+     "inicio": "18:00",
+     "fim": "19:00",
+     "titulo": "Palestra: Além da Adubação: Nutrição de Plantas e Manejo Sustentável do Solo"
+    },
+    {
+     "data": "2027-01-22",
+     "inicio": "14:00",
+     "fim": "18:00",
+     "titulo": "Minicurso ao Vivo: Microbiologia do Solo e Eficiência dos Bioinsumos: Da Interação Microbiana à Sustentabilidade dos Sistemas Agrícolas"
+    },
+    {
+     "data": "2027-01-22",
+     "inicio": "18:30",
+     "fim": "19:30",
+     "titulo": "Palestra: Recuperação de Áreas Degradadas, Restauração Ambiental e Sustentabilidade"
+    }
+   ],
+   "certificado": {
+    "trecho": "O evento contará com certificação total de 40 horas, além da possibilidade de emissão de certificados específicos para minicursos, oficinas, apresentação de trabalhos e demais atividades, conforme critérios estabelecido…",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-782212",
+   "nome": "VII Congresso de Neurofisiologia",
+   "resumo": "O VII CONGRESSO DE NEURO-FISIOLOGIA (VII CNF) é um evento científico que visa oferecer um ambiente multidisciplinar de palestras e debates acerca de seus dois temas centrais: a neurociência e fisiologia.",
+   "url": "https://www.even3.com.br/vii-congresso-de-neurofisiologia-782212/",
+   "urlFinal": null,
+   "data": "2027-01-19",
+   "dataFim": "2027-01-22",
+   "vaiAte": null,
+   "inicio": "09:00",
+   "fim": "13:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": "2027-01-18",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Ele ocorrerá no formato remoto nos dias 19, 20, 21 e 22 de Janeiro de 2027 e o participante irá receber um certificado de 30 (trinta) horas.",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-794689",
+   "nome": "I Congresso Brasileiro de Educação, Ciência e Extensão",
+   "resumo": "O I Congresso Brasileiro de Educação, Ciência e Extensão nasce com a proposta de promover a integração entre ensino, pesquisa, extensão universitária, inovação e sociedade, constituindo-se como um espaço de diálogo interdisciplinar, compartilhamento de experiências e disseminação do conhecimento ci…",
+   "url": "https://www.even3.com.br/i-congresso-brasileiro-de-educacao-ciencia-e-extensao-794689/",
+   "urlFinal": null,
+   "data": "2027-01-19",
+   "dataFim": "2027-01-21",
+   "vaiAte": null,
+   "inicio": "13:00",
+   "fim": "18:00",
+   "formato": "online",
+   "preco": "R$ 22,50",
+   "gratuito": false,
+   "precoAte": "2027-01-15",
+   "plataforma": "Even3 (área do participante)",
+   "programacao": [
+    {
+     "data": "2027-01-19",
+     "inicio": "14:00",
+     "fim": "15:00",
+     "titulo": "Ensinar Ciências Onde Quase Tudo É Restrito: Educação, Direitos Humanos e Letramento Científico em Contextos de Privação de Liberdade"
+    },
+    {
+     "data": "2027-01-19",
+     "inicio": "15:00",
+     "fim": "16:00",
+     "titulo": "A CIÊNCIA CHEGA à ESCOLA. MAS A ESCOLA CHEGA à CIÊNCIA? A Prática Docente como Espaço de Produção do Conhecimento"
+    },
+    {
+     "data": "2027-01-20",
+     "inicio": "14:00",
+     "fim": "15:00",
+     "titulo": "Da Genética à Bioinformática: Como a Tecnologia Está Transformando o Diagnóstico de Doenças."
+    },
+    {
+     "data": "2027-01-21",
+     "inicio": "14:00",
+     "fim": "15:00",
+     "titulo": "A Internacionalização da Educação Superior: Suas Possibilidades e Desafios na Pesquisa, Ensino e Extensão"
+    },
+    {
+     "data": "2027-01-21",
+     "inicio": "15:00",
+     "fim": "16:00",
+     "titulo": "O Uso de Tecnologias na Educação. A IA É Realmente uma Ameaça?"
+    }
+   ],
+   "certificado": {
+    "trecho": "Os certificados de participação, apresentação de trabalhos, avaliação, palestras, minicursos e demais atividades do evento serão emitidos e enviados aos participantes em até 90 dias úteis após a realização do I Congress…",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-817388",
+   "nome": "Mandala da Psique",
+   "resumo": "A Mandala da Psique será uma experiência especial de autoconhecimento que une o simbolismo dos Arcanos Maiores do Tarô às 12 Casas Astrológicas.",
+   "url": "https://www.even3.com.br/mandala-da-psique-817388/",
+   "urlFinal": null,
+   "data": "2027-01-19",
+   "dataFim": "2027-01-23",
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": "16:30",
+   "formato": "online",
+   "preco": "R$ 87,30",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": "Google Meet",
+   "programacao": [
+    {
+     "data": "2027-01-19",
+     "inicio": "19:00",
+     "fim": "22:00",
+     "titulo": "Turma Noites — Encontro 1"
+    },
+    {
+     "data": "2027-01-21",
+     "inicio": "19:00",
+     "fim": "22:00",
+     "titulo": "Turma Noites — Encontro 2"
+    },
+    {
+     "data": "2027-01-23",
+     "inicio": "09:00",
+     "fim": "16:30",
+     "titulo": "Turma Sábado — Encontro Único"
+    }
+   ],
+   "certificado": {
+    "trecho": "Certificado de 10 horas",
+    "horas": 10
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-817934",
+   "nome": "Ciclo de Palestras em Dermatologia: Janeiro Roxo — Combate à Hanseníase",
+   "resumo": "O Conselho Regional de Medicina do Paraná (CRM-PR), por meio do Projeto de Educação Médica Continuada e em parceria com a Câmara Técnica de Dermatologia do CRM-PR, a Sociedade Brasileira de Dermatologia do Paraná, o Hospital de Dermatologia Sanitária do Paraná e o Instituto Aliança Contra a Hansení…",
+   "url": "https://www.even3.com.br/dermatologia-janeiro-roxo-817934/",
+   "urlFinal": null,
+   "data": "2027-01-19",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:30",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Haverá emissão de certificado aos participantes que cumprirem os pré-requisitos estabelecidos.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-696887",
+   "nome": "I Simpósio Nacional de Pesquisa, Tecnologia e Inovação On-line (I APROTEC)",
+   "resumo": "O I Simpósio Nacional de Pesquisa, Tecnologia e Inovação On-line (I APROTEC) foi idealizado para fortalecer a formação científica, acadêmica e profissional de estudantes, pesquisadores, docentes e profissionais de diferentes áreas do conhecimento, com foco na produção científica, no desenvolvimento…",
+   "url": "https://www.even3.com.br/aprotec-696887/",
+   "urlFinal": null,
+   "data": "2027-01-20",
+   "dataFim": "2027-01-22",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "YouTube, Google Meet, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [
+    {
+     "data": "2027-01-20",
+     "inicio": "18:00",
+     "fim": "18:30",
+     "titulo": "Palestra de Abertura do I APROTEC"
+    },
+    {
+     "data": "2027-01-20",
+     "inicio": "18:30",
+     "fim": "19:30",
+     "titulo": "Palestra: O Professor na Era da Inteligência Artificial: Competências que Nenhuma Tecnologia Substituirá"
+    },
+    {
+     "data": "2027-01-20",
+     "inicio": "19:30",
+     "fim": "20:30",
+     "titulo": "Palestra: Inteligência Artificial na Gestão Pública: Inovação, Eficiência e os Desafios da Autonomia Tecnológica"
+    },
+    {
+     "data": "2027-01-20",
+     "inicio": "20:30",
+     "fim": "21:30",
+     "titulo": "Palestra: Da Prática Clínica à Inovação Científica: Como Transformar Instrumentos Psicopedagógicos em Produção Acadêmica, Tecnologia Educacional e Propriedade…"
+    },
+    {
+     "data": "2027-01-20",
+     "inicio": "21:30",
+     "fim": "22:30",
+     "titulo": "Palestra: Produtividade Acadêmica e Autocobrança: O Mal-estar de Pesquisar na Era da Inteligência Artificial"
+    },
+    {
+     "data": "2027-01-21",
+     "inicio": "08:00",
+     "fim": "12:00",
+     "titulo": "Minicurso ao Vivo: Idadismo e Inclusão da Pessoa Idosa na Sociedade Digital"
+    },
+    {
+     "data": "2027-01-21",
+     "inicio": "14:00",
+     "fim": "16:00",
+     "titulo": "Minicurso: Pensamento Computacional no Ensino com o Uso do Tinkercad e da Inteligência Artificial (IA)"
+    },
+    {
+     "data": "2027-01-21",
+     "inicio": "18:00",
+     "fim": "19:00",
+     "titulo": "Palestra: Tecnologias Digitais e Inteligência Artificial à Fisioterapia"
+    },
+    {
+     "data": "2027-01-21",
+     "inicio": "19:00",
+     "fim": "20:00",
+     "titulo": "Palestra: Como Nasce um Modelo de IA?"
+    },
+    {
+     "data": "2027-01-21",
+     "inicio": "20:00",
+     "fim": "21:00",
+     "titulo": "Palestra: Como a Química Transforma Resíduos em Novos Materiais e Combustíveis?"
+    },
+    {
+     "data": "2027-01-22",
+     "inicio": "14:00",
+     "fim": "16:00",
+     "titulo": "Minicurso: Tecnologia Inclusiva: Fundamentos das WCAG para uma Web Mais Acessível"
+    },
+    {
+     "data": "2027-01-22",
+     "inicio": "18:00",
+     "fim": "19:30",
+     "titulo": "Palestra: Tecnologias Assistivas e Inclusão da Pessoa Idosa na Era Digital"
+    },
+    {
+     "data": "2027-01-22",
+     "inicio": "19:30",
+     "fim": "20:30",
+     "titulo": "Palestra: Educar com Sensibilidade: Humanizando a Educação na Era das Tecnologias"
+    },
+    {
+     "data": "2027-01-22",
+     "inicio": "20:30",
+     "fim": "21:40",
+     "titulo": "Palestra: Atendimento Educacional Especializado (AEE), Recursos Digitais e Inovação Tecnológica Pedagógica: Caminhos para a Educação Inclusiva com o Desenho Un…"
+    }
+   ],
+   "certificado": {
+    "trecho": "O I APROTEC acontecerá entre os dias 20 a 22 de janeiro de 2027, em formato 100% on-line, com certificação total de 30 horas.",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-794748",
+   "nome": "IV Congresso Nacional Interdisciplinar de Saúde Mental",
+   "resumo": "O IV CONISME – Congresso Nacional Interdisciplinar de Saúde Mental chega com o propósito de reunir estudantes, profissionais, docentes, pesquisadores e demais interessados em um espaço de conhecimento, acolhimento, diálogo e transformação, promovendo reflexões sobre os desafios contemporâneos da sa…",
+   "url": "https://www.even3.com.br/iv-congresso-nacional-interdisciplinar-de-saude-mental-794748/",
+   "urlFinal": null,
+   "data": "2027-01-20",
+   "dataFim": "2027-01-22",
+   "vaiAte": null,
+   "inicio": "",
+   "fim": "",
+   "formato": "online",
+   "preco": "R$ 49,49",
+   "gratuito": false,
+   "precoAte": "2026-12-31",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "A programação contará com atividades acadêmicas e científicas, oportunidades para submissão e publicação de trabalhos científicos, seleção de monitores e organizadores, além de certificação com carga horária complementa…",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-818752",
+   "nome": "Minicurso — Biologia, Conservação e Atendimento Veterinário de Tartarugas Marinhas",
+   "resumo": "",
+   "url": "https://www.even3.com.br/projetoaruana-818752/",
+   "urlFinal": null,
+   "data": "2027-01-23",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "09:00",
+   "fim": "17:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [
+    {
+     "data": "2027-01-23",
+     "inicio": "09:00",
+     "fim": "12:00",
+     "titulo": "Módulo 1 — Biologia e Conservação de Tartarugas Marinhas"
+    },
+    {
+     "data": "2027-01-23",
+     "inicio": "14:00",
+     "fim": "17:00",
+     "titulo": "Módulo 2 — Atendimento Veterinário"
+    }
+   ],
+   "certificado": {
+    "trecho": "O certificado é emitido por módulo.",
+    "horas": 6
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-818909",
+   "nome": "Odontologia 360°",
+   "resumo": "A ODONTOLOGIA 360° é uma imersão online de desenvolvimento profissional que propõe uma visão ampla e estratégica sobre os desafios da odontologia contemporânea.",
+   "url": "https://www.even3.com.br/odontologia-360-818909/",
+   "urlFinal": null,
+   "data": "2027-01-23",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "16:00",
+   "fim": "19:00",
+   "formato": "online",
+   "preco": "R$ 40,70",
+   "gratuito": false,
+   "precoAte": "2027-01-04",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificado: Sim",
+    "horas": 3
+   },
+   "odonto": {
+    "sim": true,
+    "nivel": "forte",
+    "motivos": [
+     "título: “odontologia” (odontologia)",
+     "texto: “odontologia” (odontologia)",
+     "texto: “cirurgioes-dentistas” (dentista)"
+    ],
+    "porque": "odontologia no título"
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-818150",
+   "nome": "Estimulação Visual — Fundamentos, Avaliação e Intervenção.",
+   "resumo": "A visão desempenha um papel fundamental no desenvolvimento humano, na aprendizagem, na autonomia e na participação nas atividades cotidianas.",
+   "url": "https://www.even3.com.br/estimulacao-visual-fundamentos-avaliacao-e-intervencao-818150/",
+   "urlFinal": null,
+   "data": "2027-01-24",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:30",
+   "fim": "23:59",
+   "formato": "online",
+   "preco": "R$ 265,50 a R$ 288,00",
+   "gratuito": false,
+   "precoAte": "2027-01-20",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Inscreva-se na nova edição do curso Estimulação Visual 2.0, 100% online, com certificado de 12 horas e abordagem interdisciplinar.",
+    "horas": 12
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-805812",
+   "nome": "Semana Molecular — Quarta Edição",
+   "resumo": "Aproveite as férias para ampliar seu olhar sobre a genética e o cuidado com as pessoas!",
+   "url": "https://www.even3.com.br/semana-molecuar-4-0-2027-805812/",
+   "urlFinal": null,
+   "data": "2027-01-25",
+   "dataFim": "2027-01-29",
+   "vaiAte": null,
+   "inicio": "18:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "R$ 35,91 a R$ 58,50",
+   "gratuito": false,
+   "precoAte": "2027-01-05",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "📜 Com certificado",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": ""
+  },
+  {
+   "id": "e3-819184",
+   "nome": "Aquarismo Natural: Fundamentos, Montagem e Manutenção de Ecossistemas Aquáticos.",
+   "resumo": "Aqui você encontrará maiores informações sobre o minicurso “Aquarismo Natural: Fundamentos, Montagem e Manutenção de Ecossistemas Aquáticos.”.",
+   "url": "https://www.even3.com.br/aquarismo-natural-fundamentos-montagem-e-manutencao-de-ecossistemas-aquaticos-819184/",
+   "urlFinal": null,
+   "data": "2027-01-25",
+   "dataFim": "2027-01-29",
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "R$ 29,25 a R$ 32,40",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": "Google Meet, Even3 (área do participante), WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Os certificados serão enviados em até 30 dias após o fim do curso, podendo ser disponibilizados antecipadamente caso a Pesquisa de Satisfação que será enviada após o término do curso atinja 75% de participação confirmad…",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-29"
+  },
+  {
+   "id": "e3-819203",
+   "nome": "Simpósio de Cirurgia e Anestesiologia de Animais Silvestres",
+   "resumo": "Chegou a hora de aprofundar seus conhecimentos em uma das áreas mais desafiadoras e fascinantes da Medicina Veterinária!",
+   "url": "https://www.even3.com.br/simposio-de-cirurgia-e-anestesiologia-de-animais-silvestres-819203/",
+   "urlFinal": null,
+   "data": "2027-01-25",
+   "dataFim": "2027-01-26",
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 27,40 a R$ 31,79",
+   "gratuito": false,
+   "precoAte": "2027-01-10",
+   "plataforma": null,
+   "programacao": [
+    {
+     "data": "2027-01-25",
+     "inicio": "19:00",
+     "fim": "19:55",
+     "titulo": "Rotina Cirurgica em Tartarugas-marinhas no Projeto Cetáceos"
+    },
+    {
+     "data": "2027-01-25",
+     "inicio": "20:00",
+     "fim": "20:55",
+     "titulo": "Tratamento Cirúrgico de Doenças Periodontais Avançadas em Animais Silvestres"
+    },
+    {
+     "data": "2027-01-25",
+     "inicio": "21:00",
+     "fim": "21:55",
+     "titulo": "Terapias Integrativas no Controle da Dor Pós-operatória"
+    },
+    {
+     "data": "2027-01-26",
+     "inicio": "19:00",
+     "fim": "19:55",
+     "titulo": "Particularidades Anestésicas em Aves: Desafios e Cuidados"
+    },
+    {
+     "data": "2027-01-26",
+     "inicio": "20:00",
+     "fim": "20:55",
+     "titulo": "Osteossíntese em Aves: Técnicas e Desafios"
+    },
+    {
+     "data": "2027-01-26",
+     "inicio": "21:00",
+     "fim": "21:55",
+     "titulo": "Particularidades Anestésicas em Coelhos e Roedores"
+    }
+   ],
+   "certificado": {
+    "trecho": "Se eu não consegui assistir ao vivo terei direito ao certificado?",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": "fraco",
+    "motivos": [
+     "texto: “periodontais” (periodontia)"
+    ],
+    "porque": "uma menção só no texto: periodontia"
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-29"
+  },
+  {
+   "id": "e3-754666",
+   "nome": "I Simpósio Nacional de Ecotoxicologia Online (I APROTOX)",
+   "resumo": "O I Simpósio Nacional de Ecotoxicologia On-line (I APROTOX) foi idealizado visando fortalecer a formação técnica, científica e profissional de estudantes, pesquisadores, docentes e profissionais das áreas de Ecotoxicologia, Ciências Ambientais, Ciências Biológicas, Toxicologia, Química Ambiental, E…",
+   "url": "https://www.even3.com.br/aprotox-754666/",
+   "urlFinal": null,
+   "data": "2027-01-27",
+   "dataFim": "2027-01-29",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "YouTube, Google Meet, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [
+    {
+     "data": "2027-01-27",
+     "inicio": "18:30",
+     "fim": "19:00",
+     "titulo": "Palestra de Abertura do I APROTOX"
+    },
+    {
+     "data": "2027-01-27",
+     "inicio": "19:00",
+     "fim": "20:00",
+     "titulo": "Palestra: Ecotoxicologia Inclusiva: Recursos Digitais, Objetos de Aprendizagem e Gamificação no AEE para a Divulgação e Ensino das Ciências Ambientais"
+    },
+    {
+     "data": "2027-01-28",
+     "inicio": "18:00",
+     "fim": "19:00",
+     "titulo": "Palestra: Um Ambiente, Múltiplas Respostas: Entendendo a Complexidade dos Impactos dos Contaminantes"
+    },
+    {
+     "data": "2027-01-28",
+     "inicio": "19:00",
+     "fim": "20:00",
+     "titulo": "Palestra ao Vivo: Pesquisa e Detecção de Contaminantes Ambientais em Amostras de Anta Brasileira (Tapirus Terrestris) e a Consequência para a Saúde Global"
+    },
+    {
+     "data": "2027-01-29",
+     "inicio": "14:00",
+     "fim": "16:00",
+     "titulo": "Minicurso: AEE, Ecologia e Sustentabilidade Inclusiva — Ensinando sobre Impactos de Produtos Tóxicos e Cultivo Sustentável para Estudantes com Autismo"
+    }
+   ],
+   "certificado": {
+    "trecho": "O I APROTOX acontecerá entre os dias 27 a 29 de janeiro de 2027, em formato 100% on-line, com certificação total de 40 horas, além de certificados específicos para minicursos e demais atividades do evento.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-818806",
+   "nome": "Minicurso Controle de Hemorragias no APH + Stop the Bleed Virtual Course",
+   "resumo": "Você saberia reconhecer, avaliar e agir corretamente diante de uma vítima com sangramento intenso?",
+   "url": "https://www.even3.com.br/controledehemorragias-818806/",
+   "urlFinal": null,
+   "data": "2027-01-27",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "09:00",
+   "fim": "12:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [
+    {
+     "data": "2027-01-27",
+     "inicio": "09:15",
+     "fim": "10:00",
+     "titulo": "Anatomia do Trauma"
+    },
+    {
+     "data": "2027-01-27",
+     "inicio": "10:00",
+     "fim": "11:15",
+     "titulo": "Técnicas de Controle de Hemorragias — Dos Primeiros Socorros ao APH"
+    },
+    {
+     "data": "2027-01-27",
+     "inicio": "11:15",
+     "fim": "12:00",
+     "titulo": "Stop the Bleed — Virtual Course"
+    }
+   ],
+   "certificado": {
+    "trecho": "Certificado: 10 horas.",
+    "horas": 10
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-794063",
+   "nome": "2º Congresso Goiano de Saúde Única",
+   "resumo": "O 2º Congresso Goiano de Saúde Única estabelece-se como um marco pioneiro para a ciência e a saúde pública no estado de Goiás.",
+   "url": "https://www.even3.com.br/2-congresso-goiano-de-saude-unica-794063/",
+   "urlFinal": null,
+   "data": "2027-01-29",
+   "dataFim": "2027-01-30",
+   "vaiAte": null,
+   "inicio": "09:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "GRATUITA - Certificado de 10h - Assista o Evento durante a Transmissão",
+    "horas": 10
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-816311",
+   "nome": "Workshop MTE | Escola e Família: Construir uma Parceria que Educa",
+   "resumo": "Na página: 09:30 (GMT+0); aqui, no horário de Brasília. A escola e a família educam as mesmas crianças, mas nem sempre falam a mesma língua.",
+   "url": "https://www.even3.com.br/todos-educam-816311/",
+   "urlFinal": null,
+   "data": "2027-01-30",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "06:30",
+   "fim": "",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": "2027-01-29",
+   "plataforma": "Zoom",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Participação gratuita, com certificado de participação.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "fuso": "GMT+0",
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-816156",
+   "nome": "SINTO — Simpósio Nacional de Terapia Ocupacional",
+   "resumo": "Após o sucesso da primeira edição, o SINTO — Simpósio Nacional de Terapia Ocupacional dá continuidade à sua proposta de promover encontros científicos, atualização profissional e compartilhamento de experiências na área da Terapia Ocupacional.",
+   "url": "https://www.even3.com.br/sinto-816156/",
+   "urlFinal": null,
+   "data": "2027-01-30",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "17:00",
+   "formato": "online",
+   "preco": "R$ 87,89 a R$ 109,89",
+   "gratuito": false,
+   "precoAte": "2026-12-31",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Agora, o SINTO apresenta sua segunda edição, com o tema Desenvolvimento Humano, Neurodivergências e Integração Sensorial, que será realizada em 30 de janeiro de 2027, no formato on-line, com certificação de 8 horas.",
+    "horas": 8
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-804607",
+   "nome": "Curso: Psi, e Agora? Formação, Carreira e Prática Profissional",
+   "resumo": "Da formação à prática clínica e institucional”, desenvolvido especialmente para estudantes de Psicologia em fase de conclusão da graduação e profissionais recém-formados.",
+   "url": "https://www.even3.com.br/curso-psi-e-agora-formacao-carreira-e-pratica-profissional-804607/",
+   "urlFinal": null,
+   "data": "2027-01-30",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "08:30",
+   "fim": "17:30",
+   "formato": "online",
+   "preco": "R$ 180,00",
+   "gratuito": false,
+   "precoAte": "2027-01-04",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Ao final, os participantes receberão certificado de 6 horas emitido pelo Instituto Caminhar.",
+    "horas": 6
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-816711",
+   "nome": "\"Empatia na Vida Pessoal e no Trabalho\"",
+   "resumo": "Você já imaginou como a capacidade de compreender o outro pode transformar sua vida profissional e pessoal?",
+   "url": "https://www.even3.com.br/empatia-na-vida-pessoal-e-no-trabalho-816711/",
+   "urlFinal": null,
+   "data": "2027-01-31",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "09:00",
+   "fim": "10:30",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "YouTube",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Para obter o certificado gratuito de participação você precisa se inscrever no Canal Usina de Talentos e, ao assistir, informar no Youtube seu primeiro nome e a instituição onde faz seu estágio.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-813033",
+   "nome": "Minicurso — Manejo Felino Amigável",
+   "resumo": "Em apenas 2 horas de conteúdo direto ao ponto, você vai descobrir técnicas práticas de abordagem e bem-estar para deixar cada atendimento muito mais tranquilo — para o paciente, para o tutor e para você. 🐱",
+   "url": "https://www.even3.com.br/mnmfa-813033/",
+   "urlFinal": null,
+   "data": "2027-02-01",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:30",
+   "fim": "21:30",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [
+    {
+     "data": "2027-02-01",
+     "inicio": "19:30",
+     "fim": "21:30",
+     "titulo": "Manejo Felino Amigável"
+    }
+   ],
+   "certificado": {
+    "trecho": "​A participação é gratuita, com certificado, e ainda é a oportunidade perfeita para conhecer um pouquinho da nossa Pós-Graduação em Medicina Felina — ideal para quem quer se aprofundar com quem entende da rotina clínica…",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-817060",
+   "nome": "Congresso Lusófono — Profissão Docente",
+   "resumo": "Mudaram as famílias, mudaram os alunos, mudaram as políticas e as tecnologias, e com elas mudou também o lugar do professor na escola e na sociedade.",
+   "url": "https://www.even3.com.br/congresso-lusofono-profissao-docente-817060/",
+   "urlFinal": null,
+   "data": "2027-02-05",
+   "dataFim": "2027-02-06",
+   "vaiAte": null,
+   "inicio": "09:00",
+   "fim": "13:00",
+   "formato": "online",
+   "preco": "R$ 12,50 a R$ 27,00",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [
+    {
+     "data": "2027-02-05",
+     "inicio": "09:00",
+     "fim": "09:15",
+     "titulo": "Abertura do Congresso"
+    },
+    {
+     "data": "2027-02-05",
+     "inicio": "09:15",
+     "fim": "09:30",
+     "titulo": "Intervenção: Revista Educação & Inovação"
+    },
+    {
+     "data": "2027-02-05",
+     "inicio": "09:30",
+     "fim": "09:45",
+     "titulo": "Intervenção: M.T.E. Movimento Todos Educam"
+    },
+    {
+     "data": "2027-02-05",
+     "inicio": "09:45",
+     "fim": "10:45",
+     "titulo": "Conferência"
+    },
+    {
+     "data": "2027-02-05",
+     "inicio": "10:45",
+     "fim": "11:00",
+     "titulo": "Intervalo"
+    },
+    {
+     "data": "2027-02-05",
+     "inicio": "11:00",
+     "fim": "12:50",
+     "titulo": "Apresentação de Trabalhos em Salas Simultâneas"
+    },
+    {
+     "data": "2027-02-05",
+     "inicio": "12:50",
+     "fim": "13:00",
+     "titulo": "Encerramento do 1.º Dia"
+    },
+    {
+     "data": "2027-02-06",
+     "inicio": "09:00",
+     "fim": "09:10",
+     "titulo": "Acolhimento e Balanço do 1.º Dia"
+    },
+    {
+     "data": "2027-02-06",
+     "inicio": "09:10",
+     "fim": "10:10",
+     "titulo": "Mesa Redonda: Educar em Tempos de Mudança: Diálogos entre Portugal e Brasil"
+    },
+    {
+     "data": "2027-02-06",
+     "inicio": "10:10",
+     "fim": "10:25",
+     "titulo": "Intervalo"
+    },
+    {
+     "data": "2027-02-06",
+     "inicio": "10:25",
+     "fim": "12:15",
+     "titulo": "Apresentação de Trabalhos em Salas Simultâneas"
+    },
+    {
+     "data": "2027-02-06",
+     "inicio": "12:15",
+     "fim": "13:00",
+     "titulo": "Síntese e Encerramento do Congresso"
+    }
+   ],
+   "certificado": {
+    "trecho": "Formato: online, com certificado de participação",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-816041",
+   "nome": "Currículo Invisível Não Pontua",
+   "resumo": "Neste curso ao vivo, você cria e configura o seu próprio agente de IA (no ChatGPT Agent ou no Claude in Chrome), que abre o navegador, lê os seus comprovantes e preenche o seu Lattes, ORCID e Google Acadêmico enquanto você supervisiona.",
+   "url": "https://www.even3.com.br/curriculo-invisivel-nao-pontua-816041/",
+   "urlFinal": null,
+   "data": "2027-02-13",
+   "dataFim": null,
+   "vaiAte": "2027-02-20",
+   "inicio": "09:00",
+   "fim": "11:00",
+   "formato": "online",
+   "preco": "R$ 279,03",
+   "gratuito": false,
+   "precoAte": "2027-01-31",
+   "plataforma": "Google Meet",
+   "programacao": [
+    {
+     "data": "2027-02-13",
+     "inicio": "09:00",
+     "fim": "11:00",
+     "titulo": "Encontro 1: Crie Seu Agente de IA e Atualize o ORCID"
+    },
+    {
+     "data": "2027-02-20",
+     "inicio": "09:00",
+     "fim": "11:00",
+     "titulo": "Encontro 2: Lattes e Google Acadêmico com o Seu Agente de IA"
+    }
+   ],
+   "certificado": {
+    "trecho": "Certificado de 8h",
+    "horas": 8
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-818428",
+   "nome": "INTENSIVÃO DE AUDIÊNCIAS TRABALHISTAS — Da Teoria à Prática: Preparação, Estratégia e Atuação Profissional",
+   "resumo": "",
+   "url": "https://www.even3.com.br/intensivao-de-audiencias-trabalhistas-da-teoria-a-pratica-preparacao-estrategia-e-atuacao-profissional-818428/",
+   "urlFinal": null,
+   "data": "2027-02-16",
+   "dataFim": null,
+   "vaiAte": "2027-03-02",
+   "inicio": "19:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 196,90 a R$ 328,90",
+   "gratuito": false,
+   "precoAte": "2027-02-15",
+   "plataforma": "Google Meet",
+   "programacao": [
+    {
+     "data": "2027-02-16",
+     "inicio": "19:00",
+     "fim": "22:00",
+     "titulo": "CURSO DE AUDIÊNCIAS TRABALHISTAS da Teoria à Prática: Desenvolva Segurança, Técnica e Estratégia para Atuar em Audiências Trabalhistas."
+    },
+    {
+     "data": "2027-02-23",
+     "inicio": "19:00",
+     "fim": "22:00",
+     "titulo": "CURSO DE AUDIÊNCIAS TRABALHISTAS da Teoria à Prática: Desenvolva Segurança, Técnica e Estratégia para Atuar em Audiências Trabalhistas."
+    },
+    {
+     "data": "2027-03-02",
+     "inicio": "19:00",
+     "fim": "22:00",
+     "titulo": "CURSO DE AUDIÊNCIAS TRABALHISTAS da Teoria à Prática: Desenvolva Segurança, Técnica e Estratégia para Atuar em Audiências Trabalhistas."
+    }
+   ],
+   "certificado": {
+    "trecho": "Certificação: certificado digital de conclusão (PDF).",
+    "horas": 9
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-812999",
+   "nome": "Jornada Pedagógica 2027 — Da Consciência Racial à Prática Antirracista",
+   "resumo": "A educação antirracista não pode estar restrita ao mês de novembro, às datas comemorativas ou às iniciativas individuais de alguns professores.",
+   "url": "https://www.even3.com.br/estimapreta2027-812999/",
+   "urlFinal": null,
+   "data": "2027-02-16",
+   "dataFim": "2027-02-18",
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "R$ 87,30",
+   "gratuito": false,
+   "precoAte": "2026-12-30",
+   "plataforma": "Google Meet",
+   "programacao": [
+    {
+     "data": "2027-02-16",
+     "inicio": "19:00",
+     "fim": "21:00",
+     "titulo": "Encontro 1 — Da Consciência Racial ao Letramento Racial"
+    },
+    {
+     "data": "2027-02-18",
+     "inicio": "19:00",
+     "fim": "21:00",
+     "titulo": "Encontro 2 — Da Teoria à Prática Pedagógica Antirracista"
+    }
+   ],
+   "certificado": {
+    "trecho": "Incluso: certificado de participação e material de apoio pedagógico.",
+    "horas": 4
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-794761",
+   "nome": "V Congresso Brasileiro de Neonatologia e Obstetrícia",
+   "resumo": "O V COBRANEO – V Congresso Brasileiro de Neonatologia e Obstetrícia chega com o propósito de reunir estudantes, profissionais, pesquisadores e docentes em um espaço de conhecimento, acolhimento e transformação científica voltado à saúde da mulher, da gestante, do recém-nascido e da família.",
+   "url": "https://www.even3.com.br/v-congresso-brasileiro-de-neonatologia-e-obstetricia-794761/",
+   "urlFinal": null,
+   "data": "2027-02-17",
+   "dataFim": "2027-02-19",
+   "vaiAte": null,
+   "inicio": "",
+   "fim": "",
+   "formato": "online",
+   "preco": "R$ 62,91",
+   "gratuito": false,
+   "precoAte": "2027-01-10",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "A programação contará com atividades científicas, submissão e publicação de trabalhos, seleção de monitores, premiação em dinheiro, certificado de participação e carga horária complementar.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-814354",
+   "nome": "Congresso Nacional de Neurociências & Aprendizagem",
+   "resumo": "Carvalho é um espaço dedicado ao diálogo entre as neurociências e a educação: como o cérebro aprende, como atenção, memória, emoção, sono e motivação influenciam a aprendizagem e como esse conhecimento pode orientar práticas pedagógicas, clínicas e inclusivas.",
+   "url": "https://www.even3.com.br/coneura-814354/",
+   "urlFinal": null,
+   "data": "2027-02-18",
+   "dataFim": "2027-02-20",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "23:59",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": "2027-01-24",
+   "plataforma": "YouTube, Google Meet, Even3 (área do participante)",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificados emitidos podem ser invalidados em caso de fraude ou plágio comprovado.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-756063",
+   "nome": "IV Congresso Nacional de Zoologia On-line (IV CONAZOO)",
+   "resumo": "Estudantes, pesquisadores e profissionais das áreas de Zoologia, Ecologia e áreas afins, convidamos todos a participarem do IV Congresso Nacional de Zoologia On-line IV CONAZO), que será realizado de 18 a 20 de fevereiro de 2027, em formato 100% virtual.",
+   "url": "https://www.even3.com.br/conazoo2026-756063/",
+   "urlFinal": null,
+   "data": "2027-02-18",
+   "dataFim": "2027-02-20",
+   "vaiAte": null,
+   "inicio": "18:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 45,00 a R$ 63,00",
+   "gratuito": false,
+   "precoAte": "2026-12-30",
+   "plataforma": "YouTube, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Os certificados serão disponibilizados na área do participante na plataforma oficial do evento, entre 7 e 30 (trinta) dias após o encerramento do congresso.",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-744637",
+   "nome": "As Resistências Anticolonialistas e a Formação dos Estados Contemporâneos na África Centro Oeste — (Séc. XIX ao XX)",
+   "resumo": "",
+   "url": "https://www.even3.com.br/as-resistencias-anticolonialistas-e-a-formacao-dos-estados-contemporaneos-na-africa-centro-oeste-sec-xix-ao-xx-744637/",
+   "urlFinal": null,
+   "data": "2027-02-20",
+   "dataFim": null,
+   "vaiAte": "2027-03-27",
+   "inicio": "09:00",
+   "fim": "12:00",
+   "formato": "online",
+   "preco": "R$ 220,00",
+   "gratuito": false,
+   "precoAte": "2027-02-19",
+   "plataforma": "Google Meet",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificação: Os alunos que tiverem 75% de presença nas aulas receberão certificado de participação de 18 horas em cada curso.",
+    "horas": 18
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-732055",
+   "nome": "I Congresso Brasileiro de Ciências da Natureza e Suas Tecnologias",
+   "resumo": "Entre no nosso canal de atendimento no WhatsApp e receba novidades e informações em primeira mão.",
+   "url": "https://www.even3.com.br/cobcinat-732055/",
+   "urlFinal": null,
+   "data": "2027-02-22",
+   "dataFim": "2027-02-26",
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": "",
+   "formato": "online",
+   "preco": "R$ 31,50 a R$ 49,50",
+   "gratuito": false,
+   "precoAte": "2027-01-09",
+   "plataforma": "YouTube, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "No entanto, o acesso às gravações por esse canal não dará direito à emissão de certificado de participação.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-694139",
+   "nome": "I Congresso Nacional de Entomologia Aplicada e Experimental Online (I APROENTO)",
+   "resumo": "O I Congresso Nacional de Entomologia Aplicada e Experimental On-line (I APROENTO) foi idealizado visando fortalecer a formação técnica, científica e profissional de estudantes, pesquisadores, docentes e profissionais das áreas de entomologia agrícola, entomologia florestal, entomologia médica e ve…",
+   "url": "https://www.even3.com.br/aproento-694139/",
+   "urlFinal": null,
+   "data": "2027-02-23",
+   "dataFim": "2027-02-26",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "YouTube, Google Meet, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "A emissão de certificados estará disponível mediante o pagamento da taxa correspondente, conforme a modalidade solicitada e as orientações descritas no edital do evento.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-804274",
+   "nome": "I Simpósio Nacional de Clínica, Saúde, Cirurgia e Manejo de Grandes Animais Online (I APROGRANVET)",
+   "resumo": "",
+   "url": "https://www.even3.com.br/aprogranvet-804274/",
+   "urlFinal": null,
+   "data": "2027-02-24",
+   "dataFim": "2027-02-26",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "22:30",
+   "formato": "online",
+   "preco": "R$ 26,91 a R$ 71,91",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": "YouTube, Google Meet, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificação: fortaleça seu currículo acadêmico e profissional com certificados de participação e de atividades específicas, conforme os critérios do evento.",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-814245",
+   "nome": "Congresso Nacional de Metodologia Científica & Escrita Acadêmica",
+   "resumo": "O Congresso Nacional de Metodologia Científica & Escrita Acadêmica do Instituto D.",
+   "url": "https://www.even3.com.br/conamesc-814245/",
+   "urlFinal": null,
+   "data": "2027-02-25",
+   "dataFim": "2027-02-27",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "23:59",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": "2027-01-31",
+   "plataforma": "YouTube, Google Meet, Even3 (área do participante)",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificados emitidos podem ser invalidados em caso de fraude ou plágio comprovado.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-704597",
+   "nome": "XI Congresso Internacional de Saúde Única e VII Simpósio Internacional Pluriprofissional de Saúde",
+   "resumo": "",
+   "url": "https://www.even3.com.br/xi-congresso-internacional-de-saude-unica-e-vii-simposio-internacional-pluriprofissional-de-saude-704597/",
+   "urlFinal": null,
+   "data": "2027-02-26",
+   "dataFim": "2027-02-28",
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": "",
+   "formato": "online",
+   "preco": "R$ 112,50 a R$ 148,50",
+   "gratuito": false,
+   "precoAte": "2027-01-31",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Estudante de Graduação (Certificado Digital de participação em atividades + Certificado de trabalho aprovado + certificado de 40 horas de participação).",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-817928",
+   "nome": "I Chamada de Capítulos de Livros em Ciências Agrárias e Biológicas — LACAB",
+   "resumo": "Olá, seja bem-vindo e bem-vindo à I Chamada de Capítulos de Livros em Ciências Agrárias e Biológicas – LACAB!",
+   "url": "https://www.even3.com.br/i-chamada-de-capitulos-de-livros-em-ciencias-agrarias-e-biologicas-lacab-817928/",
+   "urlFinal": null,
+   "data": "2027-02-27",
+   "dataFim": null,
+   "vaiAte": "2028-02-27",
+   "inicio": "18:00",
+   "fim": "23:00",
+   "formato": "online",
+   "preco": "R$ 32,35 a R$ 36,87",
+   "gratuito": false,
+   "precoAte": "2027-01-16",
+   "plataforma": "Even3 (área do participante)",
+   "programacao": [],
+   "certificado": {
+    "trecho": "✔ Certificado digital de publicação de capítulo de livro para todos os autores e coautores.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-754811",
+   "nome": "Congresso Nacional de Nutrição, Ciência e Tecnologia de Alimentos On-line (I APROANUTRI)",
+   "resumo": "",
+   "url": "https://www.even3.com.br/aproanutri-754811/",
+   "urlFinal": null,
+   "data": "2027-03-09",
+   "dataFim": "2027-03-12",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "YouTube, Google Meet, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "O I APROANUTRI acontecerá entre os dias 09 a 12 de março de 2027, em formato 100% on-line, com certificação total de 40 horas, além de certificados específicos para minicursos, oficinas e demais atividades do evento.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-816552",
+   "nome": "Congresso Baiano de Clínica Médica (CBCM)",
+   "resumo": "Link de acesso ao edital do evento: https://docs.google.com/document/d/1uW0VSRVIT7rtKI0PGhbViSyrmpqEk3zL/edit?usp=sharing&ouid=113143557862274002106&rtpof=true&sd=true",
+   "url": "https://www.even3.com.br/congresso-baiano-de-clinica-medica-cbcm-816552/",
+   "urlFinal": null,
+   "data": "2027-03-10",
+   "dataFim": "2027-03-13",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "18:00",
+   "formato": "online",
+   "preco": "R$ 22,50 a R$ 40,50",
+   "gratuito": false,
+   "precoAte": "2027-03-09",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Serão emitidos certificados de publicação e apresentação.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-787559",
+   "nome": "I Simpósio Nacional de Gestão, Administração e Ciências Contábeis Online (I APROGEST)",
+   "resumo": "",
+   "url": "https://www.even3.com.br/aprogest-787559/",
+   "urlFinal": null,
+   "data": "2027-03-10",
+   "dataFim": "2027-03-12",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "22:30",
+   "formato": "online",
+   "preco": "R$ 22,40 a R$ 71,91",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": "YouTube, Google Meet, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [
+    {
+     "data": "2027-03-10",
+     "inicio": "18:30",
+     "fim": "19:00",
+     "titulo": "Palestra de Abertura do I APROGEST"
+    }
+   ],
+   "certificado": {
+    "trecho": "De 10 a 12 de março de 2027 | 100% on-line | Certificação de 30 horas",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-798537",
+   "nome": "I Congresso Nacional de Entomologia, Ecologia e Biodiversidade",
+   "resumo": "Entre no nosso canal de atendimento no WhatsApp e receba novidades e informações em primeira mão.",
+   "url": "https://www.even3.com.br/conecob-798537/",
+   "urlFinal": null,
+   "data": "2027-03-15",
+   "dataFim": "2027-03-19",
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": "",
+   "formato": "online",
+   "preco": "R$ 27,90 a R$ 49,50",
+   "gratuito": false,
+   "precoAte": "2027-01-10",
+   "plataforma": "YouTube, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "No entanto, o acesso às gravações por esse canal não dará direito à emissão de certificado de participação.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-814412",
+   "nome": "II Mostra Nacional Interdisciplinar de Trabalhos Acadêmicos: Pesquisa & Conhecimento",
+   "resumo": "",
+   "url": "https://www.even3.com.br/ii-mostra-nacional-interdisciplinar-814412/",
+   "urlFinal": null,
+   "data": "2027-03-18",
+   "dataFim": "2027-03-20",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "23:59",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": "2027-02-21",
+   "plataforma": "YouTube, Google Meet, Even3 (área do participante)",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificados emitidos podem ser invalidados em caso de fraude ou plágio comprovado.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-804416",
+   "nome": "I Congresso Nacional On-line de Educação Especial, Inclusão e Acessibilidade (I CONAEIA)",
+   "resumo": "",
+   "url": "https://www.even3.com.br/conaeia2026-804416/",
+   "urlFinal": null,
+   "data": "2027-03-18",
+   "dataFim": "2027-03-21",
+   "vaiAte": null,
+   "inicio": "14:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 31,50 a R$ 54,00",
+   "gratuito": false,
+   "precoAte": "2027-01-15",
+   "plataforma": "YouTube, Even3 (área do participante), WhatsApp",
+   "programacao": [
+    {
+     "data": "2027-03-18",
+     "inicio": "18:00",
+     "fim": "18:30",
+     "titulo": "Abertura"
+    }
+   ],
+   "certificado": {
+    "trecho": "Obs.: As gravações poderão ser disponibilizadas no YouTube e terão acesso livre, mas isso não garante o direito ao certificado de participação, destinado aos inscritos conforme as regras do evento.",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-809848",
+   "nome": "Nexo Multidisciplinar da Saúde",
+   "resumo": "O NEXO SAÚDE BRASIL nasce com o propósito de conectar profissionais, estudantes e acadêmicos de diferentes áreas da saúde em um grande encontro de conhecimento, atualização profissional e troca de experiências.",
+   "url": "https://www.even3.com.br/nexo-multidisciplinar-da-saude-809848/",
+   "urlFinal": null,
+   "data": "2027-03-22",
+   "dataFim": "2027-03-24",
+   "vaiAte": null,
+   "inicio": "18:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 40,50 a R$ 49,50",
+   "gratuito": false,
+   "precoAte": "2026-12-31",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificado - 100 horas",
+    "horas": 100
+   },
+   "odonto": {
+    "sim": true,
+    "nivel": "forte",
+    "motivos": [
+     "texto: “odontologia” (odontologia)",
+     "texto: “dentistas” (dentista)"
+    ],
+    "porque": "o texto fala de dentista, odontologia"
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-757872",
+   "nome": "I Encontro Nacional de Zoologia Online (I APROZOO)",
+   "resumo": "Ciência, biodiversidade e conservação em um encontro dedicado ao estudo da vida animal!",
+   "url": "https://www.even3.com.br/aprozoo-757872/",
+   "urlFinal": null,
+   "data": "2027-03-23",
+   "dataFim": "2027-03-26",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "",
+   "formato": "online",
+   "preco": "R$ 22,40 a R$ 62,91",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": "YouTube, Google Meet, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "✔ Certificação de 40 horas: fortaleça sua formação acadêmica e profissional, conforme os critérios estabelecidos no edital.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-817608",
+   "nome": "2º Congresso Nacional Interdisciplinar de Inteligência Artificial",
+   "resumo": "Vivemos um período de profundas transformações sociais, científicas e tecnológicas, impulsionadas pelo avanço acelerado da Inteligência Artificial.",
+   "url": "https://www.even3.com.br/2-congresso-nacional-interdisciplinar-de-inteligencia-artificial-817608/",
+   "urlFinal": null,
+   "data": "2027-03-25",
+   "dataFim": "2027-03-27",
+   "vaiAte": null,
+   "inicio": "13:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Gratuita - Certificado de 10h - Assista as Palestras durante a transmissão",
+    "horas": 10
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-764809",
+   "nome": "CONTEA UniLogos 2027",
+   "resumo": "A UniLogos®, em parceria com profissionais, pesquisadores e organizações comprometidas com o conhecimento e a inclusão, convida você para o CONTEA UNILOGOS 2027 – Congresso Internacional de Autismo.",
+   "url": "https://www.even3.com.br/conteaunilogos2027-764809/",
+   "urlFinal": null,
+   "data": "2027-04-01",
+   "dataFim": "2027-04-03",
+   "vaiAte": null,
+   "inicio": "20:00",
+   "fim": "12:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [
+    {
+     "data": "2027-04-02",
+     "inicio": "22:20",
+     "fim": "23:00",
+     "titulo": "Autismo em Mulheres"
+    }
+   ],
+   "certificado": {
+    "trecho": "📜 Com emissão de Certificado de Participação",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-744638",
+   "nome": "A Liberalização Econômica, a Transição Política, as Fronteiras e os Desafios da Integração Regional na África Centro-Oeste (Séc. XX ao XXI)",
+   "resumo": "",
+   "url": "https://www.even3.com.br/a-liberalizacao-economica-a-transicao-politica-as-fronteiras-e-os-desafios-da-integracao-regional-na-africa-centro-oeste-sec-xx-ao-xxi-744638/",
+   "urlFinal": null,
+   "data": "2027-04-03",
+   "dataFim": null,
+   "vaiAte": "2027-05-08",
+   "inicio": "09:00",
+   "fim": "12:00",
+   "formato": "online",
+   "preco": "R$ 220,00",
+   "gratuito": false,
+   "precoAte": "2027-04-02",
+   "plataforma": "Google Meet",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificação: Os alunos que tiverem 75% de presença nas aulas receberão certificado de participação de 18 horas em cada curso.",
+    "horas": 18
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-806912",
+   "nome": "I Congresso Nacional de Ciências da Natureza, Matemática e Tecnologias Online",
+   "resumo": "Ciência, raciocínio, inovação e tecnologia conectados em um encontro nacional dedicado à construção e à transformação do conhecimento!",
+   "url": "https://www.even3.com.br/aprocien-806912/",
+   "urlFinal": null,
+   "data": "2027-04-06",
+   "dataFim": "2027-04-09",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "22:30",
+   "formato": "online",
+   "preco": "R$ 26,91 a R$ 62,91",
+   "gratuito": false,
+   "precoAte": "2027-03-16",
+   "plataforma": "YouTube, Google Meet, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "O I APROCIEN contará com certificação de participação e certificados específicos de acordo com as atividades realizadas.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-818476",
+   "nome": "I CONICI — I Congresso Internacional Interdisciplinar de Ciência e Inovação",
+   "resumo": "O I Congresso Internacional Interdisciplinar de Ciência e Inovação (I CONICI) reunirá estudantes, professores, pesquisadores e profissionais de todas as áreas do conhecimento em um evento 100% online.",
+   "url": "https://www.even3.com.br/conici-818476/",
+   "urlFinal": null,
+   "data": "2027-04-06",
+   "dataFim": "2027-04-08",
+   "vaiAte": null,
+   "inicio": "",
+   "fim": "",
+   "formato": "online",
+   "preco": "R$ 22,40",
+   "gratuito": false,
+   "precoAte": "2027-01-15",
+   "plataforma": "Google Meet",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Todos os certificados são gratuitos para os inscritos no evento.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-809946",
+   "nome": "I Simpósio Nacional de Ciências Florestais, Bioeconomia e Desenvolvimento Sustentável On-line (I APROVERDE)",
+   "resumo": "",
+   "url": "https://www.even3.com.br/aproverde-809946/",
+   "urlFinal": null,
+   "data": "2027-04-07",
+   "dataFim": "2027-04-09",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "22:30",
+   "formato": "online",
+   "preco": "R$ 22,50 a R$ 62,91",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": "YouTube, Google Meet, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "O I APROVERDE contará com certificação de participação e certificados específicos de acordo com as atividades realizadas.",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-805901",
+   "nome": "II CISmed — Congresso Internacional em Saúde e Medicina",
+   "resumo": "Após o grande sucesso da primeira edição, que alcançou mais de 400 submissões científicas e 2.345 participantes, o Congresso Internacional de Saúde e Medicina retorna em sua segunda edição, ainda maior e com novas oportunidades de aprendizado e integração científica!",
+   "url": "https://www.even3.com.br/ii-cismed-congresso-internacional-em-saude-e-medicina-805901/",
+   "urlFinal": null,
+   "data": "2027-04-09",
+   "dataFim": "2027-04-11",
+   "vaiAte": null,
+   "inicio": "09:00",
+   "fim": "19:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": "2027-01-01",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificado de 60 horas como ouvinte ou de 190 horas como monitor, com a carga horária e os dados do congresso.",
+    "horas": 60
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": "fraco",
+    "motivos": [
+     "texto: “odontologia” (odontologia)"
+    ],
+    "porque": "uma menção só no texto: odontologia"
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-787357",
+   "nome": "II CONECT — Congresso Nacional de Estudos Científicos e Tecnológicos",
+   "resumo": "O CONECT – Congresso Nacional de Estudos Científicos e Tecnológicos – é um espaço acadêmico destinado à troca de experiências, à socialização de pesquisas e ao fortalecimento da produção científica e tecnológica no Brasil.",
+   "url": "https://www.even3.com.br/ii-conect-congresso-nacional-de-estudos-cientificos-e-tecnologicos-787357/",
+   "urlFinal": null,
+   "data": "2027-04-12",
+   "dataFim": "2027-04-14",
+   "vaiAte": null,
+   "inicio": "17:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "R$ 33,00 a R$ 49,50",
+   "gratuito": false,
+   "precoAte": "2026-12-31",
+   "plataforma": "Even3 (área do participante)",
+   "programacao": [
+    {
+     "data": "2027-04-12",
+     "inicio": "15:00",
+     "fim": "16:00",
+     "titulo": "O Papel da Família e da Escola na Prevenção ao Abuso Sexual Infantil"
+    },
+    {
+     "data": "2027-04-12",
+     "inicio": "18:00",
+     "fim": "19:00",
+     "titulo": "\"Doutorado Direto: Conhecendo as Possibilidades da Pós-graduação\""
+    },
+    {
+     "data": "2027-04-13",
+     "inicio": "09:00",
+     "fim": "10:00",
+     "titulo": "\"Gestão Escolar: Múltiplos Olhares sobre a Escola Contemporânea”"
+    },
+    {
+     "data": "2027-04-13",
+     "inicio": "18:00",
+     "fim": "20:00",
+     "titulo": "Elaboração de Projetos: Leis de Incentivo e Editais"
+    },
+    {
+     "data": "2027-04-14",
+     "inicio": "18:00",
+     "fim": "19:00",
+     "titulo": "Os Desafios da Saúde Mental nos Dias de Hoje"
+    }
+   ],
+   "certificado": {
+    "trecho": "🎓 CERTIFICAÇÃO DE 40 HORAS | II CONECT",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-798051",
+   "nome": "II Congresso Brasileiro de Biologia Vegetal",
+   "resumo": "Entre no nosso canal de atendimento no WhatsApp e receba novidades e informações em primeira mão.",
+   "url": "https://www.even3.com.br/iiconbiov-798051/",
+   "urlFinal": null,
+   "data": "2027-04-12",
+   "dataFim": "2027-04-16",
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": "",
+   "formato": "online",
+   "preco": "R$ 23,40 a R$ 45,00",
+   "gratuito": false,
+   "precoAte": "2027-01-03",
+   "plataforma": "YouTube, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "No entanto, o acesso às gravações por esse canal não dará direito à emissão de certificado de participação.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-819176",
+   "nome": "Estratégias para Sua Formação Acadêmica: Da Escrita Científica ao Currículo Lattes",
+   "resumo": "Aproveite o valor promocional de lançamento e realize sua inscrição até 10 de janeiro de 2027!",
+   "url": "https://www.even3.com.br/cursosaprovadou-819176/",
+   "urlFinal": null,
+   "data": "2027-04-14",
+   "dataFim": "2027-04-15",
+   "vaiAte": null,
+   "inicio": "18:30",
+   "fim": "21:30",
+   "formato": "online",
+   "preco": "R$ 14,40",
+   "gratuito": false,
+   "precoAte": "2027-01-10",
+   "plataforma": "Google Meet, Even3 (área do participante), WhatsApp",
+   "programacao": [
+    {
+     "data": "2027-04-14",
+     "inicio": "18:30",
+     "fim": "21:30",
+     "titulo": "Estratégias para Sua Formação Acadêmica: Da Escrita Científica ao Currículo Lattes"
+    },
+    {
+     "data": "2027-04-15",
+     "inicio": "18:30",
+     "fim": "21:30",
+     "titulo": "Estratégias para Sua Formação Acadêmica: Da Escrita Científica ao Currículo Lattes"
+    }
+   ],
+   "certificado": {
+    "trecho": "14 e 15 de abril de 2027 | 100% on-line | Certificação de 6 horas",
+    "horas": 6
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-29"
+  },
+  {
+   "id": "e3-815285",
+   "nome": "Congresso Nacional de Educação Especial, Inclusão & Neurodiversidade",
+   "resumo": "CONAEIN · Ciência, práticas e políticas para uma educação que acolhe todas as formas de aprender",
+   "url": "https://www.even3.com.br/conaein-815285/",
+   "urlFinal": null,
+   "data": "2027-04-15",
+   "dataFim": "2027-04-17",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "23:59",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": "2027-03-21",
+   "plataforma": "YouTube, Google Meet, Even3 (área do participante)",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificados emitidos podem ser invalidados em caso de fraude ou plágio comprovado.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-793339",
+   "nome": "1º Congresso Nacional de Licenciaturas e Formação de Professores CONLIFOR",
+   "resumo": "O Congresso Nacional de Licenciaturas e Formação de Professores é um evento de extrema relevância no cenário educacional brasileiro, consolidando-se como um espaço estratégico para o debate, a reflexão e o intercâmbio de saberes sobre os desafios contemporâneos da docência.",
+   "url": "https://www.even3.com.br/1-congresso-nacional-de-licenciaturas-e-formacao-de-professores-conlifor-793339/",
+   "urlFinal": null,
+   "data": "2027-04-16",
+   "dataFim": "2027-04-17",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "GRATUITO - Certificado de 10h - Assista o Evento durante a Transmissão",
+    "horas": 10
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-802162",
+   "nome": "II Congresso Nacional de Pedagogia e Docência Online (II APRODOC)",
+   "resumo": "Amplie seus conhecimentos, fortaleça sua trajetória acadêmica e profissional e participe de um encontro nacional dedicado à Pedagogia, à formação docente e à inovação educacional!",
+   "url": "https://www.even3.com.br/aprodoc2027-802162/",
+   "urlFinal": null,
+   "data": "2027-04-20",
+   "dataFim": "2027-04-23",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "22:30",
+   "formato": "online",
+   "preco": "R$ 26,91 a R$ 71,91",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": "YouTube, Google Meet, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificação gratuita: receba certificado de participação de 50 horas e certificados específicos das atividades realizadas, conforme os critérios do edital.",
+    "horas": 50
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-814486",
+   "nome": "II Congresso Nacional de Ciências da Saúde: Inovações, Práticas e Desafios no Contexto Brasileiro",
+   "resumo": "",
+   "url": "https://www.even3.com.br/iiconacis-814486/",
+   "urlFinal": null,
+   "data": "2027-04-22",
+   "dataFim": "2027-04-24",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "23:59",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": "2027-03-28",
+   "plataforma": "YouTube, Google Meet, Even3 (área do participante)",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificados emitidos podem ser invalidados em caso de fraude ou plágio comprovado.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": true,
+    "nivel": "forte",
+    "motivos": [
+     "texto: “odontologia” (odontologia)",
+     "texto: “bucal” (bucal)",
+     "texto: “saude bucal” (saúde bucal)"
+    ],
+    "porque": "o texto fala de odontologia, saúde bucal"
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-816657",
+   "nome": "II SEIM- Seminário de Educação Inclusiva e Matemática",
+   "resumo": "O Grupo de Pesquisa em Educação Especial e Matemática (GPEEM) torna público o presente edital de apresentação do II Simpósio de Educação Inclusiva e Matemática (II SEIM), que será realizado nos dias 29 e 30 de abril de 2027, com atividades acadêmicas desenvolvidas em formato on-line.",
+   "url": "https://www.even3.com.br/-SEIM-816657/",
+   "urlFinal": "https://www.even3.com.br/-seim-816657/",
+   "data": "2027-04-29",
+   "dataFim": "2027-04-30",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "20:00",
+   "formato": "online",
+   "preco": "R$ 36,00 a R$ 45,00",
+   "gratuito": false,
+   "precoAte": "2027-04-23",
+   "plataforma": "Even3 (área do participante)",
+   "programacao": [
+    {
+     "data": "2027-04-29",
+     "inicio": "08:00",
+     "fim": "12:00",
+     "titulo": "GT. 01 — Educação Matemática, Deficiência e Neurodiversidade"
+    },
+    {
+     "data": "2027-04-29",
+     "inicio": "13:00",
+     "fim": "17:00",
+     "titulo": "GT. 02 — Práticas Pedagógicas, Currículo e Avaliação Inclusiva"
+    },
+    {
+     "data": "2027-04-30",
+     "inicio": "08:00",
+     "fim": "12:00",
+     "titulo": "GT. 03 — Formação Docente, Saberes Profissionais e Educação Inclusiva"
+    },
+    {
+     "data": "2027-04-30",
+     "inicio": "13:00",
+     "fim": "17:00",
+     "titulo": "GT. 04 — Políticas Públicas, Gestão Educacional e Processos de Inclusão"
+    }
+   ],
+   "certificado": {
+    "trecho": "Os participantes inscritos terão direito à certificação, observadas as condições de participação e frequência estabelecidas pela organização.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-814454",
+   "nome": "II Congresso Nacional de Ciências Zoológicas",
+   "resumo": "Entre no nosso canal de atendimento no WhatsApp e receba novidades e informações em primeira mão.",
+   "url": "https://www.even3.com.br/IICONCIZOO-814454/",
+   "urlFinal": "https://www.even3.com.br/iiconcizoo-814454/",
+   "data": "2027-05-03",
+   "dataFim": "2027-05-07",
+   "vaiAte": null,
+   "inicio": "19:07",
+   "fim": "",
+   "formato": "online",
+   "preco": "R$ 15,50 a R$ 17,50",
+   "gratuito": false,
+   "precoAte": "2027-01-04",
+   "plataforma": "YouTube, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "No entanto, o acesso às gravações por esse canal não dará direito à emissão de certificado de participação.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-812478",
+   "nome": "I Simpósio Nacional de Direitos Humanos, Diversidade e Justiça Social On-line (I APROJUS)",
+   "resumo": "",
+   "url": "https://www.even3.com.br/aprojus-812478/",
+   "urlFinal": null,
+   "data": "2027-05-05",
+   "dataFim": "2027-05-07",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "22:30",
+   "formato": "online",
+   "preco": "R$ 22,50",
+   "gratuito": false,
+   "precoAte": "2027-01-14",
+   "plataforma": "YouTube, Google Meet, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "O I APROJUS contará com certificação de participação e certificados específicos de acordo com as atividades realizadas.",
+    "horas": 30
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-815690",
+   "nome": "Congresso Nacional de Enfermagem",
+   "resumo": "Carvalho é um espaço dedicado ao debate sobre as práticas, as pesquisas e as inovações que fortalecem o cuidado de Enfermagem na assistência, na gestão, no ensino e na saúde coletiva.",
+   "url": "https://www.even3.com.br/conaenf-815690/",
+   "urlFinal": null,
+   "data": "2027-05-13",
+   "dataFim": "2027-05-15",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "23:59",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": "2027-04-18",
+   "plataforma": "YouTube, Google Meet, Even3 (área do participante)",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificados emitidos podem ser invalidados em caso de fraude ou plágio comprovado.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-798036",
+   "nome": "III Conap- Congresso Nacional de Educação para Professores",
+   "resumo": "Tema: Educação em Transformação: Formação Docente, Inovação e Práticas que Inspiram.",
+   "url": "https://www.even3.com.br/iii-conap-798036/",
+   "urlFinal": null,
+   "data": "2027-05-14",
+   "dataFim": "2027-05-16",
+   "vaiAte": null,
+   "inicio": "07:00",
+   "fim": "23:00",
+   "formato": "online",
+   "preco": "R$ 40,50 a R$ 153,00",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Validação de Certificados: Emissão e autenticação dos certificados digitais de apresentação e publicação, prontos para pontuar em concursos públicos, processos seletivos e no seu Currículo Lattes.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-796402",
+   "nome": "I Simpósio Virtual Interdisciplinar de Educação, Tecnologia e Ciências (I Sivetec)",
+   "resumo": "",
+   "url": "https://www.even3.com.br/i-simposio-virtual-interdisciplinar-de-educacao-tecnologia-e-ciencias-i-sivetec-796402/",
+   "urlFinal": null,
+   "data": "2027-05-14",
+   "dataFim": "2027-05-16",
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": "13:00",
+   "formato": "online",
+   "preco": "R$ 26,91 a R$ 224,91",
+   "gratuito": false,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificação Digital: Certificados de participação no evento e de apresentação de trabalhos emitidos diretamente pela plataforma.",
+    "horas": 25
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-810710",
+   "nome": "Congresso Internacional IDEA 2027: Inovação, Diálogo e Experiências na Aprendizagem",
+   "resumo": "",
+   "url": "https://www.even3.com.br/idea2027-810710/",
+   "urlFinal": null,
+   "data": "2027-05-17",
+   "dataFim": "2027-05-19",
+   "vaiAte": null,
+   "inicio": "09:00",
+   "fim": "21:00",
+   "formato": "online",
+   "preco": "R$ 6,40 a R$ 45,81",
+   "gratuito": false,
+   "precoAte": "2027-01-10",
+   "plataforma": "YouTube, Even3 (área do participante)",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Acompanhe conferências, mesas e minicursos online, assista aos vídeos da Mostra Assíncrona e receba certificado de participação.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-812473",
+   "nome": "II Congresso Nacional de Engenharia Agronômica Online (II APROAGRO)",
+   "resumo": "Conhecimento, inovação e sustentabilidade conectados ao futuro da Engenharia Agronômica!",
+   "url": "https://www.even3.com.br/aproagro2027-812473/",
+   "urlFinal": null,
+   "data": "2027-05-18",
+   "dataFim": "2027-05-21",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "22:30",
+   "formato": "online",
+   "preco": "R$ 22,50 a R$ 71,91",
+   "gratuito": false,
+   "precoAte": "2027-01-14",
+   "plataforma": "YouTube, Google Meet, Zoom, Even3 (área do participante), WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "De 18 a 21 de maio de 2027 | 100% on-line | Certificação de 40 horas",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-815496",
+   "nome": "II Congresso Nacional de Educação & Inovação no Ensino",
+   "resumo": "O II Congresso Nacional de Educação & Inovação no Ensino (II CONEIE) do Instituto D.",
+   "url": "https://www.even3.com.br/iiconeie-815496/",
+   "urlFinal": null,
+   "data": "2027-05-20",
+   "dataFim": "2027-05-22",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "23:59",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": "2027-04-25",
+   "plataforma": "YouTube, Google Meet, Even3 (área do participante)",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificados emitidos podem ser invalidados em caso de fraude ou plágio comprovado.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-685937",
+   "nome": "Congresso Multidisciplinar sobre Maus-Tratos Infantis 2027 — Educação que Protege",
+   "resumo": "",
+   "url": "https://www.even3.com.br/congressomultidiciplinar-685937/",
+   "urlFinal": null,
+   "data": "2027-05-22",
+   "dataFim": "2027-05-23",
+   "vaiAte": null,
+   "inicio": "09:00",
+   "fim": "15:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "Even3 (área do participante)",
+   "programacao": [
+    {
+     "data": "2027-05-22",
+     "inicio": "09:00",
+     "fim": "10:00",
+     "titulo": "Quebrando o Silencio Diante da Violência Contra a Criança"
+    },
+    {
+     "data": "2027-05-22",
+     "inicio": "11:00",
+     "fim": "12:00",
+     "titulo": "O Acolhimento da Criança em Situação de Violência e os Fluxos de Atendimento no Sistema de Garantia de Direitos"
+    },
+    {
+     "data": "2027-05-22",
+     "inicio": "14:00",
+     "fim": "15:00",
+     "titulo": "O Professor como Agente de Proteção: Sinais de Alerta na Escola"
+    },
+    {
+     "data": "2027-05-23",
+     "inicio": "09:00",
+     "fim": "10:00",
+     "titulo": "Escola que Protege: O Papel do Professor na Identificação da Violência Infanti"
+    },
+    {
+     "data": "2027-05-23",
+     "inicio": "10:00",
+     "fim": "11:00",
+     "titulo": "Odontologia Legal na Identificação de Abuso"
+    },
+    {
+     "data": "2027-05-23",
+     "inicio": "11:00",
+     "fim": "12:00",
+     "titulo": "Atuação do Conselho Tutelar e a Rede de Proteção"
+    },
+    {
+     "data": "2027-05-23",
+     "inicio": "14:00",
+     "fim": "15:00",
+     "titulo": "Identificação de Sinais Físicos e Clínicos de Maus-Tratos"
+    }
+   ],
+   "certificado": {
+    "trecho": "Evento 100% online para professores, gestores escolares e estudantes de Pedagogia e licenciaturas, aberto a profissionais da saúde, da psicologia, da assistência social e do direito, com certificado de 40 horas e submis…",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": true,
+    "nivel": "forte",
+    "motivos": [
+     "texto: “odontologia” (odontologia)",
+     "texto: “bucal” (bucal)",
+     "texto: “saude bucal” (saúde bucal)"
+    ],
+    "porque": "o texto fala de odontologia, saúde bucal"
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-773669",
+   "nome": "8ª Jornada de Educação, Políticas e Tecnologias — IFMS Campus Jardim",
+   "resumo": "Na página: 13:30–17:30 (GMT-4); aqui, no horário de Brasília. Jornada pedagógica que concilia as temáticas de Educação, Políticas e Tecnologias, num amplo e reflexivo debate acerca da formação de professores, tanto inicial quanto continuada, por meio de um ciclo de palestras.",
+   "url": "https://www.even3.com.br/jeptec2027-773669/",
+   "urlFinal": null,
+   "data": "2027-05-22",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "14:30",
+   "fim": "18:30",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "YouTube",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Os inscritos participantes dessa palestra receberão certificado de 02 horas.",
+    "horas": 2
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "fuso": "GMT-4",
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-818976",
+   "nome": "3º Congresso Brasileiro de Metodologias Ativas no Ensino",
+   "resumo": "O cenário educacional contemporâneo ultrapassou a fase de adoção emergencial da tecnologia; ele agora exige intencionalidade pedagógica, letramento algorítmico e rigor científico.",
+   "url": "https://www.even3.com.br/3-congresso-brasileiro-de-metodologias-ativas-no-ensino-818976/",
+   "urlFinal": null,
+   "data": "2027-05-27",
+   "dataFim": "2027-05-29",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "22:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "GRATUITO - Certificado de 10h - Assista o Evento durante a Transmissão",
+    "horas": 10
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-796688",
+   "nome": "15° Encontro de Educação e Tecnologia de Informação e Comunicação (E-tic) / 5° Encontro da Linha Ticpe/ 4° Encontro de Egressos Ticpe",
+   "resumo": "",
+   "url": "https://www.even3.com.br/15-encontro-de-educacao-e-tecnologia-de-informacao-e-comunicacao-e-tic-5-encontro-da-linha-ticpe-4-encontro-de-egressos-ticpe-796688/",
+   "urlFinal": null,
+   "data": "2027-06-07",
+   "dataFim": "2027-06-11",
+   "vaiAte": null,
+   "inicio": "09:00",
+   "fim": "19:00",
+   "formato": "online",
+   "preco": "Gratuito",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "YouTube, Even3 (área do participante)",
+   "programacao": [
+    {
+     "data": "2027-06-07",
+     "inicio": "18:00",
+     "fim": "19:30",
+     "titulo": "Palestra de Abertura"
+    },
+    {
+     "data": "2027-06-07",
+     "inicio": "20:00",
+     "fim": "21:30",
+     "titulo": "Mesa 1"
+    },
+    {
+     "data": "2027-06-08",
+     "inicio": "10:30",
+     "fim": "12:00",
+     "titulo": "Mesa 2"
+    },
+    {
+     "data": "2027-06-08",
+     "inicio": "13:30",
+     "fim": "15:00",
+     "titulo": "Mesa 3"
+    },
+    {
+     "data": "2027-06-08",
+     "inicio": "15:30",
+     "fim": "17:00",
+     "titulo": "Mesa 4"
+    },
+    {
+     "data": "2027-06-08",
+     "inicio": "18:00",
+     "fim": "19:30",
+     "titulo": "Mesa Encomendada"
+    },
+    {
+     "data": "2027-06-08",
+     "inicio": "20:00",
+     "fim": "21:30",
+     "titulo": "Mesa 5"
+    },
+    {
+     "data": "2027-06-09",
+     "inicio": "10:30",
+     "fim": "12:00",
+     "titulo": "Mesa 6"
+    },
+    {
+     "data": "2027-06-09",
+     "inicio": "13:30",
+     "fim": "15:00",
+     "titulo": "Mesa 7"
+    },
+    {
+     "data": "2027-06-09",
+     "inicio": "15:30",
+     "fim": "17:00",
+     "titulo": "Mesa 8"
+    },
+    {
+     "data": "2027-06-09",
+     "inicio": "18:00",
+     "fim": "19:30",
+     "titulo": "Mesa Encomendada"
+    },
+    {
+     "data": "2027-06-09",
+     "inicio": "20:00",
+     "fim": "22:00",
+     "titulo": "Apresentação Trabalho (Resumo)"
+    },
+    {
+     "data": "2027-06-10",
+     "inicio": "10:30",
+     "fim": "12:00",
+     "titulo": "Mesa 9"
+    },
+    {
+     "data": "2027-06-10",
+     "inicio": "13:30",
+     "fim": "15:00",
+     "titulo": "Mesa 10"
+    },
+    {
+     "data": "2027-06-10",
+     "inicio": "15:30",
+     "fim": "17:00",
+     "titulo": "Mesa 11"
+    },
+    {
+     "data": "2027-06-10",
+     "inicio": "18:00",
+     "fim": "19:30",
+     "titulo": "Mesa Encomendada"
+    },
+    {
+     "data": "2027-06-10",
+     "inicio": "20:00",
+     "fim": "21:30",
+     "titulo": "Mesa 12"
+    },
+    {
+     "data": "2027-06-11",
+     "inicio": "10:30",
+     "fim": "12:00",
+     "titulo": "Mesa 13"
+    },
+    {
+     "data": "2027-06-11",
+     "inicio": "13:30",
+     "fim": "15:00",
+     "titulo": "Mesa 14"
+    },
+    {
+     "data": "2027-06-11",
+     "inicio": "15:30",
+     "fim": "17:00",
+     "titulo": "Mesa 15"
+    },
+    {
+     "data": "2027-06-11",
+     "inicio": "19:00",
+     "fim": "20:30",
+     "titulo": "Palestra de Encerramento"
+    }
+   ],
+   "certificado": {
+    "trecho": "Será emitido certificado de participação.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-815798",
+   "nome": "Congresso Nacional de Meio Ambiente & Sustentabilidade",
+   "resumo": "Carvalho é um espaço dedicado ao debate sobre a conservação dos recursos naturais, a gestão ambiental e os caminhos para o desenvolvimento sustentável, com foco na pesquisa científica, na educação ambiental e nas políticas públicas.",
+   "url": "https://www.even3.com.br/conamas-815798/",
+   "urlFinal": null,
+   "data": "2027-06-10",
+   "dataFim": "2027-06-12",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "23:59",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": "2027-05-16",
+   "plataforma": "YouTube, Google Meet, Even3 (área do participante)",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificados emitidos podem ser invalidados em caso de fraude ou plágio comprovado.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-817096",
+   "nome": "IX Congresso Internacional em Ciências da Saúde Única",
+   "resumo": "A comissão organizadora do IX Congresso Internacional em Ciências da Saúde Única (CICISU) torna públicas as informações referentes a este evento científico e de qualidade.",
+   "url": "https://www.even3.com.br/9CICISU-817096/",
+   "urlFinal": "https://www.even3.com.br/9cicisu-817096/",
+   "data": "2027-06-17",
+   "dataFim": "2027-06-19",
+   "vaiAte": null,
+   "inicio": "18:00",
+   "fim": "19:15",
+   "formato": "online",
+   "preco": "R$ 45,00 a R$ 54,00",
+   "gratuito": false,
+   "precoAte": "2026-12-30",
+   "plataforma": "WhatsApp",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Estudante de graduação (Certificado do trabalho + certificado de participação + anais do eventos com ISBN e DOI)",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-815783",
+   "nome": "Congresso Nacional de Infectologia",
+   "resumo": "Carvalho é um espaço dedicado ao debate sobre a prevenção, o diagnóstico, o tratamento e o controle das doenças infecciosas e parasitárias, com foco na prática clínica, na vigilância em saúde e na pesquisa científica.",
+   "url": "https://www.even3.com.br/conainf-815783/",
+   "urlFinal": null,
+   "data": "2027-06-24",
+   "dataFim": "2027-06-26",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "23:59",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": "2027-05-30",
+   "plataforma": "YouTube, Google Meet, Even3 (área do participante)",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificados emitidos podem ser invalidados em caso de fraude ou plágio comprovado.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-812961",
+   "nome": "Congresso de Educação Especial e Práticas Inclusivas em Sala de Aula",
+   "resumo": "Participe do Congresso de Educação Especial e Práticas Inclusivas em Sala de Aula, nos dias 26 e 27 de junho de 2027.",
+   "url": "https://www.even3.com.br/congresso-de-educacao-especial-e-praticas-inclusivas-em-sala-de-aula-812961/",
+   "urlFinal": null,
+   "data": "2027-06-26",
+   "dataFim": "2027-06-27",
+   "vaiAte": null,
+   "inicio": "10:00",
+   "fim": "16:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": null,
+   "plataforma": "Even3 (área do participante)",
+   "programacao": [
+    {
+     "data": "2027-06-26",
+     "inicio": "10:00",
+     "fim": "11:00",
+     "titulo": "Alfabetização Inclusiva: Caminhos para Ensinar Leitura e Escrita"
+    },
+    {
+     "data": "2027-06-26",
+     "inicio": "11:00",
+     "fim": "12:00",
+     "titulo": "Quando o Estudante Não Fala, como Ele Participa da Aula?"
+    },
+    {
+     "data": "2027-06-26",
+     "inicio": "13:00",
+     "fim": "14:00",
+     "titulo": "Da Prova ao Aprendizado: Como Avaliar com Equidade?"
+    },
+    {
+     "data": "2027-06-26",
+     "inicio": "14:00",
+     "fim": "15:00",
+     "titulo": "Quando a Sala Sobrecarrega — Como Reconhecer os Sinais e Acolher o Estudante"
+    },
+    {
+     "data": "2027-06-26",
+     "inicio": "15:00",
+     "fim": "16:00",
+     "titulo": "Deficiência Intelectual: Como Ensinar e Ampliar a Autonomia."
+    },
+    {
+     "data": "2027-06-26",
+     "inicio": "16:00",
+     "fim": "17:00",
+     "titulo": "Altas Habilidades na Sala de Aula: Como Desafiar Quem Já Aprendeu?"
+    },
+    {
+     "data": "2027-06-27",
+     "inicio": "09:00",
+     "fim": "10:00",
+     "titulo": "Educação Física para Todos — Como Adaptar Jogos e Esportes na Escola"
+    },
+    {
+     "data": "2027-06-27",
+     "inicio": "10:00",
+     "fim": "11:00",
+     "titulo": "Professor de Apoio em Sala — Como Ajudar sem Criar Dependência"
+    },
+    {
+     "data": "2027-06-27",
+     "inicio": "11:00",
+     "fim": "12:00",
+     "titulo": "Da Educação Infantil ao Ensino Fundamental — Como Preparar uma Transição Inclusiva"
+    },
+    {
+     "data": "2027-06-27",
+     "inicio": "13:00",
+     "fim": "14:00",
+     "titulo": "Educação Inclusiva no Ensino Médio — Como Preparar o Estudante para a Vida Após a Escola"
+    },
+    {
+     "data": "2027-06-27",
+     "inicio": "14:00",
+     "fim": "15:00",
+     "titulo": "Quando Ler Exige Mais Esforço — Dislexia e Acesso ao Conteúdo Escolar"
+    }
+   ],
+   "certificado": {
+    "trecho": "Evento 100% online para professores e profissionais da educação, com estratégias práticas para a sala de aula, certificado de 40 horas e submissão de trabalhos.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-815867",
+   "nome": "Congresso Nacional de Inteligência Artificial & Tecnologias na Educação",
+   "resumo": "O Congresso Nacional de Inteligência Artificial & Tecnologias na Educação do Instituto D.",
+   "url": "https://www.even3.com.br/coniate-815867/",
+   "urlFinal": null,
+   "data": "2027-07-15",
+   "dataFim": "2027-07-17",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "23:59",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": "2027-06-20",
+   "plataforma": "YouTube, Google Meet, Even3 (área do participante)",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificados emitidos podem ser invalidados em caso de fraude ou plágio comprovado.",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-797097",
+   "nome": "IV COBPIT",
+   "resumo": "O COBPIT — Congresso Brasileiro de Pesquisa, Inovação Tecnológica e Práticas Pedagógicas chega à sua quarta edição, consolidando sua trajetória como espaço de divulgação científica, intercâmbio de conhecimentos e valorização da produção acadêmica.",
+   "url": "https://www.even3.com.br/iv-cobpit-797097/",
+   "urlFinal": null,
+   "data": "2027-07-15",
+   "dataFim": "2027-07-17",
+   "vaiAte": null,
+   "inicio": "09:00",
+   "fim": "14:00",
+   "formato": "online",
+   "preco": "R$ 33,00 a R$ 44,00",
+   "gratuito": false,
+   "precoAte": "2026-12-31",
+   "plataforma": null,
+   "programacao": [
+    {
+     "data": "2027-07-16",
+     "inicio": "08:00",
+     "fim": "10:00",
+     "titulo": "Identidade Visual e Letramento Visual Básico"
+    },
+    {
+     "data": "2027-07-16",
+     "inicio": "17:00",
+     "fim": "18:00",
+     "titulo": "O Uso das Tecnologias na Pesquisa e Práticas Pedagógicas"
+    }
+   ],
+   "certificado": {
+    "trecho": "🎓 CERTIFICAÇÃO DE 40 HORAS | IV COBPIT 2027",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-773404",
+   "nome": "VIII Congresso Brasileiro Interdisciplinar em Ciência e Tecnologia",
+   "resumo": "O CoBICET é o evento que propõem trazer para o formato congresso a mesma proposta dos cursos interdisciplinares, e congrega em sua programação palestras diversas, em 12 áreas temáticas, abrangendo todos os domínios de conhecimento.",
+   "url": "https://www.even3.com.br/cobicet2027-773404/",
+   "urlFinal": null,
+   "data": "2027-08-23",
+   "dataFim": "2027-08-27",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "17:00",
+   "formato": "online",
+   "preco": "R$ 27,00 a R$ 45,00",
+   "gratuito": false,
+   "precoAte": "2026-12-31",
+   "plataforma": null,
+   "programacao": [],
+   "certificado": {
+    "trecho": "* A premiação consiste na emissão de certificado contendo o título do trabalho, nome dos respectivos autores, e convite para ministrar palestra no IX CoBICET.",
+    "horas": null
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  },
+  {
+   "id": "e3-818971",
+   "nome": "Congresso de Africanidades, Educação e Psicologia — Mulheres Negras: Memória, Cuidado, Resistência e Legado",
+   "resumo": "",
+   "url": "https://www.even3.com.br/congresso-de-africanidades-educacao-e-psicologia-mulheres-negras-memoria-cuidado-resistencia-e-legado-818971/",
+   "urlFinal": null,
+   "data": "2027-08-28",
+   "dataFim": "2027-08-29",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "19:00",
+   "formato": "online",
+   "preco": "Gratuito (há ingressos pagos)",
+   "gratuito": true,
+   "precoAte": "2027-01-24",
+   "plataforma": "Even3 (área do participante)",
+   "programacao": [],
+   "certificado": {
+    "trecho": "Certificados digitais com validação de autenticidade e carga horária de até 40 horas, emitidos para:",
+    "horas": 40
+   },
+   "odonto": {
+    "sim": false,
+    "nivel": null,
+    "motivos": [],
+    "porque": ""
+   },
+   "ok": true,
+   "motivo": "",
+   "avisos": [],
+   "novoEm": "2026-12-27"
+  }
+ ],
+ "proximosDias": 400,
+ "acompanhados": [],
+ "passados": [
+  {
+   "id": "e3-818505",
+   "nome": "2º Simpósio Nacional Online de Práticas Baseadas em Evidências nas Especialidades de Fisioterapia em Terapia Intensiva A",
+   "url": "https://www.even3.com.br/2EVIDENCIAUTI-818505/",
+   "data": "2026-12-23",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:30",
+   "fim": "21:30",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-818497",
+   "nome": "Programa de Inovação Social — Uninassau Juazeiro do Norte/Ce",
+   "url": "https://www.even3.com.br/programa-de-inovacao-social-uninassau-juazeiro-do-nortece-818497/",
+   "data": "2026-12-21",
+   "dataFim": "2026-12-30",
+   "vaiAte": null,
+   "inicio": null,
+   "fim": null,
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-815272",
+   "nome": "Formação Complementar: Oficina do Novo Lattes",
+   "url": "https://www.even3.com.br/oficina-do-novo-lattes-815272/",
+   "data": "2026-12-19",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "15:00",
+   "fim": "16:00",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-814326",
+   "nome": "Destrave Seu Desempenho Acadêmico em 2027",
+   "url": "https://www.even3.com.br/destrave-desempenho-academico-2027-814326/",
+   "data": "2026-12-19",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "09:00",
+   "fim": "10:30",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-797601",
+   "nome": "V Decolonialidade, Feminino e Negritude",
+   "url": "https://www.even3.com.br/v-decolonialidade-feminino-e-negritude-797601/",
+   "data": "2026-12-19",
+   "dataFim": "2026-12-20",
+   "vaiAte": null,
+   "inicio": "09:00",
+   "fim": "18:00",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-817319",
+   "nome": "CNPJ Técnico Vs Receita Saúde — Saiba Qual a Diferença",
+   "url": "https://www.even3.com.br/cnpj-tecnico-vs-receita-saude-saiba-qual-a-diferenca-817319/",
+   "data": "2026-12-18",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": null,
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-816725",
+   "nome": "Os 7 Erros da Secretaria Acadêmica que Reprovam a IES na Avaliação do MEC — E como Corrigir Antes da Visita",
+   "url": "https://www.even3.com.br/os-7-erros-da-secretaria-academica-que-reprovam-a-ies-na-avaliacao-do-mec-e-como-corrigir-antes-da-visita-816725/",
+   "data": "2026-12-18",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:30",
+   "fim": "20:30",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-817797",
+   "nome": "Mentoria Perícia na Prática — Dra. Monica Pereira",
+   "url": "https://www.even3.com.br/mentoria-pericia-na-pratica-dra-monica-pereira-817797/",
+   "data": "2026-12-17",
+   "dataFim": "2027-01-07",
+   "vaiAte": null,
+   "inicio": "20:00",
+   "fim": "22:00",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-817344",
+   "nome": "II Semana Acadêmica Fapaz",
+   "url": "https://www.even3.com.br/ii-semana-academica-fapaz-817344/",
+   "data": "2026-12-17",
+   "dataFim": "2026-12-19",
+   "vaiAte": null,
+   "inicio": "19:30",
+   "fim": "18:00",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-817301",
+   "nome": "Bases Neurofisiológicas e Neurofuncionais do Autismo: Da Neurociência ao Movimento",
+   "url": "https://www.even3.com.br/bases-neurofisiologicas-e-neurofuncionais-do-autismo-da-neurociencia-ao-movimento-817301/",
+   "data": "2026-12-17",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": null,
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-816125",
+   "nome": "3ª Edição do Minicurso de Medicina de Animais Silvestres",
+   "url": "https://www.even3.com.br/3medicinasilvestres-816125/",
+   "data": "2026-12-17",
+   "dataFim": "2026-12-18",
+   "vaiAte": null,
+   "inicio": "18:00",
+   "fim": "21:30",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-817298",
+   "nome": "Reabilitação Cardíaca",
+   "url": "https://www.even3.com.br/reabilitacao-cardiaca-817298/",
+   "data": "2026-12-16",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": null,
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-815424",
+   "nome": "\"Estágio de Sucesso\"",
+   "url": "https://www.even3.com.br/estagio-de-sucesso-815424/",
+   "data": "2026-12-16",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "12:00",
+   "fim": "13:00",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-776121",
+   "nome": "II Congresso Nacional de Educação, Inovação e Tecnologias",
+   "url": "https://www.even3.com.br/iiconeite-776121/",
+   "data": "2026-12-16",
+   "dataFim": "2026-12-19",
+   "vaiAte": null,
+   "inicio": "18:00",
+   "fim": "23:00",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-817212",
+   "nome": "2º Simpósio Nacional de Atualizações em Fisioterapia em Terapia Intensiva Neonatal e Pediátrica — II SINAFITI — 2026",
+   "url": "https://www.even3.com.br/2SINAFITI--817212/",
+   "data": "2026-12-15",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": "23:30",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-817209",
+   "nome": "2º Simpósio Brasileiro de Atualizações em Fisioterapia em Terapia Intensiva no Cuidado do Adulto — II SIBAFITI — 2026",
+   "url": "https://www.even3.com.br/2SIBAFITI-817209/",
+   "data": "2026-12-15",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": "23:30",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-816675",
+   "nome": "I Workshop Farmácia Viva — Hortos Terapêuticos do Maranhão",
+   "url": "https://www.even3.com.br/i-workshop-farmacia-viva-hortos-terapeuticos-do-maranhao-816675/",
+   "data": "2026-12-15",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": "17:00",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-816337",
+   "nome": "Terapia Ocupacional no Contexto Hospitalar",
+   "url": "https://www.even3.com.br/terapia-ocupacional-no-contexto-hospitalar-816337/",
+   "data": "2026-12-15",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": null,
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-814046",
+   "nome": "Minicurso em Clínica de Equinos",
+   "url": "https://www.even3.com.br/minicurso-em-clinica-de-equinos-814046/",
+   "data": "2026-12-15",
+   "dataFim": "2026-12-16",
+   "vaiAte": null,
+   "inicio": "18:30",
+   "fim": "22:00",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-813458",
+   "nome": "Webinar DRG Brasil: Gestão Médica e Remuneração Baseada em Valor",
+   "url": "https://www.even3.com.br/gestaomedicaeremuneracaobaseadaemvalor-813458/",
+   "data": "2026-12-15",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "10:00",
+   "fim": "12:30",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-809302",
+   "nome": "SAPE UERJ — 2º Edição da Semana Acadêmica de Petróleo e Energia UERJ",
+   "url": "https://www.even3.com.br/sape-uerj-segunda-semana-academica-de-petroleo-e-energia-uerj-809302/",
+   "data": "2026-12-15",
+   "dataFim": "2026-12-17",
+   "vaiAte": null,
+   "inicio": "00:01",
+   "fim": "23:59",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-789623",
+   "nome": "III Simpósio Acadêmico de Engenharia: Ciência e Tecnologia Construindo Soluções para o Futuro",
+   "url": "https://www.even3.com.br/iii-simposio-academico-de-engenharia-ciencia-e-tecnologia-construindo-solucoes-para-o-futuro-789623/",
+   "data": "2026-12-15",
+   "dataFim": "2026-12-16",
+   "vaiAte": null,
+   "inicio": "13:00",
+   "fim": "18:00",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-750643",
+   "nome": "I Congresso Nacional de Produção Pecuária e Zootecnia Online (I APROZOOTEC)",
+   "url": "https://www.even3.com.br/aprozootec-750643/",
+   "data": "2026-12-15",
+   "dataFim": "2026-12-18",
+   "vaiAte": null,
+   "inicio": "08:00",
+   "fim": null,
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-688812",
+   "nome": "I Congresso Científico: Imigração Haitiana no Brasil: História, Sociedade e Desafios Contemporâneos (2010–2024)",
+   "url": "https://www.even3.com.br/congresso-cientifico-imigracao-haitiana-no-brasil-historia-sociedade-e-desafios-contemporaneos-20102024-688812/",
+   "data": "2026-12-15",
+   "dataFim": "2026-12-17",
+   "vaiAte": null,
+   "inicio": "10:00",
+   "fim": "19:00",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-811335",
+   "nome": "Desenvolvimento de Software na Era dos Agentes de IA",
+   "url": "https://www.even3.com.br/desenvolvimento-de-software-na-era-dos-agentes-de-ia-811335/",
+   "data": "2026-12-14",
+   "dataFim": "2026-12-17",
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": "21:00",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-807391",
+   "nome": "V Semana de Atualização em Primeiros Socorros 2026",
+   "url": "https://www.even3.com.br/semanadeatualizacaoemps-807391/",
+   "data": "2026-12-14",
+   "dataFim": "2026-12-18",
+   "vaiAte": null,
+   "inicio": "09:00",
+   "fim": "21:00",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-805281",
+   "nome": "Ciclo de Palestras em Psiquiatria: O Efeito Inesperado dos Análogos de GLP-1 sobre a Saúde Mental",
+   "url": "https://www.even3.com.br/psiquiatria-sobre-saude-mental-805281/",
+   "data": "2026-12-14",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:30",
+   "fim": "21:00",
+   "odonto": {
+    "sim": false
+   }
+  },
+  {
+   "id": "e3-812484",
+   "nome": "Anatomia Radiológica na Tomografia Computadorizada — Módulo: Coluna Vertebral e Extremidades",
+   "url": "https://www.even3.com.br/anatomia-radiologica-na-tomografia-computadorizada-modulo-coluna-vertebral-e-extremidades-812484/",
+   "data": "2026-12-13",
+   "dataFim": null,
+   "vaiAte": null,
+   "inicio": "19:00",
+   "fim": "23:00",
+   "odonto": {
+    "sim": false
+   }
+  }
+ ],
+ "totalDia": 123,
+ "modos": {
+  "on": 24,
+  "off": 99
+ },
+ "odontologia": 0,
+ "proximosConta": {
+  "candidatos": 279,
+  "descartados": {
+   "sem certificado para o participante": 168,
+   "inscrições fechadas": 5
+  }
+ },
+ "duracaoS": 264
+}
