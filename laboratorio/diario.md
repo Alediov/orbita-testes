@@ -12,3 +12,4 @@
 2027-01-01 10:33 America/Sao_Paulo | Ideia 5 | rodou: sim | reprovada nos gates determinísticos (carteira simples e concentração por ativo); controles não executados.
 2027-01-01 19:49 America/Sao_Paulo | Rodou: turno sim, ideia não | Decisão: nenhuma nova ideia iniciada neste turno.
 2027-01-01 22:05 America/Sao_Paulo | Ideia 6 | rodou: sim | reprovada nos gates determinísticos (H=1/2/3 abaixo de CDI líquido e carteira simples no total e nas duas metades); controles não executados.
+2027-01-02 11:49 America/Sao_Paulo | Rodou: turno sim, ideia não | Decisão: regras permanentes do laboratório atualizadas; sem teste de estratégia.
